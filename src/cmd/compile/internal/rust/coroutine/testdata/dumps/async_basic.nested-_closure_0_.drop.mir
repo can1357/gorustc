@@ -1,0 +1,170 @@
+// MIR for `nested::{closure#0}` 0 coroutine_drop
+
+fn nested::{closure#0}(_1: &mut {async fn body of nested()}) -> () {
+    debug _task_context => _2;
+    let mut _0: ();
+    let mut _2: std::future::ResumeTy;
+    let _3: u32;
+    let mut _4: {async fn body of one()};
+    let mut _5: {async fn body of one()};
+    let mut _6: {async fn body of one()};
+    let mut _7: ();
+    let _8: ();
+    let mut _9: std::task::Poll<u32>;
+    let mut _10: std::pin::Pin<&mut {async fn body of one()}>;
+    let mut _11: &mut {async fn body of one()};
+    let mut _12: &mut {async fn body of one()};
+    let mut _13: &mut std::task::Context<'_>;
+    let mut _14: &mut std::task::Context<'_>;
+    let mut _15: std::future::ResumeTy;
+    let mut _16: isize;
+    let mut _18: !;
+    let mut _19: std::future::ResumeTy;
+    let mut _20: ();
+    let mut _22: {async fn body of two()};
+    let mut _23: {async fn body of two()};
+    let mut _24: u32;
+    let _26: ();
+    let mut _27: std::task::Poll<u32>;
+    let mut _28: std::pin::Pin<&mut {async fn body of two()}>;
+    let mut _29: &mut {async fn body of two()};
+    let mut _30: &mut {async fn body of two()};
+    let mut _31: &mut std::task::Context<'_>;
+    let mut _32: &mut std::task::Context<'_>;
+    let mut _33: std::future::ResumeTy;
+    let mut _34: isize;
+    let mut _36: !;
+    let mut _37: std::future::ResumeTy;
+    let mut _38: ();
+    let mut _39: u32;
+    let mut _40: u32;
+    scope 1 {
+        debug a => _3;
+        let _21: u32;
+        let mut _25: {async fn body of two()};
+        scope 4 {
+            debug b => _21;
+        }
+        scope 5 {
+            debug __awaitee => (((*_1) as variant#4).0: {async fn body of two()});
+            let _35: u32;
+            scope 6 {
+                debug result => _35;
+            }
+        }
+    }
+    scope 2 {
+        debug __awaitee => (((*_1) as variant#3).0: {async fn body of one()});
+        let _17: u32;
+        scope 3 {
+            debug result => _17;
+        }
+    }
+
+    bb0: {
+        _40 = discriminant((*_1));
+        _0 = const ();
+        switchInt(move _40) -> [0: bb16, 3: bb17, 4: bb18, otherwise: bb19];
+    }
+
+    bb1: {
+        StorageDead(_38);
+        StorageDead(_37);
+        drop((((*_1) as variant#4).0: {async fn body of two()})) -> [return: bb2, unwind: bb10];
+    }
+
+    bb2: {
+        nop;
+        goto -> bb3;
+    }
+
+    bb3: {
+        StorageDead(_22);
+        StorageDead(_21);
+        goto -> bb7;
+    }
+
+    bb4: {
+        StorageDead(_20);
+        StorageDead(_19);
+        drop((((*_1) as variant#3).0: {async fn body of one()})) -> [return: bb5, unwind: bb12];
+    }
+
+    bb5: {
+        nop;
+        goto -> bb6;
+    }
+
+    bb6: {
+        StorageDead(_4);
+        goto -> bb7;
+    }
+
+    bb7: {
+        StorageDead(_3);
+        goto -> bb8;
+    }
+
+    bb8: {
+        return;
+    }
+
+    bb9 (cleanup): {
+        resume;
+    }
+
+    bb10 (cleanup): {
+        nop;
+        goto -> bb11;
+    }
+
+    bb11 (cleanup): {
+        StorageDead(_22);
+        StorageDead(_21);
+        goto -> bb14;
+    }
+
+    bb12 (cleanup): {
+        nop;
+        goto -> bb13;
+    }
+
+    bb13 (cleanup): {
+        StorageDead(_4);
+        goto -> bb14;
+    }
+
+    bb14 (cleanup): {
+        StorageDead(_3);
+        goto -> bb9;
+    }
+
+    bb15: {
+        return;
+    }
+
+    bb16: {
+        goto -> bb15;
+    }
+
+    bb17: {
+        StorageLive(_3);
+        StorageLive(_4);
+        StorageLive(_19);
+        StorageLive(_20);
+        goto -> bb4;
+    }
+
+    bb18: {
+        StorageLive(_3);
+        StorageLive(_21);
+        StorageLive(_22);
+        StorageLive(_37);
+        StorageLive(_38);
+        goto -> bb1;
+    }
+
+    bb19: {
+        return;
+    }
+}

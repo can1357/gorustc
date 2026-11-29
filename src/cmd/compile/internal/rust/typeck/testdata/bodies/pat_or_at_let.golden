@@ -1,0 +1,245 @@
+== or_bind
+typeck or_bind
+  Param@9:16 `e`: &E
+  PatBinding@9:16 `e`: &E mode=""
+  Block@9:30 `{ match e { E::A(n) | E::B(n) => *n, ...`: u32
+  ExprMatch@10:5 `match e { E::A(n) | E::B(n) => *n, E:...`: u32
+  ExprPath@10:11 `e`: &E
+  PatOr@11:9 `E::A(n) | E::B(n)`: &E
+  PatTupleStruct@11:9 `E::A(n)`: E
+      patadj BuiltinDeref from &E
+  PatBinding@11:14 `n`: &u32 mode="ref"
+  PatTupleStruct@11:19 `E::B(n)`: E
+      patadj BuiltinDeref from &E
+  PatBinding@11:24 `n`: &u32 mode="ref"
+  ExprUnary@11:30 `*n`: u32
+  ExprPath@11:31 `n`: &u32
+  PatExpr@12:9 `E::C`: E
+  PatExpr@12:9 `E::C`: E
+      patadj BuiltinDeref from &E
+  ExprLit@12:17 `0`: u32
+  ExprBlock@9:30 `{ match e { E::A(n) | E::B(n) => *n, ...`: u32
+  sig Item@9:1 `pub fn or_bind(e: &E) -> u32 { match ...`: fn(&E) -> u32
+== nested_or
+typeck nested_or
+  Param@16:18 `o`: Option<u8>
+  PatBinding@16:18 `o`: Option<u8> mode=""
+  Block@16:41 `{ matches_small(o) }`: bool
+  ExprCall@17:5 `matches_small(o)`: bool
+  ExprPath@17:5 `matches_small`: fn(Option<u8>) -> bool {matches_small}
+  ExprPath@17:19 `o`: Option<u8>
+  ExprBlock@16:41 `{ matches_small(o) }`: bool
+  sig Item@16:1 `pub fn nested_or(o: Option<u8>) -> bo...`: fn(Option<u8>) -> bool
+== matches_small
+typeck matches_small
+  Param@20:18 `o`: Option<u8>
+  PatBinding@20:18 `o`: Option<u8> mode=""
+  Block@20:41 `{ match o { Some(1 | 2 | 3) => true, ...`: bool
+  ExprMatch@21:5 `match o { Some(1 | 2 | 3) => true, _ ...`: bool
+  ExprPath@21:11 `o`: Option<u8>
+  PatTupleStruct@22:9 `Some(1 | 2 | 3)`: Option<u8> args=[u8]
+  PatOr@22:14 `1 | 2 | 3`: u8
+  PatExpr@22:14 `1`: u8
+  PatExpr@22:14 `1`: u8
+  PatExpr@22:18 `2`: u8
+  PatExpr@22:18 `2`: u8
+  PatExpr@22:22 `3`: u8
+  PatExpr@22:22 `3`: u8
+  ExprLit@22:28 `true`: bool
+  PatWild@23:9 `_`: Option<u8>
+  ExprLit@23:14 `false`: bool
+  ExprBlock@20:41 `{ match o { Some(1 | 2 | 3) => true, ...`: bool
+  sig Item@20:1 `fn matches_small(o: Option<u8>) -> bo...`: fn(Option<u8>) -> bool
+== at_range
+typeck at_range
+  Param@27:17 `x`: u32
+  PatBinding@27:17 `x`: u32 mode=""
+  Block@27:32 `{ match x { n @ 1..=5 => n, n @ (6 | ...`: u32
+  ExprMatch@28:5 `match x { n @ 1..=5 => n, n @ (6 | 7)...`: u32
+  ExprPath@28:11 `x`: u32
+  PatBinding@29:9 `n @ 1..=5`: u32 mode=""
+  PatRange@29:13 `1..=5`: u32
+  PatExpr@29:13 `1`: u32
+  PatExpr@29:17 `5`: u32
+  ExprPath@29:22 `n`: u32
+  PatBinding@30:9 `n @ (6 | 7)`: u32 mode=""
+  PatOr@30:14 `6 | 7`: u32
+  PatExpr@30:14 `6`: u32
+  PatExpr@30:14 `6`: u32
+  PatExpr@30:18 `7`: u32
+  PatExpr@30:18 `7`: u32
+  ExprBinary@30:24 `n + 1`: u32
+  ExprPath@30:24 `n`: u32
+  ExprLit@30:28 `1`: u32
+  PatWild@31:9 `_`: u32
+  ExprLit@31:14 `0`: u32
+  ExprBlock@27:32 `{ match x { n @ 1..=5 => n, n @ (6 | ...`: u32
+  sig Item@27:1 `pub fn at_range(x: u32) -> u32 { matc...`: fn(u32) -> u32
+== at_struct
+typeck at_struct
+  Param@35:18 `o`: Option<(u8, u8)>
+  PatBinding@35:18 `o`: Option<(u8, u8)> mode=""
+  Block@35:45 `{ match o { whole @ Some((a, _)) => {...`: u8
+  ExprMatch@36:5 `match o { whole @ Some((a, _)) => { l...`: u8
+  ExprPath@36:11 `o`: Option<(u8, u8)>
+  PatBinding@37:9 `whole @ Some((a, _))`: Option<(u8, u8)> mode=""
+  PatTupleStruct@37:17 `Some((a, _))`: Option<(u8, u8)> args=[(u8, u8)]
+  PatTuple@37:22 `(a, _)`: (u8, u8)
+  PatBinding@37:23 `a`: u8 mode=""
+  PatWild@37:26 `_`: u8
+  ExprBlock@37:33 `{ let w: Option<(u8, u8)> = whole; a }`: u8
+  Block@37:33 `{ let w: Option<(u8, u8)> = whole; a }`: u8
+  Ty@38:20 `Option<(u8, u8)>`: Option<(u8, u8)>
+  Ty@38:28 `u8`: u8
+  Ty@38:32 `u8`: u8
+  Ty@38:27 `(u8, u8)`: (u8, u8)
+  ExprPath@38:39 `whole`: Option<(u8, u8)>
+  LetStmt@38:13 `let w: Option<(u8, u8)> = whole;`: Option<(u8, u8)>
+  PatBinding@38:17 `w`: Option<(u8, u8)> mode=""
+  ExprPath@39:13 `a`: u8
+  PatExpr@41:9 `None`: Option<(u8, u8)>
+  PatExpr@41:9 `None`: Option<(u8, u8)> args=[(u8, u8)]
+  ExprLit@41:17 `0`: u8
+  ExprBlock@35:45 `{ match o { whole @ Some((a, _)) => {...`: u8
+  sig Item@35:1 `pub fn at_struct(o: Option<(u8, u8)>)...`: fn(Option<(u8, u8)>) -> u8
+== at_ref
+typeck at_ref
+  Param@45:15 `o`: &Option<u32>
+  PatBinding@45:15 `o`: &Option<u32> mode=""
+  Block@45:39 `{ match o { s @ Some(_) => { let r: &...`: u32
+  ExprMatch@46:5 `match o { s @ Some(_) => { let r: &Op...`: u32
+  ExprPath@46:11 `o`: &Option<u32>
+  PatBinding@47:9 `s @ Some(_)`: &Option<u32> mode=""
+  PatTupleStruct@47:13 `Some(_)`: Option<u32> args=[u32]
+      patadj BuiltinDeref from &Option<u32>
+  PatWild@47:18 `_`: u32
+  ExprBlock@47:24 `{ let r: &Option<u32> = s; 1 }`: u32
+  Block@47:24 `{ let r: &Option<u32> = s; 1 }`: u32
+  Ty@48:21 `Option<u32>`: Option<u32>
+  Ty@48:28 `u32`: u32
+  Ty@48:20 `&Option<u32>`: &Option<u32>
+  ExprPath@48:35 `s`: &Option<u32>
+      adj Deref(Builtin) -> Option<u32>
+      adj Borrow(Ref(Not)) -> &Option<u32>
+  LetStmt@48:13 `let r: &Option<u32> = s;`: &Option<u32>
+  PatBinding@48:17 `r`: &Option<u32> mode=""
+  ExprLit@49:13 `1`: u32
+  PatExpr@51:9 `None`: Option<u32>
+      patadj BuiltinDeref from &Option<u32>
+  PatExpr@51:9 `None`: Option<u32> args=[u32]
+  ExprLit@51:17 `0`: u32
+  ExprBlock@45:39 `{ match o { s @ Some(_) => { let r: &...`: u32
+  sig Item@45:1 `pub fn at_ref(o: &Option<u32>) -> u32...`: fn(&Option<u32>) -> u32
+== let_else
+typeck let_else
+  Param@55:17 `o`: Option<u32>
+  PatBinding@55:17 `o`: Option<u32> mode=""
+  Block@55:40 `{ let Some(x) = o else { return 0; };...`: u32
+  ExprPath@56:19 `o`: Option<u32>
+  LetStmt@56:5 `let Some(x) = o else { return 0; };`: Option<u32>
+  PatTupleStruct@56:9 `Some(x)`: Option<u32> args=[u32]
+  PatBinding@56:14 `x`: u32 mode=""
+  Block@56:26 `{ return 0; }`: !
+  ExprRet@57:9 `return 0`: !
+  ExprLit@57:16 `0`: u32
+  ExprPath@59:5 `x`: u32
+  ExprBlock@55:40 `{ let Some(x) = o else { return 0; };...`: u32
+  sig Item@55:1 `pub fn let_else(o: Option<u32>) -> u3...`: fn(Option<u32>) -> u32
+== let_else_ref
+typeck let_else_ref
+  Param@62:21 `o`: &Option<(u32, u8)>
+  PatBinding@62:21 `o`: &Option<(u32, u8)> mode=""
+  Block@62:50 `{ let Some((_, b)) = o else { return ...`: u8
+  ExprPath@63:24 `o`: &Option<(u32, u8)>
+  LetStmt@63:5 `let Some((_, b)) = o else { return 0 };`: &Option<(u32, u8)>
+  PatTupleStruct@63:9 `Some((_, b))`: Option<(u32, u8)> args=[(u32, u8)]
+      patadj BuiltinDeref from &Option<(u32, u8)>
+  PatTuple@63:14 `(_, b)`: (u32, u8)
+  PatWild@63:15 `_`: u32
+  PatBinding@63:18 `b`: &u8 mode="ref"
+  Block@63:31 `{ return 0 }`: !
+  ExprRet@63:33 `return 0`: !
+      adj NeverToAny -> !
+  ExprLit@63:40 `0`: u8
+  ExprUnary@64:5 `*b`: u8
+  ExprPath@64:6 `b`: &u8
+  ExprBlock@62:50 `{ let Some((_, b)) = o else { return ...`: u8
+  sig Item@62:1 `pub fn let_else_ref(o: &Option<(u32, ...`: fn(&Option<(u32, u8)>) -> u8
+== let_chain
+typeck let_chain
+  Param@67:18 `a`: Option<u32>
+  PatBinding@67:18 `a`: Option<u32> mode=""
+  Param@67:34 `b`: &Option<u32>
+  PatBinding@67:34 `b`: &Option<u32> mode=""
+  Block@67:58 `{ if let Some(x) = a && let Some(y) =...`: u32
+  ExprIf@68:5 `if let Some(x) = a && let Some(y) = b...`: u32
+  ExprBinary@68:8 `let Some(x) = a && let Some(y) = b &&...`: bool
+  ExprBinary@68:8 `let Some(x) = a && let Some(y) = b`: bool
+  LetExpr@68:8 `let Some(x) = a`: bool
+  PatTupleStruct@68:12 `Some(x)`: Option<u32> args=[u32]
+  PatBinding@68:17 `x`: u32 mode=""
+  ExprPath@68:22 `a`: Option<u32>
+  LetExpr@69:12 `let Some(y) = b`: bool
+  PatTupleStruct@69:16 `Some(y)`: Option<u32> args=[u32]
+      patadj BuiltinDeref from &Option<u32>
+  PatBinding@69:21 `y`: &u32 mode="ref"
+  ExprPath@69:26 `b`: &Option<u32>
+  ExprBinary@70:12 `x > *y`: bool
+  ExprPath@70:12 `x`: u32
+  ExprUnary@70:16 `*y`: u32
+  ExprPath@70:17 `y`: &u32
+  Block@71:5 `{ x - *y }`: u32
+  ExprBinary@72:9 `x - *y`: u32
+  ExprPath@72:9 `x`: u32
+  ExprUnary@72:13 `*y`: u32
+  ExprPath@72:14 `y`: &u32
+  ExprBlock@71:5 `{ x - *y }`: u32
+  ExprBlock@73:12 `{ 0 }`: u32
+  Block@73:12 `{ 0 }`: u32
+  ExprLit@74:9 `0`: u32
+  ExprBlock@67:58 `{ if let Some(x) = a && let Some(y) =...`: u32
+  sig Item@67:1 `pub fn let_chain(a: Option<u32>, b: &...`: fn(Option<u32>, &Option<u32>) -> u32
+== while_let
+typeck while_let
+  Param@78:18 `mut o`: Option<u32>
+  PatBinding@78:18 `mut o`: Option<u32> mode="mut"
+  Block@78:45 `{ let mut n = 0; while let Some(x) = ...`: u32
+  ExprLit@79:17 `0`: u32
+  LetStmt@79:5 `let mut n = 0;`: u32
+  PatBinding@79:9 `mut n`: u32 mode="mut"
+  ExprLoop@80:5 `while let Some(x) = o { n += x; o = i...`: ()
+  LetExpr@80:11 `let Some(x) = o`: bool
+  PatTupleStruct@80:15 `Some(x)`: Option<u32> args=[u32]
+  PatBinding@80:20 `x`: u32 mode=""
+  ExprPath@80:25 `o`: Option<u32>
+  Block@80:27 `{ n += x; o = if x > 0 { Some(x - 1) ...`: ()
+  ExprAssignOp@81:9 `n += x`: ()
+  ExprPath@81:9 `n`: u32
+  ExprPath@81:14 `x`: u32
+  ExprAssign@82:9 `o = if x > 0 { Some(x - 1) } else { N...`: ()
+  ExprPath@82:9 `o`: Option<u32>
+  ExprIf@82:13 `if x > 0 { Some(x - 1) } else { None }`: Option<u32>
+  ExprBinary@82:16 `x > 0`: bool
+  ExprPath@82:16 `x`: u32
+  ExprLit@82:20 `0`: u32
+  Block@82:22 `{ Some(x - 1) }`: Option<u32>
+  ExprCall@82:24 `Some(x - 1)`: Option<u32>
+  ExprPath@82:24 `Some`: fn(u32) -> Option<u32> {Option::<u32>::Some} args=[u32]
+  ExprBinary@82:29 `x - 1`: u32
+  ExprPath@82:29 `x`: u32
+  ExprLit@82:33 `1`: u32
+  ExprBlock@82:22 `{ Some(x - 1) }`: Option<u32>
+  ExprBlock@82:43 `{ None }`: Option<u32>
+  Block@82:43 `{ None }`: Option<u32>
+  ExprPath@82:45 `None`: Option<u32> args=[u32]
+  ExprBlock@80:27 `{ n += x; o = if x > 0 { Some(x - 1) ...`: ()
+  ExprBreak@80:5 `while let Some(x) = o { n += x; o = i...`: !
+      adj NeverToAny -> ()
+  Block@80:5 `while let Some(x) = o { n += x; o = i...`: !
+  ExprBlock@80:5 `while let Some(x) = o { n += x; o = i...`: !
+      adj NeverToAny -> ()
+  ExprIf@80:5 `while let Some(x) = o { n += x; o = i...`: ()
+  Block@80:5 `while let Some(x) = o { n += x; o = i...`: ()
+  ExprPath@84:5 `n`: u32
+  ExprBlock@78:45 `{ let mut n = 0; while let Some(x) = ...`: u32
+  sig Item@78:1 `pub fn while_let(mut o: Option<u32>) ...`: fn(Option<u32>) -> u32

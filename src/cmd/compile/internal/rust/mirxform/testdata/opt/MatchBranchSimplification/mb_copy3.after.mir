@@ -1,0 +1,13 @@
+// MIR for `mb_copy3` after MatchBranchSimplification
+
+fn mb_copy3(_1: &F) -> F {
+    debug f => _1;
+    let mut _0: F;
+    let mut _2: isize;
+
+    bb0: {
+        _2 = discriminant((*_1));
+        _0 = no_retag copy (*_1);
+        return;
+    }
+}

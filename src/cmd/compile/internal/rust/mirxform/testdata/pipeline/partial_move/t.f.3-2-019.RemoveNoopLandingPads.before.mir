@@ -1,0 +1,69 @@
+// MIR for `f` before RemoveNoopLandingPads
+
+fn f(_1: bool) -> () {
+    debug c => _1;
+    let mut _0: ();
+    let _2: P;
+    let mut _3: S;
+    let mut _4: S;
+    let mut _5: bool;
+    let mut _7: bool;
+    scope 1 {
+        debug p => _2;
+        let _6: S;
+        scope 2 {
+            debug _x => _6;
+        }
+    }
+
+    bb0: {
+        _7 = const false;
+        _3 = S(const 1_i32);
+        _4 = S(const 2_i32);
+        _7 = const true;
+        _2 = P { a: move _3, b: move _4 };
+        _5 = copy _1;
+        switchInt(move _5) -> [0: bb2, otherwise: bb1];
+    }
+
+    bb1: {
+        _7 = const false;
+        _6 = move (_2.0: S);
+        _0 = const ();
+        drop(_6) -> [return: bb3, unwind: bb9];
+    }
+
+    bb2: {
+        _0 = const ();
+        goto -> bb3;
+    }
+
+    bb3: {
+        switchInt(copy _7) -> [0: bb7, otherwise: bb8];
+    }
+
+    bb4: {
+        _7 = const false;
+        return;
+    }
+
+    bb5 (cleanup): {
+        resume;
+    }
+
+    bb6 (cleanup): {
+        drop((_2.1: S)) -> [return: bb5, unwind terminate(cleanup)];
+    }
+
+    bb7: {
+        drop((_2.1: S)) -> [return: bb4, unwind: bb5];
+    }
+
+    bb8: {
+        drop((_2.0: S)) -> [return: bb7, unwind: bb6];
+    }
+
+    bb9 (cleanup): {
+        drop((_2.1: S)) -> [return: bb5, unwind terminate(cleanup)];
+    }
+}

@@ -1,0 +1,248 @@
+// MIR for `overlap::{closure#0}` 0 coroutine_drop
+
+fn overlap::{closure#0}(_1: &mut {async fn body of overlap()}) -> () {
+    debug _task_context => _2;
+    let mut _0: ();
+    let mut _2: std::future::ResumeTy;
+    let _3: u32;
+    let mut _4: {async fn body of val()};
+    let mut _5: {async fn body of val()};
+    let mut _6: {async fn body of val()};
+    let mut _7: ();
+    let _8: ();
+    let mut _9: std::task::Poll<u32>;
+    let mut _10: std::pin::Pin<&mut {async fn body of val()}>;
+    let mut _11: &mut {async fn body of val()};
+    let mut _12: &mut {async fn body of val()};
+    let mut _13: &mut std::task::Context<'_>;
+    let mut _14: &mut std::task::Context<'_>;
+    let mut _15: std::future::ResumeTy;
+    let mut _16: isize;
+    let mut _18: !;
+    let mut _19: std::future::ResumeTy;
+    let mut _20: ();
+    let _22: ();
+    let mut _23: {async fn body of noop()};
+    let mut _24: {async fn body of noop()};
+    let _26: ();
+    let mut _27: std::task::Poll<()>;
+    let mut _28: std::pin::Pin<&mut {async fn body of noop()}>;
+    let mut _29: &mut {async fn body of noop()};
+    let mut _30: &mut {async fn body of noop()};
+    let mut _31: &mut std::task::Context<'_>;
+    let mut _32: &mut std::task::Context<'_>;
+    let mut _33: std::future::ResumeTy;
+    let mut _34: isize;
+    let mut _36: !;
+    let mut _37: std::future::ResumeTy;
+    let mut _38: ();
+    let mut _40: u32;
+    let mut _41: (u32, bool);
+    let _42: ();
+    let mut _43: {async fn body of noop()};
+    let mut _44: {async fn body of noop()};
+    let _46: ();
+    let mut _47: std::task::Poll<()>;
+    let mut _48: std::pin::Pin<&mut {async fn body of noop()}>;
+    let mut _49: &mut {async fn body of noop()};
+    let mut _50: &mut {async fn body of noop()};
+    let mut _51: &mut std::task::Context<'_>;
+    let mut _52: &mut std::task::Context<'_>;
+    let mut _53: std::future::ResumeTy;
+    let mut _54: isize;
+    let mut _56: !;
+    let mut _57: std::future::ResumeTy;
+    let mut _58: ();
+    let mut _59: u32;
+    let mut _60: u32;
+    scope 1 {
+        debug a => _3;
+        let _21: u32;
+        scope 4 {
+            debug a2 => (((*_1) as variant#4).0: u32);
+            let mut _25: {async fn body of noop()};
+            let _39: u32;
+            scope 5 {
+                debug __awaitee => (((*_1) as variant#4).1: {async fn body of noop()});
+                let _35: ();
+                scope 6 {
+                    debug result => _35;
+                }
+            }
+            scope 7 {
+                debug b => (((*_1) as variant#5).0: u32);
+                let mut _45: {async fn body of noop()};
+                scope 8 {
+                    debug __awaitee => (((*_1) as variant#5).1: {async fn body of noop()});
+                    let _55: ();
+                    scope 9 {
+                        debug result => _55;
+                    }
+                }
+            }
+        }
+    }
+    scope 2 {
+        debug __awaitee => (((*_1) as variant#3).0: {async fn body of val()});
+        let _17: u32;
+        scope 3 {
+            debug result => _17;
+        }
+    }
+
+    bb0: {
+        _60 = discriminant((*_1));
+        _0 = const ();
+        switchInt(move _60) -> [0: bb23, 3: bb24, 4: bb25, 5: bb26, otherwise: bb27];
+    }
+
+    bb1: {
+        StorageDead(_58);
+        StorageDead(_57);
+        drop((((*_1) as variant#5).1: {async fn body of noop()})) -> [return: bb2, unwind: bb14];
+    }
+
+    bb2: {
+        nop;
+        goto -> bb3;
+    }
+
+    bb3: {
+        StorageDead(_43);
+        StorageDead(_42);
+        nop;
+        goto -> bb7;
+    }
+
+    bb4: {
+        StorageDead(_38);
+        StorageDead(_37);
+        drop((((*_1) as variant#4).1: {async fn body of noop()})) -> [return: bb5, unwind: bb16];
+    }
+
+    bb5: {
+        nop;
+        goto -> bb6;
+    }
+
+    bb6: {
+        StorageDead(_23);
+        StorageDead(_22);
+        goto -> bb7;
+    }
+
+    bb7: {
+        nop;
+        goto -> bb11;
+    }
+
+    bb8: {
+        StorageDead(_20);
+        StorageDead(_19);
+        drop((((*_1) as variant#3).0: {async fn body of val()})) -> [return: bb9, unwind: bb19];
+    }
+
+    bb9: {
+        nop;
+        goto -> bb10;
+    }
+
+    bb10: {
+        StorageDead(_4);
+        goto -> bb11;
+    }
+
+    bb11: {
+        StorageDead(_3);
+        goto -> bb12;
+    }
+
+    bb12: {
+        return;
+    }
+
+    bb13 (cleanup): {
+        resume;
+    }
+
+    bb14 (cleanup): {
+        nop;
+        goto -> bb15;
+    }
+
+    bb15 (cleanup): {
+        StorageDead(_43);
+        StorageDead(_42);
+        nop;
+        goto -> bb18;
+    }
+
+    bb16 (cleanup): {
+        nop;
+        goto -> bb17;
+    }
+
+    bb17 (cleanup): {
+        StorageDead(_23);
+        StorageDead(_22);
+        goto -> bb18;
+    }
+
+    bb18 (cleanup): {
+        nop;
+        goto -> bb21;
+    }
+
+    bb19 (cleanup): {
+        nop;
+        goto -> bb20;
+    }
+
+    bb20 (cleanup): {
+        StorageDead(_4);
+        goto -> bb21;
+    }
+
+    bb21 (cleanup): {
+        StorageDead(_3);
+        goto -> bb13;
+    }
+
+    bb22: {
+        return;
+    }
+
+    bb23: {
+        goto -> bb22;
+    }
+
+    bb24: {
+        StorageLive(_3);
+        StorageLive(_4);
+        StorageLive(_19);
+        StorageLive(_20);
+        goto -> bb8;
+    }
+
+    bb25: {
+        StorageLive(_3);
+        StorageLive(_22);
+        StorageLive(_23);
+        StorageLive(_37);
+        StorageLive(_38);
+        goto -> bb4;
+    }
+
+    bb26: {
+        StorageLive(_3);
+        StorageLive(_42);
+        StorageLive(_43);
+        StorageLive(_57);
+        StorageLive(_58);
+        goto -> bb1;
+    }
+
+    bb27: {
+        return;
+    }
+}

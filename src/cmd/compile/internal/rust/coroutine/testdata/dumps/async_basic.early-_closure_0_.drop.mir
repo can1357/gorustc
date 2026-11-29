@@ -1,0 +1,111 @@
+// MIR for `early::{closure#0}` 0 coroutine_drop
+
+fn early::{closure#0}(_1: &mut {async fn body of early()}) -> () {
+    debug _task_context => _2;
+    debug c => ((*_1).0: bool);
+    let mut _0: ();
+    let mut _2: std::future::ResumeTy;
+    let _3: bool;
+    let _4: ();
+    let mut _5: bool;
+    let mut _6: !;
+    let mut _8: {async fn body of val()};
+    let mut _9: {async fn body of val()};
+    let mut _11: ();
+    let _12: ();
+    let mut _13: std::task::Poll<u32>;
+    let mut _14: std::pin::Pin<&mut {async fn body of val()}>;
+    let mut _15: &mut {async fn body of val()};
+    let mut _16: &mut {async fn body of val()};
+    let mut _17: &mut std::task::Context<'_>;
+    let mut _18: &mut std::task::Context<'_>;
+    let mut _19: std::future::ResumeTy;
+    let mut _20: isize;
+    let mut _22: !;
+    let mut _23: std::future::ResumeTy;
+    let mut _24: ();
+    let mut _25: u32;
+    let mut _26: (u32, bool);
+    let mut _27: u32;
+    let mut _28: u32;
+    scope 1 {
+        debug c => _3;
+        let _7: u32;
+        let mut _10: {async fn body of val()};
+        scope 2 {
+            debug v => _7;
+        }
+        scope 3 {
+            debug __awaitee => (((*_1) as variant#3).0: {async fn body of val()});
+            let _21: u32;
+            scope 4 {
+                debug result => _21;
+            }
+        }
+    }
+
+    bb0: {
+        _28 = discriminant((*_1));
+        _0 = const ();
+        switchInt(move _28) -> [0: bb9, 3: bb10, otherwise: bb11];
+    }
+
+    bb1: {
+        StorageDead(_24);
+        StorageDead(_23);
+        drop((((*_1) as variant#3).0: {async fn body of val()})) -> [return: bb2, unwind: bb6];
+    }
+
+    bb2: {
+        nop;
+        goto -> bb3;
+    }
+
+    bb3: {
+        StorageDead(_8);
+        StorageDead(_7);
+        StorageDead(_3);
+        goto -> bb4;
+    }
+
+    bb4: {
+        return;
+    }
+
+    bb5 (cleanup): {
+        resume;
+    }
+
+    bb6 (cleanup): {
+        nop;
+        goto -> bb7;
+    }
+
+    bb7 (cleanup): {
+        StorageDead(_8);
+        StorageDead(_7);
+        StorageDead(_3);
+        goto -> bb5;
+    }
+
+    bb8: {
+        return;
+    }
+
+    bb9: {
+        goto -> bb8;
+    }
+
+    bb10: {
+        StorageLive(_3);
+        StorageLive(_7);
+        StorageLive(_8);
+        StorageLive(_23);
+        StorageLive(_24);
+        goto -> bb1;
+    }
+
+    bb11: {
+        return;
+    }
+}

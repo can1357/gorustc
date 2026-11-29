@@ -152,6 +152,15 @@ func schedule(f *Func) {
 			case v.Op == OpPhi:
 				// We want all the phis first.
 				score[v.ID] = ScorePhi
+			case f.Config.NoGoRuntime && b.Kind == BlockDefer && opcodeTable[v.Op].call:
+				// An invoke of a non-Go frontend: the unwinder enters the
+				// landing pad (the second successor) right after the call,
+				// so everything else in the block must come first.
+				score[v.ID] = ScoreControl
+			case v.Op == OpAMD64LoweredLandingPad:
+				// The unwinder delivers the exception pointer in a register
+				// on entry to the landing pad block.
+				score[v.ID] = ScorePhi
 			case v.Op == OpArgIntReg || v.Op == OpArgFloatReg:
 				// In-register args must be scheduled as early as possible to ensure that they
 				// are not stomped (similar to the closure pointer above).

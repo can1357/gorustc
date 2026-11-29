@@ -1,0 +1,7 @@
+fn named_const() -> i32 {
+let mut _0: i32;
+bb0: {
+_0 = const K;
+return;
+}
+}

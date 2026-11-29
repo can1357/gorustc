@@ -1,0 +1,10 @@
+#![attr = Feature([coroutines#0, stmt_expr_attributes#0, coroutine_trait#0])]
+extern crate std;
+#[attr = PreludeImport]
+use std::prelude::rust_2024::*;
+fn f() {
+    let c = #[attr = Coroutine]
+        || { yield 1; yield 2; 3 };
+    let d = #[attr = Coroutine]
+        || { yield (); };
+}

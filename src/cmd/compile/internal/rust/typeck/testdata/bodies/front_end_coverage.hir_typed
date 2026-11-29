@@ -1,0 +1,132 @@
+// ---- end of prelude ----
+// Front-end coverage: where clauses, `impl Trait` in argument and return
+// position, consts and assoc consts in patterns, nested closures, const
+// generics, `Self` paths, foreign statics, inline consts, labeled blocks,
+// nested items, shadowing and or-pattern bindings.
+trait Shape {
+    const
+    SIDES:
+    u32;
+    fn sides(&self) -> u32 ({ (Self::SIDES as u32) } as u32)
+}
+
+struct Tri;
+impl Shape for Tri {
+    const
+    SIDES:
+    u32
+    =
+    (3 as u32);
+}
+
+const ZERO: u32 = (0 as u32);
+
+extern "C" {
+    unsafe static COUNTER: u32;
+}
+
+fn classify(n: u32)
+    ->
+        u32 ({
+    (match (n as u32) {
+        ZERO => (10 as u32),
+        Tri::SIDES => (20 as u32),
+        <Tri as Shape>::SIDES...7 => (30 as u32),
+        x@8 | 9 => (x as u32),
+        _ => unsafe { (COUNTER as u32) },
+    } as u32)
+} as u32)
+
+fn sum_where<T>(a: T, b: T) -> u32 where T: Shape +
+    Copy ({ (((a as T).sides() as u32) + ((b as T).sides() as u32) as u32) }
+    as u32)
+
+fn make_adder(k: i32)
+    ->
+        /*impl Trait*/ ({
+    (move |x| ((x as i32) + (k as i32) as i32) as
+        {closure@t.rs:2617:5: 2617:13})
+} as {closure@t.rs:2617:5: 2617:13})
+
+fn apply_twice<impl Fn(i32) -> i32>(f: impl Fn(i32) -> i32, x: i32) -> i32
+    where impl Fn(i32) -> i32: Fn(i32) ->
+    i32 ({
+    ((f as
+            impl Fn(i32) -> i32)(((f as impl Fn(i32) -> i32)((x as i32)) as
+            i32)) as i32)
+} as i32)
+
+fn nested()
+    ->
+        i32 ({
+    let outer = (2 as i32);
+    let f =
+        (|a: i32|
+            ({
+                let g =
+                    (|b: i32|
+                        (((a as i32) * (b as i32) as i32) + (outer as i32) as i32)
+                        as {closure@t.rs:2627:17: 2627:25});
+                ((g as {closure@t.rs:2627:17: 2627:25})((a as i32)) as i32)
+            } as i32) as {closure@t.rs:2626:13: 2626:21});
+    let y =
+        ((apply_twice as
+                fn(impl Fn(i32) -> i32, i32) -> i32 {apply_twice::<impl Fn(i32) -> i32>})(((make_adder
+                    as fn(i32) -> impl Fn(i32) -> i32 {make_adder})((1 as i32))
+                as impl Fn(i32) -> i32),
+            ((f as {closure@t.rs:2626:13: 2626:21})((3 as i32)) as i32)) as
+            i32);
+    let y = ((y as i32) + (1 as i32) as i32);
+    let z =
+        ('blk:
+            {
+            (if ((y as i32) > (100 as i32) as bool) {
+                (break 'blk (1 as i32) as !);
+            } as ())
+            (y as i32)
+        } as i32);
+    let w = (const ({ ((4 as i32) + (1 as i32) as i32) } as i32) as i32);
+    ((z as i32) + (w as i32) as i32)
+} as i32)
+
+struct Buf<const N: usize> {
+    data: [u8; N],
+}
+
+impl <const N: usize> Buf<N> {
+    fn new()
+        ->
+            Self ({ (Self { data: ([(0 as u8); N] as [u8; N]) } as Buf<N>) }
+        as Buf<N>)
+    fn len(&self) -> usize ({ (N as usize) } as usize)
+}
+
+fn bufs()
+    ->
+        usize ({
+    fn local<T>(t: &'_ T) -> u32 where
+        T: Shape ({ ((t as &T).sides() as u32) } as u32)
+    let b: Buf<(4 as usize)> =
+        ((Buf::new as fn() -> Buf<4> {Buf::<4>::new})() as Buf<4>);
+    let c =
+        ((Buf<(2 as usize)>::new as fn() -> Buf<2> {Buf::<2>::new})() as
+            Buf<2>);
+    ((((b as Buf<4>).len() as usize) + ((c as Buf<2>).len() as usize) as
+            usize) +
+        (((local as
+                    for<'a> fn(&'a Tri) -> u32 {local::<Tri>})((&(Tri as Tri) as
+                    &Tri)) as u32) as usize as usize) as usize)
+} as usize)
+
+enum Op { Add(i32, i32), Neg(i32), }
+
+fn eval(op: &'_ Op)
+    ->
+        i32 ({
+    (match (*(op as &Op) as Op) {
+        Op::Add(a, b) | Op::Add(b, a) if ((a as i32) > (b as i32) as bool) =>
+            ((a as i32) - (b as i32) as i32),
+        Op::Add(a, b) => ((a as i32) + (b as i32) as i32),
+        Op::Neg(v) => (-(v as i32) as i32),
+    } as i32)
+} as i32)

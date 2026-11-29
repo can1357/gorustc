@@ -1,0 +1,10 @@
+// MIR for `std::clone::Clone::clone` before MentionedItems
+
+fn clone(_1: &()) -> () {
+    let mut _0: ();
+
+    bb0: {
+        _0 = copy (*_1);
+        return;
+    }
+}

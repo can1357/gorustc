@@ -1,0 +1,6 @@
+#![feature(prelude_import)]
+extern crate std;
+#[prelude_import]
+use std::prelude::rust_2021::*;
+macro_rules! check { ($c:expr) => { if !$c { loop {} } } }
+fn f(x: u8) { if !(x > 1) { loop {} }; if !(x < 9) { loop {} } }

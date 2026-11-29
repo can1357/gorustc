@@ -1,0 +1,25 @@
+// MIR for `g` before PromoteTemps
+
+fn g() -> &i32 {
+    let mut _0: &i32;
+    let _1: &i32;
+    let _2: i32;
+
+    bb0: {
+        StorageLive(_1);
+        StorageLive(_2);
+        _2 = p() -> [return: bb1, unwind: bb2];
+    }
+
+    bb1: {
+        _1 = &_2;
+        _0 = &(*_1);
+        StorageDead(_2);
+        StorageDead(_1);
+        return;
+    }
+
+    bb2 (cleanup): {
+        resume;
+    }
+}

@@ -1,0 +1,8 @@
+	
+::Counter	Ty PathSegment FieldDef
+::f	Block Expr PathSegment Expr PathSegment ExprField Expr Expr Ty PathSegment
+::std	
+::{impl#0}	PathSegment TraitRef Ty PathSegment
+::{impl#0}::Item	Ty PathSegment
+::{impl#0}::next	Param Pat Block Expr Expr Expr Expr PathSegment Expr Block Expr Expr Expr PathSegment Expr Stmt Expr Expr PathSegment Expr Expr PathSegment Expr Expr Block Expr PathSegment Expr PathSegment Ty Ty Ty PathSegment Ty PathSegment
+::{use#0}	PathSegment PathSegment PathSegment

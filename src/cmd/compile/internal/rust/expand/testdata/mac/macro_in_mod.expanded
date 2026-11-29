@@ -1,0 +1,9 @@
+#![feature(prelude_import)]
+extern crate std;
+#[prelude_import]
+use std::prelude::rust_2021::*;
+mod a {
+    macro_rules! m { () => { pub fn gen() {} } }
+    pub fn gen() {}
+}
+fn f() { a::gen() }

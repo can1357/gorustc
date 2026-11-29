@@ -1,0 +1,11 @@
+extern crate std;
+#[attr = PreludeImport]
+use std::prelude::rust_2024::*;
+fn f() {
+    let v = Vec<i32>::new();
+    let p = "5".parse::<i32>();
+    let c: Vec<u8> = Range { start: 0, end: 3 }.collect::<Vec<u8>>();
+    let s = std::mem::size_of::<u64>();
+    let d = Default::default();
+    let e: i32 = d;
+}

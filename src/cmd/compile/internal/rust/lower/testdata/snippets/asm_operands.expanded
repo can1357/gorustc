@@ -1,0 +1,26 @@
+#![feature(prelude_import)]
+extern crate std;
+#[prelude_import]
+use std::prelude::rust_2024::*;
+use std::arch::asm;
+static S: i32 = 0;
+extern "C" fn callee() {}
+fn f(mut a: u64, b: u64) -> u64 {
+    let c: u64;
+    unsafe {
+        asm!("mov {2}, {0}\nadd {2}, {1}",
+            inout(reg)
+            a,
+            in(reg)
+            b,
+            lateout(reg)
+            c,
+            options(pure, nomem, nostack));
+        asm!("mov eax, {0}", const 5, out("eax") _);
+        asm!("call {0}", sym callee, clobber_abi("C"));
+        asm!("lea {0}, [rip + {1}]", out(reg) _, sym S);
+        asm!("{0:e}", in(reg) a, options(att_syntax));
+        asm!("", in("rcx") a, options(preserves_flags, noreturn));
+    }
+    a + c
+}

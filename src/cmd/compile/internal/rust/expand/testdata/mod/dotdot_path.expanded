@@ -1,0 +1,8 @@
+#![feature(prelude_import)]
+extern crate std;
+#[prelude_import]
+use std::prelude::rust_2021::*;
+#[path = "../shared/s.rs"]
+mod s {
+    pub fn file() -> &'static str { "src/../shared/s.rs" }
+}

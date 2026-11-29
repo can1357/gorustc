@@ -1,0 +1,19 @@
+#![feature(prelude_import)]
+extern crate std;
+#[prelude_import]
+use std::prelude::rust_2024::*;
+fn f(x: Option<i32>) -> bool {
+    let v =
+        ::alloc::boxed::box_assume_init_into_vec_unsafe(::alloc::intrinsics::write_box_via_move(::alloc::boxed::Box::new_uninit(),
+                [1, 2, 3]));
+    let w = ::alloc::vec::from_elem_global(0u8, 16);
+    let e: Vec<i32> = ::alloc::vec::Vec::new();
+    #[allow(non_exhaustive_omitted_patterns)] (match x {
+            Some(1..=5) => true,
+            _ => false,
+        }) &&
+        #[allow(non_exhaustive_omitted_patterns)] match x {
+            Some(n) if n > 0 => true,
+            _ => false,
+        }
+}

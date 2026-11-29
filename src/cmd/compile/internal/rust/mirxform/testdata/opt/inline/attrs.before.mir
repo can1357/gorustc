@@ -1,0 +1,36 @@
+// MIR for `attrs` before Inline
+
+fn attrs(_1: u32) -> u32 {
+    debug x => _1;
+    let mut _0: u32;
+    let mut _2: u32;
+    let mut _3: u32;
+    let mut _4: u32;
+    let mut _5: u32;
+
+    bb0: {
+        StorageLive(_2);
+        StorageLive(_3);
+        _3 = copy _1;
+        _2 = always(move _3) -> [return: bb1, unwind continue];
+    }
+
+    bb1: {
+        StorageDead(_3);
+        StorageLive(_4);
+        StorageLive(_5);
+        _5 = copy _1;
+        _4 = never(move _5) -> [return: bb2, unwind continue];
+    }
+
+    bb2: {
+        StorageDead(_5);
+        _0 = core::num::<impl u32>::wrapping_add(move _2, move _4) -> [return: bb3, unwind continue];
+    }
+
+    bb3: {
+        StorageDead(_4);
+        StorageDead(_2);
+        return;
+    }
+}

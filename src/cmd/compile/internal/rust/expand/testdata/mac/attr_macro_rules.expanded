@@ -1,0 +1,8 @@
+#![feature(prelude_import)]
+#![feature(macro_attr)]
+extern crate std;
+#[prelude_import]
+use std::prelude::rust_2021::*;
+macro_rules! a { attr() ($($i:tt)*) => { $($i)* fn added() {} } }
+fn f() {}
+fn added() {}

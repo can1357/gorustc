@@ -1,0 +1,229 @@
+#![feature(prelude_import)]
+#![feature(derive_coerce_pointee)]
+extern crate std;
+#[prelude_import]
+use std::prelude::rust_2021::*;
+use std::marker::CoercePointee;
+
+#[repr(transparent)]
+struct MyBox<T: ?Sized>(Box<T>);
+#[automatically_derived]
+impl<T: ?Sized> ::core::marker::CoercePointeeValidated for MyBox<T> { }
+#[automatically_derived]
+impl<T: ?Sized + ::core::marker::Unsize<__S>, __S: ?Sized>
+    ::core::ops::DispatchFromDyn<MyBox<__S>> for MyBox<T> {
+}
+#[automatically_derived]
+impl<T: ?Sized + ::core::marker::Unsize<__S>, __S: ?Sized>
+    ::core::ops::CoerceUnsized<MyBox<__S>> for MyBox<T> {
+}
+
+#[repr(transparent)]
+pub struct Named<'a, T: ?Sized> {
+    ptr: &'a T,
+}
+#[automatically_derived]
+impl<'a, T: ?Sized> ::core::marker::CoercePointeeValidated for Named<'a, T> {
+}
+#[automatically_derived]
+impl<'a, T: ?Sized + ::core::marker::Unsize<__S>, __S: ?Sized>
+    ::core::ops::DispatchFromDyn<Named<'a, __S>> for Named<'a, T> {
+}
+#[automatically_derived]
+impl<'a, T: ?Sized + ::core::marker::Unsize<__S>, __S: ?Sized>
+    ::core::ops::CoerceUnsized<Named<'a, __S>> for Named<'a, T> {
+}
+
+#[repr(transparent)]
+struct Multi<'a, U: Clone, #[pointee] T: ?Sized + 'a, V = u8> {
+    ptr: &'a T,
+    _u: std::marker::PhantomData<(U, V)>,
+}
+#[automatically_derived]
+impl<'a, U: Clone, T: ?Sized + 'a, V> ::core::marker::CoercePointeeValidated
+    for Multi<'a, U, T, V> {
+}
+#[automatically_derived]
+impl<'a, U: Clone, T: ?Sized + 'a + ::core::marker::Unsize<__S>, __S: ?Sized +
+    'a, V> ::core::ops::DispatchFromDyn<Multi<'a, U, __S, V>> for
+    Multi<'a, U, T, V> {
+}
+#[automatically_derived]
+impl<'a, U: Clone, T: ?Sized + 'a + ::core::marker::Unsize<__S>, __S: ?Sized +
+    'a, V> ::core::ops::CoerceUnsized<Multi<'a, U, __S, V>> for
+    Multi<'a, U, T, V> {
+}
+
+#[repr(transparent)]
+struct WhereSized<T> where T: ?Sized {
+    ptr: *const T,
+}
+#[automatically_derived]
+impl<T> ::core::marker::CoercePointeeValidated for WhereSized<T> where
+    T: ?Sized {
+}
+#[automatically_derived]
+impl<T: ::core::marker::Unsize<__S>, __S>
+    ::core::ops::DispatchFromDyn<WhereSized<__S>> for WhereSized<T> where
+    T: ?Sized, __S: ?Sized {
+}
+#[automatically_derived]
+impl<T: ::core::marker::Unsize<__S>, __S>
+    ::core::ops::CoerceUnsized<WhereSized<__S>> for WhereSized<T> where
+    T: ?Sized, __S: ?Sized {
+}
+
+#[repr(transparent)]
+struct BoundsMention<'a, U: AsRef<T>, #[pointee] T: ?Sized + PartialEq<T>>
+    where U: Clone, Vec<T>: Send, T: Sync {
+    ptr: &'a T,
+    u: std::marker::PhantomData<U>,
+}
+#[automatically_derived]
+impl<'a, U: AsRef<T>, T: ?Sized + PartialEq<T>>
+    ::core::marker::CoercePointeeValidated for BoundsMention<'a, U, T> where
+    U: Clone, Vec<T>: Send, T: Sync {
+}
+#[automatically_derived]
+impl<'a, U: AsRef<T> + AsRef<__S>, T: ?Sized + PartialEq<T> +
+    ::core::marker::Unsize<__S>, __S: ?Sized + PartialEq<__S>>
+    ::core::ops::DispatchFromDyn<BoundsMention<'a, U, __S>> for
+    BoundsMention<'a, U, T> where U: Clone, Vec<T>: Send, T: Sync,
+    Vec<__S>: Send, __S: Sync {
+}
+#[automatically_derived]
+impl<'a, U: AsRef<T> + AsRef<__S>, T: ?Sized + PartialEq<T> +
+    ::core::marker::Unsize<__S>, __S: ?Sized + PartialEq<__S>>
+    ::core::ops::CoerceUnsized<BoundsMention<'a, U, __S>> for
+    BoundsMention<'a, U, T> where U: Clone, Vec<T>: Send, T: Sync,
+    Vec<__S>: Send, __S: Sync {
+}
+
+#[repr(transparent)]
+struct ConstParam<T: ?Sized, const N : usize = 4> {
+    ptr: Box<T>,
+}
+#[automatically_derived]
+impl<T: ?Sized, const N : usize> ::core::marker::CoercePointeeValidated for
+    ConstParam<T, N> {
+}
+#[automatically_derived]
+impl<T: ?Sized + ::core::marker::Unsize<__S>, __S: ?Sized, const N : usize>
+    ::core::ops::DispatchFromDyn<ConstParam<__S, N>> for ConstParam<T, N> {
+}
+#[automatically_derived]
+impl<T: ?Sized + ::core::marker::Unsize<__S>, __S: ?Sized, const N : usize>
+    ::core::ops::CoerceUnsized<ConstParam<__S, N>> for ConstParam<T, N> {
+}
+
+#[repr(transparent)]
+struct HigherRanked<T: ?Sized> where for<'x> &'x T: Copy {
+    ptr: Box<T>,
+}
+#[automatically_derived]
+impl<T: ?Sized> ::core::marker::CoercePointeeValidated for HigherRanked<T>
+    where for<'x> &'x T: Copy {
+}
+#[automatically_derived]
+impl<T: ?Sized + ::core::marker::Unsize<__S>, __S: ?Sized>
+    ::core::ops::DispatchFromDyn<HigherRanked<__S>> for HigherRanked<T> where
+    for<'x> &'x T: Copy, for<'x> &'x __S: Copy {
+}
+#[automatically_derived]
+impl<T: ?Sized + ::core::marker::Unsize<__S>, __S: ?Sized>
+    ::core::ops::CoerceUnsized<HigherRanked<__S>> for HigherRanked<T> where
+    for<'x> &'x T: Copy, for<'x> &'x __S: Copy {
+}
+
+#[repr(transparent)]
+struct Qualified<T: ?Sized + core::marker::Sized>(::std::rc::Rc<T>);
+#[automatically_derived]
+impl<T: ?Sized + core::marker::Sized> ::core::marker::CoercePointeeValidated
+    for Qualified<T> {
+}
+#[automatically_derived]
+impl<T: ?Sized + core::marker::Sized + ::core::marker::Unsize<__S>,
+    __S: ?Sized + core::marker::Sized>
+    ::core::ops::DispatchFromDyn<Qualified<__S>> for Qualified<T> {
+}
+#[automatically_derived]
+impl<T: ?Sized + core::marker::Sized + ::core::marker::Unsize<__S>,
+    __S: ?Sized + core::marker::Sized>
+    ::core::ops::CoerceUnsized<Qualified<__S>> for Qualified<T> {
+}
+
+#[repr(transparent)]
+struct GlobalSized<T: ?::core::marker::Sized>(std::sync::Arc<T>);
+#[automatically_derived]
+impl<T: ?::core::marker::Sized> ::core::marker::CoercePointeeValidated for
+    GlobalSized<T> {
+}
+#[automatically_derived]
+impl<T: ?::core::marker::Sized + ::core::marker::Unsize<__S>,
+    __S: ?::core::marker::Sized>
+    ::core::ops::DispatchFromDyn<GlobalSized<__S>> for GlobalSized<T> {
+}
+#[automatically_derived]
+impl<T: ?::core::marker::Sized + ::core::marker::Unsize<__S>,
+    __S: ?::core::marker::Sized> ::core::ops::CoerceUnsized<GlobalSized<__S>>
+    for GlobalSized<T> {
+}
+
+#[repr(transparent)]
+struct Raw<T: ?Sized>(Box<T>);
+#[automatically_derived]
+impl<T: ?Sized> ::core::marker::CoercePointeeValidated for Raw<T> { }
+#[automatically_derived]
+impl<T: ?Sized + ::core::marker::Unsize<__S>, __S: ?Sized>
+    ::core::ops::DispatchFromDyn<Raw<__S>> for Raw<T> {
+}
+#[automatically_derived]
+impl<T: ?Sized + ::core::marker::Unsize<__S>, __S: ?Sized>
+    ::core::ops::CoerceUnsized<Raw<__S>> for Raw<T> {
+}
+
+#[repr(transparent)]
+#[allow(dead_code)]
+struct Attr<T: ?Sized + std::fmt::Debug>(Box<T>);
+#[automatically_derived]
+impl<T: ?Sized + std::fmt::Debug> ::core::marker::CoercePointeeValidated for
+    Attr<T> {
+}
+#[automatically_derived]
+impl<T: ?Sized + std::fmt::Debug + ::core::marker::Unsize<__S>, __S: ?Sized +
+    std::fmt::Debug> ::core::ops::DispatchFromDyn<Attr<__S>> for Attr<T> {
+}
+#[automatically_derived]
+impl<T: ?Sized + std::fmt::Debug + ::core::marker::Unsize<__S>, __S: ?Sized +
+    std::fmt::Debug> ::core::ops::CoerceUnsized<Attr<__S>> for Attr<T> {
+}
+
+#[repr(transparent)]
+struct Default2<'a, T: ?Sized + 'a = dyn Send>(&'a T);
+#[automatically_derived]
+impl<'a, T: ?Sized + 'a> ::core::marker::CoercePointeeValidated for
+    Default2<'a, T> {
+}
+#[automatically_derived]
+impl<'a, T: ?Sized + 'a + ::core::marker::Unsize<__S>, __S: ?Sized + 'a>
+    ::core::ops::DispatchFromDyn<Default2<'a, __S>> for Default2<'a, T> {
+}
+#[automatically_derived]
+impl<'a, T: ?Sized + 'a + ::core::marker::Unsize<__S>, __S: ?Sized + 'a>
+    ::core::ops::CoerceUnsized<Default2<'a, __S>> for Default2<'a, T> {
+}
+
+fn body() {
+    #[repr(transparent)]
+    struct Local<T: ?Sized>(Box<T>);
+    #[automatically_derived]
+    impl<T: ?Sized> ::core::marker::CoercePointeeValidated for Local<T> { }
+    #[automatically_derived]
+    impl<T: ?Sized + ::core::marker::Unsize<__S>, __S: ?Sized>
+        ::core::ops::DispatchFromDyn<Local<__S>> for Local<T> {
+    }
+    #[automatically_derived]
+    impl<T: ?Sized + ::core::marker::Unsize<__S>, __S: ?Sized>
+        ::core::ops::CoerceUnsized<Local<__S>> for Local<T> {
+    }
+}

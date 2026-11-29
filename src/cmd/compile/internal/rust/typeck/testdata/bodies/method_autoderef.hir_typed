@@ -1,0 +1,69 @@
+// ---- end of prelude ----
+// Method probing through autoderef: Deref smart pointers (one and two
+// levels), &&&T, raw pointers, and the receiver adjustments that result.
+struct Inner {
+    v: u32,
+}
+impl Inner {
+    fn get(&self) -> u32 ({ ((self as &Inner).v as u32) } as u32)
+    fn set(&mut self,
+        v:
+            u32) ({ (((self as &mut Inner).v as u32) = (v as u32) as ()); } as
+        ())
+    fn into_v(self) -> u32 ({ ((self as Inner).v as u32) } as u32)
+}
+impl Copy for Inner { }
+impl Clone for Inner {
+    fn clone(&self) -> Inner ({ (*(self as &Inner) as Inner) } as Inner)
+}
+struct Ptr<T> {
+    t: T,
+}
+impl <T> Deref for Ptr<T> {
+    type
+    Target
+    =
+    T;
+    fn deref(&self) -> &'_ T ({ (&((self as &Ptr<T>).t as T) as &T) } as &T)
+}
+impl <T> DerefMut for Ptr<T> {
+    fn deref_mut(&mut self)
+        ->
+            &'_ mut T ({ (&mut ((self as &mut Ptr<T>).t as T) as &mut T) } as
+        &mut T)
+}
+struct ROnly<T> {
+    t: T,
+}
+impl <T> Deref for ROnly<T> {
+    type
+    Target
+    =
+    T;
+    fn deref(&self) -> &'_ T ({ (&((self as &ROnly<T>).t as T) as &T) } as &T)
+}
+
+fn through_refs(r: &'_ &'_ &'_ Inner)
+    -> u32 ({ ((r as &&&Inner).get() as u32) } as u32)
+fn through_mut_ref(r:
+        &'_ mut &'_ mut Inner) ({
+    ((r as &mut &mut Inner).set((3 as u32)) as ())
+} as ())
+fn through_ptr(p: Ptr<Inner>)
+    -> u32 ({ ((p as Ptr<Inner>).get() as u32) } as u32)
+fn through_ptr_mut(mut p:
+        Ptr<Inner>) ({ ((p as Ptr<Inner>).set((4 as u32)) as ()) } as ())
+fn through_two_ptrs(p: Ptr<Ptr<Inner>>)
+    -> u32 ({ ((p as Ptr<Ptr<Inner>>).get() as u32) } as u32)
+fn through_ref_ptr_ptr(p: &'_ Ptr<ROnly<Inner>>)
+    -> u32 ({ ((p as &Ptr<ROnly<Inner>>).get() as u32) } as u32)
+fn by_value_through_ptr(p: Ptr<Inner>)
+    -> u32 ({ ((p as Ptr<Inner>).into_v() as u32) } as u32)
+fn by_value_copy_through_refs(r: &'_ &'_ Inner)
+    -> u32 ({ ((r as &&Inner).into_v() as u32) } as u32)
+fn field_through_ptr(mut p: Ptr<Ptr<Inner>>)
+    ->
+        u32 ({
+    (((p as Ptr<Ptr<Inner>>).v as u32) = (5 as u32) as ());
+    ((p as Ptr<Ptr<Inner>>).v as u32)
+} as u32)

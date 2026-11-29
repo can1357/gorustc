@@ -1,0 +1,300 @@
+error: relaxed bounds are not permitted in trait alias bounds
+   --> a.rs:165:32
+    |
+165 | pub trait AliasMaybe = Debug + ?Sized;
+    |                                ^^^^^^
+    |
+    = note: trait aliases are not implicitly bounded by `Sized`, so there is nothing to relax
+
+error: rustc_dump_clauses
+  --> a.rs:92:1
+   |
+92 | pub fn default_sized<T>(t: T) {}
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: Binder { value: TraitClause(<T as Sized>, polarity:Positive), bound_vars: [] }
+
+error: rustc_dump_clauses
+  --> a.rs:95:1
+   |
+95 | pub fn maybe<T: ?Sized>(t: &T) {}
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: Binder { value: TraitClause(<T as MetaSized>, polarity:Positive), bound_vars: [] }
+
+error: rustc_dump_clauses
+   --> a.rs:98:1
+    |
+ 98 | / pub fn maybe_where<T>(t: &T)
+ 99 | | where
+100 | |     T: ?Sized,
+    | |______________^
+    |
+    = note: Binder { value: TraitClause(<T as MetaSized>, polarity:Positive), bound_vars: [] }
+
+error: rustc_dump_clauses
+   --> a.rs:105:1
+    |
+105 | pub fn maybe_plus<T: ?Sized + Debug>(t: &T) {}
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: Binder { value: TraitClause(<T as MetaSized>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: TraitClause(<T as Debug>, polarity:Positive), bound_vars: [] }
+
+error: rustc_dump_clauses
+   --> a.rs:108:1
+    |
+108 | pub fn pointee<T: PointeeSized>(t: *const T) {}
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: rustc_dump_clauses
+   --> a.rs:111:1
+    |
+111 | pub fn meta<T: MetaSized + Debug>(t: &T) {}
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: Binder { value: TraitClause(<T as MetaSized>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: TraitClause(<T as Debug>, polarity:Positive), bound_vars: [] }
+
+error: rustc_dump_clauses
+   --> a.rs:114:1
+    |
+114 | pub fn explicit<T: Sized>(t: T) {}
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: Binder { value: TraitClause(<T as Sized>, polarity:Positive), bound_vars: [] }
+
+error: rustc_dump_clauses
+   --> a.rs:117:1
+    |
+117 | / pub fn explicit_where<T: Debug>(t: T)
+118 | | where
+119 | |     T: Sized,
+    | |_____________^
+    |
+    = note: Binder { value: TraitClause(<T as Debug>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: TraitClause(<T as Sized>, polarity:Positive), bound_vars: [] }
+
+error: rustc_dump_clauses
+   --> a.rs:124:1
+    |
+124 | pub fn maybe_and_meta<T: ?Sized + MetaSized>(t: &T) {}
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: Binder { value: TraitClause(<T as MetaSized>, polarity:Positive), bound_vars: [] }
+
+error: rustc_dump_clauses
+   --> a.rs:127:1
+    |
+127 | pub trait TraitDefault {}
+    | ^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: Binder { value: TraitClause(<Self as MetaSized>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: TraitClause(<Self as TraitDefault>, polarity:Positive), bound_vars: [] }
+
+error: rustc_dump_clauses
+   --> a.rs:130:1
+    |
+130 | pub trait TraitSized: Sized {}
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: Binder { value: TraitClause(<Self as Sized>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: TraitClause(<Self as TraitSized>, polarity:Positive), bound_vars: [] }
+
+error: rustc_dump_clauses
+   --> a.rs:133:1
+    |
+133 | pub trait TraitPointee: PointeeSized {}
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: Binder { value: TraitClause(<Self as TraitPointee>, polarity:Positive), bound_vars: [] }
+
+error: rustc_dump_clauses
+   --> a.rs:136:1
+    |
+136 | pub trait TraitMeta: MetaSized + Debug {}
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: Binder { value: TraitClause(<Self as MetaSized>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: TraitClause(<Self as Debug>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: TraitClause(<Self as TraitMeta>, polarity:Positive), bound_vars: [] }
+
+error: rustc_dump_clauses
+   --> a.rs:159:1
+    |
+159 | impl<T: ?Sized, U> S<(U, *const T)> {}
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: Binder { value: TraitClause(<T as MetaSized>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: TraitClause(<U as Sized>, polarity:Positive), bound_vars: [] }
+
+error: rustc_dump_clauses
+   --> a.rs:162:1
+    |
+162 | pub fn impl_arg(x: &(impl Debug + ?Sized), y: impl Clone) {}
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: Binder { value: TraitClause(<impl Debug + ?Sized as MetaSized>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: TraitClause(<impl Clone as Sized>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: TraitClause(<impl Debug + ?Sized as Debug>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: TraitClause(<impl Clone as Clone>, polarity:Positive), bound_vars: [] }
+
+error: rustc_dump_clauses
+   --> a.rs:165:1
+    |
+165 | pub trait AliasMaybe = Debug + ?Sized;
+    | ^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: Binder { value: TraitClause(<Self as MetaSized>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: TraitClause(<Self as Debug>, polarity:Positive), bound_vars: [] }
+
+error: rustc_dump_clauses
+   --> a.rs:168:1
+    |
+168 | pub trait AliasPlain = Debug;
+    | ^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: Binder { value: TraitClause(<Self as MetaSized>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: TraitClause(<Self as Debug>, polarity:Positive), bound_vars: [] }
+
+error: rustc_dump_clauses
+   --> a.rs:171:1
+    |
+171 | pub enum WithMaybe<T: ?Sized, U: PointeeSized> {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: Binder { value: TraitClause(<T as MetaSized>, polarity:Positive), bound_vars: [] }
+
+error: rustc_dump_item_bounds
+   --> a.rs:140:5
+    |
+140 |     type Default;
+    |     ^^^^^^^^^^^^
+    |
+    = note: Binder { value: TraitClause(<<Self as AssocSizes>::Default as Sized>, polarity:Positive), bound_vars: [] }
+
+error: rustc_dump_item_bounds
+   --> a.rs:142:5
+    |
+142 |     type Maybe: ?Sized;
+    |     ^^^^^^^^^^^^^^^^^^
+    |
+    = note: Binder { value: TraitClause(<<Self as AssocSizes>::Maybe as MetaSized>, polarity:Positive), bound_vars: [] }
+
+error: rustc_dump_item_bounds
+   --> a.rs:144:5
+    |
+144 |     type Pointee: PointeeSized;
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: rustc_dump_item_bounds
+   --> a.rs:146:5
+    |
+146 |     type MetaDebug: MetaSized + Debug;
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: Binder { value: TraitClause(<<Self as AssocSizes>::MetaDebug as Debug>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: TraitClause(<<Self as AssocSizes>::MetaDebug as MetaSized>, polarity:Positive), bound_vars: [] }
+
+error: rustc_dump_clauses
+   --> a.rs:149:5
+    |
+149 |     type Gat<T, U: ?Sized>;
+    |     ^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: Binder { value: TraitClause(<Self as MetaSized>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: TraitClause(<Self as AssocSizes>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: TraitClause(<T as Sized>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: TraitClause(<U as MetaSized>, polarity:Positive), bound_vars: [] }
+
+error: rustc_dump_item_bounds
+   --> a.rs:149:5
+    |
+149 |     type Gat<T, U: ?Sized>;
+    |     ^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: Binder { value: TraitClause(<<Self as AssocSizes>::Gat<T, U> as Sized>, polarity:Positive), bound_vars: [] }
+
+error: rustc_dump_clauses
+   --> a.rs:151:5
+    |
+151 | /     fn method<T>(&self, t: T)
+152 | |     where
+153 | |         Self: Sized;
+    | |____________________^
+    |
+    = note: Binder { value: TraitClause(<Self as MetaSized>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: TraitClause(<Self as AssocSizes>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: TraitClause(<T as Sized>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: TraitClause(<Self as Sized>, polarity:Positive), bound_vars: [] }
+
+warning: unused variable: `t`
+  --> a.rs:92:25
+   |
+92 | pub fn default_sized<T>(t: T) {}
+   |                         ^ help: if this is intentional, prefix it with an underscore: `_t`
+   |
+   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `t`
+  --> a.rs:95:25
+   |
+95 | pub fn maybe<T: ?Sized>(t: &T) {}
+   |                         ^ help: if this is intentional, prefix it with an underscore: `_t`
+
+warning: unused variable: `t`
+  --> a.rs:98:23
+   |
+98 | pub fn maybe_where<T>(t: &T)
+   |                       ^ help: if this is intentional, prefix it with an underscore: `_t`
+
+warning: unused variable: `t`
+   --> a.rs:105:38
+    |
+105 | pub fn maybe_plus<T: ?Sized + Debug>(t: &T) {}
+    |                                      ^ help: if this is intentional, prefix it with an underscore: `_t`
+
+warning: unused variable: `t`
+   --> a.rs:108:33
+    |
+108 | pub fn pointee<T: PointeeSized>(t: *const T) {}
+    |                                 ^ help: if this is intentional, prefix it with an underscore: `_t`
+
+warning: unused variable: `t`
+   --> a.rs:111:35
+    |
+111 | pub fn meta<T: MetaSized + Debug>(t: &T) {}
+    |                                   ^ help: if this is intentional, prefix it with an underscore: `_t`
+
+warning: unused variable: `t`
+   --> a.rs:114:27
+    |
+114 | pub fn explicit<T: Sized>(t: T) {}
+    |                           ^ help: if this is intentional, prefix it with an underscore: `_t`
+
+warning: unused variable: `t`
+   --> a.rs:117:33
+    |
+117 | pub fn explicit_where<T: Debug>(t: T)
+    |                                 ^ help: if this is intentional, prefix it with an underscore: `_t`
+
+warning: unused variable: `t`
+   --> a.rs:124:46
+    |
+124 | pub fn maybe_and_meta<T: ?Sized + MetaSized>(t: &T) {}
+    |                                              ^ help: if this is intentional, prefix it with an underscore: `_t`
+
+warning: unused variable: `x`
+   --> a.rs:162:17
+    |
+162 | pub fn impl_arg(x: &(impl Debug + ?Sized), y: impl Clone) {}
+    |                 ^ help: if this is intentional, prefix it with an underscore: `_x`
+
+warning: unused variable: `y`
+   --> a.rs:162:44
+    |
+162 | pub fn impl_arg(x: &(impl Debug + ?Sized), y: impl Clone) {}
+    |                                            ^ help: if this is intentional, prefix it with an underscore: `_y`
+
+error: aborting due to 26 previous errors; 11 warnings emitted
+

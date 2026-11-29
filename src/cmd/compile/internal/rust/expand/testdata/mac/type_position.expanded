@@ -1,0 +1,6 @@
+#![feature(prelude_import)]
+extern crate std;
+#[prelude_import]
+use std::prelude::rust_2021::*;
+macro_rules! t { () => { (u8, [u16; 2]) } }
+fn f(x: (u8, [u16; 2])) -> (u8, [u16; 2]) { let _y: (u8, [u16; 2]) = x; x }

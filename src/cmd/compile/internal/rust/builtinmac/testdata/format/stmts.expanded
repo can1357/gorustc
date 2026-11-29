@@ -1,0 +1,13 @@
+#![feature(prelude_import)]
+#![no_std]
+extern crate std;
+#[prelude_import]
+use ::std::prelude::rust_2015::*;
+// edition:2015
+pub fn stmts(a: i32) {
+    format_args!("{0}", a);
+    let _x = format_args!("{0} {0:?}", a);
+    let _ = (format_args!("{0}", 1), format_args!("{0}{0}", 2));
+    let f = |v: i32| format_args!("{0}", v).to_string();
+    match a { _ => format_args!("{0:5}|", a), };
+}

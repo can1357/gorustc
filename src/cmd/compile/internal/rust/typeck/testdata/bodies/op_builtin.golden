@@ -1,0 +1,189 @@
+== arith
+typeck arith
+  Param@5:14 `a`: u32
+  PatBinding@5:14 `a`: u32 mode=""
+  Param@5:22 `b`: u32
+  PatBinding@5:22 `b`: u32 mode=""
+  Block@5:37 `{ let c = a + b * 2 - 1; let d = c / ...`: u32
+  ExprBinary@6:13 `a + b * 2 - 1`: u32
+  ExprBinary@6:13 `a + b * 2`: u32
+  ExprPath@6:13 `a`: u32
+  ExprBinary@6:17 `b * 2`: u32
+  ExprPath@6:17 `b`: u32
+  ExprLit@6:21 `2`: u32
+  ExprLit@6:25 `1`: u32
+  LetStmt@6:5 `let c = a + b * 2 - 1;`: u32
+  PatBinding@6:9 `c`: u32 mode=""
+  ExprBinary@7:13 `c / 3 % 7`: u32
+  ExprBinary@7:13 `c / 3`: u32
+  ExprPath@7:13 `c`: u32
+  ExprLit@7:17 `3`: u32
+  ExprLit@7:21 `7`: u32
+  LetStmt@7:5 `let d = c / 3 % 7;`: u32
+  PatBinding@7:9 `d`: u32 mode=""
+  ExprBinary@8:5 `d ^ (a & b) | 1`: u32
+  ExprBinary@8:5 `d ^ (a & b)`: u32
+  ExprPath@8:5 `d`: u32
+  ExprBinary@8:9 `(a & b)`: u32
+  ExprPath@8:10 `a`: u32
+  ExprPath@8:14 `b`: u32
+  ExprLit@8:19 `1`: u32
+  ExprBlock@5:37 `{ let c = a + b * 2 - 1; let d = c / ...`: u32
+  sig Item@5:1 `pub fn arith(a: u32, b: u32) -> u32 {...`: fn(u32, u32) -> u32
+== shifts
+typeck shifts
+  Param@11:15 `x`: u64
+  PatBinding@11:15 `x`: u64 mode=""
+  Param@11:23 `n`: u8
+  PatBinding@11:23 `n`: u8 mode=""
+  Block@11:37 `{ let y = x << n; let z = 1u16 << 3u6...`: u64
+  ExprBinary@12:13 `x << n`: u64
+  ExprPath@12:13 `x`: u64
+  ExprPath@12:18 `n`: u8
+  LetStmt@12:5 `let y = x << n;`: u64
+  PatBinding@12:9 `y`: u64 mode=""
+  ExprBinary@13:13 `1u16 << 3u64`: u16
+  ExprLit@13:13 `1u16`: u16
+  ExprLit@13:21 `3u64`: u64
+  LetStmt@13:5 `let z = 1u16 << 3u64;`: u16
+  PatBinding@13:9 `z`: u16 mode=""
+  ExprBinary@14:5 `y >> (z as u32)`: u64
+  ExprPath@14:5 `y`: u64
+  ExprCast@14:10 `(z as u32)`: u32
+  ExprPath@14:11 `z`: u16
+  Ty@14:16 `u32`: u32
+  ExprBlock@11:37 `{ let y = x << n; let z = 1u16 << 3u6...`: u64
+  sig Item@11:1 `pub fn shifts(x: u64, n: u8) -> u64 {...`: fn(u64, u8) -> u64
+== infer_from_rhs
+typeck infer_from_rhs
+  Block@17:32 `{ let a = 3; let b: i64 = 4; a + b }`: i64
+  ExprLit@18:13 `3`: i64
+  LetStmt@18:5 `let a = 3;`: i64
+  PatBinding@18:9 `a`: i64 mode=""
+  Ty@19:12 `i64`: i64
+  ExprLit@19:18 `4`: i64
+  LetStmt@19:5 `let b: i64 = 4;`: i64
+  PatBinding@19:9 `b`: i64 mode=""
+  ExprBinary@20:5 `a + b`: i64
+  ExprPath@20:5 `a`: i64
+  ExprPath@20:9 `b`: i64
+  ExprBlock@17:32 `{ let a = 3; let b: i64 = 4; a + b }`: i64
+  sig Item@17:1 `pub fn infer_from_rhs() -> i64 { let ...`: fn() -> i64
+== floats
+typeck floats
+  Param@23:15 `x`: f32
+  PatBinding@23:15 `x`: f32 mode=""
+  Block@23:30 `{ let y = 2.0 * x; -y + 0.5 }`: f32
+  ExprBinary@24:13 `2.0 * x`: f32
+  ExprLit@24:13 `2.0`: f32
+  ExprPath@24:19 `x`: f32
+  LetStmt@24:5 `let y = 2.0 * x;`: f32
+  PatBinding@24:9 `y`: f32 mode=""
+  ExprBinary@25:5 `-y + 0.5`: f32
+  ExprUnary@25:5 `-y`: f32
+  ExprPath@25:6 `y`: f32
+  ExprLit@25:10 `0.5`: f32
+  ExprBlock@23:30 `{ let y = 2.0 * x; -y + 0.5 }`: f32
+  sig Item@23:1 `pub fn floats(x: f32) -> f32 { let y ...`: fn(f32) -> f32
+== compare
+typeck compare
+  Param@28:16 `a`: i8
+  PatBinding@28:16 `a`: i8 mode=""
+  Param@28:23 `b`: i8
+  PatBinding@28:23 `b`: i8 mode=""
+  Param@28:30 `c`: char
+  PatBinding@28:30 `c`: char mode=""
+  Block@28:47 `{ a < b && b >= 0 || c == 'x' && !(a ...`: bool
+  ExprBinary@29:5 `a < b && b >= 0 || c == 'x' && !(a != b)`: bool
+  ExprBinary@29:5 `a < b && b >= 0`: bool
+  ExprBinary@29:5 `a < b`: bool
+  ExprPath@29:5 `a`: i8
+  ExprPath@29:9 `b`: i8
+  ExprBinary@29:14 `b >= 0`: bool
+  ExprPath@29:14 `b`: i8
+  ExprLit@29:19 `0`: i8
+  ExprBinary@29:24 `c == 'x' && !(a != b)`: bool
+  ExprBinary@29:24 `c == 'x'`: bool
+  ExprPath@29:24 `c`: char
+  ExprLit@29:29 `'x'`: char
+  ExprUnary@29:36 `!(a != b)`: bool
+  ExprBinary@29:37 `(a != b)`: bool
+  ExprPath@29:38 `a`: i8
+  ExprPath@29:43 `b`: i8
+  ExprBlock@28:47 `{ a < b && b >= 0 || c == 'x' && !(a ...`: bool
+  sig Item@28:1 `pub fn compare(a: i8, b: i8, c: char)...`: fn(i8, i8, char) -> bool
+== assign_ops
+typeck assign_ops
+  Param@32:19 `mut n`: u32
+  PatBinding@32:19 `mut n`: u32 mode="mut"
+  Param@32:31 `m`: u32
+  PatBinding@32:31 `m`: u32 mode=""
+  Block@32:46 `{ n += m; n -= 1; n *= 2; n <<= 1; n ...`: u32
+  ExprAssignOp@33:5 `n += m`: ()
+  ExprPath@33:5 `n`: u32
+  ExprPath@33:10 `m`: u32
+  ExprAssignOp@34:5 `n -= 1`: ()
+  ExprPath@34:5 `n`: u32
+  ExprLit@34:10 `1`: u32
+  ExprAssignOp@35:5 `n *= 2`: ()
+  ExprPath@35:5 `n`: u32
+  ExprLit@35:10 `2`: u32
+  ExprAssignOp@36:5 `n <<= 1`: ()
+  ExprPath@36:5 `n`: u32
+  ExprLit@36:11 `1`: u32
+  ExprAssignOp@37:5 `n >>= 1u8`: ()
+  ExprPath@37:5 `n`: u32
+  ExprLit@37:11 `1u8`: u8
+  ExprAssignOp@38:5 `n |= m`: ()
+  ExprPath@38:5 `n`: u32
+  ExprPath@38:10 `m`: u32
+  ExprPath@39:5 `n`: u32
+  ExprBlock@32:46 `{ n += m; n -= 1; n *= 2; n <<= 1; n ...`: u32
+  sig Item@32:1 `pub fn assign_ops(mut n: u32, m: u32)...`: fn(u32, u32) -> u32
+== ref_operands
+typeck ref_operands
+  Param@42:21 `a`: &f64
+  PatBinding@42:21 `a`: &f64 mode=""
+  Param@42:30 `b`: f64
+  PatBinding@42:30 `b`: f64 mode=""
+  Block@42:45 `{ b + a + *a }`: f64
+  ExprBinary@43:5 `b + a + *a`: f64
+  ExprBinary@43:5 `b + a`: f64 args=[f64, &f64] res=AssocFn(Add::add)
+  ExprPath@43:5 `b`: f64
+  ExprPath@43:9 `a`: &f64
+  ExprUnary@43:13 `*a`: f64
+  ExprPath@43:14 `a`: &f64
+  ExprBlock@42:45 `{ b + a + *a }`: f64
+  sig Item@42:1 `pub fn ref_operands(a: &f64, b: f64) ...`: fn(&f64, f64) -> f64
+== neg_not
+typeck neg_not
+  Param@46:16 `x`: i32
+  PatBinding@46:16 `x`: i32 mode=""
+  Param@46:24 `b`: bool
+  PatBinding@46:24 `b`: bool mode=""
+  Block@46:53 `{ (-x, !b, !x) }`: (i32, bool, i32)
+  ExprTup@47:5 `(-x, !b, !x)`: (i32, bool, i32)
+  ExprUnary@47:6 `-x`: i32
+  ExprPath@47:7 `x`: i32
+  ExprUnary@47:10 `!b`: bool
+  ExprPath@47:11 `b`: bool
+  ExprUnary@47:14 `!x`: i32
+  ExprPath@47:15 `x`: i32
+  ExprBlock@46:53 `{ (-x, !b, !x) }`: (i32, bool, i32)
+  sig Item@46:1 `pub fn neg_not(x: i32, b: bool) -> (i...`: fn(i32, bool) -> (i32, bool, i32)
+== bool_bitwise
+typeck bool_bitwise
+  Param@50:21 `a`: bool
+  PatBinding@50:21 `a`: bool mode=""
+  Param@50:30 `b`: bool
+  PatBinding@50:30 `b`: bool mode=""
+  Block@50:47 `{ (a & b) | (a ^ b) }`: bool
+  ExprBinary@51:5 `(a & b) | (a ^ b)`: bool
+  ExprBinary@51:5 `(a & b)`: bool
+  ExprPath@51:6 `a`: bool
+  ExprPath@51:10 `b`: bool
+  ExprBinary@51:15 `(a ^ b)`: bool
+  ExprPath@51:16 `a`: bool
+  ExprPath@51:20 `b`: bool
+  ExprBlock@50:47 `{ (a & b) | (a ^ b) }`: bool
+  sig Item@50:1 `pub fn bool_bitwise(a: bool, b: bool)...`: fn(bool, bool) -> bool

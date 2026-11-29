@@ -6670,6 +6670,10 @@ type State struct {
 	// Used to move statement marks to the beginning of such runs.
 	lineRunStart *obj.Prog
 
+	// noStackMaps is set for functions of non-Go frontends, which have no
+	// liveness information (see NewForeignFrontend).
+	noStackMaps bool
+
 	// wasm: The number of values on the WebAssembly stack. This is only used as a safeguard.
 	OnWasmStackSkipped int
 }
@@ -6921,9 +6925,17 @@ func genssa(f *ssa.Func, pp *objw.Progs) {
 	gatherPrintInfo := f.PrintOrHtmlSSA || ssa.GenssaDump[f.Name]
 
 	var lv *liveness.Liveness
-	s.livenessMap, s.partLiveArgs, lv = liveness.Compute(e.curfn, f, e.stkptrsize, pp, gatherPrintInfo)
-	emitArgInfo(e, f, pp)
-	argLiveBlockMap, argLiveValueMap := liveness.ArgLiveness(e.curfn, f, pp)
+	var argLiveBlockMap map[ssa.ID]int
+	var argLiveValueMap map[ssa.ID]int
+	if e.foreign {
+		// Code for non-Go frontends runs without the Go runtime:
+		// no stack maps, argument liveness or traceback metadata.
+		s.noStackMaps = true
+	} else {
+		s.livenessMap, s.partLiveArgs, lv = liveness.Compute(e.curfn, f, e.stkptrsize, pp, gatherPrintInfo)
+		emitArgInfo(e, f, pp)
+		argLiveBlockMap, argLiveValueMap = liveness.ArgLiveness(e.curfn, f, pp)
+	}
 
 	openDeferInfo := e.curfn.LSym.Func().OpenCodedDeferInfo
 	if openDeferInfo != nil {
@@ -7086,6 +7098,15 @@ func genssa(f *ssa.Func, pp *objw.Progs) {
 
 				// let the backend handle it
 				Arch.SSAGenValue(&s, v)
+			}
+
+			if e.invokes != nil && v.Op.IsCall() {
+				if ac, ok := v.Aux.(*ssa.AuxCall); ok {
+					if i, ok := e.invokes[ac]; ok && b.Kind == ssa.BlockDefer {
+						e.invokeStart[i], e.invokeEnd[i] = x, s.pp.Next
+						e.invokePad[i] = b.Succs[1].Block().ID
+					}
+				}
 			}
 
 			if idx, ok := argLiveValueMap[v.ID]; ok && idx != argLiveIdx {
@@ -7305,6 +7326,12 @@ func genssa(f *ssa.Func, pp *objw.Progs) {
 			default:
 				return valueToProgAfter[v].Pc
 			}
+		}
+	}
+
+	for i, id := range e.invokePad {
+		if e.invokeStart[i] != nil {
+			e.invokePadStart[i] = s.bstart[id]
 		}
 	}
 
@@ -7630,7 +7657,7 @@ func AddAux2(a *obj.Addr, v *ssa.Value, offset int64) {
 		} else {
 			a.Name = obj.NAME_AUTO
 		}
-		a.Sym = n.Linksym()
+		a.Sym = autoLinksym(v, n)
 		a.Offset += n.FrameOffset()
 	default:
 		v.Fatalf("aux in %s not implemented %#v", v, v.Aux)
@@ -7779,10 +7806,21 @@ func CheckArgReg(v *ssa.Value) {
 	}
 }
 
+// autoLinksym returns the symbol naming the stack slot or parameter n in
+// an instruction of v. Functions of foreign frontends leave it out: it
+// only names the slot in assembly listings, and building it costs a
+// string allocation and a symbol table lookup per instruction.
+func autoLinksym(v *ssa.Value, n *ir.Name) *obj.LSym {
+	if e, ok := v.Block.Func.Frontend().(*ssafn); ok && e.foreign {
+		return nil
+	}
+	return n.Linksym()
+}
+
 func AddrAuto(a *obj.Addr, v *ssa.Value) {
 	n, off := ssa.AutoVar(v)
 	a.Type = obj.TYPE_MEM
-	a.Sym = n.Linksym()
+	a.Sym = autoLinksym(v, n)
 	a.Reg = int16(Arch.REGSP)
 	a.Offset = n.FrameOffset() + off
 	if n.Class == ir.PPARAM || (n.Class == ir.PPARAMOUT && !n.IsOutputParamInRegisters()) {
@@ -7836,7 +7874,7 @@ func (s *State) TailCall(v *ssa.Value) *obj.Prog {
 // since it emits PCDATA for the stack map at the call (calls are safe points).
 func (s *State) PrepareCall(v *ssa.Value) {
 	idx := s.livenessMap.Get(v)
-	if !idx.StackMapValid() {
+	if !idx.StackMapValid() && !s.noStackMaps {
 		// See Liveness.hasStackMap.
 		if sym, ok := v.Aux.(*ssa.AuxCall); !ok || !(sym.Fn == ir.Syms.WBZero || sym.Fn == ir.Syms.WBMove) {
 			base.Fatalf("missing stack map index for %v", v.LongString())
@@ -7902,6 +7940,17 @@ type ssafn struct {
 	stkalign int64
 
 	log bool // print ssa debug to the stdout
+
+	foreign bool // function of a non-Go frontend, see NewForeignFrontend
+
+	// Invoke calls (calls ending a Defer block) whose code ranges and
+	// landing pads CompileForeign reports, identified by their AuxCall:
+	// the first Prog of each call, the Prog following it, and the block
+	// ID of its landing pad (the Defer block's second successor).
+	invokes                map[*ssa.AuxCall]int
+	invokeStart, invokeEnd []*obj.Prog
+	invokePad              []ssa.ID
+	invokePadStart         []*obj.Prog
 }
 
 // StringData returns a symbol which
@@ -7946,8 +7995,13 @@ func (e *ssafn) Log() bool {
 	return e.log
 }
 
-// Fatalf reports a compiler error and exits.
+// Fatalf reports a compiler error and exits. Functions of foreign
+// frontends panic instead, so that the frontend can recover the failure
+// of one function.
 func (e *ssafn) Fatalf(pos src.XPos, msg string, args ...any) {
+	if e.foreign {
+		panic(fmt.Sprintf("'%s': "+msg, append([]any{ir.FuncName(e.curfn)}, args...)...))
+	}
 	base.Pos = pos
 	nargs := append([]any{ir.FuncName(e.curfn)}, args...)
 	base.Fatalf("'%s': "+msg, nargs...)

@@ -1,0 +1,79 @@
+== Counter::new
+typeck Counter::new
+  Block@7:29 `{ Counter { n: 0 } }`: Counter
+  ExprStruct@8:9 `Counter { n: 0 }`: Counter
+  ExprLit@8:22 `0`: u32
+  ExprBlock@7:29 `{ Counter { n: 0 } }`: Counter
+  ExprField@8:19 `n: 0`: field=0
+  sig ImplItem@7:5 `pub fn new() -> Counter { Counter { n...`: fn() -> Counter
+== Counter::get
+typeck Counter::get
+  Param@10:16 `&self`: &Counter
+  PatBinding@10:16 `&self`: &Counter mode=""
+  Block@10:30 `{ self.n }`: u32
+  ExprFieldAccess@11:9 `self.n`: u32 field=0
+  ExprPath@11:9 `self`: &Counter
+      adj Deref(Builtin) -> Counter
+  ExprBlock@10:30 `{ self.n }`: u32
+  sig ImplItem@10:5 `pub fn get(&self) -> u32 { self.n }`: fn(&Counter) -> u32
+== Counter::bump
+typeck Counter::bump
+  Param@13:17 `&mut self`: &mut Counter
+  PatBinding@13:17 `&mut self`: &mut Counter mode=""
+  Block@13:28 `{ self.n += 1; }`: ()
+  ExprAssignOp@14:9 `self.n += 1`: ()
+  ExprFieldAccess@14:9 `self.n`: u32 field=0
+  ExprPath@14:9 `self`: &mut Counter
+      adj Deref(Builtin) -> Counter
+  ExprLit@14:19 `1`: u32
+  ExprBlock@13:28 `{ self.n += 1; }`: ()
+  sig ImplItem@13:5 `pub fn bump(&mut self) { self.n += 1; }`: fn(&mut Counter)
+== <Counter as Describe>::describe
+typeck <Counter as Describe>::describe
+  Param@23:17 `&self`: &Counter
+  PatBinding@23:17 `&self`: &Counter mode=""
+  Block@23:31 `{ self.get() + 100 }`: u32
+  ExprBinary@24:9 `self.get() + 100`: u32
+  ExprMethodCall@24:9 `self.get()`: u32 res=AssocFn(Counter::get)
+  ExprPath@24:9 `self`: &Counter
+      adj Deref(Builtin) -> Counter
+      adj Borrow(Ref(Not)) -> &Counter
+  ExprLit@24:22 `100`: u32
+  ExprBlock@23:31 `{ self.get() + 100 }`: u32
+  sig ImplItem@23:5 `fn describe(&self) -> u32 { self.get(...`: fn(&Counter) -> u32
+== use_methods
+typeck use_methods
+  Block@28:29 `{ let mut c = Counter::new(); c.bump(...`: u32
+  ExprCall@29:17 `Counter::new()`: Counter
+  ExprPath@29:17 `Counter::new`: fn() -> Counter {Counter::new} res=AssocFn(Counter::new)
+  Ty@29:17 `Counter`: Counter
+  LetStmt@29:5 `let mut c = Counter::new();`: Counter
+  PatBinding@29:9 `mut c`: Counter mode="mut"
+  ExprMethodCall@30:5 `c.bump()`: () res=AssocFn(Counter::bump)
+  ExprPath@30:5 `c`: Counter
+      adj Borrow(Ref(Mut { allow_two_phase_borrow: Yes })) -> &mut Counter
+  ExprAddrOf@31:13 `&c`: &Counter
+  ExprPath@31:14 `c`: Counter
+  LetStmt@31:5 `let r = &c;`: &Counter
+  PatBinding@31:9 `r`: &Counter mode=""
+  ExprMethodCall@32:13 `r.get()`: u32 res=AssocFn(Counter::get)
+  ExprPath@32:13 `r`: &Counter
+      adj Deref(Builtin) -> Counter
+      adj Borrow(Ref(Not)) -> &Counter
+  LetStmt@32:5 `let x = r.get();`: u32
+  PatBinding@32:9 `x`: u32 mode=""
+  ExprMethodCall@33:13 `c.describe()`: u32 args=[Counter] res=AssocFn(Describe::describe)
+  ExprPath@33:13 `c`: Counter
+      adj Borrow(Ref(Not)) -> &Counter
+  LetStmt@33:5 `let y = c.describe();`: u32
+  PatBinding@33:9 `y`: u32 mode=""
+  ExprMethodCall@34:13 `5i32.clone()`: i32 args=[i32] res=AssocFn(Clone::clone)
+  ExprLit@34:13 `5i32`: i32
+      adj Borrow(Ref(Not)) -> &i32
+  LetStmt@34:5 `let z = 5i32.clone();`: i32
+  PatBinding@34:9 `z`: i32 mode=""
+  ExprBinary@35:5 `x + y`: u32
+  ExprPath@35:5 `x`: u32
+  ExprPath@35:9 `y`: u32
+  ExprBlock@28:29 `{ let mut c = Counter::new(); c.bump(...`: u32
+  sig Item@28:1 `pub fn use_methods() -> u32 { let mut...`: fn() -> u32

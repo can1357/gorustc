@@ -1,0 +1,115 @@
+// MIR for `immovable::{closure#0}` after StateTransform
+
+fn immovable::{closure#0}(_1: Pin<&mut {static coroutine@src/gen.rs:45:28: 45:43}>, _2: u32) -> CoroutineState<u32, ()> {
+    coroutine layout {
+        field _s0: u32;
+        field _s1: &u32;
+        variant_fields = {
+            Unresumed(0): [],
+            Returned (1): [],
+            Panicked (2): [],
+            Suspend0 (3): [_s0, _s1],
+        }
+        storage_conflicts = BitMatrix(2x2) {(_s0, _s0), (_s0, _s1), (_s1, _s0), (_s1, _s1)}
+    }
+    debug a => _2;
+    coroutine debug x => _s0;
+    let mut _0: std::ops::CoroutineState<u32, ()>;
+    let _3: u32;
+    let _6: ();
+    let mut _7: &u32;
+    let mut _8: ();
+    let mut _9: u32;
+    let mut _10: &mut {static coroutine@src/gen.rs:45:28: 45:43};
+    let mut _11: &u32;
+    scope 1 {
+        debug x => (((*_10) as variant#3).0: u32);
+        coroutine debug r => _s1;
+        let _4: &u32;
+        scope 2 {
+            debug r => (((*_10) as variant#3).1: &u32);
+            let _5: u32;
+            scope 3 {
+                debug _b => _5;
+            }
+        }
+    }
+
+    bb0: {
+        _10 = copy (_1.0: &mut {static coroutine@src/gen.rs:45:28: 45:43});
+        _9 = discriminant((*_10));
+        switchInt(move _9) -> [0: bb11, 1: bb9, 2: bb8, 3: bb7, otherwise: bb10];
+    }
+
+    bb1: {
+        StorageLive(_6);
+        StorageLive(_7);
+        _11 = no_retag copy (((*_10) as variant#3).1: &u32);
+        _7 = &(*_11);
+        _6 = use_ref(move _7) -> [return: bb2, unwind: bb4];
+    }
+
+    bb2: {
+        StorageDead(_7);
+        StorageDead(_6);
+        _8 = const ();
+        StorageDead(_5);
+        nop;
+        nop;
+        goto -> bb3;
+    }
+
+    bb3: {
+        _0 = CoroutineState::<u32, ()>::Complete(move _8);
+        discriminant((*_10)) = 1;
+        return;
+    }
+
+    bb4 (cleanup): {
+        StorageDead(_7);
+        StorageDead(_6);
+        StorageDead(_5);
+        nop;
+        nop;
+        goto -> bb5;
+    }
+
+    bb5 (cleanup): {
+        goto -> bb6;
+    }
+
+    bb6 (cleanup): {
+        discriminant((*_10)) = 2;
+        resume;
+    }
+
+    bb7: {
+        StorageLive(_5);
+        _5 = move _2;
+        goto -> bb1;
+    }
+
+    bb8: {
+        assert(const false, "coroutine resumed after panicking") -> [success: bb8, unwind continue];
+    }
+
+    bb9: {
+        assert(const false, "coroutine resumed after completion") -> [success: bb9, unwind continue];
+    }
+
+    bb10: {
+        unreachable;
+    }
+
+    bb11: {
+        nop;
+        (((*_10) as variant#3).0: u32) = copy _2;
+        nop;
+        (((*_10) as variant#3).1: &u32) = &(((*_10) as variant#3).0: u32);
+        StorageLive(_5);
+        _0 = CoroutineState::<u32, ()>::Yielded(const 1_u32);
+        StorageDead(_5);
+        discriminant((*_10)) = 3;
+        return;
+    }
+}

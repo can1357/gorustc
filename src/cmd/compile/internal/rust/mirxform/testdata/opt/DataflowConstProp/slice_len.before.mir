@@ -1,0 +1,94 @@
+// MIR for `slice_len` before DataflowConstProp
+
+fn slice_len() -> usize {
+    let mut _0: usize;
+    let _1: [u8; 3];
+    let mut _3: &[u8; 3];
+    let _4: &[u8; 3];
+    let _6: &[u8];
+    let mut _7: &[u8];
+    let mut _10: &[u8; 4];
+    let _11: &[u8; 4];
+    let mut _12: usize;
+    let mut _13: &[u8];
+    let mut _14: usize;
+    let mut _15: &[u8];
+    let mut _16: (usize, bool);
+    scope 1 {
+        debug a => _1;
+        let _2: &[u8];
+        scope 2 {
+            debug s => _2;
+            let _5: &[u8];
+            scope 3 {
+                debug r => _6;
+                let _8: [u8; 4];
+                scope 4 {
+                    debug b => _8;
+                    let _9: &[u8];
+                    scope 5 {
+                        debug s2 => _9;
+                    }
+                }
+            }
+        }
+    }
+
+    bb0: {
+        StorageLive(_1);
+        _1 = [const 1_u8, const 2_u8, const 3_u8];
+        StorageLive(_2);
+        StorageLive(_3);
+        StorageLive(_4);
+        _4 = &_1;
+        _3 = copy _4;
+        _2 = copy _3 as &[u8] (PointerCoercion(Unsize, Implicit));
+        StorageDead(_3);
+        StorageDead(_4);
+        StorageLive(_5);
+        StorageLive(_6);
+        StorageLive(_7);
+        _7 = copy _2;
+        _6 = opaque::<&[u8]>(move _7) -> [return: bb1, unwind continue];
+    }
+
+    bb1: {
+        _5 = copy _6;
+        StorageDead(_7);
+        StorageDead(_6);
+        StorageLive(_8);
+        _8 = [const 4_u8, const 5_u8, const 6_u8, const 7_u8];
+        StorageLive(_9);
+        StorageLive(_10);
+        StorageLive(_11);
+        _11 = &_8;
+        _10 = copy _11;
+        _9 = copy _10 as &[u8] (PointerCoercion(Unsize, Implicit));
+        StorageDead(_10);
+        StorageDead(_11);
+        StorageLive(_12);
+        StorageLive(_13);
+        _13 = copy _5;
+        _12 = PtrMetadata(copy _13);
+        StorageDead(_13);
+        StorageLive(_14);
+        StorageLive(_15);
+        _15 = copy _9;
+        _14 = PtrMetadata(copy _15);
+        StorageDead(_15);
+        _16 = AddWithOverflow(copy _12, copy _14);
+        assert(!move (_16.1: bool), "attempt to compute `{} + {}`, which would overflow", move _12, move _14) -> [success: bb2, unwind continue];
+    }
+
+    bb2: {
+        _0 = move (_16.0: usize);
+        StorageDead(_14);
+        StorageDead(_12);
+        StorageDead(_9);
+        StorageDead(_8);
+        StorageDead(_5);
+        StorageDead(_2);
+        StorageDead(_1);
+        return;
+    }
+}

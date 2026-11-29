@@ -1,0 +1,37 @@
+// MIR for `srp_switch` before GVN
+
+fn srp_switch(_1: u8) -> u8 {
+    debug x => _1;
+    let mut _0: u8;
+    let mut _2: u8;
+    let mut _3: u8;
+
+    bb0: {
+        switchInt(copy _1) -> [3: bb3, 5: bb2, otherwise: bb1];
+    }
+
+    bb1: {
+        _0 = const 0_u8;
+        goto -> bb4;
+    }
+
+    bb2: {
+        StorageLive(_3);
+        _3 = copy _1;
+        _0 = Mul(move _3, const 2_u8);
+        StorageDead(_3);
+        goto -> bb4;
+    }
+
+    bb3: {
+        StorageLive(_2);
+        _2 = copy _1;
+        _0 = Add(move _2, const 1_u8);
+        StorageDead(_2);
+        goto -> bb4;
+    }
+
+    bb4: {
+        return;
+    }
+}

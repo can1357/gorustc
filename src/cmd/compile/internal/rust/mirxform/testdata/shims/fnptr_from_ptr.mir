@@ -1,0 +1,10 @@
+// MIR for `std::ops::FnPtr::from_ptr` before MentionedItems
+
+fn from_ptr(_1: NonNull<Code>) -> fn(i32) -> i32 {
+    let mut _0: fn(i32) -> i32;
+
+    bb0: {
+        _0 = move _1 as fn(i32) -> i32 (Transmute);
+        return;
+    }
+}

@@ -1,0 +1,21 @@
+// MIR for `dse_call` before CopyProp
+
+fn dse_call(_1: P) -> P {
+    debug p => _1;
+    let mut _0: P;
+    let _2: P;
+    scope 1 {
+        debug q => _2;
+    }
+
+    bb0: {
+        StorageLive(_2);
+        _2 = copy _1;
+        _0 = opaque::<P>(copy _1) -> [return: bb1, unwind unreachable];
+    }
+
+    bb1: {
+        StorageDead(_2);
+        return;
+    }
+}

@@ -1,0 +1,1300 @@
+DefId(0:1226 ~ t[964a]::take):
+params: [
+    Param {
+        ty: T/#0
+        ty_span: Some(t.rs:2581:20: 2581:21 (#0))
+        self_kind: None
+        hir_id: Some(HirId(DefId(0:1226 ~ t[964a]::take).1))
+        param: Some( 
+            Pat {
+                ty: T/#0
+                span: t.rs:2581:16: 2581:18 (#0)
+                kind: PatKind {
+                    Binding {
+                        name: "_t"
+                        mode: BindingMode(No, Not)
+                        var: LocalVarId(HirId(DefId(0:1226 ~ t[964a]::take).2))
+                        ty: T/#0
+                        is_primary: true
+                        is_shorthand: false
+                        subpattern: None
+                    }
+                }
+            }
+        )
+    }
+]
+body:
+    Expr {
+        ty: ()
+        temp_scope_id: 4
+        span: t.rs:2581:23: 2581:25 (#0)
+        kind: 
+            Scope {
+                region_scope: Node(4)
+                hir_id: HirId(DefId(0:1226 ~ t[964a]::take).4)
+                value:
+                    Expr {
+                        ty: ()
+                        temp_scope_id: 4
+                        span: t.rs:2581:23: 2581:25 (#0)
+                        kind: 
+                            Block {
+                                targeted_by_break: false
+                                span: t.rs:2581:23: 2581:25 (#0)
+                                region_scope: Node(3)
+                                safety_mode: Safe
+                                stmts: []
+                                expr: []
+                            }
+                    }
+            }
+    }
+
+
+DefId(0:1228 ~ t[964a]::whole_var_read):
+params: [
+    Param {
+        ty: P
+        ty_span: Some(t.rs:2583:26: 2583:27 (#0))
+        self_kind: None
+        hir_id: Some(HirId(DefId(0:1228 ~ t[964a]::whole_var_read).1))
+        param: Some( 
+            Pat {
+                ty: P
+                span: t.rs:2583:23: 2583:24 (#0)
+                kind: PatKind {
+                    Binding {
+                        name: "p"
+                        mode: BindingMode(No, Not)
+                        var: LocalVarId(HirId(DefId(0:1228 ~ t[964a]::whole_var_read).2))
+                        ty: P
+                        is_primary: true
+                        is_shorthand: false
+                        subpattern: None
+                    }
+                }
+            }
+        )
+    }
+]
+body:
+    Expr {
+        ty: i32
+        temp_scope_id: 16
+        span: t.rs:2583:36: 2586:2 (#0)
+        kind: 
+            Scope {
+                region_scope: Node(16)
+                hir_id: HirId(DefId(0:1228 ~ t[964a]::whole_var_read).16)
+                value:
+                    Expr {
+                        ty: i32
+                        temp_scope_id: 16
+                        span: t.rs:2583:36: 2586:2 (#0)
+                        kind: 
+                            Block {
+                                targeted_by_break: false
+                                span: t.rs:2583:36: 2586:2 (#0)
+                                region_scope: Node(3)
+                                safety_mode: Safe
+                                stmts: [
+                                    Stmt {
+                                        kind: Let {
+                                            remainder_scope: Remainder { block: 3, first_statement_index: 0}
+                                            init_scope: Node(4)
+                                            pattern: 
+                                                Pat {
+                                                    ty: Closure(DefId(0:1229 ~ t[964a]::whole_var_read::{closure#0}), [i8, Binder { value: extern "RustCall" fn(()) -> i32, bound_vars: [] }, (&'{erased} P,)])
+                                                    span: t.rs:2584:9: 2584:10 (#0)
+                                                    kind: PatKind {
+                                                        Binding {
+                                                            name: "c"
+                                                            mode: BindingMode(No, Not)
+                                                            var: LocalVarId(HirId(DefId(0:1228 ~ t[964a]::whole_var_read).12))
+                                                            ty: Closure(DefId(0:1229 ~ t[964a]::whole_var_read::{closure#0}), [i8, Binder { value: extern "RustCall" fn(()) -> i32, bound_vars: [] }, (&'{erased} P,)])
+                                                            is_primary: true
+                                                            is_shorthand: false
+                                                            subpattern: None
+                                                        }
+                                                    }
+                                                }
+                                            ,
+                                            initializer: Some(
+                                                Expr {
+                                                    ty: Closure(DefId(0:1229 ~ t[964a]::whole_var_read::{closure#0}), [i8, Binder { value: extern "RustCall" fn(()) -> i32, bound_vars: [] }, (&'{erased} P,)])
+                                                    temp_scope_id: 5
+                                                    span: t.rs:2584:13: 2584:23 (#0)
+                                                    kind: 
+                                                        Scope {
+                                                            region_scope: Node(5)
+                                                            hir_id: HirId(DefId(0:1228 ~ t[964a]::whole_var_read).5)
+                                                            value:
+                                                                Expr {
+                                                                    ty: Closure(DefId(0:1229 ~ t[964a]::whole_var_read::{closure#0}), [i8, Binder { value: extern "RustCall" fn(()) -> i32, bound_vars: [] }, (&'{erased} P,)])
+                                                                    temp_scope_id: 5
+                                                                    span: t.rs:2584:13: 2584:23 (#0)
+                                                                    kind: 
+                                                                        Closure {
+                                                                            closure_expr:
+                                                                                ClosureExpr {
+                                                                                    closure_id: DefId(0:1229 ~ t[964a]::whole_var_read::{closure#0})
+                                                                                    args: Closure([i8, Binder { value: extern "RustCall" fn(()) -> i32, bound_vars: [] }, (&'{erased} P,)])
+                                                                                    upvars: [
+                                                                                        Expr {
+                                                                                            ty: &'{erased} P
+                                                                                            temp_scope_id: 5
+                                                                                            span: t.rs:2584:13: 2584:23 (#0)
+                                                                                            kind: 
+                                                                                                Borrow (
+                                                                                                    borrow_kind: Shared
+                                                                                                    arg:
+                                                                                                        Expr {
+                                                                                                            ty: P
+                                                                                                            temp_scope_id: 5
+                                                                                                            span: t.rs:2584:13: 2584:23 (#0)
+                                                                                                            kind: 
+                                                                                                                VarRef {
+                                                                                                                    id: LocalVarId(HirId(DefId(0:1228 ~ t[964a]::whole_var_read).2))
+                                                                                                                }
+                                                                                                        }
+                                                                                                )
+                                                                                        }
+                                                                                    ,
+                                                                                    ]
+                                                                                    movability: None
+                                                                                    fake_reads: []
+                                                                                }
+                                                                        }
+                                                                }
+                                                        }
+                                                }
+                                            )
+                                            else_block: None
+                                            hir_id: HirId(DefId(0:1228 ~ t[964a]::whole_var_read).11)
+                                            span: t.rs:2584:5: 2584:23 (#0)
+                                        }
+                                    }
+                                ]
+                                expr:
+                                    Expr {
+                                        ty: i32
+                                        temp_scope_id: 13
+                                        span: t.rs:2585:5: 2585:8 (#0)
+                                        kind: 
+                                            Scope {
+                                                region_scope: Node(13)
+                                                hir_id: HirId(DefId(0:1228 ~ t[964a]::whole_var_read).13)
+                                                value:
+                                                    Expr {
+                                                        ty: i32
+                                                        temp_scope_id: 13
+                                                        span: t.rs:2585:5: 2585:8 (#0)
+                                                        kind: 
+                                                            Call {
+                                                                ty: FnDef(DefId(0:83 ~ t[964a]::Fn::call), Binder { value: [Closure(DefId(0:1229 ~ t[964a]::whole_var_read::{closure#0}), [i8, Binder { value: extern "RustCall" fn(()) -> i32, bound_vars: [] }, (&'{erased} P,)]), ()], bound_vars: [Region(BrNamed(DefId(0:1249 ~ t[964a]::Fn::call::'_)))] })
+                                                                from_hir_call: true
+                                                                fn_span: t.rs:2585:5: 2585:8 (#0)
+                                                                fun:
+                                                                    Expr {
+                                                                        ty: FnDef(DefId(0:83 ~ t[964a]::Fn::call), Binder { value: [Closure(DefId(0:1229 ~ t[964a]::whole_var_read::{closure#0}), [i8, Binder { value: extern "RustCall" fn(()) -> i32, bound_vars: [] }, (&'{erased} P,)]), ()], bound_vars: [Region(BrNamed(DefId(0:1249 ~ t[964a]::Fn::call::'_)))] })
+                                                                        temp_scope_id: 13
+                                                                        span: t.rs:2585:5: 2585:6 (#0)
+                                                                        kind: 
+                                                                            ZstLiteral(user_ty: None)
+                                                                    }
+                                                                args: [
+                                                                    Expr {
+                                                                        ty: &'{erased} Closure(DefId(0:1229 ~ t[964a]::whole_var_read::{closure#0}), [i8, Binder { value: extern "RustCall" fn(()) -> i32, bound_vars: [] }, (&'{erased} P,)])
+                                                                        temp_scope_id: 14
+                                                                        span: t.rs:2585:5: 2585:6 (#0)
+                                                                        kind: 
+                                                                            Scope {
+                                                                                region_scope: Node(14)
+                                                                                hir_id: HirId(DefId(0:1228 ~ t[964a]::whole_var_read).14)
+                                                                                value:
+                                                                                    Expr {
+                                                                                        ty: &'{erased} Closure(DefId(0:1229 ~ t[964a]::whole_var_read::{closure#0}), [i8, Binder { value: extern "RustCall" fn(()) -> i32, bound_vars: [] }, (&'{erased} P,)])
+                                                                                        temp_scope_id: 14
+                                                                                        span: t.rs:2585:5: 2585:6 (#0)
+                                                                                        kind: 
+                                                                                            Borrow (
+                                                                                                borrow_kind: Shared
+                                                                                                arg:
+                                                                                                    Expr {
+                                                                                                        ty: Closure(DefId(0:1229 ~ t[964a]::whole_var_read::{closure#0}), [i8, Binder { value: extern "RustCall" fn(()) -> i32, bound_vars: [] }, (&'{erased} P,)])
+                                                                                                        temp_scope_id: 14
+                                                                                                        span: t.rs:2585:5: 2585:6 (#0)
+                                                                                                        kind: 
+                                                                                                            VarRef {
+                                                                                                                id: LocalVarId(HirId(DefId(0:1228 ~ t[964a]::whole_var_read).12))
+                                                                                                            }
+                                                                                                    }
+                                                                                            )
+                                                                                    }
+                                                                            }
+                                                                    }
+                                                                    Expr {
+                                                                        ty: ()
+                                                                        temp_scope_id: 13
+                                                                        span: t.rs:2585:5: 2585:8 (#0)
+                                                                        kind: 
+                                                                            Tuple {
+                                                                                fields: [
+                                                                                ]
+                                                                            }
+                                                                    }
+                                                                ]
+                                                            }
+                                                    }
+                                            }
+                                    }
+                            }
+                    }
+            }
+    }
+
+
+DefId(0:1229 ~ t[964a]::whole_var_read::{closure#0}):
+params: [
+    Param {
+        ty: &'{erased} Closure(DefId(0:1229 ~ t[964a]::whole_var_read::{closure#0}), [i8, Binder { value: extern "RustCall" fn(()) -> i32, bound_vars: [] }, (&'{erased} P,)])
+        ty_span: None
+        self_kind: None
+        hir_id: None
+        param: None
+    }
+]
+body:
+    Expr {
+        ty: i32
+        temp_scope_id: 6
+        span: t.rs:2584:16: 2584:23 (#0)
+        kind: 
+            Scope {
+                region_scope: Node(6)
+                hir_id: HirId(DefId(0:1228 ~ t[964a]::whole_var_read).6)
+                value:
+                    Expr {
+                        ty: i32
+                        temp_scope_id: 6
+                        span: t.rs:2584:16: 2584:23 (#0)
+                        kind: 
+                            Binary {
+                                op: Add
+                                lhs:
+                                    Expr {
+                                        ty: i32
+                                        temp_scope_id: 7
+                                        span: t.rs:2584:16: 2584:19 (#0)
+                                        kind: 
+                                            Scope {
+                                                region_scope: Node(7)
+                                                hir_id: HirId(DefId(0:1228 ~ t[964a]::whole_var_read).7)
+                                                value:
+                                                    Expr {
+                                                        ty: i32
+                                                        temp_scope_id: 7
+                                                        span: t.rs:2584:16: 2584:19 (#0)
+                                                        kind: 
+                                                            Field {
+                                                                variant_index: 0
+                                                                name: 0
+                                                                lhs:
+                                                                    Expr {
+                                                                        ty: P
+                                                                        temp_scope_id: 8
+                                                                        span: t.rs:2584:16: 2584:17 (#0)
+                                                                        kind: 
+                                                                            Scope {
+                                                                                region_scope: Node(8)
+                                                                                hir_id: HirId(DefId(0:1228 ~ t[964a]::whole_var_read).8)
+                                                                                value:
+                                                                                    Expr {
+                                                                                        ty: P
+                                                                                        temp_scope_id: 8
+                                                                                        span: t.rs:2584:16: 2584:17 (#0)
+                                                                                        kind: 
+                                                                                            UpvarRef {
+                                                                                                closure_def_id: DefId(0:1229 ~ t[964a]::whole_var_read::{closure#0})
+                                                                                                var_hir_id: LocalVarId(HirId(DefId(0:1228 ~ t[964a]::whole_var_read).2))
+                                                                                            }
+                                                                                    }
+                                                                            }
+                                                                    }
+                                                            }
+                                                    }
+                                            }
+                                    }
+                                rhs:
+                                    Expr {
+                                        ty: i32
+                                        temp_scope_id: 10
+                                        span: t.rs:2584:22: 2584:23 (#0)
+                                        kind: 
+                                            Scope {
+                                                region_scope: Node(10)
+                                                hir_id: HirId(DefId(0:1228 ~ t[964a]::whole_var_read).10)
+                                                value:
+                                                    Expr {
+                                                        ty: i32
+                                                        temp_scope_id: 10
+                                                        span: t.rs:2584:22: 2584:23 (#0)
+                                                        kind: 
+                                                            Literal( lit: Spanned { node: Int(Pu128(1), Unsuffixed), span: t.rs:2584:22: 2584:23 (#0) }, neg: false)
+
+                                                    }
+                                            }
+                                    }
+                            }
+                    }
+            }
+    }
+
+
+DefId(0:1230 ~ t[964a]::whole_var_mut):
+params: [
+    Param {
+        ty: P
+        ty_span: Some(t.rs:2588:29: 2588:30 (#0))
+        self_kind: None
+        hir_id: Some(HirId(DefId(0:1230 ~ t[964a]::whole_var_mut).1))
+        param: Some( 
+            Pat {
+                ty: P
+                span: t.rs:2588:22: 2588:27 (#0)
+                kind: PatKind {
+                    Binding {
+                        name: "p"
+                        mode: BindingMode(No, Mut)
+                        var: LocalVarId(HirId(DefId(0:1230 ~ t[964a]::whole_var_mut).2))
+                        ty: P
+                        is_primary: true
+                        is_shorthand: false
+                        subpattern: None
+                    }
+                }
+            }
+        )
+    }
+]
+body:
+    Expr {
+        ty: ()
+        temp_scope_id: 17
+        span: t.rs:2588:32: 2591:2 (#0)
+        kind: 
+            Scope {
+                region_scope: Node(17)
+                hir_id: HirId(DefId(0:1230 ~ t[964a]::whole_var_mut).17)
+                value:
+                    Expr {
+                        ty: ()
+                        temp_scope_id: 17
+                        span: t.rs:2588:32: 2591:2 (#0)
+                        kind: 
+                            Block {
+                                targeted_by_break: false
+                                span: t.rs:2588:32: 2591:2 (#0)
+                                region_scope: Node(3)
+                                safety_mode: Safe
+                                stmts: [
+                                    Stmt {
+                                        kind: Let {
+                                            remainder_scope: Remainder { block: 3, first_statement_index: 0}
+                                            init_scope: Node(4)
+                                            pattern: 
+                                                Pat {
+                                                    ty: Closure(DefId(0:1231 ~ t[964a]::whole_var_mut::{closure#0}), [i16, Binder { value: extern "RustCall" fn(()), bound_vars: [] }, (&'{erased} mut P,)])
+                                                    span: t.rs:2589:9: 2589:14 (#0)
+                                                    kind: PatKind {
+                                                        Binding {
+                                                            name: "c"
+                                                            mode: BindingMode(No, Mut)
+                                                            var: LocalVarId(HirId(DefId(0:1230 ~ t[964a]::whole_var_mut).12))
+                                                            ty: Closure(DefId(0:1231 ~ t[964a]::whole_var_mut::{closure#0}), [i16, Binder { value: extern "RustCall" fn(()), bound_vars: [] }, (&'{erased} mut P,)])
+                                                            is_primary: true
+                                                            is_shorthand: false
+                                                            subpattern: None
+                                                        }
+                                                    }
+                                                }
+                                            ,
+                                            initializer: Some(
+                                                Expr {
+                                                    ty: Closure(DefId(0:1231 ~ t[964a]::whole_var_mut::{closure#0}), [i16, Binder { value: extern "RustCall" fn(()), bound_vars: [] }, (&'{erased} mut P,)])
+                                                    temp_scope_id: 5
+                                                    span: t.rs:2589:17: 2589:27 (#0)
+                                                    kind: 
+                                                        Scope {
+                                                            region_scope: Node(5)
+                                                            hir_id: HirId(DefId(0:1230 ~ t[964a]::whole_var_mut).5)
+                                                            value:
+                                                                Expr {
+                                                                    ty: Closure(DefId(0:1231 ~ t[964a]::whole_var_mut::{closure#0}), [i16, Binder { value: extern "RustCall" fn(()), bound_vars: [] }, (&'{erased} mut P,)])
+                                                                    temp_scope_id: 5
+                                                                    span: t.rs:2589:17: 2589:27 (#0)
+                                                                    kind: 
+                                                                        Closure {
+                                                                            closure_expr:
+                                                                                ClosureExpr {
+                                                                                    closure_id: DefId(0:1231 ~ t[964a]::whole_var_mut::{closure#0})
+                                                                                    args: Closure([i16, Binder { value: extern "RustCall" fn(()), bound_vars: [] }, (&'{erased} mut P,)])
+                                                                                    upvars: [
+                                                                                        Expr {
+                                                                                            ty: &'{erased} mut P
+                                                                                            temp_scope_id: 5
+                                                                                            span: t.rs:2589:17: 2589:27 (#0)
+                                                                                            kind: 
+                                                                                                Borrow (
+                                                                                                    borrow_kind: Mut { kind: Default }
+                                                                                                    arg:
+                                                                                                        Expr {
+                                                                                                            ty: P
+                                                                                                            temp_scope_id: 5
+                                                                                                            span: t.rs:2589:17: 2589:27 (#0)
+                                                                                                            kind: 
+                                                                                                                VarRef {
+                                                                                                                    id: LocalVarId(HirId(DefId(0:1230 ~ t[964a]::whole_var_mut).2))
+                                                                                                                }
+                                                                                                        }
+                                                                                                )
+                                                                                        }
+                                                                                    ,
+                                                                                    ]
+                                                                                    movability: None
+                                                                                    fake_reads: []
+                                                                                }
+                                                                        }
+                                                                }
+                                                        }
+                                                }
+                                            )
+                                            else_block: None
+                                            hir_id: HirId(DefId(0:1230 ~ t[964a]::whole_var_mut).11)
+                                            span: t.rs:2589:5: 2589:27 (#0)
+                                        }
+                                    }
+                                    Stmt {
+                                        kind: Expr {
+                                            scope: Node(16)
+                                            expr:
+                                                Expr {
+                                                    ty: ()
+                                                    temp_scope_id: 13
+                                                    span: t.rs:2590:5: 2590:8 (#0)
+                                                    kind: 
+                                                        Scope {
+                                                            region_scope: Node(13)
+                                                            hir_id: HirId(DefId(0:1230 ~ t[964a]::whole_var_mut).13)
+                                                            value:
+                                                                Expr {
+                                                                    ty: ()
+                                                                    temp_scope_id: 13
+                                                                    span: t.rs:2590:5: 2590:8 (#0)
+                                                                    kind: 
+                                                                        Call {
+                                                                            ty: FnDef(DefId(0:80 ~ t[964a]::FnMut::call_mut), Binder { value: [Closure(DefId(0:1231 ~ t[964a]::whole_var_mut::{closure#0}), [i16, Binder { value: extern "RustCall" fn(()), bound_vars: [] }, (&'{erased} mut P,)]), ()], bound_vars: [Region(BrNamed(DefId(0:1248 ~ t[964a]::FnMut::call_mut::'_)))] })
+                                                                            from_hir_call: true
+                                                                            fn_span: t.rs:2590:5: 2590:8 (#0)
+                                                                            fun:
+                                                                                Expr {
+                                                                                    ty: FnDef(DefId(0:80 ~ t[964a]::FnMut::call_mut), Binder { value: [Closure(DefId(0:1231 ~ t[964a]::whole_var_mut::{closure#0}), [i16, Binder { value: extern "RustCall" fn(()), bound_vars: [] }, (&'{erased} mut P,)]), ()], bound_vars: [Region(BrNamed(DefId(0:1248 ~ t[964a]::FnMut::call_mut::'_)))] })
+                                                                                    temp_scope_id: 13
+                                                                                    span: t.rs:2590:5: 2590:6 (#0)
+                                                                                    kind: 
+                                                                                        ZstLiteral(user_ty: None)
+                                                                                }
+                                                                            args: [
+                                                                                Expr {
+                                                                                    ty: &'{erased} mut Closure(DefId(0:1231 ~ t[964a]::whole_var_mut::{closure#0}), [i16, Binder { value: extern "RustCall" fn(()), bound_vars: [] }, (&'{erased} mut P,)])
+                                                                                    temp_scope_id: 14
+                                                                                    span: t.rs:2590:5: 2590:6 (#0)
+                                                                                    kind: 
+                                                                                        Scope {
+                                                                                            region_scope: Node(14)
+                                                                                            hir_id: HirId(DefId(0:1230 ~ t[964a]::whole_var_mut).14)
+                                                                                            value:
+                                                                                                Expr {
+                                                                                                    ty: &'{erased} mut Closure(DefId(0:1231 ~ t[964a]::whole_var_mut::{closure#0}), [i16, Binder { value: extern "RustCall" fn(()), bound_vars: [] }, (&'{erased} mut P,)])
+                                                                                                    temp_scope_id: 14
+                                                                                                    span: t.rs:2590:5: 2590:6 (#0)
+                                                                                                    kind: 
+                                                                                                        Borrow (
+                                                                                                            borrow_kind: Mut { kind: Default }
+                                                                                                            arg:
+                                                                                                                Expr {
+                                                                                                                    ty: Closure(DefId(0:1231 ~ t[964a]::whole_var_mut::{closure#0}), [i16, Binder { value: extern "RustCall" fn(()), bound_vars: [] }, (&'{erased} mut P,)])
+                                                                                                                    temp_scope_id: 14
+                                                                                                                    span: t.rs:2590:5: 2590:6 (#0)
+                                                                                                                    kind: 
+                                                                                                                        VarRef {
+                                                                                                                            id: LocalVarId(HirId(DefId(0:1230 ~ t[964a]::whole_var_mut).12))
+                                                                                                                        }
+                                                                                                                }
+                                                                                                        )
+                                                                                                }
+                                                                                        }
+                                                                                }
+                                                                                Expr {
+                                                                                    ty: ()
+                                                                                    temp_scope_id: 13
+                                                                                    span: t.rs:2590:5: 2590:8 (#0)
+                                                                                    kind: 
+                                                                                        Tuple {
+                                                                                            fields: [
+                                                                                            ]
+                                                                                        }
+                                                                                }
+                                                                            ]
+                                                                        }
+                                                                }
+                                                        }
+                                                }
+                                        }
+                                    }
+                                ]
+                                expr: []
+                            }
+                    }
+            }
+    }
+
+
+DefId(0:1231 ~ t[964a]::whole_var_mut::{closure#0}):
+params: [
+    Param {
+        ty: &'{erased} mut Closure(DefId(0:1231 ~ t[964a]::whole_var_mut::{closure#0}), [i16, Binder { value: extern "RustCall" fn(()), bound_vars: [] }, (&'{erased} mut P,)])
+        ty_span: None
+        self_kind: None
+        hir_id: None
+        param: None
+    }
+]
+body:
+    Expr {
+        ty: ()
+        temp_scope_id: 6
+        span: t.rs:2589:20: 2589:27 (#0)
+        kind: 
+            Scope {
+                region_scope: Node(6)
+                hir_id: HirId(DefId(0:1230 ~ t[964a]::whole_var_mut).6)
+                value:
+                    Expr {
+                        ty: ()
+                        temp_scope_id: 6
+                        span: t.rs:2589:20: 2589:27 (#0)
+                        kind: 
+                            Assign {
+                                lhs:
+                                    Expr {
+                                        ty: i32
+                                        temp_scope_id: 7
+                                        span: t.rs:2589:20: 2589:23 (#0)
+                                        kind: 
+                                            Scope {
+                                                region_scope: Node(7)
+                                                hir_id: HirId(DefId(0:1230 ~ t[964a]::whole_var_mut).7)
+                                                value:
+                                                    Expr {
+                                                        ty: i32
+                                                        temp_scope_id: 7
+                                                        span: t.rs:2589:20: 2589:23 (#0)
+                                                        kind: 
+                                                            Field {
+                                                                variant_index: 0
+                                                                name: 1
+                                                                lhs:
+                                                                    Expr {
+                                                                        ty: P
+                                                                        temp_scope_id: 8
+                                                                        span: t.rs:2589:20: 2589:21 (#0)
+                                                                        kind: 
+                                                                            Scope {
+                                                                                region_scope: Node(8)
+                                                                                hir_id: HirId(DefId(0:1230 ~ t[964a]::whole_var_mut).8)
+                                                                                value:
+                                                                                    Expr {
+                                                                                        ty: P
+                                                                                        temp_scope_id: 8
+                                                                                        span: t.rs:2589:20: 2589:21 (#0)
+                                                                                        kind: 
+                                                                                            UpvarRef {
+                                                                                                closure_def_id: DefId(0:1231 ~ t[964a]::whole_var_mut::{closure#0})
+                                                                                                var_hir_id: LocalVarId(HirId(DefId(0:1230 ~ t[964a]::whole_var_mut).2))
+                                                                                            }
+                                                                                    }
+                                                                            }
+                                                                    }
+                                                            }
+                                                    }
+                                            }
+                                    }
+                                rhs:
+                                    Expr {
+                                        ty: i32
+                                        temp_scope_id: 10
+                                        span: t.rs:2589:26: 2589:27 (#0)
+                                        kind: 
+                                            Scope {
+                                                region_scope: Node(10)
+                                                hir_id: HirId(DefId(0:1230 ~ t[964a]::whole_var_mut).10)
+                                                value:
+                                                    Expr {
+                                                        ty: i32
+                                                        temp_scope_id: 10
+                                                        span: t.rs:2589:26: 2589:27 (#0)
+                                                        kind: 
+                                                            Literal( lit: Spanned { node: Int(Pu128(2), Unsuffixed), span: t.rs:2589:26: 2589:27 (#0) }, neg: false)
+
+                                                    }
+                                            }
+                                    }
+                            }
+                    }
+            }
+    }
+
+
+DefId(0:1232 ~ t[964a]::whole_var_move):
+params: [
+    Param {
+        ty: P
+        ty_span: Some(t.rs:2593:26: 2593:27 (#0))
+        self_kind: None
+        hir_id: Some(HirId(DefId(0:1232 ~ t[964a]::whole_var_move).1))
+        param: Some( 
+            Pat {
+                ty: P
+                span: t.rs:2593:23: 2593:24 (#0)
+                kind: PatKind {
+                    Binding {
+                        name: "p"
+                        mode: BindingMode(No, Not)
+                        var: LocalVarId(HirId(DefId(0:1232 ~ t[964a]::whole_var_move).2))
+                        ty: P
+                        is_primary: true
+                        is_shorthand: false
+                        subpattern: None
+                    }
+                }
+            }
+        )
+    }
+    Param {
+        ty: NC
+        ty_span: Some(t.rs:2593:32: 2593:34 (#0))
+        self_kind: None
+        hir_id: Some(HirId(DefId(0:1232 ~ t[964a]::whole_var_move).3))
+        param: Some( 
+            Pat {
+                ty: NC
+                span: t.rs:2593:29: 2593:30 (#0)
+                kind: PatKind {
+                    Binding {
+                        name: "n"
+                        mode: BindingMode(No, Not)
+                        var: LocalVarId(HirId(DefId(0:1232 ~ t[964a]::whole_var_move).4))
+                        ty: NC
+                        is_primary: true
+                        is_shorthand: false
+                        subpattern: None
+                    }
+                }
+            }
+        )
+    }
+]
+body:
+    Expr {
+        ty: ()
+        temp_scope_id: 21
+        span: t.rs:2593:36: 2596:2 (#0)
+        kind: 
+            Scope {
+                region_scope: Node(21)
+                hir_id: HirId(DefId(0:1232 ~ t[964a]::whole_var_move).21)
+                value:
+                    Expr {
+                        ty: ()
+                        temp_scope_id: 21
+                        span: t.rs:2593:36: 2596:2 (#0)
+                        kind: 
+                            Block {
+                                targeted_by_break: false
+                                span: t.rs:2593:36: 2596:2 (#0)
+                                region_scope: Node(5)
+                                safety_mode: Safe
+                                stmts: [
+                                    Stmt {
+                                        kind: Let {
+                                            remainder_scope: Remainder { block: 5, first_statement_index: 0}
+                                            init_scope: Node(6)
+                                            pattern: 
+                                                Pat {
+                                                    ty: Closure(DefId(0:1233 ~ t[964a]::whole_var_move::{closure#0}), [i8, Binder { value: extern "RustCall" fn(()) -> i32, bound_vars: [] }, (P, NC)])
+                                                    span: t.rs:2594:9: 2594:10 (#0)
+                                                    kind: PatKind {
+                                                        Binding {
+                                                            name: "c"
+                                                            mode: BindingMode(No, Not)
+                                                            var: LocalVarId(HirId(DefId(0:1232 ~ t[964a]::whole_var_move).16))
+                                                            ty: Closure(DefId(0:1233 ~ t[964a]::whole_var_move::{closure#0}), [i8, Binder { value: extern "RustCall" fn(()) -> i32, bound_vars: [] }, (P, NC)])
+                                                            is_primary: true
+                                                            is_shorthand: false
+                                                            subpattern: None
+                                                        }
+                                                    }
+                                                }
+                                            ,
+                                            initializer: Some(
+                                                Expr {
+                                                    ty: Closure(DefId(0:1233 ~ t[964a]::whole_var_move::{closure#0}), [i8, Binder { value: extern "RustCall" fn(()) -> i32, bound_vars: [] }, (P, NC)])
+                                                    temp_scope_id: 7
+                                                    span: t.rs:2594:13: 2594:30 (#0)
+                                                    kind: 
+                                                        Scope {
+                                                            region_scope: Node(7)
+                                                            hir_id: HirId(DefId(0:1232 ~ t[964a]::whole_var_move).7)
+                                                            value:
+                                                                Expr {
+                                                                    ty: Closure(DefId(0:1233 ~ t[964a]::whole_var_move::{closure#0}), [i8, Binder { value: extern "RustCall" fn(()) -> i32, bound_vars: [] }, (P, NC)])
+                                                                    temp_scope_id: 7
+                                                                    span: t.rs:2594:13: 2594:30 (#0)
+                                                                    kind: 
+                                                                        Closure {
+                                                                            closure_expr:
+                                                                                ClosureExpr {
+                                                                                    closure_id: DefId(0:1233 ~ t[964a]::whole_var_move::{closure#0})
+                                                                                    args: Closure([i8, Binder { value: extern "RustCall" fn(()) -> i32, bound_vars: [] }, (P, NC)])
+                                                                                    upvars: [
+                                                                                        Expr {
+                                                                                            ty: P
+                                                                                            temp_scope_id: 7
+                                                                                            span: t.rs:2594:13: 2594:30 (#0)
+                                                                                            kind: 
+                                                                                                VarRef {
+                                                                                                    id: LocalVarId(HirId(DefId(0:1232 ~ t[964a]::whole_var_move).2))
+                                                                                                }
+                                                                                        }
+                                                                                    ,
+                                                                                        Expr {
+                                                                                            ty: NC
+                                                                                            temp_scope_id: 7
+                                                                                            span: t.rs:2594:13: 2594:30 (#0)
+                                                                                            kind: 
+                                                                                                VarRef {
+                                                                                                    id: LocalVarId(HirId(DefId(0:1232 ~ t[964a]::whole_var_move).4))
+                                                                                                }
+                                                                                        }
+                                                                                    ,
+                                                                                    ]
+                                                                                    movability: None
+                                                                                    fake_reads: []
+                                                                                }
+                                                                        }
+                                                                }
+                                                        }
+                                                }
+                                            )
+                                            else_block: None
+                                            hir_id: HirId(DefId(0:1232 ~ t[964a]::whole_var_move).15)
+                                            span: t.rs:2594:5: 2594:30 (#0)
+                                        }
+                                    }
+                                    Stmt {
+                                        kind: Expr {
+                                            scope: Node(20)
+                                            expr:
+                                                Expr {
+                                                    ty: i32
+                                                    temp_scope_id: 17
+                                                    span: t.rs:2595:5: 2595:8 (#0)
+                                                    kind: 
+                                                        Scope {
+                                                            region_scope: Node(17)
+                                                            hir_id: HirId(DefId(0:1232 ~ t[964a]::whole_var_move).17)
+                                                            value:
+                                                                Expr {
+                                                                    ty: i32
+                                                                    temp_scope_id: 17
+                                                                    span: t.rs:2595:5: 2595:8 (#0)
+                                                                    kind: 
+                                                                        Call {
+                                                                            ty: FnDef(DefId(0:83 ~ t[964a]::Fn::call), Binder { value: [Closure(DefId(0:1233 ~ t[964a]::whole_var_move::{closure#0}), [i8, Binder { value: extern "RustCall" fn(()) -> i32, bound_vars: [] }, (P, NC)]), ()], bound_vars: [Region(BrNamed(DefId(0:1249 ~ t[964a]::Fn::call::'_)))] })
+                                                                            from_hir_call: true
+                                                                            fn_span: t.rs:2595:5: 2595:8 (#0)
+                                                                            fun:
+                                                                                Expr {
+                                                                                    ty: FnDef(DefId(0:83 ~ t[964a]::Fn::call), Binder { value: [Closure(DefId(0:1233 ~ t[964a]::whole_var_move::{closure#0}), [i8, Binder { value: extern "RustCall" fn(()) -> i32, bound_vars: [] }, (P, NC)]), ()], bound_vars: [Region(BrNamed(DefId(0:1249 ~ t[964a]::Fn::call::'_)))] })
+                                                                                    temp_scope_id: 17
+                                                                                    span: t.rs:2595:5: 2595:6 (#0)
+                                                                                    kind: 
+                                                                                        ZstLiteral(user_ty: None)
+                                                                                }
+                                                                            args: [
+                                                                                Expr {
+                                                                                    ty: &'{erased} Closure(DefId(0:1233 ~ t[964a]::whole_var_move::{closure#0}), [i8, Binder { value: extern "RustCall" fn(()) -> i32, bound_vars: [] }, (P, NC)])
+                                                                                    temp_scope_id: 18
+                                                                                    span: t.rs:2595:5: 2595:6 (#0)
+                                                                                    kind: 
+                                                                                        Scope {
+                                                                                            region_scope: Node(18)
+                                                                                            hir_id: HirId(DefId(0:1232 ~ t[964a]::whole_var_move).18)
+                                                                                            value:
+                                                                                                Expr {
+                                                                                                    ty: &'{erased} Closure(DefId(0:1233 ~ t[964a]::whole_var_move::{closure#0}), [i8, Binder { value: extern "RustCall" fn(()) -> i32, bound_vars: [] }, (P, NC)])
+                                                                                                    temp_scope_id: 18
+                                                                                                    span: t.rs:2595:5: 2595:6 (#0)
+                                                                                                    kind: 
+                                                                                                        Borrow (
+                                                                                                            borrow_kind: Shared
+                                                                                                            arg:
+                                                                                                                Expr {
+                                                                                                                    ty: Closure(DefId(0:1233 ~ t[964a]::whole_var_move::{closure#0}), [i8, Binder { value: extern "RustCall" fn(()) -> i32, bound_vars: [] }, (P, NC)])
+                                                                                                                    temp_scope_id: 18
+                                                                                                                    span: t.rs:2595:5: 2595:6 (#0)
+                                                                                                                    kind: 
+                                                                                                                        VarRef {
+                                                                                                                            id: LocalVarId(HirId(DefId(0:1232 ~ t[964a]::whole_var_move).16))
+                                                                                                                        }
+                                                                                                                }
+                                                                                                        )
+                                                                                                }
+                                                                                        }
+                                                                                }
+                                                                                Expr {
+                                                                                    ty: ()
+                                                                                    temp_scope_id: 17
+                                                                                    span: t.rs:2595:5: 2595:8 (#0)
+                                                                                    kind: 
+                                                                                        Tuple {
+                                                                                            fields: [
+                                                                                            ]
+                                                                                        }
+                                                                                }
+                                                                            ]
+                                                                        }
+                                                                }
+                                                        }
+                                                }
+                                        }
+                                    }
+                                ]
+                                expr: []
+                            }
+                    }
+            }
+    }
+
+
+DefId(0:1233 ~ t[964a]::whole_var_move::{closure#0}):
+params: [
+    Param {
+        ty: &'{erased} Closure(DefId(0:1233 ~ t[964a]::whole_var_move::{closure#0}), [i8, Binder { value: extern "RustCall" fn(()) -> i32, bound_vars: [] }, (P, NC)])
+        ty_span: None
+        self_kind: None
+        hir_id: None
+        param: None
+    }
+]
+body:
+    Expr {
+        ty: i32
+        temp_scope_id: 8
+        span: t.rs:2594:21: 2594:30 (#0)
+        kind: 
+            Scope {
+                region_scope: Node(8)
+                hir_id: HirId(DefId(0:1232 ~ t[964a]::whole_var_move).8)
+                value:
+                    Expr {
+                        ty: i32
+                        temp_scope_id: 8
+                        span: t.rs:2594:21: 2594:30 (#0)
+                        kind: 
+                            Binary {
+                                op: Add
+                                lhs:
+                                    Expr {
+                                        ty: i32
+                                        temp_scope_id: 9
+                                        span: t.rs:2594:21: 2594:24 (#0)
+                                        kind: 
+                                            Scope {
+                                                region_scope: Node(9)
+                                                hir_id: HirId(DefId(0:1232 ~ t[964a]::whole_var_move).9)
+                                                value:
+                                                    Expr {
+                                                        ty: i32
+                                                        temp_scope_id: 9
+                                                        span: t.rs:2594:21: 2594:24 (#0)
+                                                        kind: 
+                                                            Field {
+                                                                variant_index: 0
+                                                                name: 0
+                                                                lhs:
+                                                                    Expr {
+                                                                        ty: P
+                                                                        temp_scope_id: 10
+                                                                        span: t.rs:2594:21: 2594:22 (#0)
+                                                                        kind: 
+                                                                            Scope {
+                                                                                region_scope: Node(10)
+                                                                                hir_id: HirId(DefId(0:1232 ~ t[964a]::whole_var_move).10)
+                                                                                value:
+                                                                                    Expr {
+                                                                                        ty: P
+                                                                                        temp_scope_id: 10
+                                                                                        span: t.rs:2594:21: 2594:22 (#0)
+                                                                                        kind: 
+                                                                                            UpvarRef {
+                                                                                                closure_def_id: DefId(0:1233 ~ t[964a]::whole_var_move::{closure#0})
+                                                                                                var_hir_id: LocalVarId(HirId(DefId(0:1232 ~ t[964a]::whole_var_move).2))
+                                                                                            }
+                                                                                    }
+                                                                            }
+                                                                    }
+                                                            }
+                                                    }
+                                            }
+                                    }
+                                rhs:
+                                    Expr {
+                                        ty: i32
+                                        temp_scope_id: 12
+                                        span: t.rs:2594:27: 2594:30 (#0)
+                                        kind: 
+                                            Scope {
+                                                region_scope: Node(12)
+                                                hir_id: HirId(DefId(0:1232 ~ t[964a]::whole_var_move).12)
+                                                value:
+                                                    Expr {
+                                                        ty: i32
+                                                        temp_scope_id: 12
+                                                        span: t.rs:2594:27: 2594:30 (#0)
+                                                        kind: 
+                                                            Field {
+                                                                variant_index: 0
+                                                                name: 0
+                                                                lhs:
+                                                                    Expr {
+                                                                        ty: NC
+                                                                        temp_scope_id: 13
+                                                                        span: t.rs:2594:27: 2594:28 (#0)
+                                                                        kind: 
+                                                                            Scope {
+                                                                                region_scope: Node(13)
+                                                                                hir_id: HirId(DefId(0:1232 ~ t[964a]::whole_var_move).13)
+                                                                                value:
+                                                                                    Expr {
+                                                                                        ty: NC
+                                                                                        temp_scope_id: 13
+                                                                                        span: t.rs:2594:27: 2594:28 (#0)
+                                                                                        kind: 
+                                                                                            UpvarRef {
+                                                                                                closure_def_id: DefId(0:1233 ~ t[964a]::whole_var_move::{closure#0})
+                                                                                                var_hir_id: LocalVarId(HirId(DefId(0:1232 ~ t[964a]::whole_var_move).4))
+                                                                                            }
+                                                                                    }
+                                                                            }
+                                                                    }
+                                                            }
+                                                    }
+                                            }
+                                    }
+                            }
+                    }
+            }
+    }
+
+
+DefId(0:1234 ~ t[964a]::whole_var_consume_field):
+params: [
+    Param {
+        ty: (NC, i32)
+        ty_span: Some(t.rs:2598:35: 2598:44 (#0))
+        self_kind: None
+        hir_id: Some(HirId(DefId(0:1234 ~ t[964a]::whole_var_consume_field).1))
+        param: Some( 
+            Pat {
+                ty: (NC, i32)
+                span: t.rs:2598:32: 2598:33 (#0)
+                kind: PatKind {
+                    Binding {
+                        name: "p"
+                        mode: BindingMode(No, Not)
+                        var: LocalVarId(HirId(DefId(0:1234 ~ t[964a]::whole_var_consume_field).2))
+                        ty: (NC, i32)
+                        is_primary: true
+                        is_shorthand: false
+                        subpattern: None
+                    }
+                }
+            }
+        )
+    }
+]
+body:
+    Expr {
+        ty: ()
+        temp_scope_id: 18
+        span: t.rs:2598:46: 2601:2 (#0)
+        kind: 
+            Scope {
+                region_scope: Node(18)
+                hir_id: HirId(DefId(0:1234 ~ t[964a]::whole_var_consume_field).18)
+                value:
+                    Expr {
+                        ty: ()
+                        temp_scope_id: 18
+                        span: t.rs:2598:46: 2601:2 (#0)
+                        kind: 
+                            Block {
+                                targeted_by_break: false
+                                span: t.rs:2598:46: 2601:2 (#0)
+                                region_scope: Node(3)
+                                safety_mode: Safe
+                                stmts: [
+                                    Stmt {
+                                        kind: Let {
+                                            remainder_scope: Remainder { block: 3, first_statement_index: 0}
+                                            init_scope: Node(4)
+                                            pattern: 
+                                                Pat {
+                                                    ty: Closure(DefId(0:1235 ~ t[964a]::whole_var_consume_field::{closure#0}), [i32, Binder { value: extern "RustCall" fn(()), bound_vars: [] }, ((NC, i32),)])
+                                                    span: t.rs:2599:9: 2599:10 (#0)
+                                                    kind: PatKind {
+                                                        Binding {
+                                                            name: "c"
+                                                            mode: BindingMode(No, Not)
+                                                            var: LocalVarId(HirId(DefId(0:1234 ~ t[964a]::whole_var_consume_field).13))
+                                                            ty: Closure(DefId(0:1235 ~ t[964a]::whole_var_consume_field::{closure#0}), [i32, Binder { value: extern "RustCall" fn(()), bound_vars: [] }, ((NC, i32),)])
+                                                            is_primary: true
+                                                            is_shorthand: false
+                                                            subpattern: None
+                                                        }
+                                                    }
+                                                }
+                                            ,
+                                            initializer: Some(
+                                                Expr {
+                                                    ty: Closure(DefId(0:1235 ~ t[964a]::whole_var_consume_field::{closure#0}), [i32, Binder { value: extern "RustCall" fn(()), bound_vars: [] }, ((NC, i32),)])
+                                                    temp_scope_id: 5
+                                                    span: t.rs:2599:13: 2599:25 (#0)
+                                                    kind: 
+                                                        Scope {
+                                                            region_scope: Node(5)
+                                                            hir_id: HirId(DefId(0:1234 ~ t[964a]::whole_var_consume_field).5)
+                                                            value:
+                                                                Expr {
+                                                                    ty: Closure(DefId(0:1235 ~ t[964a]::whole_var_consume_field::{closure#0}), [i32, Binder { value: extern "RustCall" fn(()), bound_vars: [] }, ((NC, i32),)])
+                                                                    temp_scope_id: 5
+                                                                    span: t.rs:2599:13: 2599:25 (#0)
+                                                                    kind: 
+                                                                        Closure {
+                                                                            closure_expr:
+                                                                                ClosureExpr {
+                                                                                    closure_id: DefId(0:1235 ~ t[964a]::whole_var_consume_field::{closure#0})
+                                                                                    args: Closure([i32, Binder { value: extern "RustCall" fn(()), bound_vars: [] }, ((NC, i32),)])
+                                                                                    upvars: [
+                                                                                        Expr {
+                                                                                            ty: (NC, i32)
+                                                                                            temp_scope_id: 5
+                                                                                            span: t.rs:2599:13: 2599:25 (#0)
+                                                                                            kind: 
+                                                                                                VarRef {
+                                                                                                    id: LocalVarId(HirId(DefId(0:1234 ~ t[964a]::whole_var_consume_field).2))
+                                                                                                }
+                                                                                        }
+                                                                                    ,
+                                                                                    ]
+                                                                                    movability: None
+                                                                                    fake_reads: []
+                                                                                }
+                                                                        }
+                                                                }
+                                                        }
+                                                }
+                                            )
+                                            else_block: None
+                                            hir_id: HirId(DefId(0:1234 ~ t[964a]::whole_var_consume_field).12)
+                                            span: t.rs:2599:5: 2599:25 (#0)
+                                        }
+                                    }
+                                    Stmt {
+                                        kind: Expr {
+                                            scope: Node(17)
+                                            expr:
+                                                Expr {
+                                                    ty: ()
+                                                    temp_scope_id: 14
+                                                    span: t.rs:2600:5: 2600:8 (#0)
+                                                    kind: 
+                                                        Scope {
+                                                            region_scope: Node(14)
+                                                            hir_id: HirId(DefId(0:1234 ~ t[964a]::whole_var_consume_field).14)
+                                                            value:
+                                                                Expr {
+                                                                    ty: ()
+                                                                    temp_scope_id: 14
+                                                                    span: t.rs:2600:5: 2600:8 (#0)
+                                                                    kind: 
+                                                                        Call {
+                                                                            ty: FnDef(DefId(0:77 ~ t[964a]::FnOnce::call_once), Binder { value: [Closure(DefId(0:1235 ~ t[964a]::whole_var_consume_field::{closure#0}), [i32, Binder { value: extern "RustCall" fn(()), bound_vars: [] }, ((NC, i32),)]), ()], bound_vars: [] })
+                                                                            from_hir_call: true
+                                                                            fn_span: t.rs:2600:5: 2600:8 (#0)
+                                                                            fun:
+                                                                                Expr {
+                                                                                    ty: FnDef(DefId(0:77 ~ t[964a]::FnOnce::call_once), Binder { value: [Closure(DefId(0:1235 ~ t[964a]::whole_var_consume_field::{closure#0}), [i32, Binder { value: extern "RustCall" fn(()), bound_vars: [] }, ((NC, i32),)]), ()], bound_vars: [] })
+                                                                                    temp_scope_id: 14
+                                                                                    span: t.rs:2600:5: 2600:6 (#0)
+                                                                                    kind: 
+                                                                                        ZstLiteral(user_ty: None)
+                                                                                }
+                                                                            args: [
+                                                                                Expr {
+                                                                                    ty: Closure(DefId(0:1235 ~ t[964a]::whole_var_consume_field::{closure#0}), [i32, Binder { value: extern "RustCall" fn(()), bound_vars: [] }, ((NC, i32),)])
+                                                                                    temp_scope_id: 15
+                                                                                    span: t.rs:2600:5: 2600:6 (#0)
+                                                                                    kind: 
+                                                                                        Scope {
+                                                                                            region_scope: Node(15)
+                                                                                            hir_id: HirId(DefId(0:1234 ~ t[964a]::whole_var_consume_field).15)
+                                                                                            value:
+                                                                                                Expr {
+                                                                                                    ty: Closure(DefId(0:1235 ~ t[964a]::whole_var_consume_field::{closure#0}), [i32, Binder { value: extern "RustCall" fn(()), bound_vars: [] }, ((NC, i32),)])
+                                                                                                    temp_scope_id: 15
+                                                                                                    span: t.rs:2600:5: 2600:6 (#0)
+                                                                                                    kind: 
+                                                                                                        VarRef {
+                                                                                                            id: LocalVarId(HirId(DefId(0:1234 ~ t[964a]::whole_var_consume_field).13))
+                                                                                                        }
+                                                                                                }
+                                                                                        }
+                                                                                }
+                                                                                Expr {
+                                                                                    ty: ()
+                                                                                    temp_scope_id: 14
+                                                                                    span: t.rs:2600:5: 2600:8 (#0)
+                                                                                    kind: 
+                                                                                        Tuple {
+                                                                                            fields: [
+                                                                                            ]
+                                                                                        }
+                                                                                }
+                                                                            ]
+                                                                        }
+                                                                }
+                                                        }
+                                                }
+                                        }
+                                    }
+                                ]
+                                expr: []
+                            }
+                    }
+            }
+    }
+
+
+DefId(0:1235 ~ t[964a]::whole_var_consume_field::{closure#0}):
+params: [
+    Param {
+        ty: Closure(DefId(0:1235 ~ t[964a]::whole_var_consume_field::{closure#0}), [i32, Binder { value: extern "RustCall" fn(()), bound_vars: [] }, ((NC, i32),)])
+        ty_span: None
+        self_kind: None
+        hir_id: None
+        param: None
+    }
+]
+body:
+    Expr {
+        ty: ()
+        temp_scope_id: 6
+        span: t.rs:2599:16: 2599:25 (#0)
+        kind: 
+            Scope {
+                region_scope: Node(6)
+                hir_id: HirId(DefId(0:1234 ~ t[964a]::whole_var_consume_field).6)
+                value:
+                    Expr {
+                        ty: ()
+                        temp_scope_id: 6
+                        span: t.rs:2599:16: 2599:25 (#0)
+                        kind: 
+                            Call {
+                                ty: FnDef(DefId(0:1226 ~ t[964a]::take), Binder { value: [NC], bound_vars: [] })
+                                from_hir_call: true
+                                fn_span: t.rs:2599:16: 2599:25 (#0)
+                                fun:
+                                    Expr {
+                                        ty: FnDef(DefId(0:1226 ~ t[964a]::take), Binder { value: [NC], bound_vars: [] })
+                                        temp_scope_id: 7
+                                        span: t.rs:2599:16: 2599:20 (#0)
+                                        kind: 
+                                            Scope {
+                                                region_scope: Node(7)
+                                                hir_id: HirId(DefId(0:1234 ~ t[964a]::whole_var_consume_field).7)
+                                                value:
+                                                    Expr {
+                                                        ty: FnDef(DefId(0:1226 ~ t[964a]::take), Binder { value: [NC], bound_vars: [] })
+                                                        temp_scope_id: 7
+                                                        span: t.rs:2599:16: 2599:20 (#0)
+                                                        kind: 
+                                                            ZstLiteral(user_ty: None)
+                                                    }
+                                            }
+                                    }
+                                args: [
+                                    Expr {
+                                        ty: NC
+                                        temp_scope_id: 9
+                                        span: t.rs:2599:21: 2599:24 (#0)
+                                        kind: 
+                                            Scope {
+                                                region_scope: Node(9)
+                                                hir_id: HirId(DefId(0:1234 ~ t[964a]::whole_var_consume_field).9)
+                                                value:
+                                                    Expr {
+                                                        ty: NC
+                                                        temp_scope_id: 9
+                                                        span: t.rs:2599:21: 2599:24 (#0)
+                                                        kind: 
+                                                            Field {
+                                                                variant_index: 0
+                                                                name: 0
+                                                                lhs:
+                                                                    Expr {
+                                                                        ty: (NC, i32)
+                                                                        temp_scope_id: 10
+                                                                        span: t.rs:2599:21: 2599:22 (#0)
+                                                                        kind: 
+                                                                            Scope {
+                                                                                region_scope: Node(10)
+                                                                                hir_id: HirId(DefId(0:1234 ~ t[964a]::whole_var_consume_field).10)
+                                                                                value:
+                                                                                    Expr {
+                                                                                        ty: (NC, i32)
+                                                                                        temp_scope_id: 10
+                                                                                        span: t.rs:2599:21: 2599:22 (#0)
+                                                                                        kind: 
+                                                                                            UpvarRef {
+                                                                                                closure_def_id: DefId(0:1235 ~ t[964a]::whole_var_consume_field::{closure#0})
+                                                                                                var_hir_id: LocalVarId(HirId(DefId(0:1234 ~ t[964a]::whole_var_consume_field).2))
+                                                                                            }
+                                                                                    }
+                                                                            }
+                                                                    }
+                                                            }
+                                                    }
+                                            }
+                                    }
+                                ]
+                            }
+                    }
+            }
+    }
+
+

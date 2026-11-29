@@ -1,0 +1,94 @@
+== <Dog as Speak>::speak
+typeck <Dog as Speak>::speak
+  Param@8:14 `&self`: &Dog
+  PatBinding@8:14 `&self`: &Dog mode=""
+  Block@8:27 `{ 1 }`: u8
+  ExprLit@9:9 `1`: u8
+  ExprBlock@8:27 `{ 1 }`: u8
+  sig ImplItem@8:5 `fn speak(&self) -> u8 { 1 }`: fn(&Dog) -> u8
+== make_dog
+typeck make_dog
+  Block@13:33 `{ Dog }`: Dog
+  ExprPath@14:5 `Dog`: Dog
+  ExprBlock@13:33 `{ Dog }`: Dog
+  sig Item@13:1 `pub fn make_dog() -> impl Speak { Dog }`: fn() -> Dog
+  hidden make_dog::{opaque#0} = Dog
+== use_dog
+typeck use_dog
+  Block@17:24 `{ let d = make_dog(); d.speak() }`: u8
+  ExprCall@18:13 `make_dog()`: impl Speak
+  ExprPath@18:13 `make_dog`: fn() -> impl Speak {make_dog}
+  LetStmt@18:5 `let d = make_dog();`: impl Speak
+  PatBinding@18:9 `d`: impl Speak mode=""
+  ExprMethodCall@19:5 `d.speak()`: u8 args=[impl Speak] res=AssocFn(Speak::speak)
+  ExprPath@19:5 `d`: impl Speak
+      adj Borrow(Ref(Not)) -> &impl Speak
+  ExprBlock@17:24 `{ let d = make_dog(); d.speak() }`: u8
+  sig Item@17:1 `pub fn use_dog() -> u8 { let d = make...`: fn() -> u8
+== make_adder
+typeck make_adder
+  Param@22:19 `k`: i32
+  PatBinding@22:19 `k`: i32 mode=""
+  Block@22:50 `{ move |x| x + k }`: {closure@t.rs:23:5: 23:13}
+  Closure@23:5 `move |x| x + k`: {closure@t.rs:23:5: 23:13}
+  Param@23:11 `x`: i32
+  PatBinding@23:11 `x`: i32 mode=""
+  ExprBinary@23:14 `x + k`: i32
+  ExprPath@23:14 `x`: i32
+  ExprPath@23:18 `k`: i32
+  Ty@23:11 `x`: i32
+  ExprBlock@22:50 `{ move |x| x + k }`: {closure@t.rs:23:5: 23:13}
+  sig Item@22:1 `pub fn make_adder(k: i32) -> impl Fn(...`: fn(i32) -> {closure@t.rs:23:5: 23:13}
+  sig Closure@23:5 `move |x| x + k`: extern "rust-call" fn(i32) -> i32
+  captures make_adder::{closure#0}:
+    k ByValue mut=false ty=i32
+  hidden make_adder::{opaque#0} = {closure@t.rs:23:5: 23:13}
+== use_adder
+typeck use_adder
+  Block@26:27 `{ let f = make_adder(3); f(4) }`: i32
+  ExprCall@27:13 `make_adder(3)`: impl Fn(i32) -> i32
+  ExprPath@27:13 `make_adder`: fn(i32) -> impl Fn(i32) -> i32 {make_adder}
+  ExprLit@27:24 `3`: i32
+  LetStmt@27:5 `let f = make_adder(3);`: impl Fn(i32) -> i32
+  PatBinding@27:9 `f`: impl Fn(i32) -> i32 mode=""
+  ExprCall@28:5 `f(4)`: i32 args=[impl Fn(i32) -> i32, (i32,)] res=AssocFn(Fn::call)
+  ExprPath@28:5 `f`: impl Fn(i32) -> i32
+      adj Borrow(Ref(Not)) -> &impl Fn(i32) -> i32
+  ExprLit@28:7 `4`: i32
+  ExprBlock@26:27 `{ let f = make_adder(3); f(4) }`: i32
+  sig Item@26:1 `pub fn use_adder() -> i32 { let f = m...`: fn() -> i32
+== make_counter
+typeck make_counter
+  Block@31:46 `{ let mut c = 0; move || { c += 1; c } }`: {closure@t.rs:33:5: 33:12}
+  ExprLit@32:17 `0`: u32
+  LetStmt@32:5 `let mut c = 0;`: u32
+  PatBinding@32:9 `mut c`: u32 mode="mut"
+  Closure@33:5 `move || { c += 1; c }`: {closure@t.rs:33:5: 33:12}
+  ExprBlock@33:13 `{ c += 1; c }`: u32
+  Block@33:13 `{ c += 1; c }`: u32
+  ExprAssignOp@34:9 `c += 1`: ()
+  ExprPath@34:9 `c`: u32
+  ExprLit@34:14 `1`: u32
+  ExprPath@35:9 `c`: u32
+  ExprBlock@31:46 `{ let mut c = 0; move || { c += 1; c } }`: {closure@t.rs:33:5: 33:12}
+  sig Item@31:1 `pub fn make_counter() -> impl FnMut()...`: fn() -> {closure@t.rs:33:5: 33:12}
+  sig Closure@33:5 `move || { c += 1; c }`: extern "rust-call" fn() -> u32
+  captures make_counter::{closure#0}:
+    c ByValue mut=true ty=u32
+  hidden make_counter::{opaque#0} = {closure@t.rs:33:5: 33:12}
+== opaque_branches
+typeck opaque_branches
+  Param@39:24 `b`: bool
+  PatBinding@39:24 `b`: bool mode=""
+  Block@39:47 `{ if b { Dog } else { Dog } }`: Dog
+  ExprIf@40:5 `if b { Dog } else { Dog }`: Dog
+  ExprPath@40:8 `b`: bool
+  Block@40:10 `{ Dog }`: Dog
+  ExprPath@40:12 `Dog`: Dog
+  ExprBlock@40:10 `{ Dog }`: Dog
+  ExprBlock@40:23 `{ Dog }`: Dog
+  Block@40:23 `{ Dog }`: Dog
+  ExprPath@40:25 `Dog`: Dog
+  ExprBlock@39:47 `{ if b { Dog } else { Dog } }`: Dog
+  sig Item@39:1 `pub fn opaque_branches(b: bool) -> im...`: fn(bool) -> Dog
+  hidden opaque_branches::{opaque#0} = Dog

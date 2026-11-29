@@ -1,0 +1,10 @@
+#![feature(no_core, stmt_expr_attributes, cfg_version,
+custom_inner_attributes, cfg_target_compact, where_clause_attrs)]
+#![no_core]
+macro_rules! m {
+    ($e:expr) =>
+    { #[cfg_attr($e, inline)] fn f() {} #[cfg_attr(not($e), cold)] fn g() {} }
+}
+#[inline]
+fn f() {}
+fn g() {}

@@ -1,0 +1,179 @@
+== never_arm
+typeck never_arm
+  Param@8:18 `x`: u32
+  PatBinding@8:18 `x`: u32 mode=""
+  Block@8:33 `{ let y = match x { 0 => return 1, 1 ...`: u32
+  ExprMatch@9:13 `match x { 0 => return 1, 1 => loop {}...`: u32
+  ExprPath@9:19 `x`: u32
+  PatExpr@10:9 `0`: u32
+  PatExpr@10:9 `0`: u32
+  ExprRet@10:14 `return 1`: !
+      adj NeverToAny -> u32
+  ExprLit@10:21 `1`: u32
+  PatExpr@11:9 `1`: u32
+  PatExpr@11:9 `1`: u32
+  ExprLoop@11:14 `loop {}`: !
+      adj NeverToAny -> u32
+  Block@11:19 `{}`: ()
+  PatBinding@12:9 `n`: u32 mode=""
+  ExprBinary@12:14 `n * 2`: u32
+  ExprPath@12:14 `n`: u32
+  ExprLit@12:18 `2`: u32
+  LetStmt@9:5 `let y = match x { 0 => return 1, 1 =>...`: u32
+  PatBinding@9:9 `y`: u32 mode=""
+  ExprPath@14:5 `y`: u32
+  ExprBlock@8:33 `{ let y = match x { 0 => return 1, 1 ...`: u32
+  sig Item@8:1 `pub fn never_arm(x: u32) -> u32 { let...`: fn(u32) -> u32
+== first_arm_never
+typeck first_arm_never
+  Param@17:24 `o`: Option<u8>
+  PatBinding@17:24 `o`: Option<u8> mode=""
+  Block@17:45 `{ match o { None => return 0, Some(v)...`: u8
+  ExprMatch@18:5 `match o { None => return 0, Some(v) =...`: u8
+  ExprPath@18:11 `o`: Option<u8>
+  PatExpr@19:9 `None`: Option<u8>
+  PatExpr@19:9 `None`: Option<u8> args=[u8]
+  ExprRet@19:17 `return 0`: !
+      adj NeverToAny -> u8
+  ExprLit@19:24 `0`: u8
+  PatTupleStruct@20:9 `Some(v)`: Option<u8> args=[u8]
+  PatBinding@20:14 `v`: u8 mode=""
+  ExprPath@20:20 `v`: u8
+  ExprBlock@17:45 `{ match o { None => return 0, Some(v)...`: u8
+  sig Item@17:1 `pub fn first_arm_never(o: Option<u8>)...`: fn(Option<u8>) -> u8
+== all_diverge
+typeck all_diverge
+  Param@24:20 `x`: bool
+  PatBinding@24:20 `x`: bool mode=""
+  Block@24:36 `{ match x { true => return 1, false =...`: u32
+  ExprMatch@25:5 `match x { true => return 1, false => ...`: u32
+  ExprPath@25:11 `x`: bool
+  PatExpr@26:9 `true`: bool
+  PatExpr@26:9 `true`: bool
+  ExprRet@26:17 `return 1`: !
+      adj NeverToAny -> u32
+  ExprLit@26:24 `1`: u32
+  PatExpr@27:9 `false`: bool
+  PatExpr@27:9 `false`: bool
+  ExprLoop@27:18 `loop {}`: !
+      adj NeverToAny -> u32
+  Block@27:23 `{}`: ()
+  ExprBlock@24:36 `{ match x { true => return 1, false =...`: u32
+  sig Item@24:1 `pub fn all_diverge(x: bool) -> u32 { ...`: fn(bool) -> u32
+== empty_match
+typeck empty_match
+  Param@31:20 `v`: Void
+  PatBinding@31:20 `v`: Void mode=""
+  Block@31:36 `{ match v {} }`: u32
+  ExprMatch@32:5 `match v {}`: !
+      adj NeverToAny -> u32
+  ExprPath@32:11 `v`: Void
+  ExprBlock@31:36 `{ match v {} }`: u32
+  sig Item@31:1 `pub fn empty_match(v: Void) -> u32 { ...`: fn(Void) -> u32
+== guards
+typeck guards
+  Param@35:15 `x`: Option<i32>
+  PatBinding@35:15 `x`: Option<i32> mode=""
+  Block@35:38 `{ match x { Some(n) if n > 10 => n, S...`: i32
+  ExprMatch@36:5 `match x { Some(n) if n > 10 => n, Som...`: i32
+  ExprPath@36:11 `x`: Option<i32>
+  PatTupleStruct@37:9 `Some(n)`: Option<i32> args=[i32]
+  PatBinding@37:14 `n`: i32 mode=""
+  ExprBinary@37:20 `n > 10`: bool
+  ExprPath@37:20 `n`: i32
+  ExprLit@37:24 `10`: i32
+  ExprPath@37:30 `n`: i32
+  PatTupleStruct@38:9 `Some(n)`: Option<i32> args=[i32]
+  PatBinding@38:14 `n`: i32 mode=""
+  ExprBinary@38:20 `n < 0`: bool
+  ExprPath@38:20 `n`: i32
+  ExprLit@38:24 `0`: i32
+  ExprUnary@38:29 `-n`: i32
+  ExprPath@38:30 `n`: i32
+  PatTupleStruct@39:9 `Some(_)`: Option<i32> args=[i32]
+  PatWild@39:14 `_`: i32
+  ExprLit@39:20 `1`: i32
+  PatExpr@40:9 `None`: Option<i32>
+  PatExpr@40:9 `None`: Option<i32> args=[i32]
+  ExprLit@40:17 `0`: i32
+  ExprBlock@35:38 `{ match x { Some(n) if n > 10 => n, S...`: i32
+  sig Item@35:1 `pub fn guards(x: Option<i32>) -> i32 ...`: fn(Option<i32>) -> i32
+== ref_mut_scrutinee
+typeck ref_mut_scrutinee
+  Param@44:26 `mut t`: (u32, u32)
+  PatBinding@44:26 `mut t`: (u32, u32) mode="mut"
+  Block@44:52 `{ match t { (ref mut a, b) => { *a +=...`: u32
+  ExprMatch@45:5 `match t { (ref mut a, b) => { *a += b...`: ()
+  ExprPath@45:11 `t`: (u32, u32)
+  PatTuple@46:9 `(ref mut a, b)`: (u32, u32)
+  PatBinding@46:10 `ref mut a`: &mut u32 mode="ref mut"
+  PatBinding@46:21 `b`: u32 mode=""
+  ExprBlock@46:27 `{ *a += b; }`: ()
+  Block@46:27 `{ *a += b; }`: ()
+  ExprAssignOp@47:13 `*a += b`: ()
+  ExprUnary@47:13 `*a`: u32
+  ExprPath@47:14 `a`: &mut u32
+  ExprPath@47:19 `b`: u32
+  ExprFieldAccess@50:5 `t.0`: u32 field=0
+  ExprPath@50:5 `t`: (u32, u32)
+  ExprBlock@44:52 `{ match t { (ref mut a, b) => { *a +=...`: u32
+  sig Item@44:1 `pub fn ref_mut_scrutinee(mut t: (u32,...`: fn((u32, u32)) -> u32
+== mixed_ref_arms
+typeck mixed_ref_arms
+  Param@53:23 `r`: &Option<u32>
+  PatBinding@53:23 `r`: &Option<u32> mode=""
+  Block@53:47 `{ match r { &None => 0, Some(x) => *x...`: u32
+  ExprMatch@54:5 `match r { &None => 0, Some(x) => *x, }`: u32
+  ExprPath@54:11 `r`: &Option<u32>
+  PatRef@55:9 `&None`: &Option<u32>
+  PatExpr@55:10 `None`: Option<u32>
+  PatExpr@55:10 `None`: Option<u32> args=[u32]
+  ExprLit@55:18 `0`: u32
+  PatTupleStruct@56:9 `Some(x)`: Option<u32> args=[u32]
+      patadj BuiltinDeref from &Option<u32>
+  PatBinding@56:14 `x`: &u32 mode="ref"
+  ExprUnary@56:20 `*x`: u32
+  ExprPath@56:21 `x`: &u32
+  ExprBlock@53:47 `{ match r { &None => 0, Some(x) => *x...`: u32
+  sig Item@53:1 `pub fn mixed_ref_arms(r: &Option<u32>...`: fn(&Option<u32>) -> u32
+== match_statement
+typeck match_statement
+  Param@60:24 `x`: u8
+  PatBinding@60:24 `x`: u8 mode=""
+  Block@60:31 `{ match x { 0 => {} _ => (), } }`: ()
+  ExprMatch@61:5 `match x { 0 => {} _ => (), }`: ()
+  ExprPath@61:11 `x`: u8
+  PatExpr@62:9 `0`: u8
+  PatExpr@62:9 `0`: u8
+  ExprBlock@62:14 `{}`: ()
+  Block@62:14 `{}`: ()
+  PatWild@63:9 `_`: u8
+  ExprTup@63:14 `()`: ()
+  ExprBlock@60:31 `{ match x { 0 => {} _ => (), } }`: ()
+  sig Item@60:1 `pub fn match_statement(x: u8) { match...`: fn(u8)
+== arm_coercion
+typeck arm_coercion
+  Param@67:21 `b`: bool
+  PatBinding@67:21 `b`: bool mode=""
+  Param@67:30 `s`: &[u8; 2]
+  PatBinding@67:30 `s`: &[u8; 2] mode=""
+  Param@67:51 `t`: &[u8]
+  PatBinding@67:51 `t`: &[u8] mode=""
+  Block@67:86 `{ match b { true => s, false => t, } }`: &[u8]
+  ExprMatch@68:5 `match b { true => s, false => t, }`: &[u8]
+  ExprPath@68:11 `b`: bool
+  PatExpr@69:9 `true`: bool
+  PatExpr@69:9 `true`: bool
+  ExprPath@69:17 `s`: &[u8; 2]
+      adj Deref(Builtin) -> [u8; 2]
+      adj Borrow(Ref(Not)) -> &[u8; 2]
+      adj Pointer(Unsize) -> &[u8]
+  PatExpr@70:9 `false`: bool
+  PatExpr@70:9 `false`: bool
+  ExprPath@70:18 `t`: &[u8]
+  ExprBlock@67:86 `{ match b { true => s, false => t, } }`: &[u8]
+  sig Item@67:1 `pub fn arm_coercion(b: bool, s: &'sta...`: fn(bool, &[u8; 2], &[u8]) -> &[u8]
+== arm_coercion::{constant}@67:47
+typeck arm_coercion::{constant#0}
+  AnonConst@67:47 `2`: usize
+  ExprLit@67:47 `2`: usize

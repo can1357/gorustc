@@ -1,0 +1,22 @@
+// MIR for `cp_struct` after DeadStoreElimination-final
+
+fn cp_struct(_1: P) -> P {
+    debug p => _1;
+    let mut _0: P;
+    let _2: P;
+    scope 1 {
+        debug q => _1;
+        let _3: P;
+        scope 2 {
+            debug r => _1;
+        }
+    }
+
+    bb0: {
+        _0 = opaque::<P>(move _1) -> [return: bb1, unwind unreachable];
+    }
+
+    bb1: {
+        return;
+    }
+}

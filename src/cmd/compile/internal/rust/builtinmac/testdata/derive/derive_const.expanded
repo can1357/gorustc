@@ -1,0 +1,168 @@
+#![feature(prelude_import)]
+#![feature(derive_const, const_trait_impl, const_clone, const_default,
+const_cmp)]
+extern crate std;
+#[prelude_import]
+use std::prelude::rust_2021::*;
+
+struct Plain(u8, u16);
+#[automatically_derived]
+const impl ::core::clone::Clone for Plain {
+    #[inline]
+    fn clone(&self) -> Self {
+        Plain(::core::clone::Clone::clone(&self.0),
+            ::core::clone::Clone::clone(&self.1))
+    }
+}
+#[automatically_derived]
+impl ::core::marker::StructuralPartialEq for Plain { }
+#[automatically_derived]
+const impl ::core::cmp::PartialEq for Plain {
+    #[inline]
+    fn eq(&self, other: &Self) -> bool {
+        self.0 == other.0 && self.1 == other.1
+    }
+}
+#[automatically_derived]
+const impl ::core::cmp::Eq for Plain {
+    #[inline]
+    #[doc(hidden)]
+    #[coverage(off)]
+    fn assert_fields_are_eq(&self) {
+        let _: ::core::cmp::AssertParamIsEq<u8>;
+        let _: ::core::cmp::AssertParamIsEq<u16>;
+    }
+}
+#[automatically_derived]
+const impl ::core::cmp::PartialOrd for Plain {
+    #[inline]
+    fn partial_cmp(&self, other: &Self)
+        -> ::core::option::Option<::core::cmp::Ordering> {
+        ::core::option::Option::Some(::core::cmp::Ord::cmp(self, other))
+    }
+}
+#[automatically_derived]
+const impl ::core::cmp::Ord for Plain {
+    #[inline]
+    fn cmp(&self, other: &Self) -> ::core::cmp::Ordering {
+        match ::core::cmp::Ord::cmp(&self.0, &other.0) {
+            ::core::cmp::Ordering::Equal =>
+                ::core::cmp::Ord::cmp(&self.1, &other.1),
+            cmp => cmp,
+        }
+    }
+}
+#[automatically_derived]
+const impl ::core::default::Default for Plain {
+    #[inline]
+    fn default() -> Self {
+        Plain(::core::default::Default::default(),
+            ::core::default::Default::default())
+    }
+}
+
+struct Generic<T, U: Copy> where T: Copy {
+    a: Option<T>,
+    b: Vec<U>,
+}
+#[automatically_derived]
+const impl<T: [const] ::core::clone::Clone, U: [const] ::core::clone::Clone +
+    Copy> ::core::clone::Clone for Generic<T, U> where T: Copy {
+    #[inline]
+    fn clone(&self) -> Self {
+        Generic {
+            a: ::core::clone::Clone::clone(&self.a),
+            b: ::core::clone::Clone::clone(&self.b),
+        }
+    }
+}
+#[automatically_derived]
+impl<T: ::core::cmp::PartialEq, U: ::core::cmp::PartialEq + Copy>
+    ::core::marker::StructuralPartialEq for Generic<T, U> where T: Copy {
+}
+#[automatically_derived]
+const impl<T: [const] ::core::cmp::PartialEq, U: [const]
+    ::core::cmp::PartialEq + Copy> ::core::cmp::PartialEq for Generic<T, U>
+    where T: Copy {
+    #[inline]
+    fn eq(&self, other: &Self) -> bool {
+        self.a == other.a && self.b == other.b
+    }
+}
+#[automatically_derived]
+const impl<T: [const] ::core::default::Default, U: [const]
+    ::core::default::Default + Copy> ::core::default::Default for
+    Generic<T, U> where T: Copy {
+    #[inline]
+    fn default() -> Self {
+        Generic {
+            a: ::core::default::Default::default(),
+            b: ::core::default::Default::default(),
+        }
+    }
+}
+
+enum E<T> { A(T), B, }
+#[automatically_derived]
+impl<T: ::core::cmp::PartialEq> ::core::marker::StructuralPartialEq for E<T> {
+}
+#[automatically_derived]
+const impl<T: [const] ::core::cmp::PartialEq> ::core::cmp::PartialEq for E<T>
+    {
+    #[inline]
+    fn eq(&self, other: &Self) -> bool {
+        ::core::intrinsics::discriminant_value(self) ==
+                ::core::intrinsics::discriminant_value(other) &&
+            match (self, other) {
+                (Self::A(__self_0), Self::A(__arg1_0)) =>
+                    __self_0 == __arg1_0,
+                _ => true,
+            }
+    }
+}
+#[automatically_derived]
+const impl<T: [const] ::core::cmp::Eq> ::core::cmp::Eq for E<T> {
+    #[inline]
+    #[doc(hidden)]
+    #[coverage(off)]
+    fn assert_fields_are_eq(&self) { let _: ::core::cmp::AssertParamIsEq<T>; }
+}
+
+#[repr(packed)]
+struct Packed<T: Copy>(T);
+#[automatically_derived]
+impl<T: ::core::cmp::PartialEq + Copy> ::core::marker::StructuralPartialEq for
+    Packed<T> {
+}
+#[automatically_derived]
+const impl<T: [const] ::core::cmp::PartialEq + [const] ::core::marker::Copy +
+    Copy> ::core::cmp::PartialEq for Packed<T> {
+    #[inline]
+    fn eq(&self, other: &Self) -> bool { ({ self.0 }) == ({ other.0 }) }
+}
+#[automatically_derived]
+impl<T: ::core::clone::Clone + ::core::marker::Copy + Copy>
+    ::core::clone::Clone for Packed<T> {
+    #[inline]
+    fn clone(&self) -> Self {
+        Packed(::core::clone::Clone::clone(&{ self.0 }))
+    }
+}
+
+fn body() {
+    struct Local<T>(T);
+    #[automatically_derived]
+    const impl<T: [const] ::core::clone::Clone> ::core::clone::Clone for
+        Local<T> {
+        #[inline]
+        fn clone(&self) -> Self {
+            Local(::core::clone::Clone::clone(&self.0))
+        }
+    }
+    #[automatically_derived]
+    const impl<T: [const] ::core::default::Default> ::core::default::Default
+        for Local<T> {
+        #[inline]
+        fn default() -> Self { Local(::core::default::Default::default()) }
+    }
+}

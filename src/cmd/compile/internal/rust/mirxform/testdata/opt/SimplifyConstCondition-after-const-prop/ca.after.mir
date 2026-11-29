@@ -1,0 +1,39 @@
+// MIR for `ca` after SimplifyConstCondition-after-const-prop
+
+fn ca(_1: *const u32, _2: *mut [u16; 3], _3: *const u8) -> u32 {
+    debug p => _1;
+    debug q => _2;
+    debug r => _3;
+    let mut _0: u32;
+    let _4: &u16;
+    let mut _5: u32;
+    let mut _6: u32;
+    let mut _7: u8;
+    scope 1 {
+        debug _s => _4;
+    }
+
+    bb0: {
+        goto -> bb1;
+    }
+
+    bb1: {
+        (*_2)[1 of 2] = const 4_u16;
+        goto -> bb2;
+    }
+
+    bb2: {
+        // DBG: _4 = &(*_2)[2 of 3];
+        StorageLive(_5);
+        _5 = copy (*_1);
+        StorageLive(_6);
+        StorageLive(_7);
+        _7 = copy (*_3);
+        _6 = move _7 as u32 (IntToInt);
+        StorageDead(_7);
+        _0 = Add(move _5, move _6);
+        StorageDead(_6);
+        StorageDead(_5);
+        return;
+    }
+}

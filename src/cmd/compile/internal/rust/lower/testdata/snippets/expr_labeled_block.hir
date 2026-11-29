@@ -1,0 +1,10 @@
+extern crate std;
+#[attr = PreludeImport]
+use std::prelude::rust_2024::*;
+fn f(x: i32)
+    ->
+        i32 {
+    let r = 'a: { if x > 0 { break 'a 1; } 2 };
+    'b: { if x == 0 { break 'b; } }
+    r
+}

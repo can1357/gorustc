@@ -1,0 +1,486 @@
+error: rustc_dump_clauses
+  --> a.rs:93:1
+   |
+93 | pub trait Simple {}
+   | ^^^^^^^^^^^^^^^^
+   |
+   = note: Binder { value: TraitClause(<Self as MetaSized>, polarity:Positive), bound_vars: [] }
+   = note: Binder { value: TraitClause(<Self as Simple>, polarity:Positive), bound_vars: [] }
+
+error: rustc_dump_clauses
+  --> a.rs:99:1
+   |
+99 | pub trait Super<X, const N: usize = 2>: Clone + Iterator<Item = X>
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: Binder { value: TraitClause(<Self as MetaSized>, polarity:Positive), bound_vars: [] }
+   = note: Binder { value: TraitClause(<Self as Clone>, polarity:Positive), bound_vars: [] }
+   = note: Binder { value: TraitClause(<Self as Iterator>, polarity:Positive), bound_vars: [] }
+   = note: Binder { value: ProjectionClause(Alias { kind: ProjectionTy { def_id: DefId(0:32 ~ a[e920]::Iterator::Item) }, args: [Self/#0], .. }, Term::Ty(X/#1)), bound_vars: [] }
+   = note: Binder { value: TraitClause(<X as Sized>, polarity:Positive), bound_vars: [] }
+   = note: Binder { value: ConstArgHasType(N/#2, usize), bound_vars: [] }
+   = note: Binder { value: TraitClause(<X as Debug>, polarity:Positive), bound_vars: [] }
+   = note: Binder { value: TraitClause(<Self as Super<X, N>>, polarity:Positive), bound_vars: [] }
+
+error: rustc_dump_clauses
+   --> a.rs:146:1
+    |
+146 | pub trait Gat {
+    | ^^^^^^^^^^^^^
+    |
+    = note: Binder { value: TraitClause(<Self as MetaSized>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: TraitClause(<Self as Gat>, polarity:Positive), bound_vars: [] }
+
+error: rustc_dump_clauses
+   --> a.rs:160:1
+    |
+160 | pub trait Sub: Super<u8> + Gat {}
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: Binder { value: TraitClause(<Self as MetaSized>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: TraitClause(<Self as Super<u8>>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: TraitClause(<Self as Gat>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: TraitClause(<Self as Sub>, polarity:Positive), bound_vars: [] }
+
+error: rustc_dump_clauses
+   --> a.rs:164:1
+    |
+164 | pub trait SelfSized: Sized {}
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: Binder { value: TraitClause(<Self as Sized>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: TraitClause(<Self as SelfSized>, polarity:Positive), bound_vars: [] }
+
+error: rustc_dump_clauses
+   --> a.rs:167:1
+    |
+167 | pub trait WhereSelf
+    | ^^^^^^^^^^^^^^^^^^^
+    |
+    = note: Binder { value: TraitClause(<Self as MetaSized>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: TraitClause(<Self as Copy>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: TraitClause(<Self as WhereSelf>, polarity:Positive), bound_vars: [] }
+
+error: rustc_dump_clauses
+   --> a.rs:175:1
+    |
+175 | pub trait ParamBound<T: Iterator>
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: Binder { value: TraitClause(<Self as MetaSized>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: TraitClause(<T as Sized>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: TraitClause(<T as Iterator>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: TraitClause(<<T as Iterator>::Item as Clone>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: TraitClause(<Self as ParamBound<T>>, polarity:Positive), bound_vars: [] }
+
+error: rustc_dump_clauses
+   --> a.rs:182:1
+    |
+182 | pub trait Alias = Clone + Debug;
+    | ^^^^^^^^^^^^^^^
+    |
+    = note: Binder { value: TraitClause(<Self as MetaSized>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: TraitClause(<Self as Clone>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: TraitClause(<Self as Debug>, polarity:Positive), bound_vars: [] }
+
+error: rustc_dump_clauses
+   --> a.rs:185:1
+    |
+185 | pub trait AliasGeneric<T> = Iterator<Item = T> + Send
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: Binder { value: TraitClause(<Self as MetaSized>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: TraitClause(<Self as Iterator>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: ProjectionClause(Alias { kind: ProjectionTy { def_id: DefId(0:32 ~ a[e920]::Iterator::Item) }, args: [Self/#0], .. }, Term::Ty(T/#1)), bound_vars: [] }
+    = note: Binder { value: TraitClause(<Self as Send>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: TraitClause(<T as Sized>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: TraitClause(<T as Copy>, polarity:Positive), bound_vars: [] }
+
+error: rustc_dump_clauses
+   --> a.rs:190:1
+    |
+190 | pub unsafe auto trait Auto {}
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: Binder { value: TraitClause(<Self as Auto>, polarity:Positive), bound_vars: [] }
+
+error: rustc_dump_clauses
+   --> a.rs:195:1
+    |
+195 | pub trait AssocBoundSugar: Iterator<Item: Copy> {}
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: Binder { value: TraitClause(<Self as MetaSized>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: TraitClause(<Self as Iterator>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: TraitClause(<<Self as Iterator>::Item as Copy>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: TraitClause(<Self as AssocBoundSugar>, polarity:Positive), bound_vars: [] }
+
+error: rustc_dump_clauses
+   --> a.rs:199:1
+    |
+199 | pub trait FnSuper: Fn(u8) -> u16 {}
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: Binder { value: TraitClause(<Self as MetaSized>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: TraitClause(<Self as Fn<(u8,)>>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: ProjectionClause(Alias { kind: ProjectionTy { def_id: DefId(0:11 ~ a[e920]::FnOnce::Output) }, args: [Self/#0, (u8,)], .. }, Term::Ty(u16)), bound_vars: [] }
+    = note: Binder { value: TraitClause(<Self as FnSuper>, polarity:Positive), bound_vars: [] }
+
+error: rustc_dump_clauses
+   --> a.rs:210:1
+    |
+210 | pub trait SelfAssocBound
+    | ^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: Binder { value: TraitClause(<Self as MetaSized>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: TraitClause(<Self as SelfAssocBound>, polarity:Positive), bound_vars: [] }
+
+error: rustc_dump_clauses
+   --> a.rs:105:5
+    |
+105 |     type A: Iterator<Item = X> + Clone;
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: Binder { value: TraitClause(<Self as MetaSized>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: TraitClause(<Self as Clone>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: TraitClause(<Self as Iterator>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: ProjectionClause(Alias { kind: ProjectionTy { def_id: DefId(0:32 ~ a[e920]::Iterator::Item) }, args: [Self/#0], .. }, Term::Ty(X/#1)), bound_vars: [] }
+    = note: Binder { value: TraitClause(<X as Sized>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: ConstArgHasType(N/#2, usize), bound_vars: [] }
+    = note: Binder { value: TraitClause(<X as Debug>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: TraitClause(<Self as Super<X, N>>, polarity:Positive), bound_vars: [] }
+
+error: rustc_dump_item_bounds
+   --> a.rs:105:5
+    |
+105 |     type A: Iterator<Item = X> + Clone;
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: Binder { value: TraitClause(<<Self as Super<X, N>>::A as Clone>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: ProjectionClause(Alias { kind: ProjectionTy { def_id: DefId(0:32 ~ a[e920]::Iterator::Item) }, args: [Alias(No, Alias { kind: Projection { def_id: DefId(0:74 ~ a[e920]::Super::A) }, args: [Self/#0, X/#1, N/#2], .. })], .. }, Term::Ty(X/#1)), bound_vars: [] }
+    = note: Binder { value: TraitClause(<<Self as Super<X, N>>::A as Iterator>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: TraitClause(<<Self as Super<X, N>>::A as MetaSized>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: TraitClause(<<Self as Super<X, N>>::A as Sized>, polarity:Positive), bound_vars: [] }
+
+error: rustc_dump_item_bounds
+   --> a.rs:108:5
+    |
+108 |     type B: ?Sized;
+    |     ^^^^^^^^^^^^^^
+    |
+    = note: Binder { value: TraitClause(<<Self as Super<X, N>>::B as MetaSized>, polarity:Positive), bound_vars: [] }
+
+error: rustc_dump_clauses
+   --> a.rs:112:5
+    |
+112 |     type C = u8;
+    |     ^^^^^^
+    |
+    = note: Binder { value: TraitClause(<Self as MetaSized>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: TraitClause(<Self as Clone>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: TraitClause(<Self as Iterator>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: ProjectionClause(Alias { kind: ProjectionTy { def_id: DefId(0:32 ~ a[e920]::Iterator::Item) }, args: [Self/#0], .. }, Term::Ty(X/#1)), bound_vars: [] }
+    = note: Binder { value: TraitClause(<X as Sized>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: ConstArgHasType(N/#2, usize), bound_vars: [] }
+    = note: Binder { value: TraitClause(<X as Debug>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: TraitClause(<Self as Super<X, N>>, polarity:Positive), bound_vars: [] }
+
+error: rustc_dump_item_bounds
+   --> a.rs:112:5
+    |
+112 |     type C = u8;
+    |     ^^^^^^
+    |
+    = note: Binder { value: TraitClause(<<Self as Super<X, N>>::C as Sized>, polarity:Positive), bound_vars: [] }
+
+error: rustc_dump_clauses
+   --> a.rs:120:5
+    |
+120 |     fn method<T: Copy>(&self, t: T) -> Self::A;
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: Binder { value: TraitClause(<Self as MetaSized>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: TraitClause(<Self as Clone>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: TraitClause(<Self as Iterator>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: ProjectionClause(Alias { kind: ProjectionTy { def_id: DefId(0:32 ~ a[e920]::Iterator::Item) }, args: [Self/#0], .. }, Term::Ty(X/#1)), bound_vars: [] }
+    = note: Binder { value: TraitClause(<X as Sized>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: ConstArgHasType(N/#2, usize), bound_vars: [] }
+    = note: Binder { value: TraitClause(<X as Debug>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: TraitClause(<Self as Super<X, N>>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: TraitClause(<T as Sized>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: TraitClause(<T as Copy>, polarity:Positive), bound_vars: [] }
+
+error: rustc_dump_clauses
+   --> a.rs:123:5
+    |
+123 | /     fn provided(self) -> X
+124 | |     where
+125 | |         Self: Sized,
+    | |____________________^
+    |
+    = note: Binder { value: TraitClause(<Self as MetaSized>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: TraitClause(<Self as Clone>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: TraitClause(<Self as Iterator>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: ProjectionClause(Alias { kind: ProjectionTy { def_id: DefId(0:32 ~ a[e920]::Iterator::Item) }, args: [Self/#0], .. }, Term::Ty(X/#1)), bound_vars: [] }
+    = note: Binder { value: TraitClause(<X as Sized>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: ConstArgHasType(N/#2, usize), bound_vars: [] }
+    = note: Binder { value: TraitClause(<X as Debug>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: TraitClause(<Self as Super<X, N>>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: TraitClause(<Self as Sized>, polarity:Positive), bound_vars: [] }
+
+error: rustc_dump_clauses
+   --> a.rs:150:5
+    |
+150 |     type Assoc<'a, T: Copy>: Iterator<Item = T>
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: Binder { value: TraitClause(<Self as MetaSized>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: TraitClause(<Self as Gat>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: TraitClause(<T as Sized>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: TraitClause(<T as Copy>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: OutlivesClause(Self/#0, 'a/#1), bound_vars: [] }
+    = note: Binder { value: TraitClause(<T as Debug>, polarity:Positive), bound_vars: [] }
+
+error: rustc_dump_item_bounds
+   --> a.rs:150:5
+    |
+150 |     type Assoc<'a, T: Copy>: Iterator<Item = T>
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: Binder { value: ProjectionClause(Alias { kind: ProjectionTy { def_id: DefId(0:32 ~ a[e920]::Iterator::Item) }, args: [Alias(No, Alias { kind: Projection { def_id: DefId(0:85 ~ a[e920]::Gat::Assoc) }, args: [Self/#0, 'a/#1, T/#2], .. })], .. }, Term::Ty(T/#2)), bound_vars: [] }
+    = note: Binder { value: TraitClause(<<Self as Gat>::Assoc<'a, T> as Iterator>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: TraitClause(<<Self as Gat>::Assoc<'a, T> as MetaSized>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: TraitClause(<<Self as Gat>::Assoc<'a, T> as Sized>, polarity:Positive), bound_vars: [] }
+
+error: rustc_dump_clauses
+   --> a.rs:156:5
+    |
+156 |     type Const<const M: usize>;
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: Binder { value: TraitClause(<Self as MetaSized>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: TraitClause(<Self as Gat>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: ConstArgHasType(M/#1, usize), bound_vars: [] }
+
+error: rustc_dump_item_bounds
+   --> a.rs:203:5
+    |
+203 |     type X: Iterator<Item: Clone>;
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: Binder { value: TraitClause(<<<Self as Assoc2>::X as Iterator>::Item as Clone>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: TraitClause(<<<Self as Assoc2>::X as Iterator>::Item as Sized>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: TraitClause(<<Self as Assoc2>::X as Iterator>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: TraitClause(<<Self as Assoc2>::X as MetaSized>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: TraitClause(<<Self as Assoc2>::X as Sized>, polarity:Positive), bound_vars: [] }
+
+error: rustc_dump_item_bounds
+   --> a.rs:206:5
+    |
+206 |     type Y: IntoIterator<IntoIter = Self::X, Item = u8>;
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: Binder { value: ProjectionClause(Alias { kind: ProjectionTy { def_id: DefId(0:35 ~ a[e920]::IntoIterator::Item) }, args: [Alias(No, Alias { kind: Projection { def_id: DefId(0:103 ~ a[e920]::Assoc2::Y) }, args: [Self/#0], .. })], .. }, Term::Ty(u8)), bound_vars: [] }
+    = note: Binder { value: ProjectionClause(Alias { kind: ProjectionTy { def_id: DefId(0:36 ~ a[e920]::IntoIterator::IntoIter) }, args: [Alias(No, Alias { kind: Projection { def_id: DefId(0:103 ~ a[e920]::Assoc2::Y) }, args: [Self/#0], .. })], .. }, Term::Ty(Alias(No, Alias { kind: Projection { def_id: DefId(0:102 ~ a[e920]::Assoc2::X) }, args: [Self/#0], .. }))), bound_vars: [] }
+    = note: Binder { value: TraitClause(<<Self as Assoc2>::Y as IntoIterator>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: TraitClause(<<Self as Assoc2>::Y as MetaSized>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: TraitClause(<<Self as Assoc2>::Y as Sized>, polarity:Positive), bound_vars: [] }
+
+error: rustc_dump_generics: DefId(0:69 ~ a[e920]::Simple)
+  --> a.rs:93:1
+   |
+93 | pub trait Simple {}
+   | ^^^^^^^^^^^^^^^^
+   |
+note: Generics {
+          parent: None,
+          parent_count: 0,
+          own_params: [
+              GenericParamDef {
+                  name: "Self",
+                  def_id: DefId(0:69 ~ a[e920]::Simple),
+                  index: 0,
+                  pure_wrt_drop: false,
+                  kind: Type {
+                      has_default: false,
+                      synthetic: false,
+                  },
+              },
+          ],
+          param_def_id_to_index: [
+              (
+                  DefId(0:69 ~ a[e920]::Simple),
+                  0,
+              ),
+          ],
+          has_self: true,
+          has_late_bound_regions: None,
+      }
+  --> a.rs:93:1
+   |
+93 | pub trait Simple {}
+   | ^^^^^^^^^^^^^^^^
+
+error: rustc_dump_generics: DefId(0:70 ~ a[e920]::Super)
+  --> a.rs:99:1
+   |
+99 | pub trait Super<X, const N: usize = 2>: Clone + Iterator<Item = X>
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+note: Generics {
+          parent: None,
+          parent_count: 0,
+          own_params: [
+              GenericParamDef {
+                  name: "Self",
+                  def_id: DefId(0:70 ~ a[e920]::Super),
+                  index: 0,
+                  pure_wrt_drop: false,
+                  kind: Type {
+                      has_default: false,
+                      synthetic: false,
+                  },
+              },
+              GenericParamDef {
+                  name: "X",
+                  def_id: DefId(0:71 ~ a[e920]::Super::X),
+                  index: 1,
+                  pure_wrt_drop: false,
+                  kind: Type {
+                      has_default: false,
+                      synthetic: false,
+                  },
+              },
+              GenericParamDef {
+                  name: "N",
+                  def_id: DefId(0:72 ~ a[e920]::Super::N),
+                  index: 2,
+                  pure_wrt_drop: false,
+                  kind: Const {
+                      has_default: true,
+                      arg_pos: None,
+                  },
+              },
+          ],
+          param_def_id_to_index: [
+              (
+                  DefId(0:70 ~ a[e920]::Super),
+                  0,
+              ),
+              (
+                  DefId(0:71 ~ a[e920]::Super::X),
+                  1,
+              ),
+              (
+                  DefId(0:72 ~ a[e920]::Super::N),
+                  2,
+              ),
+          ],
+          has_self: true,
+          has_late_bound_regions: None,
+      }
+  --> a.rs:99:1
+   |
+99 | pub trait Super<X, const N: usize = 2>: Clone + Iterator<Item = X>
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: rustc_dump_generics: DefId(0:79 ~ a[e920]::Super::method)
+   --> a.rs:120:5
+    |
+120 |     fn method<T: Copy>(&self, t: T) -> Self::A;
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+note: Generics {
+          parent: Some(
+              DefId(0:70 ~ a[e920]::Super),
+          ),
+          parent_count: 3,
+          own_params: [
+              GenericParamDef {
+                  name: "T",
+                  def_id: DefId(0:80 ~ a[e920]::Super::method::T),
+                  index: 3,
+                  pure_wrt_drop: false,
+                  kind: Type {
+                      has_default: false,
+                      synthetic: false,
+                  },
+              },
+          ],
+          param_def_id_to_index: [
+              (
+                  DefId(0:80 ~ a[e920]::Super::method::T),
+                  3,
+              ),
+          ],
+          has_self: true,
+          has_late_bound_regions: Some(
+              a.rs:120:24: 120:25 (#0),
+          ),
+      }
+   --> a.rs:120:5
+    |
+120 |     fn method<T: Copy>(&self, t: T) -> Self::A;
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: rustc_dump_generics: DefId(0:85 ~ a[e920]::Gat::Assoc)
+   --> a.rs:150:5
+    |
+150 |     type Assoc<'a, T: Copy>: Iterator<Item = T>
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+note: Generics {
+          parent: Some(
+              DefId(0:84 ~ a[e920]::Gat),
+          ),
+          parent_count: 1,
+          own_params: [
+              GenericParamDef {
+                  name: "'a",
+                  def_id: DefId(0:86 ~ a[e920]::Gat::Assoc::'a),
+                  index: 1,
+                  pure_wrt_drop: false,
+                  kind: Lifetime,
+              },
+              GenericParamDef {
+                  name: "T",
+                  def_id: DefId(0:87 ~ a[e920]::Gat::Assoc::T),
+                  index: 2,
+                  pure_wrt_drop: false,
+                  kind: Type {
+                      has_default: false,
+                      synthetic: false,
+                  },
+              },
+          ],
+          param_def_id_to_index: [
+              (
+                  DefId(0:86 ~ a[e920]::Gat::Assoc::'a),
+                  1,
+              ),
+              (
+                  DefId(0:87 ~ a[e920]::Gat::Assoc::T),
+                  2,
+              ),
+          ],
+          has_self: true,
+          has_late_bound_regions: None,
+      }
+   --> a.rs:150:5
+    |
+150 |     type Assoc<'a, T: Copy>: Iterator<Item = T>
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function cannot return without recursing
+   --> a.rs:141:1
+    |
+141 | pub fn loop_forever<T>() -> T {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ cannot return without recursing
+142 |     loop_forever()
+    |     -------------- recursive call site
+    |
+    = help: a `loop` may express intention better if this is on purpose
+    = note: `#[warn(unconditional_recursion)]` on by default
+
+error: aborting due to 29 previous errors; 1 warning emitted
+

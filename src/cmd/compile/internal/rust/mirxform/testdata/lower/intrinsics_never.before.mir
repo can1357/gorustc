@@ -1,0 +1,9 @@
+// MIR for `never` before LowerIntrinsics
+
+fn never() -> ! {
+    let mut _0: !;
+
+    bb0: {
+        _0 = unreachable() -> unwind unreachable;
+    }
+}

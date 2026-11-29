@@ -1,0 +1,8 @@
+#![feature(prelude_import)]
+extern crate std;
+#[prelude_import]
+use std::prelude::rust_2021::*;
+macro_rules! count {
+    () => { 0 }; ($x:tt $($r:tt)*) => { 1 + count!($($r)*) }
+}
+fn f() -> usize { 1 + (1 + (1 + (1 + (1 + 0)))) }

@@ -1,0 +1,25 @@
+// MIR for `X` after PromoteTemps
+
+const X: &i32 = {
+    let mut _0: &i32;
+    let _1: &i32;
+    let _2: i32;
+    let mut _3: &i32;
+
+    bb0: {
+        StorageLive(_1);
+        goto -> bb1;
+    }
+
+    bb1: {
+        _3 = const X::promoted[0];
+        _1 = &(*_3);
+        _0 = &(*_1);
+        StorageDead(_1);
+        return;
+    }
+
+    bb2 (cleanup): {
+        resume;
+    }
+}

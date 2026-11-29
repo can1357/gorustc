@@ -1,0 +1,320 @@
+error: rustc_dump_clauses
+  --> a.rs:93:1
+   |
+93 | pub struct Plain;
+   | ^^^^^^^^^^^^^^^^
+
+error: rustc_dump_clauses
+   --> a.rs:100:1
+    |
+100 | pub struct Pair<'a, T: Clone + ?Sized, const N: usize = 3, U = u8>
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: Binder { value: TraitClause(<T as MetaSized>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: ConstArgHasType(N/#2, usize), bound_vars: [] }
+    = note: Binder { value: TraitClause(<U as Sized>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: TraitClause(<T as Clone>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: TraitClause(<U as Debug>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: OutlivesClause(T/#1, 'a/#0), bound_vars: [] }
+
+error: rustc_dump_clauses
+   --> a.rs:116:1
+    |
+116 | pub struct Tuple<T, U>(pub T, U)
+    | ^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: Binder { value: TraitClause(<T as Sized>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: TraitClause(<U as Sized>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: TraitClause(<T as Copy>, polarity:Positive), bound_vars: [] }
+
+error: rustc_dump_clauses
+   --> a.rs:124:1
+    |
+124 | pub enum E<T: Iterator, const B: bool>
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: Binder { value: TraitClause(<T as Sized>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: ConstArgHasType(B/#1, bool), bound_vars: [] }
+    = note: Binder { value: TraitClause(<T as Iterator>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: TraitClause(<<T as Iterator>::Item as Copy>, polarity:Positive), bound_vars: [] }
+
+error: rustc_dump_clauses
+   --> a.rs:156:1
+    |
+156 | pub union U<T: Copy, S: Copy = T> {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: Binder { value: TraitClause(<T as Sized>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: TraitClause(<S as Sized>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: TraitClause(<T as Copy>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: TraitClause(<S as Copy>, polarity:Positive), bound_vars: [] }
+
+error: rustc_dump_clauses
+   --> a.rs:163:1
+    |
+163 | pub struct Unsized<T: ?Sized>(T);
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: Binder { value: TraitClause(<T as MetaSized>, polarity:Positive), bound_vars: [] }
+
+error: rustc_dump_clauses
+   --> a.rs:166:1
+    |
+166 | pub struct PointeeOnly<T: PointeeSized>(*const T);
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: rustc_dump_clauses
+   --> a.rs:169:1
+    |
+169 | pub struct Meta<T: MetaSized>(*const T);
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: Binder { value: TraitClause(<T as MetaSized>, polarity:Positive), bound_vars: [] }
+
+error: rustc_dump_clauses
+   --> a.rs:172:1
+    |
+172 | pub struct WhereRelax<T>(*const T)
+    | ^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: Binder { value: TraitClause(<T as MetaSized>, polarity:Positive), bound_vars: [] }
+
+error: rustc_dump_clauses
+   --> a.rs:177:1
+    |
+177 | pub struct Recursive<T> {
+    | ^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: Binder { value: TraitClause(<T as Sized>, polarity:Positive), bound_vars: [] }
+
+error: rustc_dump_clauses
+   --> a.rs:184:1
+    |
+184 | pub struct DefaultRefersEarlier<T, U = Option<T>, const N: usize = 4>(T, U);
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: Binder { value: TraitClause(<T as Sized>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: TraitClause(<U as Sized>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: ConstArgHasType(N/#2, usize), bound_vars: [] }
+
+error: rustc_dump_clauses
+   --> a.rs:189:1
+    |
+189 | pub struct Phantom<T>(PhantomData<T>);
+    | ^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: Binder { value: TraitClause(<T as Sized>, polarity:Positive), bound_vars: [] }
+
+error: rustc_dump_clauses
+   --> a.rs:206:1
+    |
+206 | pub struct HigherRanked<F>(F)
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: Binder { value: TraitClause(<F as Sized>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: TraitClause(<F as Fn<(&'a u8,)>>, polarity:Positive), bound_vars: [Region(BrNamed(DefId(0:164 ~ a[e920]::HigherRanked::'a)))] }
+    = note: Binder { value: ProjectionClause(Alias { kind: ProjectionTy { def_id: DefId(0:11 ~ a[e920]::FnOnce::Output) }, args: [F/#0, (&'^0.Named(DefId(0:164 ~ a[e920]::HigherRanked::'a)) u8,)], .. }, Term::Ty(&'^0.Named(DefId(0:164 ~ a[e920]::HigherRanked::'a)) u8)), bound_vars: [Region(BrNamed(DefId(0:164 ~ a[e920]::HigherRanked::'a)))] }
+
+error: rustc_dump_clauses
+   --> a.rs:211:1
+    |
+211 | pub struct ArrayBound<T, const N: usize>([T; N])
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: Binder { value: TraitClause(<T as Sized>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: ConstArgHasType(N/#1, usize), bound_vars: [] }
+    = note: Binder { value: TraitClause(<[T; N] as Copy>, polarity:Positive), bound_vars: [] }
+
+error: rustc_dump_generics: DefId(0:69 ~ a[e920]::Plain)
+  --> a.rs:93:1
+   |
+93 | pub struct Plain;
+   | ^^^^^^^^^^^^^^^^
+   |
+note: Generics {
+          parent: None,
+          parent_count: 0,
+          own_params: [],
+          param_def_id_to_index: [],
+          has_self: false,
+          has_late_bound_regions: None,
+      }
+  --> a.rs:93:1
+   |
+93 | pub struct Plain;
+   | ^^^^^^^^^^^^^^^^
+
+error: rustc_dump_generics: DefId(0:71 ~ a[e920]::Pair)
+   --> a.rs:100:1
+    |
+100 | pub struct Pair<'a, T: Clone + ?Sized, const N: usize = 3, U = u8>
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+note: Generics {
+          parent: None,
+          parent_count: 0,
+          own_params: [
+              GenericParamDef {
+                  name: "'a",
+                  def_id: DefId(0:72 ~ a[e920]::Pair::'a),
+                  index: 0,
+                  pure_wrt_drop: false,
+                  kind: Lifetime,
+              },
+              GenericParamDef {
+                  name: "T",
+                  def_id: DefId(0:73 ~ a[e920]::Pair::T),
+                  index: 1,
+                  pure_wrt_drop: false,
+                  kind: Type {
+                      has_default: false,
+                      synthetic: false,
+                  },
+              },
+              GenericParamDef {
+                  name: "N",
+                  def_id: DefId(0:74 ~ a[e920]::Pair::N),
+                  index: 2,
+                  pure_wrt_drop: false,
+                  kind: Const {
+                      has_default: true,
+                      arg_pos: None,
+                  },
+              },
+              GenericParamDef {
+                  name: "U",
+                  def_id: DefId(0:76 ~ a[e920]::Pair::U),
+                  index: 3,
+                  pure_wrt_drop: false,
+                  kind: Type {
+                      has_default: true,
+                      synthetic: false,
+                  },
+              },
+          ],
+          param_def_id_to_index: [
+              (
+                  DefId(0:72 ~ a[e920]::Pair::'a),
+                  0,
+              ),
+              (
+                  DefId(0:73 ~ a[e920]::Pair::T),
+                  1,
+              ),
+              (
+                  DefId(0:74 ~ a[e920]::Pair::N),
+                  2,
+              ),
+              (
+                  DefId(0:76 ~ a[e920]::Pair::U),
+                  3,
+              ),
+          ],
+          has_self: false,
+          has_late_bound_regions: None,
+      }
+   --> a.rs:100:1
+    |
+100 | pub struct Pair<'a, T: Clone + ?Sized, const N: usize = 3, U = u8>
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: rustc_dump_generics: DefId(0:81 ~ a[e920]::Tuple)
+   --> a.rs:116:1
+    |
+116 | pub struct Tuple<T, U>(pub T, U)
+    | ^^^^^^^^^^^^^^^^^^^^^^
+    |
+note: Generics {
+          parent: None,
+          parent_count: 0,
+          own_params: [
+              GenericParamDef {
+                  name: "T",
+                  def_id: DefId(0:83 ~ a[e920]::Tuple::T),
+                  index: 0,
+                  pure_wrt_drop: false,
+                  kind: Type {
+                      has_default: false,
+                      synthetic: false,
+                  },
+              },
+              GenericParamDef {
+                  name: "U",
+                  def_id: DefId(0:84 ~ a[e920]::Tuple::U),
+                  index: 1,
+                  pure_wrt_drop: false,
+                  kind: Type {
+                      has_default: false,
+                      synthetic: false,
+                  },
+              },
+          ],
+          param_def_id_to_index: [
+              (
+                  DefId(0:83 ~ a[e920]::Tuple::T),
+                  0,
+              ),
+              (
+                  DefId(0:84 ~ a[e920]::Tuple::U),
+                  1,
+              ),
+          ],
+          has_self: false,
+          has_late_bound_regions: None,
+      }
+   --> a.rs:116:1
+    |
+116 | pub struct Tuple<T, U>(pub T, U)
+    | ^^^^^^^^^^^^^^^^^^^^^^
+
+error: rustc_dump_generics: DefId(0:118 ~ a[e920]::U)
+   --> a.rs:156:1
+    |
+156 | pub union U<T: Copy, S: Copy = T> {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+note: Generics {
+          parent: None,
+          parent_count: 0,
+          own_params: [
+              GenericParamDef {
+                  name: "T",
+                  def_id: DefId(0:119 ~ a[e920]::U::T),
+                  index: 0,
+                  pure_wrt_drop: false,
+                  kind: Type {
+                      has_default: false,
+                      synthetic: false,
+                  },
+              },
+              GenericParamDef {
+                  name: "S",
+                  def_id: DefId(0:120 ~ a[e920]::U::S),
+                  index: 1,
+                  pure_wrt_drop: false,
+                  kind: Type {
+                      has_default: true,
+                      synthetic: false,
+                  },
+              },
+          ],
+          param_def_id_to_index: [
+              (
+                  DefId(0:119 ~ a[e920]::U::T),
+                  0,
+              ),
+              (
+                  DefId(0:120 ~ a[e920]::U::S),
+                  1,
+              ),
+          ],
+          has_self: false,
+          has_late_bound_regions: None,
+      }
+   --> a.rs:156:1
+    |
+156 | pub union U<T: Copy, S: Copy = T> {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: aborting due to 18 previous errors
+

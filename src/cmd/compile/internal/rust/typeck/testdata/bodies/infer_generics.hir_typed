@@ -1,0 +1,50 @@
+// ---- end of prelude ----
+// Generic call inference: from the expected return type, turbofish,
+// default type params (not used for inference), Option constructors.
+struct W<T = i32>(T);
+
+fn id<T>(x: T) -> T ({ (x as T) } as T)
+fn pair<A, B>(a: A, b: B)
+    -> (A, B) ({ (((a as A), (b as B)) as (A, B)) } as (A, B))
+fn wrap<T>(x: T)
+    -> W<T> ({ ((W as fn(T) -> W<T> {W::<T>})((x as T)) as W<T>) } as W<T>)
+fn none<T>() -> Option<T> ({ (Option::None as Option<T>) } as Option<T>)
+
+fn from_return_expectation()
+    ->
+        Option<u16> ({
+    ((none as fn() -> Option<u16> {none::<u16>})() as Option<u16>)
+} as Option<u16>)
+
+fn turbofish() ({
+    let a = ((id::<u8> as fn(u8) -> u8 {id::<u8>})((3 as u8)) as u8);
+    let b =
+        ((pair::<i64, _> as
+                fn(i64, f64) -> (i64, f64) {pair::<i64, f64>})((1 as i64),
+            (2.0 as f64)) as (i64, f64));
+    let c =
+        ((none::<bool> as fn() -> Option<bool> {none::<bool>})() as
+            Option<bool>);
+} as ())
+
+fn default_param_not_used() ({
+    let w = ((wrap as fn(i32) -> W {wrap::<i32>})((5 as i32)) as W);
+    let v: W = ((W as fn(i32) -> W {W})((7 as i32)) as W);
+    let u: W<u8> =
+        ((wrap as fn(u8) -> W<u8> {wrap::<u8>})((1 as u8)) as W<u8>);
+} as ())
+
+fn let_annotation_drives() ({
+    let o: Option<i8> =
+        ((Option::Some as
+                fn(i8) -> Option<i8> {Option::<i8>::Some})((1 as i8)) as
+            Option<i8>);
+    let p: (u32, f32) =
+        ((pair as
+                fn(u32, f32) -> (u32, f32) {pair::<u32, f32>})((1 as u32),
+            (2.0 as f32)) as (u32, f32));
+    let q =
+        ((id as
+                fn(u64) -> u64 {id::<u64>})(((id as
+                    fn(u64) -> u64 {id::<u64>})((4u64 as u64)) as u64)) as u64);
+} as ())

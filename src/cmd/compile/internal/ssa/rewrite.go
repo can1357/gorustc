@@ -949,7 +949,10 @@ func disjointTypes(t1 *types.Type, t2 *types.Type) bool {
 	}
 
 	if !t1.IsPtr() || !t2.IsPtr() {
-		panic("disjointTypes: one of arguments is not a pointer")
+		// Non-Go frontends (cmd/compile/internal/rust/backend) address
+		// memory with integer-typed values; nothing can be concluded
+		// from their types.
+		return false
 	}
 
 	t1 = t1.Elem()
@@ -2452,7 +2455,21 @@ func logicFlags32(x int32) flagConstant {
 }
 
 func makeJumpTableSym(b *Block) *obj.LSym {
-	s := base.Ctxt.Lookup(fmt.Sprintf("%s.jump%d", b.Func.fe.Func().LSym.Name, b.ID))
+	name := fmt.Sprintf("%s.jump%d", b.Func.fe.Func().LSym.Name, b.ID)
+	if b.Func.Config.NoGoRuntime {
+		f := b.Func
+		if s := f.privateJumpTables[b.ID]; s != nil {
+			return s
+		}
+		s := &obj.LSym{Name: name}
+		s.Set(obj.AttrStatic, true)
+		if f.privateJumpTables == nil {
+			f.privateJumpTables = make(map[ID]*obj.LSym)
+		}
+		f.privateJumpTables[b.ID] = s
+		return s
+	}
+	s := base.Ctxt.Lookup(name)
 	// The jump table symbol is accessed only from the function symbol.
 	s.Set(obj.AttrStatic, true)
 	return s

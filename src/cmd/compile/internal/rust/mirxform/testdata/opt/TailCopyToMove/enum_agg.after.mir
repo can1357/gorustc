@@ -1,0 +1,30 @@
+// MIR for `enum_agg` after TailCopyToMove
+
+fn enum_agg(_1: [u64; 4]) -> E {
+    debug a => _1;
+    let mut _0: E;
+    let _2: [u64; 4];
+    let _3: ();
+    let _4: &[u64; 4];
+    scope 1 {
+        debug x => _2;
+    }
+
+    bb0: {
+        StorageLive(_2);
+        _2 = opaque::<[u64; 4]>(move _1) -> [return: bb1, unwind continue];
+    }
+
+    bb1: {
+        StorageLive(_4);
+        _4 = &_2;
+        _3 = observe::<[u64; 4]>(move _4) -> [return: bb2, unwind continue];
+    }
+
+    bb2: {
+        StorageDead(_4);
+        _0 = E::A(move _2);
+        StorageDead(_2);
+        return;
+    }
+}

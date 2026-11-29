@@ -1,0 +1,30 @@
+// MIR for `dropped` after PromoteTemps
+
+fn dropped() -> i32 {
+    let mut _0: i32;
+    let _1: &D;
+    let _2: D;
+    scope 1 {
+        debug r => _1;
+    }
+
+    bb0: {
+        StorageLive(_1);
+        StorageLive(_2);
+        _2 = D(const 1_i32);
+        _1 = &_2;
+        FakeRead(ForLet(None), _1);
+        _0 = copy ((*_1).0: i32);
+        drop(_2) -> [return: bb1, unwind: bb2];
+    }
+
+    bb1: {
+        StorageDead(_2);
+        StorageDead(_1);
+        return;
+    }
+
+    bb2 (cleanup): {
+        resume;
+    }
+}

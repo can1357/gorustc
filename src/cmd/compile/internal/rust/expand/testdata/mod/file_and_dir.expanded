@@ -1,0 +1,14 @@
+#![feature(prelude_import)]
+extern crate std;
+#[prelude_import]
+use std::prelude::rust_2021::*;
+mod a {
+    pub mod b {
+        pub fn b() {}
+    }
+}
+mod d {
+    pub mod e {
+        pub fn e() {}
+    }
+}

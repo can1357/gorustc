@@ -319,6 +319,63 @@ func progedit(ctxt *obj.Link, p *obj.Prog, newprog obj.ProgAlloc) {
 	}
 }
 
+// stackProbe appends to p code touching every interval bytes of a new
+// frame of the given size below BP (which holds the stack pointer after the
+// saved BP), before the stack pointer is adjusted. Small frames are probed
+// with straight-line code; large ones with a loop using a scratch register
+// that is not a parameter register of the function's ABI (R11 for ABI0,
+// R12 for ABIInternal).
+func stackProbe(ctxt *obj.Link, cursym *obj.LSym, p *obj.Prog, newprog obj.ProgAlloc, size, interval int64) *obj.Prog {
+	probe := func(p *obj.Prog, base, index int16, off int64) *obj.Prog {
+		p = obj.Appendp(p, newprog)
+		p.As = AORQ
+		p.From.Type = obj.TYPE_CONST
+		p.From.Offset = 0
+		p.To.Type = obj.TYPE_MEM
+		p.To.Reg = base
+		p.To.Offset = off
+		if index != 0 {
+			p.To.Index = index
+			p.To.Scale = 1
+		}
+		return p
+	}
+	if size <= 8*interval {
+		for off := interval; off <= size; off += interval {
+			p = probe(p, REG_BP, 0, -off)
+		}
+		return p
+	}
+	scratch := int16(REG_R12)
+	if cursym.ABI() == obj.ABI0 {
+		scratch = REG_R11
+	}
+	p = obj.Appendp(p, newprog)
+	p.As = AMOVQ
+	p.From.Type = obj.TYPE_CONST
+	p.From.Offset = -interval
+	p.To.Type = obj.TYPE_REG
+	p.To.Reg = scratch
+	loop := probe(p, REG_BP, scratch, 0)
+	p = obj.Appendp(loop, newprog)
+	p.As = ASUBQ
+	p.From.Type = obj.TYPE_CONST
+	p.From.Offset = interval
+	p.To.Type = obj.TYPE_REG
+	p.To.Reg = scratch
+	p = obj.Appendp(p, newprog)
+	p.As = ACMPQ
+	p.From.Type = obj.TYPE_REG
+	p.From.Reg = scratch
+	p.To.Type = obj.TYPE_CONST
+	p.To.Offset = -size
+	p = obj.Appendp(p, newprog)
+	p.As = AJGE
+	p.To.Type = obj.TYPE_BRANCH
+	p.To.SetTarget(loop)
+	return p
+}
+
 // Rewrite p, if necessary, to access global data via the global offset table.
 func rewriteToUseGot(ctxt *obj.Link, p *obj.Prog, newprog obj.ProgAlloc) {
 	var lea, mov obj.As
@@ -721,6 +778,9 @@ func preprocess(ctxt *obj.Link, cursym *obj.LSym, newprog obj.ProgAlloc) {
 	// localoffset is autoffset discounting the frame pointer,
 	// which has already been allocated in the stack.
 	localoffset := autoffset - int32(bpsize)
+	if iv := ctxt.StackProbeInterval; iv > 0 && bpsize > 0 && int64(localoffset) > iv {
+		p = stackProbe(ctxt, cursym, p, newprog, int64(localoffset), iv)
+	}
 	if localoffset != 0 {
 		p = obj.Appendp(p, newprog)
 		p.As = AADJSP
@@ -850,7 +910,7 @@ func preprocess(ctxt *obj.Link, cursym *obj.LSym, newprog obj.ProgAlloc) {
 			p.Spadj = +autoffset
 		}
 
-		if p.To.Sym != nil { // retjmp
+		if p.To.Sym != nil || p.To.Type == obj.TYPE_REG { // retjmp, or indirect tail call
 			p.As = obj.AJMP
 		}
 	}

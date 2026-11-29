@@ -1,0 +1,5 @@
+debug x => _1;
+let mut _0: bool;
+let mut _2: isize;
+scope 1 {
+}

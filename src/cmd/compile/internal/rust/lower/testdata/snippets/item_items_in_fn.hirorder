@@ -1,0 +1,12 @@
+	
+::outer	Block Stmt Stmt Stmt Stmt Stmt Stmt Stmt Expr Expr Expr PathSegment Expr PathSegment Expr PathSegment Expr PathSegment PathSegment Expr Ty PathSegment
+::outer::K	Ty PathSegment Expr
+::outer::LT	
+::outer::LT::lt	Param Pat Block Expr Expr PathSegment Ty Ty Ty PathSegment
+::outer::Local	Variant Ctor
+::outer::S	Ty PathSegment Expr
+::outer::helper	Param Pat Block Expr Expr PathSegment Expr PathSegment Expr PathSegment Expr Ty PathSegment Ty PathSegment
+::outer::{impl#0}	PathSegment TraitRef Ty PathSegment
+::outer::{use#0}	PathSegment PathSegment PathSegment
+::std	
+::{use#0}	PathSegment PathSegment PathSegment

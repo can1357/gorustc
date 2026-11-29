@@ -1,0 +1,12 @@
+fn unsize(_1: &[i32; 3]) -> &[i32] {
+debug a => _1;
+let mut _0: &[i32];
+let mut _2: &[i32; 3];
+bb0: {
+StorageLive(_2);
+_2 = &(*_1);
+_0 = move _2 as &[i32] (PointerCoercion(Unsize, Implicit));
+StorageDead(_2);
+return;
+}
+}

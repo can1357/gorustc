@@ -1,0 +1,17 @@
+#![attr = Feature([try_blocks#0])]
+extern crate std;
+#[attr = PreludeImport]
+use std::prelude::rust_2021::*;
+// edition: 2021
+fn f(x: Option<i32>)
+    ->
+        Option<i32> {
+    let r: Option<i32> =
+        {
+            from_output(match branch(x) {
+                        Break {  0: residual } => break into_try_type(residual),
+                        Continue {  0: val } => val,
+                    } + 1)
+        };
+    r
+}

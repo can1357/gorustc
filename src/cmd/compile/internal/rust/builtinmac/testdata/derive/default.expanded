@@ -1,0 +1,238 @@
+#![feature(prelude_import)]
+#![feature(default_field_values)]
+extern crate std;
+#[prelude_import]
+use std::prelude::rust_2021::*;
+
+struct Unit;
+#[automatically_derived]
+impl ::core::default::Default for Unit {
+    #[inline]
+    fn default() -> Self { Unit {} }
+}
+
+struct EmptyBraces {}
+#[automatically_derived]
+impl ::core::default::Default for EmptyBraces {
+    #[inline]
+    fn default() -> Self { EmptyBraces {} }
+}
+
+struct EmptyTuple();
+#[automatically_derived]
+impl ::core::default::Default for EmptyTuple {
+    #[inline]
+    fn default() -> Self { EmptyTuple {} }
+}
+
+pub struct Tuple(i32, pub String);
+#[automatically_derived]
+impl ::core::default::Default for Tuple {
+    #[inline]
+    fn default() -> Self {
+        Tuple(::core::default::Default::default(),
+            ::core::default::Default::default())
+    }
+}
+
+#[allow(dead_code)]
+struct Named {
+    a: u8,
+    pub(crate) b: Vec<u32>,
+}
+#[automatically_derived]
+#[allow(dead_code)]
+impl ::core::default::Default for Named {
+    #[inline]
+    fn default() -> Self {
+        Named {
+            a: ::core::default::Default::default(),
+            b: ::core::default::Default::default(),
+        }
+    }
+}
+
+struct WithDefaults {
+    a: u8,
+    b: Vec<u32>,
+    c: (u8, bool),
+}
+#[automatically_derived]
+impl ::core::default::Default for WithDefaults {
+    #[inline]
+    fn default() -> Self {
+        WithDefaults {
+            a: const 7,
+            b: ::core::default::Default::default(),
+            c: const (1 + 2, true),
+        }
+    }
+}
+
+struct Generic<'a, T: Copy + 'a, U> where U: Default {
+    x: Option<&'a T>,
+    y: U,
+}
+#[automatically_derived]
+impl<'a, T: ::core::default::Default + Copy + 'a, U: ::core::default::Default>
+    ::core::default::Default for Generic<'a, T, U> where U: Default {
+    #[inline]
+    fn default() -> Self {
+        Generic {
+            x: ::core::default::Default::default(),
+            y: ::core::default::Default::default(),
+        }
+    }
+}
+
+struct Consts<T, const N : usize = 3> {
+    arr: [T; N],
+}
+#[automatically_derived]
+impl<T: ::core::default::Default, const N : usize> ::core::default::Default
+    for Consts<T, N> {
+    #[inline]
+    fn default() -> Self {
+        Consts { arr: ::core::default::Default::default() }
+    }
+}
+
+#[repr(packed)]
+struct Packed {
+    a: u8,
+    b: u32,
+}
+#[automatically_derived]
+impl ::core::default::Default for Packed {
+    #[inline]
+    fn default() -> Self {
+        Packed {
+            a: ::core::default::Default::default(),
+            b: ::core::default::Default::default(),
+        }
+    }
+}
+
+struct Projections<T: Iterator, U> {
+    a: Vec<T>,
+    b: <T as Iterator>::Item,
+    c: T::Item,
+    d: Option<fn(U) -> U>,
+}
+#[automatically_derived]
+impl<T: ::core::default::Default + Iterator, U: ::core::default::Default>
+    ::core::default::Default for Projections<T, U> where
+    T::Item: ::core::default::Default {
+    #[inline]
+    fn default() -> Self {
+        Projections {
+            a: ::core::default::Default::default(),
+            b: ::core::default::Default::default(),
+            c: ::core::default::Default::default(),
+            d: ::core::default::Default::default(),
+        }
+    }
+}
+
+struct Raw {
+    r#type: u8,
+    r#fn: (),
+}
+#[automatically_derived]
+impl ::core::default::Default for Raw {
+    #[inline]
+    fn default() -> Self {
+        Raw {
+            r#type: ::core::default::Default::default(),
+            r#fn: ::core::default::Default::default(),
+        }
+    }
+}
+
+enum Fieldless {
+    A,
+
+    #[default]
+    B,
+    C,
+}
+#[automatically_derived]
+impl ::core::default::Default for Fieldless {
+    #[inline]
+    fn default() -> Self { Self::B }
+}
+
+enum GenericEnum<T> {
+
+    #[default]
+    None,
+    Some(T),
+}
+#[automatically_derived]
+impl<T> ::core::default::Default for GenericEnum<T> {
+    #[inline]
+    fn default() -> Self { Self::None }
+}
+
+#[repr(u8)]
+enum Discr {
+    A = 1,
+
+    #[default]
+    B = 5,
+    C,
+}
+#[automatically_derived]
+impl ::core::default::Default for Discr {
+    #[inline]
+    fn default() -> Self { Self::B }
+}
+
+enum StructVariant<T> {
+    A(T),
+
+    #[default]
+    B {
+        x: u8,
+        y: Option<u32>,
+    },
+}
+#[automatically_derived]
+impl<T> ::core::default::Default for StructVariant<T> {
+    #[inline]
+    fn default() -> Self { Self::B { x: const 3, y: const None } }
+}
+
+enum r#enum {
+
+    #[default]
+    r#struct,
+    r#match(u8),
+}
+#[automatically_derived]
+impl ::core::default::Default for r#enum {
+    #[inline]
+    fn default() -> Self { Self::r#struct }
+}
+
+fn body() {
+    struct Local<T>(T);
+    #[automatically_derived]
+    impl<T: ::core::default::Default> ::core::default::Default for Local<T> {
+        #[inline]
+        fn default() -> Self { Local(::core::default::Default::default()) }
+    }
+    enum LocalEnum {
+        X {
+            a: u8,
+        },
+
+        #[default]
+        Y,
+    }
+    #[automatically_derived]
+    impl ::core::default::Default for LocalEnum {
+        #[inline]
+        fn default() -> Self { Self::Y }
+    }
+}

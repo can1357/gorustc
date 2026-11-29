@@ -1,0 +1,45 @@
+// MIR for `gvn_cmp` before SingleUseConsts
+
+fn gvn_cmp(_1: u32) -> bool {
+    debug x => _1;
+    let mut _0: bool;
+    let _2: bool;
+    scope 1 {
+        debug a => _2;
+        let _3: u32;
+        scope 2 {
+            debug b => _3;
+            let _4: u32;
+            scope 3 {
+                debug c => _4;
+            }
+        }
+    }
+
+    bb0: {
+        StorageLive(_2);
+        _2 = const true;
+        StorageLive(_3);
+        _3 = const 0_u32;
+        StorageLive(_4);
+        _4 = const 0_u32;
+        switchInt(const true) -> [0: bb2, otherwise: bb1];
+    }
+
+    bb1: {
+        _0 = const true;
+        goto -> bb3;
+    }
+
+    bb2: {
+        _0 = const false;
+        goto -> bb3;
+    }
+
+    bb3: {
+        StorageDead(_4);
+        StorageDead(_3);
+        StorageDead(_2);
+        return;
+    }
+}

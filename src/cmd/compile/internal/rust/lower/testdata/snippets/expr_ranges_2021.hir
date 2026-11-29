@@ -1,0 +1,11 @@
+extern crate std;
+#[attr = PreludeImport]
+use std::prelude::rust_2021::*;
+// edition: 2021
+fn f(a: usize,
+    b:
+        usize) {
+    let r4 = Range { start: a, end: b };
+    let r5 = range_inclusive_new(a, b);
+    let r6 = RangeToInclusive { end: b };
+}

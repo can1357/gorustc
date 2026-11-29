@@ -1,0 +1,123 @@
+c01
+  drop t
+  next
+c02
+  drop t
+  next
+c03
+  next
+  drop t
+c04
+  next
+  drop t
+c05
+  next
+  drop t
+c06
+  next
+  drop t
+c07
+  next
+  drop t
+c08
+  next
+  drop t
+c09
+  next
+  drop t
+c10
+  next
+  drop t
+c11
+  next
+  drop w
+c12
+  drop t
+  next
+c13
+  next
+  drop t
+c14
+  next
+  drop t
+c15
+  drop t
+  next
+c16
+  drop t
+  drop local
+c17
+  drop t
+  drop local
+  next
+c18
+  drop t
+  then
+c19
+  then
+  drop t
+  after
+c19
+  drop t
+  else
+  after
+c20
+  drop t
+  body
+c21
+  arm
+  drop t
+  next
+c22
+  drop t
+  arm
+  next
+c23
+  arm
+  drop t
+  next
+c24
+  drop t
+  rhs
+  next
+c25
+  drop t
+  then
+  drop u
+  next
+c26
+  next
+  drop t
+c27
+  drop t
+  next
+c28
+  next
+  drop t
+c29
+  drop t
+  next
+c30
+  drop t
+  next
+c31
+  drop t
+  next
+c32
+  next
+  drop t
+c33
+  then
+  drop t
+  after
+c34
+  drop local
+  next
+  drop t
+c35
+  drop t
+  rhs
+  next
+c36
+  drop t
+  next

@@ -1,0 +1,31 @@
+// MIR for `ce` after CheckEnums
+
+fn ce(_1: u8) -> E {
+    debug x => _1;
+    let mut _0: E;
+    let mut _2: u8;
+    let mut _3: u8;
+    let mut _4: u8;
+    let mut _5: u128;
+    let mut _6: u128;
+
+    bb0: {
+        StorageLive(_2);
+        _2 = copy _1;
+        _3 = copy _2 as u8 (Transmute);
+        _4 = copy _3 as u8 (IntToInt);
+        _5 = copy _4 as u128 (IntToInt);
+        _6 = BitAnd(copy _5, const 255_u128);
+        switchInt(copy _6) -> [0: bb1, 1: bb1, 2: bb1, otherwise: bb2];
+    }
+
+    bb1: {
+        _0 = move _2 as E (Transmute);
+        StorageDead(_2);
+        return;
+    }
+
+    bb2: {
+        assert(const false, "trying to construct an enum from an invalid value {}", copy _6) -> [success: bb1, unwind unreachable];
+    }
+}

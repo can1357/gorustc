@@ -1,0 +1,101 @@
+// MIR for `ca` after CheckAlignment
+
+fn ca(_1: *const u32, _2: *mut [u16; 3], _3: *const u8) -> u32 {
+    debug p => _1;
+    debug q => _2;
+    debug r => _3;
+    let mut _0: u32;
+    let _4: usize;
+    let mut _5: bool;
+    let _6: &u16;
+    let _7: usize;
+    let mut _8: bool;
+    let mut _9: u32;
+    let mut _10: u32;
+    let mut _11: u8;
+    let mut _12: (u32, bool);
+    let mut _18: *const ();
+    let mut _19: usize;
+    let mut _20: usize;
+    let mut _21: usize;
+    let mut _22: bool;
+    let mut _23: *const ();
+    let mut _24: usize;
+    let mut _25: usize;
+    let mut _26: usize;
+    let mut _27: bool;
+    scope 1 {
+        debug _s => _6;
+        let mut _13: *const ();
+        let mut _14: usize;
+        let mut _15: usize;
+        let mut _16: usize;
+        let mut _17: bool;
+    }
+
+    bb0: {
+        StorageLive(_4);
+        _4 = const 1_usize;
+        _5 = Lt(copy _4, const 3_usize);
+        assert(move _5, "index out of bounds: the length is {} but the index is {}", const 3_usize, copy _4) -> [success: bb1, unwind continue];
+    }
+
+    bb1: {
+        _23 = copy _2 as *const () (PtrToPtr);
+        _24 = copy _23 as usize (Transmute);
+        _25 = Sub(const <[u16; 3] as std::mem::SizedTypeProperties>::ALIGN, const 1_usize);
+        _26 = BitAnd(copy _24, copy _25);
+        _27 = Eq(copy _26, const 0_usize);
+        assert(copy _27, "misaligned pointer dereference: address must be a multiple of {} but is {}", const <[u16; 3] as std::mem::SizedTypeProperties>::ALIGN, copy _24) -> [success: bb6, unwind unreachable];
+    }
+
+    bb2: {
+        _18 = copy _2 as *const () (PtrToPtr);
+        _19 = copy _18 as usize (Transmute);
+        _20 = Sub(const <u16 as std::mem::SizedTypeProperties>::ALIGN, const 1_usize);
+        _21 = BitAnd(copy _19, copy _20);
+        _22 = Eq(copy _21, const 0_usize);
+        assert(copy _22, "misaligned pointer dereference: address must be a multiple of {} but is {}", const <u16 as std::mem::SizedTypeProperties>::ALIGN, copy _19) -> [success: bb5, unwind unreachable];
+    }
+
+    bb3: {
+        _0 = move (_12.0: u32);
+        StorageDead(_10);
+        StorageDead(_9);
+        StorageDead(_6);
+        return;
+    }
+
+    bb4: {
+        _9 = copy (*_1);
+        StorageLive(_10);
+        StorageLive(_11);
+        _11 = copy (*_3);
+        _10 = move _11 as u32 (IntToInt);
+        StorageDead(_11);
+        _12 = AddWithOverflow(copy _9, copy _10);
+        assert(!move (_12.1: bool), "attempt to compute `{} + {}`, which would overflow", move _9, move _10) -> [success: bb3, unwind continue];
+    }
+
+    bb5: {
+        _6 = &(*_2)[_7];
+        StorageDead(_7);
+        StorageLive(_9);
+        _13 = copy _1 as *const () (PtrToPtr);
+        _14 = copy _13 as usize (Transmute);
+        _15 = Sub(const <u32 as std::mem::SizedTypeProperties>::ALIGN, const 1_usize);
+        _16 = BitAnd(copy _14, copy _15);
+        _17 = Eq(copy _16, const 0_usize);
+        assert(copy _17, "misaligned pointer dereference: address must be a multiple of {} but is {}", const <u32 as std::mem::SizedTypeProperties>::ALIGN, copy _14) -> [success: bb4, unwind unreachable];
+    }
+
+    bb6: {
+        (*_2)[_4] = const 4_u16;
+        StorageDead(_4);
+        StorageLive(_6);
+        StorageLive(_7);
+        _7 = const 2_usize;
+        _8 = Lt(copy _7, const 3_usize);
+        assert(move _8, "index out of bounds: the length is {} but the index is {}", const 3_usize, copy _7) -> [success: bb2, unwind continue];
+    }
+}

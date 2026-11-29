@@ -1,0 +1,27 @@
+// MIR for `f` before CtfeLimit
+
+fn f(_1: u32, _2: bool) -> u32 {
+    debug x => _1;
+    debug y => _2;
+    let mut _0: u32;
+    let mut _3: (u32, bool);
+    let mut _4: u32;
+    let mut _5: bool;
+
+    bb0: {
+        StorageLive(_3);
+        StorageLive(_4);
+        _4 = copy _1;
+        StorageLive(_5);
+        _5 = copy _2;
+        _3 = (move _4, move _5);
+        StorageDead(_5);
+        StorageDead(_4);
+        _0 = ct(move (_3.0: u32), move (_3.1: bool)) -> [return: bb1, unwind continue];
+    }
+
+    bb1: {
+        StorageDead(_3);
+        return;
+    }
+}

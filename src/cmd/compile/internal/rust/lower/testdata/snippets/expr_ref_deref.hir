@@ -1,0 +1,13 @@
+extern crate std;
+#[attr = PreludeImport]
+use std::prelude::rust_2024::*;
+fn f(x: &'_ mut i32, b: &'_ Box<i32>,
+    pp:
+        &'_ &'_ i32) {
+    *x = 1;
+    *x += 2;
+    let a = **b;
+    let c = **pp;
+    let d = &*x;
+    let e = &mut *x;
+}

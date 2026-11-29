@@ -1,0 +1,27 @@
+// MIR for `promoted` before Inline
+
+fn promoted() -> u32 {
+    let mut _0: u32;
+    let mut _1: &[u32; 3];
+    let _2: usize;
+    let mut _3: bool;
+
+    bb0: {
+        StorageLive(_1);
+        _1 = prom() -> [return: bb1, unwind continue];
+    }
+
+    bb1: {
+        StorageLive(_2);
+        _2 = const 1_usize;
+        _3 = Lt(copy _2, const 3_usize);
+        assert(move _3, "index out of bounds: the length is {} but the index is {}", const 3_usize, copy _2) -> [success: bb2, unwind continue];
+    }
+
+    bb2: {
+        _0 = copy (*_1)[_2];
+        StorageDead(_2);
+        StorageDead(_1);
+        return;
+    }
+}

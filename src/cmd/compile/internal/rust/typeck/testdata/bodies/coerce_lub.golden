@@ -1,0 +1,223 @@
+== f1
+typeck f1
+  Param@3:11 `x`: i32
+  PatBinding@3:11 `x`: i32 mode=""
+  Block@3:26 `{ x }`: i32
+  ExprPath@4:5 `x`: i32
+  ExprBlock@3:26 `{ x }`: i32
+  sig Item@3:1 `pub fn f1(x: i32) -> i32 { x }`: fn(i32) -> i32
+== f2
+typeck f2
+  Param@6:11 `x`: i32
+  PatBinding@6:11 `x`: i32 mode=""
+  Block@6:26 `{ x }`: i32
+  ExprPath@7:5 `x`: i32
+  ExprBlock@6:26 `{ x }`: i32
+  sig Item@6:1 `pub fn f2(x: i32) -> i32 { x }`: fn(i32) -> i32
+== if_never
+typeck if_never
+  Param@10:17 `b`: bool
+  PatBinding@10:17 `b`: bool mode=""
+  Block@10:33 `{ if b { 1 } else { return 2 } }`: i32
+  ExprIf@11:5 `if b { 1 } else { return 2 }`: i32
+  ExprPath@11:8 `b`: bool
+  Block@11:10 `{ 1 }`: i32
+  ExprLit@11:12 `1`: i32
+  ExprBlock@11:10 `{ 1 }`: i32
+  ExprBlock@11:21 `{ return 2 }`: i32
+  Block@11:21 `{ return 2 }`: i32
+  ExprRet@11:23 `return 2`: !
+      adj NeverToAny -> i32
+  ExprLit@11:30 `2`: i32
+  ExprBlock@10:33 `{ if b { 1 } else { return 2 } }`: i32
+  sig Item@10:1 `pub fn if_never(b: bool) -> i32 { if ...`: fn(bool) -> i32
+== match_never
+typeck match_never
+  Param@14:20 `o`: Option<u8>
+  PatBinding@14:20 `o`: Option<u8> mode=""
+  Block@14:41 `{ match o { Some(v) => v, None => loo...`: u8
+  ExprMatch@15:5 `match o { Some(v) => v, None => loop ...`: u8
+  ExprPath@15:11 `o`: Option<u8>
+  PatTupleStruct@16:9 `Some(v)`: Option<u8> args=[u8]
+  PatBinding@16:14 `v`: u8 mode=""
+  ExprPath@16:20 `v`: u8
+  PatExpr@17:9 `None`: Option<u8>
+  PatExpr@17:9 `None`: Option<u8> args=[u8]
+  ExprLoop@17:17 `loop {}`: !
+      adj NeverToAny -> u8
+  Block@17:22 `{}`: ()
+  ExprBlock@14:41 `{ match o { Some(v) => v, None => loo...`: u8
+  sig Item@14:1 `pub fn match_never(o: Option<u8>) -> ...`: fn(Option<u8>) -> u8
+== fn_item_lub
+typeck fn_item_lub
+  Param@21:20 `b`: bool
+  PatBinding@21:20 `b`: bool mode=""
+  Block@21:36 `{ let f = if b { f1 } else { f2 }; f(...`: i32
+  ExprIf@22:13 `if b { f1 } else { f2 }`: fn(i32) -> i32
+  ExprPath@22:16 `b`: bool
+  Block@22:18 `{ f1 }`: fn(i32) -> i32 {f1}
+  ExprPath@22:20 `f1`: fn(i32) -> i32 {f1}
+  ExprBlock@22:18 `{ f1 }`: fn(i32) -> i32 {f1}
+      adj Pointer(ReifyFnPointer(Safe)) -> fn(i32) -> i32
+  ExprBlock@22:30 `{ f2 }`: fn(i32) -> i32 {f2}
+      adj Pointer(ReifyFnPointer(Safe)) -> fn(i32) -> i32
+  Block@22:30 `{ f2 }`: fn(i32) -> i32 {f2}
+  ExprPath@22:32 `f2`: fn(i32) -> i32 {f2}
+  LetStmt@22:5 `let f = if b { f1 } else { f2 };`: fn(i32) -> i32
+  PatBinding@22:9 `f`: fn(i32) -> i32 mode=""
+  ExprCall@23:5 `f(1)`: i32
+  ExprPath@23:5 `f`: fn(i32) -> i32
+  ExprLit@23:7 `1`: i32
+  ExprBlock@21:36 `{ let f = if b { f1 } else { f2 }; f(...`: i32
+  sig Item@21:1 `pub fn fn_item_lub(b: bool) -> i32 { ...`: fn(bool) -> i32
+== fn_item_match_lub
+typeck fn_item_match_lub
+  Param@26:26 `n`: u8
+  PatBinding@26:26 `n`: u8 mode=""
+  Block@26:40 `{ let f = match n { 0 => f1, 1 => f2,...`: i32
+  ExprMatch@27:13 `match n { 0 => f1, 1 => f2, _ => f1, }`: fn(i32) -> i32
+  ExprPath@27:19 `n`: u8
+  PatExpr@28:9 `0`: u8
+  PatExpr@28:9 `0`: u8
+  ExprPath@28:14 `f1`: fn(i32) -> i32 {f1}
+      adj Pointer(ReifyFnPointer(Safe)) -> fn(i32) -> i32
+  PatExpr@29:9 `1`: u8
+  PatExpr@29:9 `1`: u8
+  ExprPath@29:14 `f2`: fn(i32) -> i32 {f2}
+      adj Pointer(ReifyFnPointer(Safe)) -> fn(i32) -> i32
+  PatWild@30:9 `_`: u8
+  ExprPath@30:14 `f1`: fn(i32) -> i32 {f1}
+      adj Pointer(ReifyFnPointer(Safe)) -> fn(i32) -> i32
+  LetStmt@27:5 `let f = match n { 0 => f1, 1 => f2, _...`: fn(i32) -> i32
+  PatBinding@27:9 `f`: fn(i32) -> i32 mode=""
+  ExprCall@32:5 `f(2)`: i32
+  ExprPath@32:5 `f`: fn(i32) -> i32
+  ExprLit@32:7 `2`: i32
+  ExprBlock@26:40 `{ let f = match n { 0 => f1, 1 => f2,...`: i32
+  sig Item@26:1 `pub fn fn_item_match_lub(n: u8) -> i3...`: fn(u8) -> i32
+== closure_fn_lub
+typeck closure_fn_lub
+  Param@35:23 `b`: bool
+  PatBinding@35:23 `b`: bool mode=""
+  Block@35:39 `{ let f = if b { f1 } else { |x: i32|...`: i32
+  ExprIf@36:13 `if b { f1 } else { |x: i32| x - 1 }`: fn(i32) -> i32
+  ExprPath@36:16 `b`: bool
+  Block@36:18 `{ f1 }`: fn(i32) -> i32 {f1}
+  ExprPath@36:20 `f1`: fn(i32) -> i32 {f1}
+  ExprBlock@36:18 `{ f1 }`: fn(i32) -> i32 {f1}
+      adj Pointer(ReifyFnPointer(Safe)) -> fn(i32) -> i32
+  ExprBlock@36:30 `{ |x: i32| x - 1 }`: {closure@t.rs:36:32: 36:40}
+      adj Pointer(ClosureFnPointer(Safe)) -> fn(i32) -> i32
+  Block@36:30 `{ |x: i32| x - 1 }`: {closure@t.rs:36:32: 36:40}
+  Closure@36:32 `|x: i32| x - 1`: {closure@t.rs:36:32: 36:40}
+  Param@36:33 `x`: i32
+  PatBinding@36:33 `x`: i32 mode=""
+  ExprBinary@36:41 `x - 1`: i32
+  ExprPath@36:41 `x`: i32
+  ExprLit@36:45 `1`: i32
+  Ty@36:36 `i32`: i32
+  LetStmt@36:5 `let f = if b { f1 } else { |x: i32| x...`: fn(i32) -> i32
+  PatBinding@36:9 `f`: fn(i32) -> i32 mode=""
+  ExprCall@37:5 `f(3)`: i32
+  ExprPath@37:5 `f`: fn(i32) -> i32
+  ExprLit@37:7 `3`: i32
+  ExprBlock@35:39 `{ let f = if b { f1 } else { |x: i32|...`: i32
+  sig Item@35:1 `pub fn closure_fn_lub(b: bool) -> i32...`: fn(bool) -> i32
+  sig Closure@36:32 `|x: i32| x - 1`: extern "rust-call" fn(i32) -> i32
+== mut_shared_lub
+typeck mut_shared_lub
+  Param@40:27 `b`: bool
+  PatBinding@40:27 `b`: bool mode=""
+  Param@40:36 `x`: &mut i32
+  PatBinding@40:36 `x`: &mut i32 mode=""
+  Param@40:52 `y`: &i32
+  PatBinding@40:52 `y`: &i32 mode=""
+  Block@40:75 `{ if b { x } else { y } }`: &i32
+  ExprIf@41:5 `if b { x } else { y }`: &i32
+  ExprPath@41:8 `b`: bool
+  Block@41:10 `{ x }`: &i32
+  ExprPath@41:12 `x`: &mut i32
+      adj Deref(Builtin) -> i32
+      adj Borrow(Ref(Not)) -> &i32
+  ExprBlock@41:10 `{ x }`: &i32
+  ExprBlock@41:21 `{ y }`: &i32
+  Block@41:21 `{ y }`: &i32
+  ExprPath@41:23 `y`: &i32
+  ExprBlock@40:75 `{ if b { x } else { y } }`: &i32
+  sig Item@40:1 `pub fn mut_shared_lub<'a>(b: bool, x:...`: fn(bool, &mut i32, &i32) -> &i32
+== break_value
+typeck break_value
+  Param@44:20 `n`: i32
+  PatBinding@44:20 `n`: i32 mode=""
+  Block@44:35 `{ let r = loop { if n > 3 { break n; ...`: i32
+  ExprLoop@45:13 `loop { if n > 3 { break n; } break 0; }`: i32
+  Block@45:18 `{ if n > 3 { break n; } break 0; }`: !
+  ExprIf@46:9 `if n > 3 { break n; }`: ()
+  ExprBinary@46:12 `n > 3`: bool
+  ExprPath@46:12 `n`: i32
+  ExprLit@46:16 `3`: i32
+  Block@46:18 `{ break n; }`: !
+  ExprBreak@47:13 `break n`: !
+  ExprPath@47:19 `n`: i32
+  ExprBlock@46:18 `{ break n; }`: !
+      adj NeverToAny -> ()
+  ExprBreak@49:9 `break 0`: !
+  ExprLit@49:15 `0`: i32
+  LetStmt@45:5 `let r = loop { if n > 3 { break n; } ...`: i32
+  PatBinding@45:9 `r`: i32 mode=""
+  ExprPath@51:5 `r`: i32
+  ExprBlock@44:35 `{ let r = loop { if n > 3 { break n; ...`: i32
+  sig Item@44:1 `pub fn break_value(n: i32) -> i32 { l...`: fn(i32) -> i32
+== break_never
+typeck break_never
+  Param@54:20 `n`: i32
+  PatBinding@54:20 `n`: i32 mode=""
+  Block@54:34 `{ loop { if n > 0 { break 1; } return...`: u8
+  ExprLoop@55:5 `loop { if n > 0 { break 1; } return 2; }`: u8
+  Block@55:10 `{ if n > 0 { break 1; } return 2; }`: !
+  ExprIf@56:9 `if n > 0 { break 1; }`: ()
+  ExprBinary@56:12 `n > 0`: bool
+  ExprPath@56:12 `n`: i32
+  ExprLit@56:16 `0`: i32
+  Block@56:18 `{ break 1; }`: !
+  ExprBreak@57:13 `break 1`: !
+  ExprLit@57:19 `1`: u8
+  ExprBlock@56:18 `{ break 1; }`: !
+      adj NeverToAny -> ()
+  ExprRet@59:9 `return 2`: !
+  ExprLit@59:16 `2`: u8
+  ExprBlock@54:34 `{ loop { if n > 0 { break 1; } return...`: u8
+  sig Item@54:1 `pub fn break_never(n: i32) -> u8 { lo...`: fn(i32) -> u8
+== expected_slice_lub
+typeck expected_slice_lub
+  Param@63:31 `b`: bool
+  PatBinding@63:31 `b`: bool mode=""
+  Param@63:40 `x`: &[u8; 2]
+  PatBinding@63:40 `x`: &[u8; 2] mode=""
+  Param@63:56 `y`: &[u8; 3]
+  PatBinding@63:56 `y`: &[u8; 3] mode=""
+  Block@63:84 `{ if b { x } else { y } }`: &[u8]
+  ExprIf@64:5 `if b { x } else { y }`: &[u8]
+  ExprPath@64:8 `b`: bool
+  Block@64:10 `{ x }`: &[u8]
+  ExprPath@64:12 `x`: &[u8; 2]
+      adj Deref(Builtin) -> [u8; 2]
+      adj Borrow(Ref(Not)) -> &[u8; 2]
+      adj Pointer(Unsize) -> &[u8]
+  ExprBlock@64:10 `{ x }`: &[u8]
+  ExprBlock@64:21 `{ y }`: &[u8]
+  Block@64:21 `{ y }`: &[u8]
+  ExprPath@64:23 `y`: &[u8; 3]
+      adj Deref(Builtin) -> [u8; 3]
+      adj Borrow(Ref(Not)) -> &[u8; 3]
+      adj Pointer(Unsize) -> &[u8]
+  ExprBlock@63:84 `{ if b { x } else { y } }`: &[u8]
+  sig Item@63:1 `pub fn expected_slice_lub<'a>(b: bool...`: fn(bool, &[u8; 2], &[u8; 3]) -> &[u8]
+== expected_slice_lub::{constant}@63:52
+typeck expected_slice_lub::{constant#0}
+  AnonConst@63:52 `2`: usize
+  ExprLit@63:52 `2`: usize
+== expected_slice_lub::{constant}@63:68
+typeck expected_slice_lub::{constant#1}
+  AnonConst@63:68 `3`: usize
+  ExprLit@63:68 `3`: usize

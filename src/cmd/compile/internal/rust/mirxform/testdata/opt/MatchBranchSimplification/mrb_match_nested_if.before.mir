@@ -1,0 +1,78 @@
+// MIR for `match_nested_if` before MatchBranchSimplification
+
+fn match_nested_if() -> bool {
+    let mut _0: bool;
+    let _1: bool;
+    let mut _2: bool;
+    let mut _3: bool;
+    scope 1 {
+        debug val => _1;
+    }
+
+    bb0: {
+        StorageLive(_1);
+        StorageLive(_2);
+        StorageLive(_3);
+        goto -> bb1;
+    }
+
+    bb1: {
+        goto -> bb3;
+    }
+
+    bb2: {
+        goto -> bb3;
+    }
+
+    bb3: {
+        switchInt(const true) -> [0: bb5, otherwise: bb4];
+    }
+
+    bb4: {
+        _3 = const true;
+        goto -> bb6;
+    }
+
+    bb5: {
+        _3 = const false;
+        goto -> bb6;
+    }
+
+    bb6: {
+        switchInt(move _3) -> [0: bb8, otherwise: bb7];
+    }
+
+    bb7: {
+        _2 = const true;
+        goto -> bb9;
+    }
+
+    bb8: {
+        _2 = const false;
+        goto -> bb9;
+    }
+
+    bb9: {
+        switchInt(move _2) -> [0: bb11, otherwise: bb10];
+    }
+
+    bb10: {
+        StorageDead(_3);
+        StorageDead(_2);
+        _1 = const true;
+        goto -> bb12;
+    }
+
+    bb11: {
+        StorageDead(_3);
+        StorageDead(_2);
+        _1 = const false;
+        goto -> bb12;
+    }
+
+    bb12: {
+        _0 = copy _1;
+        StorageDead(_1);
+        return;
+    }
+}

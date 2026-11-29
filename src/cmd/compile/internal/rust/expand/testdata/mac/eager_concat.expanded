@@ -1,0 +1,6 @@
+#![feature(prelude_import)]
+extern crate std;
+#[prelude_import]
+use std::prelude::rust_2021::*;
+macro_rules! lit { () => { "from_macro" } }
+fn f() -> &'static str { "xfrom_macroab" }

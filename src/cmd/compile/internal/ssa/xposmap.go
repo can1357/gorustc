@@ -23,6 +23,9 @@ type xposmap struct {
 	// The next two fields provide a single-item cache for common case of repeated lines from same file.
 	lastIndex int32            // -1 means no entry in cache
 	lastMap   *biasedSparseMap // map found at maps[lastIndex]
+	// ignoreUnknown makes set ignore positions outside the map instead of
+	// panicking (the empty map of functions without line tables).
+	ignoreUnknown bool
 }
 
 // newXposmap constructs an xposmap valid for inputs which have a file index in the keys of x,
@@ -62,6 +65,9 @@ func (m *xposmap) mapFor(index int32) *biasedSparseMap {
 // If p does not fall within the set of fileindex->lineRange used to construct m, this will panic.
 func (m *xposmap) set(p src.XPos, v int32) {
 	s := m.mapFor(p.FileIndex())
+	if s == nil && m.ignoreUnknown {
+		return
+	}
 	if s == nil {
 		panic(fmt.Sprintf("xposmap.set(%d), file index not found in map\n", p.FileIndex()))
 	}

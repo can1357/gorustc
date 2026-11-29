@@ -1,0 +1,426 @@
+== S::label
+typeck S::label
+  Param@15:18 `&self`: &S
+  PatBinding@15:18 `&self`: &S mode=""
+  Block@15:41 `{ "num" }`: &str
+  ExprLit@16:9 `"num"`: &str
+  ExprBlock@15:41 `{ "num" }`: &str
+  sig ImplItem@15:5 `pub fn label(&self) -> &'static str {...`: fn(&S) -> &str
+== S::label_elided
+typeck S::label_elided
+  Param@18:25 `&self`: &S
+  PatBinding@18:25 `&self`: &S mode=""
+  Block@18:40 `{ "num" }`: &str
+  ExprLit@19:9 `"num"`: &str
+      adj Deref(Builtin) -> str
+      adj Borrow(Ref(Not)) -> &str
+  ExprBlock@18:40 `{ "num" }`: &str
+  sig ImplItem@18:5 `pub fn label_elided(&self) -> &str { ...`: fn(&S) -> &str
+== S::me
+typeck S::me
+  Param@21:15 `&self`: &S
+  PatBinding@21:15 `&self`: &S mode=""
+  Block@21:28 `{ self }`: &S
+  ExprPath@22:9 `self`: &S
+  ExprBlock@21:28 `{ self }`: &S
+  sig ImplItem@21:5 `pub fn me(&self) -> &S { self }`: fn(&S) -> &S
+== S::field
+typeck S::field
+  Param@24:18 `&self`: &S
+  PatBinding@24:18 `&self`: &S mode=""
+  Block@24:32 `{ &self.n }`: &u8
+  ExprAddrOf@25:9 `&self.n`: &u8
+      adj Deref(Builtin) -> u8
+      adj Borrow(Ref(Not)) -> &u8
+  ExprFieldAccess@25:10 `self.n`: u8 field=0
+  ExprPath@25:10 `self`: &S
+      adj Deref(Builtin) -> S
+  ExprBlock@24:32 `{ &self.n }`: &u8
+  sig ImplItem@24:5 `pub fn field(&self) -> &u8 { &self.n }`: fn(&S) -> &u8
+== ident
+typeck ident
+  Param@29:14 `p`: &u8
+  PatBinding@29:14 `p`: &u8 mode=""
+  Block@29:29 `{ p }`: &u8
+  ExprPath@30:5 `p`: &u8
+  ExprBlock@29:29 `{ p }`: &u8
+  sig Item@29:1 `pub fn ident(p: &u8) -> &u8 { p }`: fn(&u8) -> &u8
+== named
+typeck named
+  Param@33:18 `p`: &u8
+  PatBinding@33:18 `p`: &u8 mode=""
+  Param@33:29 `_q`: &u8
+  PatBinding@33:29 `_q`: &u8 mode=""
+  Block@33:48 `{ p }`: &u8
+  ExprPath@34:5 `p`: &u8
+  ExprBlock@33:48 `{ p }`: &u8
+  sig Item@33:1 `pub fn named<'a>(p: &'a u8, _q: &u8) ...`: fn(&u8, &u8) -> &u8
+== named_other
+typeck named_other
+  Param@37:32 `_p`: &u8
+  PatBinding@37:32 `_p`: &u8 mode=""
+  Param@37:44 `q`: &u8
+  PatBinding@37:44 `q`: &u8 mode=""
+  Block@37:65 `{ q }`: &u8
+  ExprPath@38:5 `q`: &u8
+      adj Deref(Builtin) -> u8
+      adj Borrow(Ref(Not)) -> &u8
+  ExprBlock@37:65 `{ q }`: &u8
+  sig Item@37:1 `pub fn named_other<'a, 'b: 'a>(_p: &'...`: fn(&u8, &u8) -> &u8
+== branches
+typeck branches
+  Param@41:21 `c`: bool
+  PatBinding@41:21 `c`: bool mode=""
+  Param@41:30 `p`: &u8
+  PatBinding@41:30 `p`: &u8 mode=""
+  Param@41:41 `q`: &u8
+  PatBinding@41:41 `q`: &u8 mode=""
+  Block@41:62 `{ if c { p } else { q } }`: &u8
+  ExprIf@42:5 `if c { p } else { q }`: &u8
+  ExprPath@42:8 `c`: bool
+  Block@42:10 `{ p }`: &u8
+  ExprPath@42:12 `p`: &u8
+  ExprBlock@42:10 `{ p }`: &u8
+  ExprBlock@42:21 `{ q }`: &u8
+  Block@42:21 `{ q }`: &u8
+  ExprPath@42:23 `q`: &u8
+  ExprBlock@41:62 `{ if c { p } else { q } }`: &u8
+  sig Item@41:1 `pub fn branches<'a>(c: bool, p: &'a u...`: fn(bool, &u8, &u8) -> &u8
+== takes
+typeck takes
+  Param@45:14 `_s`: &str
+  PatBinding@45:14 `_s`: &str mode=""
+  Block@45:33 `{ 0 }`: usize
+  ExprLit@46:5 `0`: usize
+  ExprBlock@45:33 `{ 0 }`: usize
+  sig Item@45:1 `pub fn takes(_s: &str) -> usize { 0 }`: fn(&str) -> usize
+== takes_static
+typeck takes_static
+  Param@49:21 `_s`: &str
+  PatBinding@49:21 `_s`: &str mode=""
+  Block@49:48 `{ 0 }`: usize
+  ExprLit@50:5 `0`: usize
+  ExprBlock@49:48 `{ 0 }`: usize
+  sig Item@49:1 `pub fn takes_static(_s: &'static str)...`: fn(&str) -> usize
+== calls
+typeck calls
+  Block@53:25 `{ takes("lit") + takes_static("lit") }`: usize
+  ExprBinary@54:5 `takes("lit") + takes_static("lit")`: usize
+  ExprCall@54:5 `takes("lit")`: usize
+  ExprPath@54:5 `takes`: fn(&str) -> usize {takes}
+  ExprLit@54:11 `"lit"`: &str
+      adj Deref(Builtin) -> str
+      adj Borrow(Ref(Not)) -> &str
+  ExprCall@54:20 `takes_static("lit")`: usize
+  ExprPath@54:20 `takes_static`: fn(&str) -> usize {takes_static}
+  ExprLit@54:33 `"lit"`: &str
+  ExprBlock@53:25 `{ takes("lit") + takes_static("lit") }`: usize
+  sig Item@53:1 `pub fn calls() -> usize { takes("lit"...`: fn() -> usize
+== lets
+typeck lets
+  Param@57:13 `p`: &u8
+  PatBinding@57:13 `p`: &u8 mode=""
+  Block@57:27 `{ let a: &u8 = p; let s: &'static str...`: u8
+  Ty@58:13 `u8`: u8
+  Ty@58:12 `&u8`: &u8
+  ExprPath@58:18 `p`: &u8
+      adj Deref(Builtin) -> u8
+      adj Borrow(Ref(Not)) -> &u8
+  LetStmt@58:5 `let a: &u8 = p;`: &u8
+  PatBinding@58:9 `a`: &u8 mode=""
+  Ty@59:21 `str`: str
+  Ty@59:12 `&'static str`: &str
+  ExprLit@59:27 `"x"`: &str
+  LetStmt@59:5 `let s: &'static str = "x";`: &str
+  PatBinding@59:9 `s`: &str mode=""
+  Ty@60:13 `str`: str
+  Ty@60:12 `&str`: &str
+  ExprLit@60:19 `"y"`: &str
+      adj Deref(Builtin) -> str
+      adj Borrow(Ref(Not)) -> &str
+  LetStmt@60:5 `let t: &str = "y";`: &str
+  PatBinding@60:9 `t`: &str mode=""
+  ExprTup@61:13 `(s, t)`: (&str, &str)
+  ExprPath@61:14 `s`: &str
+  ExprPath@61:17 `t`: &str
+  LetStmt@61:5 `let _ = (s, t);`: (&str, &str)
+  PatWild@61:9 `_`: (&str, &str)
+  ExprUnary@62:5 `*a`: u8
+  ExprPath@62:6 `a`: &u8
+  ExprBlock@57:27 `{ let a: &u8 = p; let s: &'static str...`: u8
+  sig Item@57:1 `pub fn lets(p: &u8) -> u8 { let a: &u...`: fn(&u8) -> u8
+== fields
+typeck fields
+  Param@65:15 `o`: &u8
+  PatBinding@65:15 `o`: &u8 mode=""
+  Block@65:40 `{ Named { name: "n", other: o } }`: Named
+  ExprStruct@66:5 `Named { name: "n", other: o }`: Named
+  ExprLit@66:19 `"n"`: &str
+  ExprPath@66:31 `o`: &u8
+  ExprBlock@65:40 `{ Named { name: "n", other: o } }`: Named
+  ExprField@66:13 `name: "n"`: field=0
+  ExprField@66:24 `other: o`: field=1
+  sig Item@65:1 `pub fn fields(o: &'static u8) -> Name...`: fn(&u8) -> Named
+== tuple
+typeck tuple
+  Param@69:14 `p`: &u8
+  PatBinding@69:14 `p`: &u8 mode=""
+  Block@69:32 `{ (p,) }`: (&u8,)
+  ExprTup@70:5 `(p,)`: (&u8,)
+  ExprPath@70:6 `p`: &u8
+  ExprBlock@69:32 `{ (p,) }`: (&u8,)
+  sig Item@69:1 `pub fn tuple(p: &u8) -> (&u8,) { (p,) }`: fn(&u8) -> (&u8,)
+== K
+typeck K
+  Item@73:1 `pub const K: &str = "k";`: &str
+  ExprLit@73:21 `"k"`: &str
+== konst
+typeck konst
+  Block@75:32 `{ K }`: &str
+  ExprPath@76:5 `K`: &str
+  ExprBlock@75:32 `{ K }`: &str
+  sig Item@75:1 `pub fn konst() -> &'static str { K }`: fn() -> &str
+== ctors
+typeck ctors
+  Param@85:14 `o`: &u8
+  PatBinding@85:14 `o`: &u8 mode=""
+  Block@85:40 `{ (D("moved-left", o), E::V("v")) }`: (D, E)
+  ExprTup@86:5 `(D("moved-left", o), E::V("v"))`: (D, E)
+  ExprCall@86:6 `D("moved-left", o)`: D
+  ExprPath@86:6 `D`: fn(&str, &u8) -> D {D}
+  ExprLit@86:8 `"moved-left"`: &str
+  ExprPath@86:22 `o`: &u8
+  ExprCall@86:26 `E::V("v")`: E
+  ExprPath@86:26 `E::V`: fn(&str) -> E {E::V}
+  ExprLit@86:31 `"v"`: &str
+  ExprBlock@85:40 `{ (D("moved-left", o), E::V("v")) }`: (D, E)
+  sig Item@85:1 `pub fn ctors(o: &'static u8) -> (D, E...`: fn(&u8) -> (D, E)
+== array_lub
+typeck array_lub
+  Block@89:41 `{ let a = ["x", "y", "z"]; let b: [&s...`: [&str; 3]
+  ExprArray@90:13 `["x", "y", "z"]`: [&str; 3]
+  ExprLit@90:14 `"x"`: &str
+  ExprLit@90:19 `"y"`: &str
+      adj Deref(Builtin) -> str
+      adj Borrow(Ref(Not)) -> &str
+  ExprLit@90:24 `"z"`: &str
+      adj Deref(Builtin) -> str
+      adj Borrow(Ref(Not)) -> &str
+  LetStmt@90:5 `let a = ["x", "y", "z"];`: [&str; 3]
+  PatBinding@90:9 `a`: [&str; 3] mode=""
+  Ty@91:14 `str`: str
+  Ty@91:13 `&str`: &str
+  Ty@91:12 `[&str; 2]`: [&str; 2]
+  ExprArray@91:24 `["p", "q"]`: [&str; 2]
+  ExprLit@91:25 `"p"`: &str
+      adj Deref(Builtin) -> str
+      adj Borrow(Ref(Not)) -> &str
+  ExprLit@91:30 `"q"`: &str
+      adj Deref(Builtin) -> str
+      adj Borrow(Ref(Not)) -> &str
+  LetStmt@91:5 `let b: [&str; 2] = ["p", "q"];`: [&str; 2]
+  PatBinding@91:9 `b`: [&str; 2] mode=""
+  ExprAddrOf@92:14 `&a`: &[&str; 3]
+  ExprPath@92:15 `a`: [&str; 3]
+  LetStmt@92:5 `let _x = &a;`: &[&str; 3]
+  PatBinding@92:9 `_x`: &[&str; 3] mode=""
+  ExprAddrOf@93:14 `&b`: &[&str; 2]
+  ExprPath@93:15 `b`: [&str; 2]
+  LetStmt@93:5 `let _y = &b;`: &[&str; 2]
+  PatBinding@93:9 `_y`: &[&str; 2] mode=""
+  ExprArray@94:5 `["r", "s", "t"]`: [&str; 3]
+  ExprLit@94:6 `"r"`: &str
+  ExprLit@94:11 `"s"`: &str
+  ExprLit@94:16 `"t"`: &str
+  ExprBlock@89:41 `{ let a = ["x", "y", "z"]; let b: [&s...`: [&str; 3]
+  sig Item@89:1 `pub fn array_lub() -> [&'static str; ...`: fn() -> [&str; 3]
+== array_lub::{constant}@89:38
+typeck array_lub::{constant#0}
+  AnonConst@89:38 `3`: usize
+  ExprLit@89:38 `3`: usize
+== array_lub::{constant}@91:19
+typeck array_lub::{constant#1}
+  AnonConst@91:19 `2`: usize
+  ExprLit@91:19 `2`: usize
+== compound_args
+typeck compound_args
+  Param@97:22 `c`: bool
+  PatBinding@97:22 `c`: bool mode=""
+  Param@97:31 `n`: u8
+  PatBinding@97:31 `n`: u8 mode=""
+  Block@97:47 `{ let a = takes(if c { "a" } else { "...`: usize
+  ExprCall@98:13 `takes(if c { "a" } else { "b" })`: usize
+  ExprPath@98:13 `takes`: fn(&str) -> usize {takes}
+  ExprIf@98:19 `if c { "a" } else { "b" }`: &str
+  ExprPath@98:22 `c`: bool
+  Block@98:24 `{ "a" }`: &str
+  ExprLit@98:26 `"a"`: &str
+      adj Deref(Builtin) -> str
+      adj Borrow(Ref(Not)) -> &str
+  ExprBlock@98:24 `{ "a" }`: &str
+  ExprBlock@98:37 `{ "b" }`: &str
+  Block@98:37 `{ "b" }`: &str
+  ExprLit@98:39 `"b"`: &str
+      adj Deref(Builtin) -> str
+      adj Borrow(Ref(Not)) -> &str
+  LetStmt@98:5 `let a = takes(if c { "a" } else { "b"...`: usize
+  PatBinding@98:9 `a`: usize mode=""
+  ExprCall@99:13 `takes(match n { 0 => "zero", _ => "ma...`: usize
+  ExprPath@99:13 `takes`: fn(&str) -> usize {takes}
+  ExprMatch@99:19 `match n { 0 => "zero", _ => "many", }`: &str
+  ExprPath@99:25 `n`: u8
+  PatExpr@100:9 `0`: u8
+  PatExpr@100:9 `0`: u8
+  ExprLit@100:14 `"zero"`: &str
+      adj Deref(Builtin) -> str
+      adj Borrow(Ref(Not)) -> &str
+  PatWild@101:9 `_`: u8
+  ExprLit@101:14 `"many"`: &str
+      adj Deref(Builtin) -> str
+      adj Borrow(Ref(Not)) -> &str
+  LetStmt@99:5 `let b = takes(match n { 0 => "zero", ...`: usize
+  PatBinding@99:9 `b`: usize mode=""
+  Ty@103:13 `str`: str
+  Ty@103:12 `&str`: &str
+  ExprIf@103:19 `if c { "x" } else { "y" }`: &str
+  ExprPath@103:22 `c`: bool
+  Block@103:24 `{ "x" }`: &str
+  ExprLit@103:26 `"x"`: &str
+      adj Deref(Builtin) -> str
+      adj Borrow(Ref(Not)) -> &str
+  ExprBlock@103:24 `{ "x" }`: &str
+  ExprBlock@103:37 `{ "y" }`: &str
+  Block@103:37 `{ "y" }`: &str
+  ExprLit@103:39 `"y"`: &str
+      adj Deref(Builtin) -> str
+      adj Borrow(Ref(Not)) -> &str
+  LetStmt@103:5 `let s: &str = if c { "x" } else { "y" };`: &str
+  PatBinding@103:9 `s`: &str mode=""
+  ExprBinary@104:5 `a + b + takes(s)`: usize
+  ExprBinary@104:5 `a + b`: usize
+  ExprPath@104:5 `a`: usize
+  ExprPath@104:9 `b`: usize
+  ExprCall@104:13 `takes(s)`: usize
+  ExprPath@104:13 `takes`: fn(&str) -> usize {takes}
+  ExprPath@104:19 `s`: &str
+      adj Deref(Builtin) -> str
+      adj Borrow(Ref(Not)) -> &str
+  ExprBlock@97:47 `{ let a = takes(if c { "a" } else { "...`: usize
+  sig Item@97:1 `pub fn compound_args(c: bool, n: u8) ...`: fn(bool, u8) -> usize
+== Conc<'a>::new
+typeck Conc<'_>::new
+  Param@112:16 `records`: &[u8]
+  PatBinding@112:16 `records`: &[u8] mode=""
+  Block@112:43 `{ Self { records } }`: Conc<'_>
+  ExprStruct@113:9 `Self { records }`: Conc<'_>
+  ExprPath@113:16 `records`: &[u8]
+  ExprBlock@112:43 `{ Self { records } }`: Conc<'_>
+  ExprField@113:16 `records`: field=0
+  sig ImplItem@112:5 `pub fn new(records: &'a [u8]) -> Self...`: fn(&[u8]) -> Conc<'_>
+== Conc<'a>::by_name
+typeck Conc<'_>::by_name
+  Param@115:20 `records`: &[u8]
+  PatBinding@115:20 `records`: &[u8] mode=""
+  Block@115:51 `{ Conc { records } }`: Conc<'_>
+  ExprStruct@116:9 `Conc { records }`: Conc<'_>
+  ExprPath@116:16 `records`: &[u8]
+      adj Deref(Builtin) -> [u8]
+      adj Borrow(Ref(Not)) -> &[u8]
+  ExprBlock@115:51 `{ Conc { records } }`: Conc<'_>
+  ExprField@116:16 `records`: field=0
+  sig ImplItem@115:5 `pub fn by_name(records: &'a [u8]) -> ...`: fn(&[u8]) -> Conc<'_>
+== describe
+typeck describe
+  Param@124:17 `v`: &dyn Value
+  PatBinding@124:17 `v`: &dyn Value mode=""
+  Block@124:54 `{ (v.label(), 1) }`: (&str, u8)
+  ExprTup@125:5 `(v.label(), 1)`: (&str, u8)
+  ExprMethodCall@125:6 `v.label()`: &str args=[dyn Value] res=AssocFn(Value::label)
+  ExprPath@125:6 `v`: &dyn Value
+      adj Deref(Builtin) -> dyn Value
+      adj Borrow(Ref(Not)) -> &dyn Value
+  ExprLit@125:17 `1`: u8
+  ExprBlock@124:54 `{ (v.label(), 1) }`: (&str, u8)
+  sig Item@124:1 `pub fn describe(v: &dyn Value) -> (&'...`: fn(&dyn Value) -> (&str, u8)
+== static_call
+typeck static_call
+  Param@128:20 `s`: &S
+  PatBinding@128:20 `s`: &S mode=""
+  Block@128:43 `{ s.label() }`: &str
+  ExprMethodCall@129:5 `s.label()`: &str res=AssocFn(S::label)
+  ExprPath@129:5 `s`: &S
+      adj Deref(Builtin) -> S
+      adj Borrow(Ref(Not)) -> &S
+  ExprBlock@128:43 `{ s.label() }`: &str
+  sig Item@128:1 `pub fn static_call(s: &S) -> &'static...`: fn(&S) -> &str
+== deref_block
+typeck deref_block
+  Param@132:20 `p`: *const S
+  PatBinding@132:20 `p`: *const S mode=""
+  Block@132:39 `{ let left = unsafe { &*p }; left.n }`: u8
+  ExprBlock@133:16 `unsafe { &*p }`: &S
+  Block@133:16 `unsafe { &*p }`: &S
+  ExprAddrOf@133:25 `&*p`: &S
+  ExprUnary@133:26 `*p`: S
+  ExprPath@133:27 `p`: *const S
+  LetStmt@133:5 `let left = unsafe { &*p };`: &S
+  PatBinding@133:9 `left`: &S mode=""
+  ExprFieldAccess@134:5 `left.n`: u8 field=0
+  ExprPath@134:5 `left`: &S
+      adj Deref(Builtin) -> S
+  ExprBlock@132:39 `{ let left = unsafe { &*p }; left.n }`: u8
+  sig Item@132:1 `pub fn deref_block(p: *const S) -> u8...`: fn(*const S) -> u8
+== add_one
+typeck add_one
+  Param@137:16 `x`: i32
+  PatBinding@137:16 `x`: i32 mode=""
+  Block@137:31 `{ x }`: i32
+  ExprPath@138:5 `x`: i32
+  ExprBlock@137:31 `{ x }`: i32
+  sig Item@137:1 `pub fn add_one(x: i32) -> i32 { x }`: fn(i32) -> i32
+== NAMED_OPS
+typeck NAMED_OPS
+  Item@141:1 `pub static NAMED_OPS: [(&str, fn(i32)...`: [(&str, fn(i32) -> i32); 2]
+  ExprArray@141:53 `[("add_one", add_one), ("again", add_...`: [(&str, fn(i32) -> i32); 2]
+  ExprTup@141:54 `("add_one", add_one)`: (&str, fn(i32) -> i32)
+  ExprLit@141:55 `"add_one"`: &str
+  ExprPath@141:66 `add_one`: fn(i32) -> i32 {add_one}
+      adj Pointer(ReifyFnPointer(Safe)) -> fn(i32) -> i32
+  ExprTup@141:76 `("again", add_one)`: (&str, fn(i32) -> i32)
+  ExprLit@141:77 `"again"`: &str
+  ExprPath@141:86 `add_one`: fn(i32) -> i32 {add_one}
+      adj Pointer(ReifyFnPointer(Safe)) -> fn(i32) -> i32
+== NAMED_OPS::{constant}@141:48
+typeck NAMED_OPS::{constant#0}
+  AnonConst@141:48 `2`: usize
+  ExprLit@141:48 `2`: usize
+== FIRST
+typeck FIRST
+  Item@143:1 `pub static FIRST: S = S { n: 1 };`: S
+  ExprStruct@143:23 `S { n: 1 }`: S
+  ExprLit@143:30 `1`: u8
+  ExprField@143:27 `n: 1`: field=0
+== SECOND
+typeck SECOND
+  Item@144:1 `pub static SECOND: S = S { n: 2 };`: S
+  ExprStruct@144:24 `S { n: 2 }`: S
+  ExprLit@144:31 `2`: u8
+  ExprField@144:28 `n: 2`: field=0
+== NODES
+typeck NODES
+  Item@145:1 `pub static NODES: [&S; 3] = [&FIRST, ...`: [&S; 3]
+  ExprArray@145:29 `[&FIRST, &SECOND, &FIRST]`: [&S; 3]
+  ExprAddrOf@145:30 `&FIRST`: &S
+      adj Deref(Builtin) -> S
+      adj Borrow(Ref(Not)) -> &S
+  ExprPath@145:31 `FIRST`: S
+  ExprAddrOf@145:38 `&SECOND`: &S
+  ExprPath@145:39 `SECOND`: S
+  ExprAddrOf@145:47 `&FIRST`: &S
+      adj Deref(Builtin) -> S
+      adj Borrow(Ref(Not)) -> &S
+  ExprPath@145:48 `FIRST`: S
+== NODES::{constant}@145:24
+typeck NODES::{constant#0}
+  AnonConst@145:24 `3`: usize
+  ExprLit@145:24 `3`: usize

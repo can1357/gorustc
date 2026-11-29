@@ -74,7 +74,13 @@ func copySource(v *Value) *Value {
 func copyelimValue(v *Value) {
 	for i, a := range v.Args {
 		if a.Op == OpCopy {
-			v.SetArg(i, copySource(a))
+			w := copySource(a)
+			if len(v.Args) == 0 {
+				// v was part of a copy cycle (in dead code) that
+				// copySource broke by resetting v to OpUnknown.
+				return
+			}
+			v.SetArg(i, w)
 		}
 	}
 }

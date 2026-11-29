@@ -1,0 +1,51 @@
+// MIR for `get_offset_len_noubcheck` before GVN
+
+fn get_offset_len_noubcheck(_1: *const [u8], _2: usize, _3: usize) -> *const [u8] {
+    debug ptr => _1;
+    debug offset => _2;
+    debug len => _3;
+    let mut _0: *const [u8];
+    let _4: *const u8;
+    let mut _5: *const u8;
+    let mut _6: *const [u8];
+    let mut _8: *const u8;
+    let mut _9: usize;
+    let mut _10: *const u8;
+    let mut _11: usize;
+    scope 1 {
+        debug ptr => _5;
+        let _7: *const u8;
+        scope 2 {
+            debug ptr => _7;
+        }
+    }
+
+    bb0: {
+        StorageLive(_4);
+        StorageLive(_5);
+        StorageLive(_6);
+        _6 = copy _1;
+        _5 = copy _6 as *const u8 (PtrToPtr);
+        _4 = copy _5;
+        StorageDead(_6);
+        StorageDead(_5);
+        StorageLive(_7);
+        StorageLive(_8);
+        _8 = copy _4;
+        StorageLive(_9);
+        _9 = copy _2;
+        _7 = Offset(copy _8, move _9);
+        StorageDead(_9);
+        StorageDead(_8);
+        StorageLive(_10);
+        _10 = copy _7;
+        StorageLive(_11);
+        _11 = copy _3;
+        _0 = *const [u8] from (copy _10, move _11);
+        StorageDead(_11);
+        StorageDead(_10);
+        StorageDead(_7);
+        StorageDead(_4);
+        return;
+    }
+}

@@ -1,0 +1,72 @@
+== 12:1
+> expanding `make_getter! { get_x, x }`
+> to `macro_rules! get_x { ($s : expr) => { $s.x }; }`
+== 13:27
+> expanding `get_x! { point }`
+> to `point.x`
+== 22:1
+> expanding `make_repeater! { doubled }`
+> to `macro_rules! doubled { ($ ($e : expr), *) => { [$ ($e * 2), *] }; }`
+== 23:21
+> expanding `doubled! { 1, 2, 3 }`
+> to `[1 * 2, 2 * 2, 3 * 2]`
+== 33:1
+> expanding `with_dollar! { $fns }`
+> to `macro_rules! fns { ($ ($x : ident)*) => { $ (fn $x() {})* }; }`
+== 34:1
+> expanding `fns! { fa fb }`
+> to `fn fa () {}fn fb () {}`
+== 44:1
+> expanding `outer_def! {  }`
+> to `macro_rules! inner_def { ($x : ident) => { struct $x; }; } inner_def!
+| (FromOuter);`
+> expanding `inner_def! { FromOuter }`
+> to `struct FromOuter;`
+== 53:1
+> expanding `unbound_vars! { retfn }`
+> to `macro_rules! gen_unbound { ($b : ident) => { fn retfn () -> $b {} }; }`
+== 54:1
+> expanding `gen_unbound! { RetTy }`
+> to `fn retfn () -> RetTy {}`
+== 67:1
+> expanding `three_levels! { one }`
+> to `macro_rules! level2
+| {
+|     ($l2 : ident) =>
+|     {
+|         macro_rules! level3
+|         { ($ $l3 : ident) => { fn one () {} fn $l2() {} fn $ $l3() {} }; }
+|     };
+| }`
+== 68:1
+> expanding `level2! { two }`
+> to `macro_rules! level3
+| { ($l3 : ident) => { fn one () {} fn two () {} fn $l3() {} }; }`
+== 69:1
+> expanding `level3! { three }`
+> to `fn one () {} fn two () {} fn three () {}`
+== 78:1
+> expanding `def_with_sep! { semi_list; }`
+> to `macro_rules! semi_list { ($ ($x : expr);*) => { ($ ($x), *) }; }`
+== 79:24
+> expanding `semi_list! { 1; 2 }`
+> to `(1, 2)`
+== 88:1
+> expanding `dollar_crate_def! {  }`
+> to `macro_rules! uses_dollar_crate { () => { $crate :: helper() }; }`
+== 89:11
+> expanding `uses_dollar_crate! {  }`
+> to `$crate :: helper()`
+== 92:1
+> expanding `literal_dollar_out! {  }`
+> to `const S : & str = stringify! ($);`
+== 99:1
+> expanding `defines_two! { da, db }`
+> to `macro_rules! da { () => { stringify! (da) }; }macro_rules! db
+| { () => { stringify! (db) }; }`
+== 100:18
+> expanding `da! {  }`
+> to `stringify! (da)`
+== 101:18
+> expanding `db! {  }`
+> to `stringify! (db)`

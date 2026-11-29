@@ -1,0 +1,73 @@
+// MIR for `unwrap_or_zero` before RemoveUninitDrops
+
+fn unwrap_or_zero(_1: Option<S>) -> i32 {
+    debug x => _1;
+    let mut _0: i32;
+    let mut _2: isize;
+    let _3: S;
+    let _4: ();
+    let mut _5: S;
+    scope 1 {
+        debug s => _3;
+    }
+
+    bb0: {
+        PlaceMention(_1);
+        _2 = discriminant(_1);
+        switchInt(move _2) -> [0: bb2, 1: bb3, otherwise: bb1];
+    }
+
+    bb1: {
+        unreachable;
+    }
+
+    bb2: {
+        _0 = const 0_i32;
+        goto -> bb6;
+    }
+
+    bb3: {
+        StorageLive(_3);
+        _3 = move ((_1 as Some).0: S);
+        StorageLive(_4);
+        StorageLive(_5);
+        _5 = move _3;
+        _4 = std::mem::forget::<S>(move _5) -> [return: bb4, unwind: bb8];
+    }
+
+    bb4: {
+        StorageDead(_5);
+        StorageDead(_4);
+        _0 = const 1_i32;
+        drop(_3) -> [return: bb5, unwind: bb10];
+    }
+
+    bb5: {
+        StorageDead(_3);
+        goto -> bb6;
+    }
+
+    bb6: {
+        drop(_1) -> [return: bb7, unwind continue];
+    }
+
+    bb7: {
+        return;
+    }
+
+    bb8 (cleanup): {
+        drop(_5) -> [return: bb9, unwind terminate(cleanup)];
+    }
+
+    bb9 (cleanup): {
+        drop(_3) -> [return: bb10, unwind terminate(cleanup)];
+    }
+
+    bb10 (cleanup): {
+        drop(_1) -> [return: bb11, unwind terminate(cleanup)];
+    }
+
+    bb11 (cleanup): {
+        resume;
+    }
+}

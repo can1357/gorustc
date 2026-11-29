@@ -1,0 +1,35 @@
+extern crate std;
+#[attr = PreludeImport]
+use std::prelude::rust_2024::*;
+trait Lend {
+    type
+    Item<T>
+    where
+    T: Clone;
+    type
+    Ref<'a>: Copy
+    where
+    Self: 'a;
+    fn lend<T>(&self, t: T)
+    -> Self::Item<T>
+    where
+    T: Clone;
+}
+struct S;
+impl Lend for S {
+    type
+    Item<T>
+    where
+    T: Clone
+    =
+    Vec<T>;
+    type
+    Ref<'a>
+    =
+    &'a S;
+    fn lend<T>(&self, t: T) -> Vec<T> where
+        T: Clone {
+        ::alloc::boxed::box_assume_init_into_vec_unsafe(::alloc::intrinsics::write_box_via_move(::alloc::boxed::Box::new_uninit(),
+                [t]))
+    }
+}

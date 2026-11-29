@@ -1,0 +1,10 @@
+extern crate std;
+#[attr = PreludeImport]
+use std::prelude::rust_2024::*;
+fn f()
+    ->
+        usize {
+    let a = const { 1 + 2 };
+    let b = [const { None::<i32> }; 4];
+    a + b.len()
+}

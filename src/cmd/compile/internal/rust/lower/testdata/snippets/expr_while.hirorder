@@ -1,0 +1,4 @@
+	
+::f	Param Pat Block Stmt Expr LetStmt Pat Expr Expr Expr PathSegment Expr Block Expr Expr PathSegment Expr PathSegment Stmt Expr Expr PathSegment Expr Stmt Expr Expr Stmt Block Expr Expr Block Stmt Expr Expr Expr PathSegment Expr Block Expr Expr Expr PathSegment Expr Block Expr Expr Expr PathSegment Expr Block Expr Stmt Expr Stmt Expr Expr PathSegment Expr Stmt Expr Stmt Expr Expr Stmt Block Expr Expr Block Stmt Expr Stmt Expr Expr Stmt Block Expr Expr Block Stmt Expr PathSegment Expr Ty PathSegment Ty PathSegment
+::std	
+::{use#0}	PathSegment PathSegment PathSegment

@@ -1,0 +1,23 @@
+// ---- end of prelude ----
+// Literals, integer/float inference and simple aggregates.
+fn literals() ({
+    let a = (1 as i32);
+    let b: u8 = (2 as u8);
+    let c = ((a as i32) + (3 as i32) as i32);
+    let d = (2.5 as f64);
+    let e: f32 = (1.0 as f32);
+    let f = (true as bool);
+    let g = (() as ());
+    let h = (((1u16 as u16), ('x' as char), (b as u8)) as (u16, char, u8));
+    let i = ([(1 as i32), (2 as i32), (3 as i32)] as [i32; 3]);
+    let j = (((i as [i32; 3])[(0 as usize)] as i32) + (c as i32) as i32);
+    let k = (-(d as f64) as f64);
+    let l = (!(f as bool) as bool);
+} as ())
+
+const ANSWER: i64 = ((40 as i64) + (2 as i64) as i64);
+
+static GREETING: &'_ str = ("hello" as &str);
+
+fn returns_i32()
+    -> i32 ({ let x = (7 as i32); ((x as i32) * (6 as i32) as i32) } as i32)

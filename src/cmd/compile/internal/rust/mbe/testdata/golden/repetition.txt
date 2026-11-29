@@ -1,0 +1,119 @@
+== 6:1
+> expanding `r_star! {  }`
+> to ``
+== 7:1
+> expanding `r_star! { a }`
+> to `fn a () {}`
+== 8:1
+> expanding `r_star! { a b c d }`
+> to `fn a () {}fn b () {}fn c () {}fn d () {}`
+== 11:1
+> expanding `r_plus_sep! { 1 }`
+> to `const A : [i32; 0] = [1,];`
+== 12:1
+> expanding `r_plus_sep! { 1, 2, 3 }`
+> to `const A : [i32; 0] = [1, 2, 3,];`
+== 15:1
+> expanding `r_trailing! {  }`
+> to `fn t() {}`
+== 16:1
+> expanding `r_trailing! { 1 }`
+> to `fn t() { f(1); }`
+== 17:1
+> expanding `r_trailing! { 1, }`
+> to `fn t() { f(1); }`
+== 18:1
+> expanding `r_trailing! { 1, 2, 3, }`
+> to `fn t() { f(1); f(2); f(3); }`
+== 22:5
+> expanding `r_opt! { x }`
+> to `let x;`
+== 23:5
+> expanding `r_opt! { y = 5 }`
+> to `let y = 5;`
+== 31:1
+> expanding `r_nested! { A { x: u8, y: u16 } B {} C { z: Vec<u8>, } }`
+> to `struct A { x : u8, y : u16 }struct B {}struct C { z : Vec<u8> }`
+== 36:1
+> expanding `r_nested_sep! { a, b, c; d; e, f }`
+> to `const N : & [& [& str]] = &
+| [& [stringify! (a), stringify! (b), stringify! (c)], & [stringify! (d)], &
+| [stringify! (e), stringify! (f)]];`
+== 41:1
+> expanding `r_lockstep! { one => 1, two => 2, three => 3 }`
+> to `fn l()
+| {
+|     map.insert(stringify! (one), 1); map.insert(stringify! (two), 2);
+|     map.insert(stringify! (three), 3);
+| }`
+== 46:1
+> expanding `r_mixed_depth! { setup: t1 t2 t3 }`
+> to `fn t1 () { setup (); }fn t2 () { setup (); }fn t3 () { setup (); }`
+== 51:1
+> expanding `r_sep_tokens! { P => Q => R }`
+> to `const P : u8 = 0; const Q : u8 = 0; const R : u8 = 0;`
+== 54:1
+> expanding `r_sep_semi! { let a = 1; let b = 2; a + b }`
+> to `fn ss() { let a = 1; let b = 2; a + b; }`
+== 57:1
+> expanding `r_seq_out_sep! { a b c }`
+> to `fn so() { f(a, b, c); g(a - b - c); h! (a b c); }`
+== 64:1
+> expanding `r_deep! { m1 [n1(f1 f2) n2()] m2 [] }`
+> to `mod m1 { mod n1 { fn f1 () {}fn f2 () {} }mod n2 {} }mod m2 {}`
+== 67:1
+> expanding `r_tt_seq! { let x = [1, 2]; if x.len() > 1 { y(); } }`
+> to `fn tts() { let x = [1, 2]; if x.len() > 1 { y(); } }`
+== 68:1
+> expanding `r_tt_seq! {  }`
+> to `fn tts() {}`
+== 71:1
+> expanding `r_zero_or_one_kw! { pub fn zp }`
+> to `fn zp () {}`
+== 72:1
+> expanding `r_zero_or_one_kw! { fn zq }`
+> to `fn zq () {}`
+== 75:1
+> expanding `r_comma_list! { 1 }`
+> to `fn cl() { f(1); }`
+== 76:1
+> expanding `r_comma_list! { 1, 2, 3, 4 }`
+> to `fn cl() { f(1); g(2); g(3); g(4); }`
+== 81:1
+> expanding `r_attrs! { #[inline] #[cfg(test)] pub fn at1 }`
+> to `#[inline] #[cfg(test)] pub fn at1 () {}`
+== 82:1
+> expanding `r_attrs! { fn at2 }`
+> to ` fn at2 () {}`
+== 83:1
+> expanding `r_attrs! { /// Docs here
+| /// and here
+| pub(crate) fn at3 }`
+> to `#[doc = r" Docs here"] #[doc = r" and here"] pub(crate) fn at3 () {}`
+== 90:1
+> expanding `r_empty_matcher! {  }`
+> to `fn em() {}`
+== 93:1
+> expanding `r_braces! { 1 | 2 | 3 }`
+> to `const B : & [i32] = & [1, 2, 3];`
+== 94:1
+> expanding `r_braces! { 4 }`
+> to `const B : & [i32] = & [4];`
+== 99:1
+> expanding `r_repeat_literal_tokens! { A B }`
+> to `impl X for A {} impl X for B {} fn after() {}`
+== 104:1
+> expanding `r_seq_expr_list! { a(); b + c; d.e(); }`
+> to `fn sel() { a(); b + c; d.e(); }`
+== 107:1
+> expanding `r_kleene_question_ident! { kq ? }`
+> to `fn kq () {}`
+== 108:1
+> expanding `r_kleene_question_ident! { kr }`
+> to `fn kr () {}`
+== 113:1
+> expanding `r_generic_params! { G<'a, 'b, T, U> }`
+> to `struct G < 'a, 'b, T, U > (& 'a (), & 'b (), T, U);`
+== 114:1
+> expanding `r_generic_params! { H<T> }`
+> to `struct H < T > (T);`

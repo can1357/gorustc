@@ -1,0 +1,719 @@
+#![feature(prelude_import)]
+extern crate std;
+#[prelude_import]
+use std::prelude::rust_2021::*;
+enum Empty {}
+#[automatically_derived]
+impl ::core::marker::StructuralPartialEq for Empty { }
+#[automatically_derived]
+impl ::core::cmp::PartialEq for Empty {
+    #[inline]
+    fn eq(&self, other: &Self) -> bool { match *self {} }
+}
+#[automatically_derived]
+impl ::core::cmp::Eq for Empty { }
+#[automatically_derived]
+impl ::core::cmp::PartialOrd for Empty {
+    #[inline]
+    fn partial_cmp(&self, other: &Self)
+        -> ::core::option::Option<::core::cmp::Ordering> {
+        match *self {}
+    }
+}
+#[automatically_derived]
+impl ::core::cmp::Ord for Empty {
+    #[inline]
+    fn cmp(&self, other: &Self) -> ::core::cmp::Ordering { match *self {} }
+}
+#[automatically_derived]
+impl ::core::hash::Hash for Empty {
+    #[inline]
+    fn hash<__H: ::core::hash::Hasher>(&self, state: &mut __H) {
+        match *self {}
+    }
+}
+#[automatically_derived]
+impl ::core::fmt::Debug for Empty {
+    #[inline]
+    fn fmt(&self, f: &mut ::core::fmt::Formatter) -> ::core::fmt::Result {
+        match *self {}
+    }
+}
+
+enum Fieldless { A, B, C, }
+#[automatically_derived]
+impl ::core::marker::StructuralPartialEq for Fieldless { }
+#[automatically_derived]
+impl ::core::cmp::PartialEq for Fieldless {
+    #[inline]
+    fn eq(&self, other: &Self) -> bool {
+        ::core::intrinsics::discriminant_value(self) ==
+            ::core::intrinsics::discriminant_value(other)
+    }
+}
+#[automatically_derived]
+impl ::core::cmp::Eq for Fieldless { }
+#[automatically_derived]
+impl ::core::cmp::PartialOrd for Fieldless {
+    #[inline]
+    fn partial_cmp(&self, other: &Self)
+        -> ::core::option::Option<::core::cmp::Ordering> {
+        ::core::option::Option::Some(::core::cmp::Ord::cmp(self, other))
+    }
+}
+#[automatically_derived]
+impl ::core::cmp::Ord for Fieldless {
+    #[inline]
+    fn cmp(&self, other: &Self) -> ::core::cmp::Ordering {
+        ::core::cmp::Ord::cmp(&::core::intrinsics::discriminant_value(self),
+            &::core::intrinsics::discriminant_value(other))
+    }
+}
+#[automatically_derived]
+impl ::core::hash::Hash for Fieldless {
+    #[inline]
+    fn hash<__H: ::core::hash::Hasher>(&self, state: &mut __H) {
+        ::core::hash::Hash::hash(&::core::intrinsics::discriminant_value(self),
+            state)
+    }
+}
+#[automatically_derived]
+impl ::core::fmt::Debug for Fieldless {
+    #[inline]
+    fn fmt(&self, f: &mut ::core::fmt::Formatter) -> ::core::fmt::Result {
+        ::core::fmt::Formatter::write_str(f,
+            match self {
+                Fieldless::A => "A",
+                Fieldless::B => "B",
+                Fieldless::C => "C",
+            })
+    }
+}
+
+enum Single { Only(u8), }
+#[automatically_derived]
+impl ::core::marker::StructuralPartialEq for Single { }
+#[automatically_derived]
+impl ::core::cmp::PartialEq for Single {
+    #[inline]
+    fn eq(&self, other: &Self) -> bool {
+        match (self, other) {
+            (Self::Only(__self_0), Self::Only(__arg1_0)) =>
+                __self_0 == __arg1_0,
+        }
+    }
+}
+#[automatically_derived]
+impl ::core::cmp::Eq for Single {
+    #[inline]
+    #[doc(hidden)]
+    #[coverage(off)]
+    fn assert_fields_are_eq(&self) {
+        let _: ::core::cmp::AssertParamIsEq<u8>;
+    }
+}
+#[automatically_derived]
+impl ::core::cmp::PartialOrd for Single {
+    #[inline]
+    fn partial_cmp(&self, other: &Self)
+        -> ::core::option::Option<::core::cmp::Ordering> {
+        ::core::option::Option::Some(::core::cmp::Ord::cmp(self, other))
+    }
+}
+#[automatically_derived]
+impl ::core::cmp::Ord for Single {
+    #[inline]
+    fn cmp(&self, other: &Self) -> ::core::cmp::Ordering {
+        match (self, other) {
+            (Self::Only(__self_0), Self::Only(__arg1_0)) =>
+                ::core::cmp::Ord::cmp(__self_0, __arg1_0),
+        }
+    }
+}
+#[automatically_derived]
+impl ::core::hash::Hash for Single {
+    #[inline]
+    fn hash<__H: ::core::hash::Hasher>(&self, state: &mut __H) {
+        match self {
+            Self::Only(__self_0) => ::core::hash::Hash::hash(__self_0, state),
+        }
+    }
+}
+#[automatically_derived]
+impl ::core::fmt::Debug for Single {
+    #[inline]
+    fn fmt(&self, f: &mut ::core::fmt::Formatter) -> ::core::fmt::Result {
+        match self {
+            Self::Only(__self_0) =>
+                ::core::fmt::Formatter::debug_struct_field1_finish(f, "Only",
+                    &__self_0),
+        }
+    }
+}
+
+enum SingleUnit { Alone, }
+#[automatically_derived]
+impl ::core::marker::StructuralPartialEq for SingleUnit { }
+#[automatically_derived]
+impl ::core::cmp::PartialEq for SingleUnit {
+    #[inline]
+    fn eq(&self, other: &Self) -> bool { true }
+}
+#[automatically_derived]
+impl ::core::cmp::Eq for SingleUnit { }
+#[automatically_derived]
+impl ::core::cmp::PartialOrd for SingleUnit {
+    #[inline]
+    fn partial_cmp(&self, other: &Self)
+        -> ::core::option::Option<::core::cmp::Ordering> {
+        ::core::option::Option::Some(::core::cmp::Ordering::Equal)
+    }
+}
+#[automatically_derived]
+impl ::core::cmp::Ord for SingleUnit {
+    #[inline]
+    fn cmp(&self, other: &Self) -> ::core::cmp::Ordering {
+        ::core::cmp::Ordering::Equal
+    }
+}
+#[automatically_derived]
+impl ::core::hash::Hash for SingleUnit {
+    #[inline]
+    fn hash<__H: ::core::hash::Hasher>(&self, state: &mut __H) {}
+}
+#[automatically_derived]
+impl ::core::fmt::Debug for SingleUnit {
+    #[inline]
+    fn fmt(&self, f: &mut ::core::fmt::Formatter) -> ::core::fmt::Result {
+        ::core::fmt::Formatter::write_str(f, "Alone")
+    }
+}
+
+enum Mixed<T> {
+    A,
+    B(T, u8),
+    C {
+        x: T,
+        y: Box<T>,
+    },
+    D,
+}
+#[automatically_derived]
+impl<T: ::core::cmp::PartialEq> ::core::marker::StructuralPartialEq for
+    Mixed<T> {
+}
+#[automatically_derived]
+impl<T: ::core::cmp::PartialEq> ::core::cmp::PartialEq for Mixed<T> {
+    #[inline]
+    fn eq(&self, other: &Self) -> bool {
+        ::core::intrinsics::discriminant_value(self) ==
+                ::core::intrinsics::discriminant_value(other) &&
+            match (self, other) {
+                (Self::B(__self_0, __self_1), Self::B(__arg1_0, __arg1_1)) =>
+                    __self_1 == __arg1_1 && __self_0 == __arg1_0,
+                (Self::C { x: __self_0, y: __self_1 }, Self::C {
+                    x: __arg1_0, y: __arg1_1 }) =>
+                    __self_0 == __arg1_0 && __self_1 == __arg1_1,
+                _ => true,
+            }
+    }
+}
+#[automatically_derived]
+impl<T: ::core::cmp::Eq> ::core::cmp::Eq for Mixed<T> {
+    #[inline]
+    #[doc(hidden)]
+    #[coverage(off)]
+    fn assert_fields_are_eq(&self) {
+        let _: ::core::cmp::AssertParamIsEq<T>;
+        let _: ::core::cmp::AssertParamIsEq<u8>;
+        let _: ::core::cmp::AssertParamIsEq<Box<T>>;
+    }
+}
+#[automatically_derived]
+impl<T: ::core::cmp::PartialOrd> ::core::cmp::PartialOrd for Mixed<T> {
+    #[inline]
+    fn partial_cmp(&self, other: &Self)
+        -> ::core::option::Option<::core::cmp::Ordering> {
+        match (self, other) {
+            (Self::B(__self_0, __self_1), Self::B(__arg1_0, __arg1_1)) =>
+                match ::core::cmp::PartialOrd::partial_cmp(__self_0, __arg1_0)
+                    {
+                    ::core::option::Option::Some(::core::cmp::Ordering::Equal)
+                        => ::core::cmp::PartialOrd::partial_cmp(__self_1, __arg1_1),
+                    cmp => cmp,
+                },
+            (Self::C { x: __self_0, y: __self_1 }, Self::C {
+                x: __arg1_0, y: __arg1_1 }) =>
+                match ::core::cmp::PartialOrd::partial_cmp(__self_0, __arg1_0)
+                    {
+                    ::core::option::Option::Some(::core::cmp::Ordering::Equal)
+                        => ::core::cmp::PartialOrd::partial_cmp(__self_1, __arg1_1),
+                    cmp => cmp,
+                },
+            _ =>
+                ::core::cmp::PartialOrd::partial_cmp(&::core::intrinsics::discriminant_value(self),
+                    &::core::intrinsics::discriminant_value(other)),
+        }
+    }
+}
+#[automatically_derived]
+impl<T: ::core::cmp::Ord> ::core::cmp::Ord for Mixed<T> {
+    #[inline]
+    fn cmp(&self, other: &Self) -> ::core::cmp::Ordering {
+        match (self, other) {
+            (Self::B(__self_0, __self_1), Self::B(__arg1_0, __arg1_1)) =>
+                match ::core::cmp::Ord::cmp(__self_0, __arg1_0) {
+                    ::core::cmp::Ordering::Equal =>
+                        ::core::cmp::Ord::cmp(__self_1, __arg1_1),
+                    cmp => cmp,
+                },
+            (Self::C { x: __self_0, y: __self_1 }, Self::C {
+                x: __arg1_0, y: __arg1_1 }) =>
+                match ::core::cmp::Ord::cmp(__self_0, __arg1_0) {
+                    ::core::cmp::Ordering::Equal =>
+                        ::core::cmp::Ord::cmp(__self_1, __arg1_1),
+                    cmp => cmp,
+                },
+            _ =>
+                ::core::cmp::Ord::cmp(&::core::intrinsics::discriminant_value(self),
+                    &::core::intrinsics::discriminant_value(other)),
+        }
+    }
+}
+#[automatically_derived]
+impl<T: ::core::hash::Hash> ::core::hash::Hash for Mixed<T> {
+    #[inline]
+    fn hash<__H: ::core::hash::Hasher>(&self, state: &mut __H) {
+        ::core::hash::Hash::hash(&::core::intrinsics::discriminant_value(self),
+            state);
+        match self {
+            Self::B(__self_0, __self_1) => {
+                ::core::hash::Hash::hash(__self_0, state);
+                ::core::hash::Hash::hash(__self_1, state)
+            }
+            Self::C { x: __self_0, y: __self_1 } => {
+                ::core::hash::Hash::hash(__self_0, state);
+                ::core::hash::Hash::hash(__self_1, state)
+            }
+            _ => {}
+        }
+    }
+}
+#[automatically_derived]
+impl<T: ::core::fmt::Debug> ::core::fmt::Debug for Mixed<T> {
+    #[inline]
+    fn fmt(&self, f: &mut ::core::fmt::Formatter) -> ::core::fmt::Result {
+        match self {
+            Self::A => ::core::fmt::Formatter::write_str(f, "A"),
+            Self::B(__self_0, __self_1) =>
+                ::core::fmt::Formatter::debug_struct_field2_finish(f, "B",
+                    __self_0, &__self_1),
+            Self::C { x: __self_0, y: __self_1 } =>
+                ::core::fmt::Formatter::debug_struct_field2_finish(f, "C x y",
+                    __self_0, &__self_1),
+            Self::D => ::core::fmt::Formatter::write_str(f, "D"),
+        }
+    }
+}
+
+#[repr(u8)]
+enum Discr { A = 1, B = 5, C, }
+#[automatically_derived]
+impl ::core::marker::StructuralPartialEq for Discr { }
+#[automatically_derived]
+impl ::core::cmp::PartialEq for Discr {
+    #[inline]
+    fn eq(&self, other: &Self) -> bool {
+        ::core::intrinsics::discriminant_value(self) ==
+            ::core::intrinsics::discriminant_value(other)
+    }
+}
+#[automatically_derived]
+impl ::core::cmp::Eq for Discr { }
+#[automatically_derived]
+impl ::core::cmp::PartialOrd for Discr {
+    #[inline]
+    fn partial_cmp(&self, other: &Self)
+        -> ::core::option::Option<::core::cmp::Ordering> {
+        ::core::option::Option::Some(::core::cmp::Ord::cmp(self, other))
+    }
+}
+#[automatically_derived]
+impl ::core::cmp::Ord for Discr {
+    #[inline]
+    fn cmp(&self, other: &Self) -> ::core::cmp::Ordering {
+        ::core::cmp::Ord::cmp(&::core::intrinsics::discriminant_value(self),
+            &::core::intrinsics::discriminant_value(other))
+    }
+}
+#[automatically_derived]
+impl ::core::hash::Hash for Discr {
+    #[inline]
+    fn hash<__H: ::core::hash::Hasher>(&self, state: &mut __H) {
+        ::core::hash::Hash::hash(&::core::intrinsics::discriminant_value(self),
+            state)
+    }
+}
+#[automatically_derived]
+impl ::core::fmt::Debug for Discr {
+    #[inline]
+    fn fmt(&self, f: &mut ::core::fmt::Formatter) -> ::core::fmt::Result {
+        ::core::fmt::Formatter::write_str(f,
+            match self { Discr::A => "A", Discr::B => "B", Discr::C => "C", })
+    }
+}
+
+enum Shapes { T(), S {}, U, }
+#[automatically_derived]
+impl ::core::marker::StructuralPartialEq for Shapes { }
+#[automatically_derived]
+impl ::core::cmp::PartialEq for Shapes {
+    #[inline]
+    fn eq(&self, other: &Self) -> bool {
+        ::core::intrinsics::discriminant_value(self) ==
+            ::core::intrinsics::discriminant_value(other)
+    }
+}
+#[automatically_derived]
+impl ::core::cmp::Eq for Shapes { }
+#[automatically_derived]
+impl ::core::cmp::PartialOrd for Shapes {
+    #[inline]
+    fn partial_cmp(&self, other: &Self)
+        -> ::core::option::Option<::core::cmp::Ordering> {
+        ::core::option::Option::Some(::core::cmp::Ord::cmp(self, other))
+    }
+}
+#[automatically_derived]
+impl ::core::cmp::Ord for Shapes {
+    #[inline]
+    fn cmp(&self, other: &Self) -> ::core::cmp::Ordering {
+        ::core::cmp::Ord::cmp(&::core::intrinsics::discriminant_value(self),
+            &::core::intrinsics::discriminant_value(other))
+    }
+}
+#[automatically_derived]
+impl ::core::hash::Hash for Shapes {
+    #[inline]
+    fn hash<__H: ::core::hash::Hasher>(&self, state: &mut __H) {
+        ::core::hash::Hash::hash(&::core::intrinsics::discriminant_value(self),
+            state)
+    }
+}
+#[automatically_derived]
+impl ::core::fmt::Debug for Shapes {
+    #[inline]
+    fn fmt(&self, f: &mut ::core::fmt::Formatter) -> ::core::fmt::Result {
+        ::core::fmt::Formatter::write_str(f,
+            match self {
+                Shapes::T() => "T",
+                Shapes::S {} => "S",
+                Shapes::U => "U",
+            })
+    }
+}
+
+enum Dataful {
+    A(u8),
+    B,
+    C,
+    D(u16),
+    E {
+        e: u32,
+    },
+}
+#[automatically_derived]
+impl ::core::marker::StructuralPartialEq for Dataful { }
+#[automatically_derived]
+impl ::core::cmp::PartialEq for Dataful {
+    #[inline]
+    fn eq(&self, other: &Self) -> bool {
+        ::core::intrinsics::discriminant_value(self) ==
+                ::core::intrinsics::discriminant_value(other) &&
+            match (self, other) {
+                (Self::A(__self_0), Self::A(__arg1_0)) =>
+                    __self_0 == __arg1_0,
+                (Self::D(__self_0), Self::D(__arg1_0)) =>
+                    __self_0 == __arg1_0,
+                (Self::E { e: __self_0 }, Self::E { e: __arg1_0 }) =>
+                    __self_0 == __arg1_0,
+                _ => true,
+            }
+    }
+}
+#[automatically_derived]
+impl ::core::cmp::Eq for Dataful {
+    #[inline]
+    #[doc(hidden)]
+    #[coverage(off)]
+    fn assert_fields_are_eq(&self) {
+        let _: ::core::cmp::AssertParamIsEq<u8>;
+        let _: ::core::cmp::AssertParamIsEq<u16>;
+        let _: ::core::cmp::AssertParamIsEq<u32>;
+    }
+}
+#[automatically_derived]
+impl ::core::cmp::PartialOrd for Dataful {
+    #[inline]
+    fn partial_cmp(&self, other: &Self)
+        -> ::core::option::Option<::core::cmp::Ordering> {
+        ::core::option::Option::Some(::core::cmp::Ord::cmp(self, other))
+    }
+}
+#[automatically_derived]
+impl ::core::cmp::Ord for Dataful {
+    #[inline]
+    fn cmp(&self, other: &Self) -> ::core::cmp::Ordering {
+        match ::core::cmp::Ord::cmp(&::core::intrinsics::discriminant_value(self),
+                &::core::intrinsics::discriminant_value(other)) {
+            ::core::cmp::Ordering::Equal =>
+                match (self, other) {
+                    (Self::A(__self_0), Self::A(__arg1_0)) =>
+                        ::core::cmp::Ord::cmp(__self_0, __arg1_0),
+                    (Self::D(__self_0), Self::D(__arg1_0)) =>
+                        ::core::cmp::Ord::cmp(__self_0, __arg1_0),
+                    (Self::E { e: __self_0 }, Self::E { e: __arg1_0 }) =>
+                        ::core::cmp::Ord::cmp(__self_0, __arg1_0),
+                    _ => ::core::cmp::Ordering::Equal,
+                },
+            cmp => cmp,
+        }
+    }
+}
+#[automatically_derived]
+impl ::core::hash::Hash for Dataful {
+    #[inline]
+    fn hash<__H: ::core::hash::Hasher>(&self, state: &mut __H) {
+        ::core::hash::Hash::hash(&::core::intrinsics::discriminant_value(self),
+            state);
+        match self {
+            Self::A(__self_0) => ::core::hash::Hash::hash(__self_0, state),
+            Self::D(__self_0) => ::core::hash::Hash::hash(__self_0, state),
+            Self::E { e: __self_0 } =>
+                ::core::hash::Hash::hash(__self_0, state),
+            _ => {}
+        }
+    }
+}
+#[automatically_derived]
+impl ::core::fmt::Debug for Dataful {
+    #[inline]
+    fn fmt(&self, f: &mut ::core::fmt::Formatter) -> ::core::fmt::Result {
+        match self {
+            Self::A(__self_0) =>
+                ::core::fmt::Formatter::debug_struct_field1_finish(f, "A",
+                    &__self_0),
+            Self::B => ::core::fmt::Formatter::write_str(f, "B"),
+            Self::C => ::core::fmt::Formatter::write_str(f, "C"),
+            Self::D(__self_0) =>
+                ::core::fmt::Formatter::debug_struct_field1_finish(f, "D",
+                    &__self_0),
+            Self::E { e: __self_0 } =>
+                ::core::fmt::Formatter::debug_struct_field1_finish(f, "E e",
+                    &__self_0),
+        }
+    }
+}
+
+enum r#enum { r#struct, r#match(u8), }
+#[automatically_derived]
+impl ::core::marker::StructuralPartialEq for r#enum { }
+#[automatically_derived]
+impl ::core::cmp::PartialEq for r#enum {
+    #[inline]
+    fn eq(&self, other: &Self) -> bool {
+        ::core::intrinsics::discriminant_value(self) ==
+                ::core::intrinsics::discriminant_value(other) &&
+            match (self, other) {
+                (Self::r#match(__self_0), Self::r#match(__arg1_0)) =>
+                    __self_0 == __arg1_0,
+                _ => true,
+            }
+    }
+}
+#[automatically_derived]
+impl ::core::cmp::Eq for r#enum {
+    #[inline]
+    #[doc(hidden)]
+    #[coverage(off)]
+    fn assert_fields_are_eq(&self) {
+        let _: ::core::cmp::AssertParamIsEq<u8>;
+    }
+}
+#[automatically_derived]
+impl ::core::cmp::PartialOrd for r#enum {
+    #[inline]
+    fn partial_cmp(&self, other: &Self)
+        -> ::core::option::Option<::core::cmp::Ordering> {
+        ::core::option::Option::Some(::core::cmp::Ord::cmp(self, other))
+    }
+}
+#[automatically_derived]
+impl ::core::cmp::Ord for r#enum {
+    #[inline]
+    fn cmp(&self, other: &Self) -> ::core::cmp::Ordering {
+        match (self, other) {
+            (Self::r#match(__self_0), Self::r#match(__arg1_0)) =>
+                ::core::cmp::Ord::cmp(__self_0, __arg1_0),
+            _ =>
+                ::core::cmp::Ord::cmp(&::core::intrinsics::discriminant_value(self),
+                    &::core::intrinsics::discriminant_value(other)),
+        }
+    }
+}
+#[automatically_derived]
+impl ::core::hash::Hash for r#enum {
+    #[inline]
+    fn hash<__H: ::core::hash::Hasher>(&self, state: &mut __H) {
+        ::core::hash::Hash::hash(&::core::intrinsics::discriminant_value(self),
+            state);
+        match self {
+            Self::r#match(__self_0) =>
+                ::core::hash::Hash::hash(__self_0, state),
+            _ => {}
+        }
+    }
+}
+#[automatically_derived]
+impl ::core::fmt::Debug for r#enum {
+    #[inline]
+    fn fmt(&self, f: &mut ::core::fmt::Formatter) -> ::core::fmt::Result {
+        match self {
+            Self::r#struct => ::core::fmt::Formatter::write_str(f, "struct"),
+            Self::r#match(__self_0) =>
+                ::core::fmt::Formatter::debug_struct_field1_finish(f, "match",
+                    &__self_0),
+        }
+    }
+}
+
+#[repr(packed)]
+enum PackedEnum { A, }
+
+fn body() {
+    struct Local<T>(T);
+    #[automatically_derived]
+    impl<T: ::core::cmp::PartialEq> ::core::marker::StructuralPartialEq for
+        Local<T> {
+    }
+    #[automatically_derived]
+    impl<T: ::core::cmp::PartialEq> ::core::cmp::PartialEq for Local<T> {
+        #[inline]
+        fn eq(&self, other: &Self) -> bool { self.0 == other.0 }
+    }
+    #[automatically_derived]
+    impl<T: ::core::cmp::Eq> ::core::cmp::Eq for Local<T> {
+        #[inline]
+        #[doc(hidden)]
+        #[coverage(off)]
+        fn assert_fields_are_eq(&self) {
+            let _: ::core::cmp::AssertParamIsEq<T>;
+        }
+    }
+    #[automatically_derived]
+    impl<T: ::core::cmp::PartialOrd> ::core::cmp::PartialOrd for Local<T> {
+        #[inline]
+        fn partial_cmp(&self, other: &Self)
+            -> ::core::option::Option<::core::cmp::Ordering> {
+            ::core::cmp::PartialOrd::partial_cmp(&self.0, &other.0)
+        }
+    }
+    #[automatically_derived]
+    impl<T: ::core::cmp::Ord> ::core::cmp::Ord for Local<T> {
+        #[inline]
+        fn cmp(&self, other: &Self) -> ::core::cmp::Ordering {
+            ::core::cmp::Ord::cmp(&self.0, &other.0)
+        }
+    }
+    #[automatically_derived]
+    impl<T: ::core::hash::Hash> ::core::hash::Hash for Local<T> {
+        #[inline]
+        fn hash<__H: ::core::hash::Hasher>(&self, state: &mut __H) {
+            ::core::hash::Hash::hash(&self.0, state)
+        }
+    }
+    #[automatically_derived]
+    impl<T: ::core::fmt::Debug> ::core::fmt::Debug for Local<T> {
+        #[inline]
+        fn fmt(&self, f: &mut ::core::fmt::Formatter) -> ::core::fmt::Result {
+            ::core::fmt::Formatter::debug_struct_field1_finish(f, "Local",
+                &&self.0)
+        }
+    }
+    enum LocalEnum {
+        X {
+            a: u8,
+        },
+        Y,
+    }
+    #[automatically_derived]
+    impl ::core::marker::StructuralPartialEq for LocalEnum { }
+    #[automatically_derived]
+    impl ::core::cmp::PartialEq for LocalEnum {
+        #[inline]
+        fn eq(&self, other: &Self) -> bool {
+            ::core::intrinsics::discriminant_value(self) ==
+                    ::core::intrinsics::discriminant_value(other) &&
+                match (self, other) {
+                    (Self::X { a: __self_0 }, Self::X { a: __arg1_0 }) =>
+                        __self_0 == __arg1_0,
+                    _ => true,
+                }
+        }
+    }
+    #[automatically_derived]
+    impl ::core::cmp::Eq for LocalEnum {
+        #[inline]
+        #[doc(hidden)]
+        #[coverage(off)]
+        fn assert_fields_are_eq(&self) {
+            let _: ::core::cmp::AssertParamIsEq<u8>;
+        }
+    }
+    #[automatically_derived]
+    impl ::core::cmp::PartialOrd for LocalEnum {
+        #[inline]
+        fn partial_cmp(&self, other: &Self)
+            -> ::core::option::Option<::core::cmp::Ordering> {
+            ::core::option::Option::Some(::core::cmp::Ord::cmp(self, other))
+        }
+    }
+    #[automatically_derived]
+    impl ::core::cmp::Ord for LocalEnum {
+        #[inline]
+        fn cmp(&self, other: &Self) -> ::core::cmp::Ordering {
+            match (self, other) {
+                (Self::X { a: __self_0 }, Self::X { a: __arg1_0 }) =>
+                    ::core::cmp::Ord::cmp(__self_0, __arg1_0),
+                _ =>
+                    ::core::cmp::Ord::cmp(&::core::intrinsics::discriminant_value(self),
+                        &::core::intrinsics::discriminant_value(other)),
+            }
+        }
+    }
+    #[automatically_derived]
+    impl ::core::hash::Hash for LocalEnum {
+        #[inline]
+        fn hash<__H: ::core::hash::Hasher>(&self, state: &mut __H) {
+            ::core::hash::Hash::hash(&::core::intrinsics::discriminant_value(self),
+                state);
+            match self {
+                Self::X { a: __self_0 } =>
+                    ::core::hash::Hash::hash(__self_0, state),
+                _ => {}
+            }
+        }
+    }
+    #[automatically_derived]
+    impl ::core::fmt::Debug for LocalEnum {
+        #[inline]
+        fn fmt(&self, f: &mut ::core::fmt::Formatter) -> ::core::fmt::Result {
+            match self {
+                Self::X { a: __self_0 } =>
+                    ::core::fmt::Formatter::debug_struct_field1_finish(f, "X a",
+                        &__self_0),
+                Self::Y => ::core::fmt::Formatter::write_str(f, "Y"),
+            }
+        }
+    }
+}

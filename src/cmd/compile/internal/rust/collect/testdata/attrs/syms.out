@@ -1,0 +1,19 @@
+R SECT_STATIC
+R USED_STATIC
+T __rustc_internal:11internal_fn
+T both_export
+T both_export2
+T caller
+T exported_sym
+T nm_fn
+T sect_fn
+U __rustc_internal:13internal_decl
+U plain_c
+U real_c_name
+W weak_fn
+d _rust_extern_with_linkage_weak_static
+w weak_static
+section SECT_STATIC .data.custom
+section USED_STATIC .rodata.USED_STATIC
+section nm_fn .text.nm_fn
+section sect_fn .text.custom

@@ -1,0 +1,16 @@
+#![feature(prelude_import)]
+extern crate std;
+#[prelude_import]
+use std::prelude::rust_2024::*;
+fn f(x: i32) -> i32 {
+    (match x {
+            tmp => {
+                {
+                    ::std::io::_eprint(format_args!("[{0}:{1}:{2}] {3} = {4:#?}\n",
+                            "snippets/expr_dbg.rs", 2u32, 5u32, "x",
+                            &&tmp as &dyn ::std::fmt::Debug));
+                };
+                tmp
+            }
+        }) + 1
+}

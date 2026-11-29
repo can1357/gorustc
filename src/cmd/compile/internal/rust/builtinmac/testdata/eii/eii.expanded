@@ -1,0 +1,75 @@
+#![feature(prelude_import)]
+// edition:2021
+#![feature(extern_item_impls)]
+extern crate std;
+#[prelude_import]
+use std::prelude::rust_2021::*;
+
+const _: () =
+    {
+        #[eii1]
+        fn decl1(x: u64) { let _ = x; }
+    };
+unsafe extern "Rust" {
+    #[rustc_eii_foreign_item]
+    pub safe fn decl1(x: u64);
+}
+#[rustc_macro_transparency = "semiopaque"]
+#[rustc_builtin_macro(eii_shared_macro)]
+#[eii_declaration(decl1)]
+pub macro eii1 { () => {} }
+
+unsafe extern "Rust" {
+    #[rustc_eii_foreign_item]
+    pub safe fn decl2(x: u64)
+    -> u64;
+}
+#[rustc_macro_transparency = "semiopaque"]
+#[rustc_builtin_macro(eii_shared_macro)]
+#[eii_declaration(decl2)]
+pub macro decl2 { () => {} }
+
+unsafe extern "C" {
+    /// documented
+    #[deprecated]
+    #[rustc_eii_foreign_item]
+    pub(crate) unsafe fn decl3();
+}
+/// documented
+#[deprecated]
+#[rustc_macro_transparency = "semiopaque"]
+#[rustc_builtin_macro(eii_shared_macro)]
+#[eii_declaration(decl3, unsafe)]
+pub macro eii3 { () => {} }
+
+#[unsafe(eii3)]
+unsafe extern "C" fn impl3() {}
+
+const _: () =
+    {
+        #[eii_static]
+        static DECL_STATIC: u64 = 5;
+    };
+unsafe extern "Rust" {
+    #[rustc_eii_foreign_item]
+    pub safe static DECL_STATIC: u64;
+}
+#[rustc_macro_transparency = "semiopaque"]
+#[rustc_builtin_macro(eii_shared_macro)]
+#[eii_declaration(DECL_STATIC)]
+pub macro eii_static { () => {} }
+
+unsafe extern "Rust" {
+    #[rustc_eii_foreign_item]
+    safe static S2: u8;
+}
+#[rustc_macro_transparency = "semiopaque"]
+#[rustc_builtin_macro(eii_shared_macro)]
+#[eii_declaration(S2)]
+pub macro eii_static_nodefault { () => {} }
+
+#[decl2]
+fn impl2(x: u64) -> u64 { x + 1 }
+
+#[eii1]
+fn impl1_default(x: u64) { let _ = x; }

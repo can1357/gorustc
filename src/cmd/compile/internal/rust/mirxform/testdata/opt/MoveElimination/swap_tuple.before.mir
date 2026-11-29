@@ -1,0 +1,32 @@
+// MIR for `swap_tuple` before MoveElimination
+
+fn swap_tuple(_1: ([u64; 4], [u64; 4])) -> ([u64; 4], [u64; 4]) {
+    debug p => _1;
+    let mut _0: ([u64; 4], [u64; 4]);
+    let _2: [u64; 4];
+    let _3: [u64; 4];
+    let _4: ();
+    let _5: &[u64; 4];
+    scope 1 {
+        debug a => _2;
+        debug b => _3;
+    }
+
+    bb0: {
+        StorageLive(_2);
+        _2 = copy (_1.0: [u64; 4]);
+        StorageLive(_3);
+        _3 = copy (_1.1: [u64; 4]);
+        StorageLive(_5);
+        _5 = &_2;
+        _4 = observe::<[u64; 4]>(move _5) -> [return: bb1, unwind continue];
+    }
+
+    bb1: {
+        StorageDead(_5);
+        _0 = (move _3, move _2);
+        StorageDead(_3);
+        StorageDead(_2);
+        return;
+    }
+}

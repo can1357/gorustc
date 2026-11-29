@@ -1,0 +1,80 @@
+// ---- end of prelude ----
+// Builtin binary and unary operators: arithmetic with inference of the
+// operand types from each other, shifts with mixed integer types,
+// comparisons, lazy boolean operators, compound assignment, negation and
+// `!`, one level of references on builtin operands.
+fn arith(a: u32, b: u32)
+    ->
+        u32 ({
+    let c =
+        (((a as u32) + ((b as u32) * (2 as u32) as u32) as u32) - (1 as u32)
+            as u32);
+    let d = (((c as u32) / (3 as u32) as u32) % (7 as u32) as u32);
+    (((d as u32) ^ ((a as u32) & (b as u32) as u32) as u32) | (1 as u32) as
+        u32)
+} as u32)
+
+fn shifts(x: u64, n: u8)
+    ->
+        u64 ({
+    let y = ((x as u64) << (n as u8) as u64);
+    let z = ((1u16 as u16) << (3u64 as u64) as u16);
+    ((y as u64) >> ((z as u16) as u32 as u32) as u64)
+} as u64)
+
+fn infer_from_rhs()
+    ->
+        i64 ({
+    let a = (3 as i64);
+    let b: i64 = (4 as i64);
+    ((a as i64) + (b as i64) as i64)
+} as i64)
+
+fn floats(x: f32)
+    ->
+        f32 ({
+    let y = ((2.0 as f32) * (x as f32) as f32);
+    ((-(y as f32) as f32) + (0.5 as f32) as f32)
+} as f32)
+
+fn compare(a: i8, b: i8, c: char)
+    ->
+        bool ({
+    ((((a as i8) < (b as i8) as bool) && ((b as i8) >= (0 as i8) as bool) as
+            bool) ||
+        (((c as char) == ('x' as char) as bool) &&
+            (!(((a as i8) != (b as i8) as bool)) as bool) as bool) as bool)
+} as bool)
+
+fn assign_ops(mut n: u32, m: u32)
+    ->
+        u32 ({
+    ((n as u32) += (m as u32) as ());
+    ((n as u32) -= (1 as u32) as ());
+    ((n as u32) *= (2 as u32) as ());
+    ((n as u32) <<= (1 as u32) as ());
+    ((n as u32) >>= (1u8 as u8) as ());
+    ((n as u32) |= (m as u32) as ());
+    (n as u32)
+} as u32)
+
+fn ref_operands(a: &'_ f64, b: f64)
+    ->
+        f64 ({
+    (((b as f64) + (a as &f64) as f64) + (*(a as &f64) as f64) as f64)
+} as f64)
+
+fn neg_not(x: i32, b: bool)
+    ->
+        (i32, bool,
+        i32) ({
+    (((-(x as i32) as i32), (!(b as bool) as bool), (!(x as i32) as i32)) as
+        (i32, bool, i32))
+} as (i32, bool, i32))
+
+fn bool_bitwise(a: bool, b: bool)
+    ->
+        bool ({
+    (((a as bool) & (b as bool) as bool) | ((a as bool) ^ (b as bool) as bool)
+        as bool)
+} as bool)

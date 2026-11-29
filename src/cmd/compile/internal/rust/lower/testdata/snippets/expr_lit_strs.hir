@@ -1,0 +1,20 @@
+extern crate std;
+#[attr = PreludeImport]
+use std::prelude::rust_2024::*;
+fn f() {
+    let a = "hello";
+    let b = "esc \n \t \\ \" \' \u{0} \u{7f} \u{1f600}";
+    let c = r"raw \n";
+    let d = r#"raw "quoted""#;
+    let e = b"bytes\x00\xff";
+    let g = br"raw bytes";
+    let h = 'c';
+    let i = '\n';
+    let j = 'A';
+    let k = b'x';
+    let l = b'\xff';
+    let m = c"cstr\x00";
+    let n = true;
+    let o = false;
+    let p = "multi\nline";
+}

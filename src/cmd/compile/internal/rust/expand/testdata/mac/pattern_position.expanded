@@ -1,0 +1,6 @@
+#![feature(prelude_import)]
+extern crate std;
+#[prelude_import]
+use std::prelude::rust_2021::*;
+macro_rules! p { () => { Some(3) | None } }
+fn f(x: Option<u8>) -> u8 { match x { Some(3) | None => 1, _ => 2, } }

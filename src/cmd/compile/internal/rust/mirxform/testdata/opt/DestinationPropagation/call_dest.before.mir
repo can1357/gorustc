@@ -1,0 +1,54 @@
+// MIR for `call_dest` before DestinationPropagation
+
+fn call_dest(_1: u64) -> u64 {
+    debug n => _1;
+    let mut _0: u64;
+    let mut _2: u64;
+    let mut _3: bool;
+    let mut _4: u64;
+    let mut _6: u64;
+    scope 1 {
+        debug a => _2;
+        let _5: u64;
+        scope 2 {
+            debug b => _5;
+        }
+    }
+
+    bb0: {
+        StorageLive(_2);
+        _2 = opaque::<u64>(move _1) -> [return: bb1, unwind continue];
+    }
+
+    bb1: {
+        StorageLive(_3);
+        StorageLive(_4);
+        _4 = copy _2;
+        _3 = Lt(move _4, const 10_u64);
+        switchInt(move _3) -> [0: bb4, otherwise: bb2];
+    }
+
+    bb2: {
+        StorageDead(_4);
+        StorageLive(_5);
+        StorageLive(_6);
+        _6 = copy _2;
+        _5 = opaque::<u64>(move _6) -> [return: bb3, unwind continue];
+    }
+
+    bb3: {
+        StorageDead(_6);
+        _2 = copy _5;
+        StorageDead(_5);
+        StorageDead(_3);
+        goto -> bb1;
+    }
+
+    bb4: {
+        StorageDead(_4);
+        StorageDead(_3);
+        _0 = copy _2;
+        StorageDead(_2);
+        return;
+    }
+}

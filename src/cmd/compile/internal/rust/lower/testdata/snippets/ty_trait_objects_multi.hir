@@ -1,0 +1,6 @@
+extern crate std;
+#[attr = PreludeImport]
+use std::prelude::rust_2024::*;
+use std::fmt::Debug;
+trait A { }
+fn f(x: &'_ dyn A + Send + Sync, y: Box<dyn Debug + Send + Unpin>) { }

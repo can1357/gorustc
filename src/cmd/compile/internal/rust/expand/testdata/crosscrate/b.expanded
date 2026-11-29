@@ -1,0 +1,13 @@
+#![feature(prelude_import)]
+#![feature(decl_macro)]
+extern crate std;
+#[prelude_import]
+use std::prelude::rust_2021::*;
+#[macro_use]
+extern crate a;
+use a::dm;
+pub fn hello() -> &'static str { "hello!" }
+pub fn f() -> (u32, (u8, u8), (u8, u8), i32, i32) {
+    let x = 1;
+    (::a::helper(), (1, 1), (2, 2), { let x = 10; x + x }, 3 * 2)
+}

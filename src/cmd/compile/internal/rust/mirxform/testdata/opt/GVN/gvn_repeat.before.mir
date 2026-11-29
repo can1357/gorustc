@@ -1,0 +1,61 @@
+// MIR for `gvn_repeat` before GVN
+
+fn gvn_repeat(_1: u32, _2: u32) -> u32 {
+    debug x => _1;
+    debug y => _2;
+    let mut _0: u32;
+    let _3: u32;
+    let mut _4: u32;
+    let mut _5: u32;
+    let mut _7: u32;
+    let mut _8: u32;
+    let _9: u32;
+    let mut _10: u32;
+    let mut _11: u32;
+    let mut _12: u32;
+    scope 1 {
+        debug a => _3;
+        let _6: u32;
+        scope 2 {
+            debug b => _6;
+        }
+    }
+
+    bb0: {
+        StorageLive(_3);
+        StorageLive(_4);
+        _4 = copy _1;
+        StorageLive(_5);
+        _5 = copy _2;
+        _3 = Add(move _4, move _5);
+        StorageDead(_5);
+        StorageDead(_4);
+        StorageLive(_6);
+        StorageLive(_7);
+        _7 = copy _1;
+        StorageLive(_8);
+        _8 = copy _2;
+        _6 = Add(move _7, move _8);
+        StorageDead(_8);
+        StorageDead(_7);
+        StorageLive(_9);
+        StorageLive(_10);
+        _10 = copy _3;
+        _9 = opaque::<u32>(move _10) -> [return: bb1, unwind unreachable];
+    }
+
+    bb1: {
+        StorageDead(_10);
+        StorageDead(_9);
+        StorageLive(_11);
+        _11 = copy _3;
+        StorageLive(_12);
+        _12 = copy _6;
+        _0 = Mul(move _11, move _12);
+        StorageDead(_12);
+        StorageDead(_11);
+        StorageDead(_6);
+        StorageDead(_3);
+        return;
+    }
+}

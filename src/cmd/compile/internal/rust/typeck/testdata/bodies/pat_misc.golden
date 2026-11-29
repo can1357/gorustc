@@ -1,0 +1,197 @@
+== K::ONE
+typeck K::ONE
+  ImplItem@15:5 `pub const ONE: u8 = 1;`: u8
+  ExprLit@15:25 `1`: u8
+== LO
+typeck LO
+  Item@18:1 `pub const LO: i64 = -5;`: i64
+  ExprUnary@18:21 `-5`: i64
+  ExprLit@18:22 `5`: i64
+== HI
+typeck HI
+  Item@19:1 `pub const HI: i64 = 5;`: i64
+  ExprLit@19:21 `5`: i64
+== Unit::is_unit
+typeck Unit::is_unit
+  Param@22:20 `self`: Unit
+  PatBinding@22:20 `self`: Unit mode=""
+  Block@22:34 `{ let Self = self; true }`: bool
+  ExprPath@23:20 `self`: Unit
+  LetStmt@23:9 `let Self = self;`: Unit
+  PatExpr@23:13 `Self`: Unit
+  PatExpr@23:13 `Self`: Unit
+  ExprLit@24:9 `true`: bool
+  ExprBlock@22:34 `{ let Self = self; true }`: bool
+  sig ImplItem@22:5 `pub fn is_unit(self) -> bool { let Se...`: fn(Unit) -> bool
+== union_pat
+typeck union_pat
+  Param@28:18 `u`: U
+  PatBinding@28:18 `u`: U mode=""
+  Block@28:31 `{ unsafe { let U { a } = u; a } }`: u32
+  ExprBlock@29:5 `unsafe { let U { a } = u; a }`: u32
+  Block@29:5 `unsafe { let U { a } = u; a }`: u32
+  ExprPath@30:23 `u`: U
+  LetStmt@30:9 `let U { a } = u;`: U
+  PatStruct@30:13 `U { a }`: U
+  PatBinding@30:17 `a`: u32 mode=""
+  ExprPath@31:9 `a`: u32
+  ExprBlock@28:31 `{ unsafe { let U { a } = u; a } }`: u32
+  PatField@30:17 `a`: field=0
+  sig Item@28:1 `pub fn union_pat(u: U) -> u32 { unsaf...`: fn(U) -> u32
+== assoc_const
+typeck assoc_const
+  Param@35:20 `x`: u8
+  PatBinding@35:20 `x`: u8 mode=""
+  Block@35:35 `{ match x { K::ONE => true, _ => fals...`: bool
+  ExprMatch@36:5 `match x { K::ONE => true, _ => false, }`: bool
+  ExprPath@36:11 `x`: u8
+  PatExpr@37:9 `K::ONE`: u8 res=AssocConst(K::ONE)
+  Ty@37:9 `K`: K
+  PatExpr@37:9 `K::ONE`: u8
+  ExprLit@37:19 `true`: bool
+  PatWild@38:9 `_`: u8
+  ExprLit@38:14 `false`: bool
+  ExprBlock@35:35 `{ match x { K::ONE => true, _ => fals...`: bool
+  sig Item@35:1 `pub fn assoc_const(x: u8) -> bool { m...`: fn(u8) -> bool
+== const_range
+typeck const_range
+  Param@42:20 `x`: i64
+  PatBinding@42:20 `x`: i64 mode=""
+  Block@42:36 `{ match x { LO..=HI => true, _ => fal...`: bool
+  ExprMatch@43:5 `match x { LO..=HI => true, _ => false, }`: bool
+  ExprPath@43:11 `x`: i64
+  PatRange@44:9 `LO..=HI`: i64
+  PatExpr@44:9 `LO`: i64
+  PatExpr@44:14 `HI`: i64
+  ExprLit@44:20 `true`: bool
+  PatWild@45:9 `_`: i64
+  ExprLit@45:14 `false`: bool
+  ExprBlock@42:36 `{ match x { LO..=HI => true, _ => fal...`: bool
+  sig Item@42:1 `pub fn const_range(x: i64) -> bool { ...`: fn(i64) -> bool
+== for_pattern
+typeck for_pattern
+  Param@49:20 `n`: u32
+  PatBinding@49:20 `n`: u32 mode=""
+  Block@49:35 `{ let mut s = 0; for i in 0..n { let ...`: u32
+  ExprLit@50:17 `0`: u32
+  LetStmt@50:5 `let mut s = 0;`: u32
+  PatBinding@50:9 `mut s`: u32 mode="mut"
+  ExprStruct@51:14 `0..n`: Range<u32>
+  ExprLit@51:14 `0`: u32
+  ExprPath@51:17 `n`: u32
+  PatBinding@51:9 `i`: u32 mode=""
+  ExprLoop@51:5 `for i in 0..n { let (a, b) = (i, i + ...`: ()
+  ExprBreak@51:5 `for i in 0..n { let (a, b) = (i, i + ...`: !
+      adj NeverToAny -> ()
+  PatStruct@51:5 `for i in 0..n { let (a, b) = (i, i + ...`: Option<u32>
+  PatStruct@51:9 `i`: Option<u32>
+  Block@51:19 `{ let (a, b) = (i, i + 1); s += a * b; }`: ()
+  ExprTup@52:22 `(i, i + 1)`: (u32, u32)
+  ExprPath@52:23 `i`: u32
+  ExprBinary@52:26 `i + 1`: u32
+  ExprPath@52:26 `i`: u32
+  ExprLit@52:30 `1`: u32
+  LetStmt@52:9 `let (a, b) = (i, i + 1);`: (u32, u32)
+  PatTuple@52:13 `(a, b)`: (u32, u32)
+  PatBinding@52:14 `a`: u32 mode=""
+  PatBinding@52:17 `b`: u32 mode=""
+  ExprAssignOp@53:9 `s += a * b`: ()
+  ExprPath@53:9 `s`: u32
+  ExprBinary@53:14 `a * b`: u32
+  ExprPath@53:14 `a`: u32
+  ExprPath@53:18 `b`: u32
+  ExprBlock@51:19 `{ let (a, b) = (i, i + 1); s += a * b; }`: ()
+  PatBinding@51:14 `0..n`: Range<u32> mode="mut"
+  ExprPath@51:14 `0..n`: Range<u32>
+  ExprAddrOf@51:14 `0..n`: &mut Range<u32>
+      adj Deref(Builtin) -> Range<u32>
+      adj Borrow(Ref(Mut { allow_two_phase_borrow: Yes })) -> &mut Range<u32>
+  ExprPath@51:14 `0..n`: fn(&mut Range<u32>) -> Option<<Range<u32> as Iterator>::Item> {<Range<u32> as Iterator>::next}
+  ExprCall@51:14 `0..n`: Option<u32>
+  ExprMatch@51:14 `0..n`: ()
+  Block@51:5 `for i in 0..n { let (a, b) = (i, i + ...`: ()
+  ExprPath@51:14 `0..n`: fn(Range<u32>) -> <Range<u32> as IntoIterator>::IntoIter {<Range<u32> as IntoIterator>::into_iter}
+  ExprCall@51:14 `0..n`: Range<u32>
+  ExprMatch@51:5 `for i in 0..n { let (a, b) = (i, i + ...`: ()
+  ExprDropTemps@51:5 `for i in 0..n { let (a, b) = (i, i + ...`: ()
+  ExprPath@55:5 `s`: u32
+  ExprBlock@49:35 `{ let mut s = 0; for i in 0..n { let ...`: u32
+  ExprField@51:14 `0`: field=0
+  ExprField@51:17 `n`: field=1
+  PatField@51:9 `i`: field=0
+  sig Item@49:1 `pub fn for_pattern(n: u32) -> u32 { l...`: fn(u32) -> u32
+== closure_params
+typeck closure_params
+  Block@58:32 `{ let f = |(a, b): (u32, u32), &c: &u...`: u32
+  Closure@59:13 `|(a, b): (u32, u32), &c: &u32| a + b + c`: {closure@t.rs:59:13: 59:43}
+  Param@59:14 `(a, b)`: (u32, u32)
+  PatTuple@59:14 `(a, b)`: (u32, u32)
+  PatBinding@59:15 `a`: u32 mode=""
+  PatBinding@59:18 `b`: u32 mode=""
+  Param@59:34 `&c`: &u32
+  PatRef@59:34 `&c`: &u32
+  PatBinding@59:35 `c`: u32 mode=""
+  ExprBinary@59:44 `a + b + c`: u32
+  ExprBinary@59:44 `a + b`: u32
+  ExprPath@59:44 `a`: u32
+  ExprPath@59:48 `b`: u32
+  ExprPath@59:52 `c`: u32
+  Ty@59:23 `u32`: u32
+  Ty@59:28 `u32`: u32
+  Ty@59:22 `(u32, u32)`: (u32, u32)
+  Ty@59:39 `u32`: u32
+  Ty@59:38 `&u32`: &u32
+  LetStmt@59:5 `let f = |(a, b): (u32, u32), &c: &u32...`: {closure@t.rs:59:13: 59:43}
+  PatBinding@59:9 `f`: {closure@t.rs:59:13: 59:43} mode=""
+  ExprCall@60:5 `f((1, 2), &3)`: u32 args=[{closure@t.rs:59:13: 59:43}, ((u32, u32), &u32)] res=AssocFn(Fn::call)
+  ExprPath@60:5 `f`: {closure@t.rs:59:13: 59:43}
+      adj Borrow(Ref(Not)) -> &{closure@t.rs:59:13: 59:43}
+  ExprTup@60:7 `(1, 2)`: (u32, u32)
+  ExprLit@60:8 `1`: u32
+  ExprLit@60:11 `2`: u32
+  ExprAddrOf@60:15 `&3`: &u32
+      adj Deref(Builtin) -> u32
+      adj Borrow(Ref(Not)) -> &u32
+  ExprLit@60:16 `3`: u32
+  ExprBlock@58:32 `{ let f = |(a, b): (u32, u32), &c: &u...`: u32
+  sig Item@58:1 `pub fn closure_params() -> u32 { let ...`: fn() -> u32
+  sig Closure@59:13 `|(a, b): (u32, u32), &c: &u32| a + b + c`: extern "rust-call" fn((u32, u32), &u32) -> u32
+== let_ref
+typeck let_ref
+  Param@63:16 `x`: (u32, u64)
+  PatBinding@63:16 `x`: (u32, u64) mode=""
+  Block@63:38 `{ let ref r = x; r.1 }`: u64
+  ExprPath@64:17 `x`: (u32, u64)
+  LetStmt@64:5 `let ref r = x;`: (u32, u64)
+  PatBinding@64:9 `ref r`: &(u32, u64) mode="ref"
+  ExprFieldAccess@65:5 `r.1`: u64 field=1
+  ExprPath@65:5 `r`: &(u32, u64)
+      adj Deref(Builtin) -> (u32, u64)
+  ExprBlock@63:38 `{ let ref r = x; r.1 }`: u64
+  sig Item@63:1 `pub fn let_ref(x: (u32, u64)) -> u64 ...`: fn((u32, u64)) -> u64
+== annotated
+typeck annotated
+  Param@68:18 `r`: &(u8, u16)
+  PatBinding@68:18 `r`: &(u8, u16) mode=""
+  Block@68:40 `{ let (a, b): &(u8, u16) = r; (*a as ...`: u16
+  Ty@69:19 `u8`: u8
+  Ty@69:23 `u16`: u16
+  Ty@69:18 `(u8, u16)`: (u8, u16)
+  Ty@69:17 `&(u8, u16)`: &(u8, u16)
+  ExprPath@69:30 `r`: &(u8, u16)
+      adj Deref(Builtin) -> (u8, u16)
+      adj Borrow(Ref(Not)) -> &(u8, u16)
+  LetStmt@69:5 `let (a, b): &(u8, u16) = r;`: &(u8, u16)
+  PatTuple@69:9 `(a, b)`: (u8, u16)
+      patadj BuiltinDeref from &(u8, u16)
+  PatBinding@69:10 `a`: &u8 mode="ref"
+  PatBinding@69:13 `b`: &u16 mode="ref"
+  ExprBinary@70:5 `(*a as u16) + *b`: u16
+  ExprCast@70:5 `(*a as u16)`: u16
+  ExprUnary@70:6 `*a`: u8
+  ExprPath@70:7 `a`: &u8
+  Ty@70:12 `u16`: u16
+  ExprUnary@70:19 `*b`: u16
+  ExprPath@70:20 `b`: &u16
+  ExprBlock@68:40 `{ let (a, b): &(u8, u16) = r; (*a as ...`: u16
+  sig Item@68:1 `pub fn annotated(r: &(u8, u16)) -> u1...`: fn(&(u8, u16)) -> u16

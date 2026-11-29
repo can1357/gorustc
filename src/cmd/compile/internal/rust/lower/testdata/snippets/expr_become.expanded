@@ -1,0 +1,6 @@
+#![feature(prelude_import)]
+#![feature(explicit_tail_calls)]
+extern crate std;
+#[prelude_import]
+use std::prelude::rust_2024::*;
+fn f(n: u32) -> u32 { if n == 0 { 0 } else { become f(n - 1) } }

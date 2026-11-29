@@ -1,0 +1,174 @@
+== P::ORIGIN
+typeck P::ORIGIN
+  ImplItem@7:5 `pub const ORIGIN: P = P { x: 0 };`: P
+  ExprStruct@7:27 `P { x: 0 }`: P
+  ExprLit@7:34 `0`: u32
+  ExprField@7:31 `x: 0`: field=0
+== P::SIZE
+typeck P::SIZE
+  ImplItem@8:5 `pub const SIZE: u32 = 4;`: u32
+  ExprLit@8:27 `4`: u32
+== P::new
+typeck P::new
+  Param@9:16 `x`: u32
+  PatBinding@9:16 `x`: u32 mode=""
+  Block@9:29 `{ P { x } }`: P
+  ExprStruct@10:9 `P { x }`: P
+  ExprPath@10:13 `x`: u32
+  ExprBlock@9:29 `{ P { x } }`: P
+  ExprField@10:13 `x`: field=0
+  sig ImplItem@9:5 `pub fn new(x: u32) -> P { P { x } }`: fn(u32) -> P
+== P::get
+typeck P::get
+  Param@12:16 `&self`: &P
+  PatBinding@12:16 `&self`: &P mode=""
+  Block@12:30 `{ self.x }`: u32
+  ExprFieldAccess@13:9 `self.x`: u32 field=0
+  ExprPath@13:9 `self`: &P
+      adj Deref(Builtin) -> P
+  ExprBlock@12:30 `{ self.x }`: u32
+  sig ImplItem@12:5 `pub fn get(&self) -> u32 { self.x }`: fn(&P) -> u32
+== Shape::NAME_LEN
+typeck Shape::NAME_LEN
+  TraitItem@18:5 `const NAME_LEN: u32 = 3;`: u32
+  ExprLit@18:27 `3`: u32
+== <P as Shape>::SIDES
+typeck <P as Shape>::SIDES
+  ImplItem@23:5 `const SIDES: u32 = 4;`: u32
+  ExprLit@23:24 `4`: u32
+== <P as Shape>::area
+typeck <P as Shape>::area
+  Param@24:13 `&self`: &P
+  PatBinding@24:13 `&self`: &P mode=""
+  Block@24:27 `{ self.x }`: u32
+  ExprFieldAccess@25:9 `self.x`: u32 field=0
+  ExprPath@25:9 `self`: &P
+      adj Deref(Builtin) -> P
+  ExprBlock@24:27 `{ self.x }`: u32
+  sig ImplItem@24:5 `fn area(&self) -> u32 { self.x }`: fn(&P) -> u32
+== <P as Shape>::unit
+typeck <P as Shape>::unit
+  Block@27:20 `{ P { x: 1 } }`: P
+  ExprStruct@28:9 `P { x: 1 }`: P
+  ExprLit@28:16 `1`: u32
+  ExprBlock@27:20 `{ P { x: 1 } }`: P
+  ExprField@28:13 `x: 1`: field=0
+  sig ImplItem@27:5 `fn unit() -> P { P { x: 1 } }`: fn() -> P
+== type_assoc_fn
+typeck type_assoc_fn
+  Block@36:31 `{ P::new(3).get() }`: u32
+  ExprMethodCall@37:5 `P::new(3).get()`: u32 res=AssocFn(P::get)
+  ExprCall@37:5 `P::new(3)`: P
+      adj Borrow(Ref(Not)) -> &P
+  ExprPath@37:5 `P::new`: fn(u32) -> P {P::new} res=AssocFn(P::new)
+  Ty@37:5 `P`: P
+  ExprLit@37:12 `3`: u32
+  ExprBlock@36:31 `{ P::new(3).get() }`: u32
+  sig Item@36:1 `pub fn type_assoc_fn() -> u32 { P::ne...`: fn() -> u32
+== inherent_method_as_path
+typeck inherent_method_as_path
+  Param@39:32 `p`: &P
+  PatBinding@39:32 `p`: &P mode=""
+  Block@39:46 `{ P::get(p) }`: u32
+  ExprCall@40:5 `P::get(p)`: u32
+  ExprPath@40:5 `P::get`: fn(&P) -> u32 {P::get} res=AssocFn(P::get)
+  Ty@40:5 `P`: P
+  ExprPath@40:12 `p`: &P
+      adj Deref(Builtin) -> P
+      adj Borrow(Ref(Not)) -> &P
+  ExprBlock@39:46 `{ P::get(p) }`: u32
+  sig Item@39:1 `pub fn inherent_method_as_path(p: &P)...`: fn(&P) -> u32
+== trait_method_qualified
+typeck trait_method_qualified
+  Param@42:31 `p`: &P
+  PatBinding@42:31 `p`: &P mode=""
+  Block@42:45 `{ <P as Shape>::area(p) }`: u32
+  ExprCall@43:5 `<P as Shape>::area(p)`: u32
+  ExprPath@43:5 `<P as Shape>::area`: fn(&P) -> u32 {<P as Shape>::area} args=[P]
+  Ty@43:6 `P`: P
+  ExprPath@43:24 `p`: &P
+      adj Deref(Builtin) -> P
+      adj Borrow(Ref(Not)) -> &P
+  ExprBlock@42:45 `{ <P as Shape>::area(p) }`: u32
+  sig Item@42:1 `pub fn trait_method_qualified(p: &P) ...`: fn(&P) -> u32
+== trait_method_by_trait
+typeck trait_method_by_trait
+  Param@45:30 `p`: &P
+  PatBinding@45:30 `p`: &P mode=""
+  Block@45:44 `{ Shape::area(p) }`: u32
+  ExprCall@46:5 `Shape::area(p)`: u32
+  ExprPath@46:5 `Shape::area`: fn(&P) -> u32 {<P as Shape>::area} args=[P]
+  ExprPath@46:17 `p`: &P
+      adj Deref(Builtin) -> P
+      adj Borrow(Ref(Not)) -> &P
+  ExprBlock@45:44 `{ Shape::area(p) }`: u32
+  sig Item@45:1 `pub fn trait_method_by_trait(p: &P) -...`: fn(&P) -> u32
+== trait_static_via_type
+typeck trait_static_via_type
+  Block@48:37 `{ P::unit() }`: P
+  ExprCall@49:5 `P::unit()`: P
+  ExprPath@49:5 `P::unit`: fn() -> P {<P as Shape>::unit} args=[P] res=AssocFn(Shape::unit)
+  Ty@49:5 `P`: P
+  ExprBlock@48:37 `{ P::unit() }`: P
+  sig Item@48:1 `pub fn trait_static_via_type() -> P {...`: fn() -> P
+== trait_static_inferred
+typeck trait_static_inferred
+  Block@51:37 `{ Shape::unit() }`: P
+  ExprCall@52:5 `Shape::unit()`: P
+  ExprPath@52:5 `Shape::unit`: fn() -> P {<P as Shape>::unit} args=[P]
+  ExprBlock@51:37 `{ Shape::unit() }`: P
+  sig Item@51:1 `pub fn trait_static_inferred() -> P {...`: fn() -> P
+== generic_static
+typeck generic_static
+  Block@54:40 `{ T::unit() }`: T
+  ExprCall@55:5 `T::unit()`: T
+  ExprPath@55:5 `T::unit`: fn() -> T {<T as Shape>::unit} args=[T] res=AssocFn(Shape::unit)
+  Ty@55:5 `T`: T
+  ExprBlock@54:40 `{ T::unit() }`: T
+  sig Item@54:1 `pub fn generic_static<T: Shape>() -> ...`: fn() -> T
+== inherent_consts
+typeck inherent_consts
+  Block@57:33 `{ P::ORIGIN.x + P::SIZE }`: u32
+  ExprBinary@58:5 `P::ORIGIN.x + P::SIZE`: u32
+  ExprFieldAccess@58:5 `P::ORIGIN.x`: u32 field=0
+  ExprPath@58:5 `P::ORIGIN`: P res=AssocConst(P::ORIGIN)
+  Ty@58:5 `P`: P
+  ExprPath@58:19 `P::SIZE`: u32 res=AssocConst(P::SIZE)
+  Ty@58:19 `P`: P
+  ExprBlock@57:33 `{ P::ORIGIN.x + P::SIZE }`: u32
+  sig Item@57:1 `pub fn inherent_consts() -> u32 { P::...`: fn() -> u32
+== trait_consts
+typeck trait_consts
+  Block@60:30 `{ P::SIDES + <P as Shape>::NAME_LEN }`: u32
+  ExprBinary@61:5 `P::SIDES + <P as Shape>::NAME_LEN`: u32
+  ExprPath@61:5 `P::SIDES`: u32 args=[P] res=AssocConst(Shape::SIDES)
+  Ty@61:5 `P`: P
+  ExprPath@61:16 `<P as Shape>::NAME_LEN`: u32 args=[P]
+  Ty@61:17 `P`: P
+  ExprBlock@60:30 `{ P::SIDES + <P as Shape>::NAME_LEN }`: u32
+  sig Item@60:1 `pub fn trait_consts() -> u32 { P::SID...`: fn() -> u32
+== generic_consts
+typeck generic_consts
+  Block@63:42 `{ T::SIDES + <T as Shape>::NAME_LEN }`: u32
+  ExprBinary@64:5 `T::SIDES + <T as Shape>::NAME_LEN`: u32
+  ExprPath@64:5 `T::SIDES`: u32 args=[T] res=AssocConst(Shape::SIDES)
+  Ty@64:5 `T`: T
+  ExprPath@64:16 `<T as Shape>::NAME_LEN`: u32 args=[T]
+  Ty@64:17 `T`: T
+  ExprBlock@63:42 `{ T::SIDES + <T as Shape>::NAME_LEN }`: u32
+  sig Item@63:1 `pub fn generic_consts<T: Shape>() -> ...`: fn() -> u32
+== variant_ctor
+typeck variant_ctor
+  Block@66:28 `{ E::A(1) }`: E
+  ExprCall@67:5 `E::A(1)`: E
+  ExprPath@67:5 `E::A`: fn(u32) -> E {E::A}
+  ExprLit@67:10 `1`: u32
+  ExprBlock@66:28 `{ E::A(1) }`: E
+  sig Item@66:1 `pub fn variant_ctor() -> E { E::A(1) }`: fn() -> E
+== self_alias_path
+typeck self_alias_path
+  Block@69:33 `{ <P>::SIZE }`: u32
+  ExprPath@70:5 `<P>::SIZE`: u32 res=AssocConst(P::SIZE)
+  Ty@70:6 `P`: P
+  ExprBlock@69:33 `{ <P>::SIZE }`: u32
+  sig Item@69:1 `pub fn self_alias_path() -> u32 { <P>...`: fn() -> u32

@@ -1,0 +1,16 @@
+// MIR for `std::ptr::drop_glue` before MentionedItems
+
+fn std::ptr::drop_glue(_1: &mut [S; 3]) -> () {
+    let mut _0: ();
+    let mut _2: &mut [S];
+
+    bb0: {
+        _2 = move _1 as &mut [S] (PointerCoercion(Unsize, Implicit));
+        _0 = std::ptr::drop_glue::<[S]>(move _2) -> [return: bb1, unwind continue];
+    }
+
+    bb1: {
+        _0 = const ();
+        return;
+    }
+}

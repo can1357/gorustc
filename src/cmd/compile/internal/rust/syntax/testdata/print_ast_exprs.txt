@@ -1,0 +1,194 @@
+1 + 2 * 3
+(1 + 2) * 3
+1 - (2 - 3)
+(1 - 2) - 3
+a == (b == c)
+(a < b) == c
+(a as u8) << b
+a as u8 as u16
+-(a as i32)
+!(a && b)
+!a && b
+- -a
+*&*x
+&mut *x
+&raw const x
+&raw mut x.y
+&&x
+-1i32.abs()
+(-1i32).abs()
+a..b
+..b
+a..
+..
+a..=b
+(a..b).len()
+x = (a..b)
+(x = a)..b
+a = b = c
+a += b -= c
+(a = b) == c
+|x| x + 1
+(|x| x + 1)(2)
+move |x: i32| -> i32 { x }
+async move || {}
+|| -> u8 { 1 } + 1
+(|| 1) + 1
+return 1
+return (1) + 2
+(return 1) + 2
+return
+break
+break 'a 1
+break ('a: loop {}) + 1
+break 'b 'a: loop {} + 1
+continue 'a
+yield 1
+do yeet 1
+become f()
+f()()
+(f.g)()
+f.0()
+f.g()
+x.0.1
+x.y.z()
+{ 1 }
+{ 1 }.to_string()
+({ 1 }) + 1
+match x { _ => 1 } + 1
+(match x { _ => f })()
+loop { break 1 }
+'a: loop { break 'a 1 }
+while x { y }
+'l: while let Some(x) = y { }
+for x in y { }
+for await x in y {}
+if a { b } else { c }
+if a { b } else if c { d } else { e }
+if let Some(x) = y && z { }
+if let Some(x) = (S {}) { }
+if (S {}) == x { }
+if x == (S {}) {}
+if let x = (a && b) {}
+if let x = a || b {}
+if (return) {}
+if (|| x)() {}
+match (S { a: 1 }) { _ => {} }
+S { a: 1, b, ..c }
+S { a, .. }
+S {}
+<T as Trait>::f()
+<T>::f
+Vec::<u8>::new()
+x.f::<u8>()
+f::<{ N + 1 }>()
+f::<-1>()
+[1, 2, 3]
+[0; 4]
+[x; N + 1]
+(1,)
+()
+(1, 2)
+x[1]
+x[1][2]
+(a + b)[1]
+unsafe { x }
+async {}
+async move { 1 }
+const { 1 + 1 }
+try { x? }
+x?
+x?.y?
+x.await
+x.await?
+f(x).await
+(a + b).await
+'a'
+b'a'
+"str"
+r#"raw"#
+b"bytes"
+c"cstr"
+1u8
+1.0f64
+1.
+1. .max(2.)
+1e10
+0x1F
+true
+false
+x as *const u8
+x as &dyn Fn() -> u8
+x as Box<dyn Fn() + Send>
+x as fn(u8) -> u8
+x as [u8; 4]
+x as (u8, u16)
+x as <T as Trait>::Assoc
+x as impl Sized
+_ = x
+(a, b) = (b, a)
+[a, .., b] = x
+S { a, .. } = s
+#[attr] x
+#[attr] (1 + 1)
+#[attr] f()
+foo!(a b c)
+foo![1, 2]
+foo! { x }
+format_args!("{}", x)
+a + b + c + d + e
+a * b + c * d
+a & b | c ^ d
+a << b >> c
+a && b || c && d
+a || b && c
+(a || b) && c
+a - -b
+a - (-b)
+!!x
+x.y[0].z()
+r#type
+r#match.r#fn()
+r#async
+self.x
+Self::new()
+super::f()
+crate::f()
+::std::mem::drop(x)
+x.0
+"a\nb"
+'\''
+'\u{1F600}'
+b'\xFF'
+1 + match x { _ => 2 }
+match x {}.y
+f(|| {})
+f(move || x)
+|&x, (a, b): (u8, u8)| a
+for<'a> |x: &'a u8| x
+static || {}
+|| ()
+(1 as u8) as u16
+&(1 + 2)
+&-1
+*-x
+-*x
+x as u8 + 1
+1 + x as u8
+x.f() as u8
+(x as u8).f()
+(-x) as u8
+-x as u8
+1 + 2 == 3
+(1 == 2) == false
+a = if b { c } else { d }
+a = loop {}
+std::mem::size_of::<T>()
+<Vec<T>>::new()
+<[u8]>::len(x)
+x..=y.z
+(x..=y).z
+x == y && z
+match x { a if a > 1 => 1, _ => 0 }
+match x { A | B => (), C(..) => (), D { .. } => () }
+unsafe { 1 } + 1

@@ -1,0 +1,40 @@
+== m::<Sq as Shape>::area
+typeck <m::Sq as m::Shape>::area
+  Param@13:17 `&self`: &m::Sq
+  PatBinding@13:17 `&self`: &m::Sq mode=""
+  Block@13:31 `{ self.0 * self.0 }`: u32
+  ExprBinary@14:13 `self.0 * self.0`: u32
+  ExprFieldAccess@14:13 `self.0`: u32 field=0
+  ExprPath@14:13 `self`: &m::Sq
+      adj Deref(Builtin) -> m::Sq
+  ExprFieldAccess@14:22 `self.0`: u32 field=0
+  ExprPath@14:22 `self`: &m::Sq
+      adj Deref(Builtin) -> m::Sq
+  ExprBlock@13:31 `{ self.0 * self.0 }`: u32
+  sig ImplItem@13:9 `fn area(&self) -> u32 { self.0 * self...`: fn(&m::Sq) -> u32
+== m::<Sq as Named>::id
+typeck <m::Sq as m::Named>::id
+  Param@18:15 `&self`: &m::Sq
+  PatBinding@18:15 `&self`: &m::Sq mode=""
+  Block@18:28 `{ 1 }`: u8
+  ExprLit@19:13 `1`: u8
+  ExprBlock@18:28 `{ 1 }`: u8
+  sig ImplItem@18:9 `fn id(&self) -> u8 { 1 }`: fn(&m::Sq) -> u8
+== via_alias
+typeck via_alias
+  Param@26:18 `s`: &m::Sq
+  PatBinding@26:18 `s`: &m::Sq mode=""
+  Block@26:36 `{ s.area() + s.id() as u32 }`: u32
+  ExprBinary@27:5 `s.area() + s.id() as u32`: u32
+  ExprMethodCall@27:5 `s.area()`: u32 args=[m::Sq] res=AssocFn(m::Shape::area)
+  ExprPath@27:5 `s`: &m::Sq
+      adj Deref(Builtin) -> m::Sq
+      adj Borrow(Ref(Not)) -> &m::Sq
+  ExprCast@27:16 `s.id() as u32`: u32
+  ExprMethodCall@27:16 `s.id()`: u8 args=[m::Sq] res=AssocFn(m::Named::id)
+  ExprPath@27:16 `s`: &m::Sq
+      adj Deref(Builtin) -> m::Sq
+      adj Borrow(Ref(Not)) -> &m::Sq
+  Ty@27:26 `u32`: u32
+  ExprBlock@26:36 `{ s.area() + s.id() as u32 }`: u32
+  sig Item@26:1 `pub fn via_alias(s: &m::Sq) -> u32 { ...`: fn(&m::Sq) -> u32

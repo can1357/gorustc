@@ -1,0 +1,34 @@
+// MIR for `std::ptr::drop_glue` before MentionedItems
+
+fn std::ptr::drop_glue(_1: &mut P) -> () {
+    let mut _0: ();
+
+    bb0: {
+        goto -> bb6;
+    }
+
+    bb1: {
+        _0 = const ();
+        return;
+    }
+
+    bb2 (cleanup): {
+        resume;
+    }
+
+    bb3 (cleanup): {
+        drop(((*_1).1: std::string::String)) -> [return: bb2, unwind terminate(cleanup)];
+    }
+
+    bb4 (cleanup): {
+        drop(((*_1).0: S)) -> [return: bb3, unwind terminate(cleanup)];
+    }
+
+    bb5: {
+        drop(((*_1).1: std::string::String)) -> [return: bb1, unwind: bb2];
+    }
+
+    bb6: {
+        drop(((*_1).0: S)) -> [return: bb5, unwind: bb3];
+    }
+}

@@ -1,0 +1,271 @@
+DefId(ifl):
+params: [
+    Param {
+        ty: Option<i32>
+        ty_span: None
+        self_kind: None
+        hir_id: Some(HirId(0:43.20))
+        param: Some( 
+            Pat {
+                ty: Option<i32>
+                span: 65539..65540
+                kind: PatKind {
+                    Binding {
+                        name: "x"
+                        mode: BindingMode(No, Not)
+                        var: LocalVarId(HirId(0:43.1))
+                        ty: Option<i32>
+                        is_primary: true
+                        is_shorthand: false
+                        subpattern: None
+                    }
+                }
+            }
+        )
+    }
+    Param {
+        ty: bool
+        ty_span: None
+        self_kind: None
+        hir_id: Some(HirId(0:43.21))
+        param: Some( 
+            Pat {
+                ty: bool
+                span: 65539..65540
+                kind: PatKind {
+                    Binding {
+                        name: "y"
+                        mode: BindingMode(No, Not)
+                        var: LocalVarId(HirId(0:43.2))
+                        ty: bool
+                        is_primary: true
+                        is_shorthand: false
+                        subpattern: None
+                    }
+                }
+            }
+        )
+    }
+]
+body:
+    Expr {
+        ty: i32
+        temp_scope_id: 23
+        span: 65539..65540
+        kind: 
+            Scope {
+                region_scope: Node(23)
+                hir_id: HirId(0:43.23)
+                value:
+                    Expr {
+                        ty: i32
+                        temp_scope_id: 23
+                        span: 65539..65540
+                        kind: 
+                            Block {
+                                targeted_by_break: false
+                                span: 65539..65540
+                                region_scope: Node(22)
+                                safety_mode: Safe
+                                stmts: []
+                                expr:
+                                    Expr {
+                                        ty: i32
+                                        temp_scope_id: 19
+                                        span: 65539..65540
+                                        kind: 
+                                            Scope {
+                                                region_scope: Node(19)
+                                                hir_id: HirId(0:43.19)
+                                                value:
+                                                    Expr {
+                                                        ty: i32
+                                                        temp_scope_id: 19
+                                                        span: 65539..65540
+                                                        kind: 
+                                                            If {
+                                                                if_then_scope: IfThen[edition2024](15)
+                                                                cond:
+                                                                    Expr {
+                                                                        ty: bool
+                                                                        temp_scope_id: 11
+                                                                        span: 65539..65540
+                                                                        kind: 
+                                                                            Scope {
+                                                                                region_scope: Node(11)
+                                                                                hir_id: HirId(0:43.11)
+                                                                                value:
+                                                                                    Expr {
+                                                                                        ty: bool
+                                                                                        temp_scope_id: 11
+                                                                                        span: 65539..65540
+                                                                                        kind: 
+                                                                                            LogicalOp {
+                                                                                                op: And
+                                                                                                lhs:
+                                                                                                    Expr {
+                                                                                                        ty: bool
+                                                                                                        temp_scope_id: 8
+                                                                                                        span: 65539..65540
+                                                                                                        kind: 
+                                                                                                            Scope {
+                                                                                                                region_scope: Node(8)
+                                                                                                                hir_id: HirId(0:43.8)
+                                                                                                                value:
+                                                                                                                    Expr {
+                                                                                                                        ty: bool
+                                                                                                                        temp_scope_id: 8
+                                                                                                                        span: 65539..65540
+                                                                                                                        kind: 
+                                                                                                                            Let {
+                                                                                                                                expr:
+                                                                                                                                    Expr {
+                                                                                                                                        ty: Option<i32>
+                                                                                                                                        temp_scope_id: 6
+                                                                                                                                        span: 65539..65540
+                                                                                                                                        kind: 
+                                                                                                                                            Scope {
+                                                                                                                                                region_scope: Node(6)
+                                                                                                                                                hir_id: HirId(0:43.6)
+                                                                                                                                                value:
+                                                                                                                                                    Expr {
+                                                                                                                                                        ty: Option<i32>
+                                                                                                                                                        temp_scope_id: 6
+                                                                                                                                                        span: 65539..65540
+                                                                                                                                                        kind: 
+                                                                                                                                                            VarRef {
+                                                                                                                                                                id: LocalVarId(HirId(0:43.1))
+                                                                                                                                                            }
+                                                                                                                                                    }
+                                                                                                                                            }
+                                                                                                                                    }
+                                                                                                                                pat: Pat { ty: Option<i32>, span: 65539..65540, extra: None, kind: Variant { adt_def: Option, args: [i32], variant_index: 0, subpatterns: [FieldPat { field: 0, pattern: Pat { ty: i32, span: 65539..65540, extra: None, kind: Binding { name: "v", mode: BindingMode(No, Not), var: LocalVarId(HirId(0:43.3)), ty: i32, subpattern: None, is_primary: true, is_shorthand: false } } }] } }
+                                                                                                                            }
+                                                                                                                    }
+                                                                                                            }
+                                                                                                    }
+                                                                                                rhs:
+                                                                                                    Expr {
+                                                                                                        ty: bool
+                                                                                                        temp_scope_id: 9
+                                                                                                        span: 65539..65540
+                                                                                                        kind: 
+                                                                                                            Scope {
+                                                                                                                region_scope: Node(9)
+                                                                                                                hir_id: HirId(0:43.9)
+                                                                                                                value:
+                                                                                                                    Expr {
+                                                                                                                        ty: bool
+                                                                                                                        temp_scope_id: 9
+                                                                                                                        span: 65539..65540
+                                                                                                                        kind: 
+                                                                                                                            VarRef {
+                                                                                                                                id: LocalVarId(HirId(0:43.2))
+                                                                                                                            }
+                                                                                                                    }
+                                                                                                            }
+                                                                                                    }
+                                                                                            }
+                                                                                    }
+                                                                            }
+                                                                    }
+                                                                then:
+                                                                    Expr {
+                                                                        ty: i32
+                                                                        temp_scope_id: 15
+                                                                        span: 65539..65540
+                                                                        kind: 
+                                                                            Scope {
+                                                                                region_scope: Node(15)
+                                                                                hir_id: HirId(0:43.15)
+                                                                                value:
+                                                                                    Expr {
+                                                                                        ty: i32
+                                                                                        temp_scope_id: 15
+                                                                                        span: 65539..65540
+                                                                                        kind: 
+                                                                                            Block {
+                                                                                                targeted_by_break: false
+                                                                                                span: 65539..65540
+                                                                                                region_scope: Node(14)
+                                                                                                safety_mode: Safe
+                                                                                                stmts: []
+                                                                                                expr:
+                                                                                                    Expr {
+                                                                                                        ty: i32
+                                                                                                        temp_scope_id: 12
+                                                                                                        span: 65539..65540
+                                                                                                        kind: 
+                                                                                                            Scope {
+                                                                                                                region_scope: Node(12)
+                                                                                                                hir_id: HirId(0:43.12)
+                                                                                                                value:
+                                                                                                                    Expr {
+                                                                                                                        ty: i32
+                                                                                                                        temp_scope_id: 12
+                                                                                                                        span: 65539..65540
+                                                                                                                        kind: 
+                                                                                                                            VarRef {
+                                                                                                                                id: LocalVarId(HirId(0:43.3))
+                                                                                                                            }
+                                                                                                                    }
+                                                                                                            }
+                                                                                                    }
+                                                                                            }
+                                                                                    }
+                                                                            }
+                                                                    }
+                                                                else:
+                                                                    Expr {
+                                                                        ty: i32
+                                                                        temp_scope_id: 18
+                                                                        span: 65539..65540
+                                                                        kind: 
+                                                                            Scope {
+                                                                                region_scope: Node(18)
+                                                                                hir_id: HirId(0:43.18)
+                                                                                value:
+                                                                                    Expr {
+                                                                                        ty: i32
+                                                                                        temp_scope_id: 18
+                                                                                        span: 65539..65540
+                                                                                        kind: 
+                                                                                            Block {
+                                                                                                targeted_by_break: false
+                                                                                                span: 65539..65540
+                                                                                                region_scope: Node(17)
+                                                                                                safety_mode: Safe
+                                                                                                stmts: []
+                                                                                                expr:
+                                                                                                    Expr {
+                                                                                                        ty: i32
+                                                                                                        temp_scope_id: 16
+                                                                                                        span: 65539..65540
+                                                                                                        kind: 
+                                                                                                            Scope {
+                                                                                                                region_scope: Node(16)
+                                                                                                                hir_id: HirId(0:43.16)
+                                                                                                                value:
+                                                                                                                    Expr {
+                                                                                                                        ty: i32
+                                                                                                                        temp_scope_id: 16
+                                                                                                                        span: 65539..65540
+                                                                                                                        kind: 
+                                                                                                                            Literal( lit: Spanned { node: Int(Pu128(0), Unsuffixed), span: 65539..65540 }, neg: false)
+
+                                                                                                                    }
+                                                                                                            }
+                                                                                                    }
+                                                                                            }
+                                                                                    }
+                                                                            }
+                                                                    }
+                                                            }
+                                                    }
+                                            }
+                                    }
+                            }
+                    }
+            }
+    }
+

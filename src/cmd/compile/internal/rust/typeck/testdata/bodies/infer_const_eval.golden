@@ -1,0 +1,183 @@
+== N
+typeck N
+  Item@4:1 `pub const N: usize = 3;`: usize
+  ExprLit@4:22 `3`: usize
+== M
+typeck M
+  Item@5:1 `pub const M: usize = N * 2 - 1;`: usize
+  ExprBinary@5:22 `N * 2 - 1`: usize
+  ExprBinary@5:22 `N * 2`: usize
+  ExprPath@5:22 `N`: usize
+  ExprLit@5:26 `2`: usize
+  ExprLit@5:30 `1`: usize
+== <Pair as HasLen>::LEN
+typeck <Pair as HasLen>::LEN
+  ImplItem@13:5 `const LEN: usize = 2;`: usize
+  ExprLit@13:24 `2`: usize
+== Holder::{constant}@17:20
+typeck Holder::items::{constant#0}
+  AnonConst@17:20 `N`: usize
+  ExprPath@17:20 `N`: usize
+== Holder<bool>::fill
+typeck Holder<bool>::fill
+  Param@21:17 `x`: bool
+  PatBinding@21:17 `x`: bool mode=""
+  Block@21:34 `{ Holder { items: [x; N] } }`: Holder<bool>
+  ExprStruct@22:9 `Holder { items: [x; N] }`: Holder<bool>
+  ExprRepeat@22:25 `[x; N]`: [bool; 3]
+  ExprPath@22:26 `x`: bool
+  ExprBlock@21:34 `{ Holder { items: [x; N] } }`: Holder<bool>
+  ExprField@22:18 `items: [x; N]`: field=0
+  sig ImplItem@21:5 `pub fn fill(x: bool) -> Self { Holder...`: fn(bool) -> Holder<bool>
+== Holder<bool>::fill::{constant}@22:29
+typeck Holder<bool>::fill::{constant#0}
+  AnonConst@22:29 `N`: usize
+  ExprPath@22:29 `N`: usize
+== Pair::zeros
+typeck Pair::zeros
+  Block@27:52 `{ [0; Self::LEN] }`: [u16; 2]
+  ExprRepeat@28:9 `[0; Self::LEN]`: [u16; 2]
+  ExprLit@28:10 `0`: u16
+  ExprBlock@27:52 `{ [0; Self::LEN] }`: [u16; 2]
+  sig ImplItem@27:5 `pub fn zeros() -> [u16; <Pair as HasL...`: fn() -> [u16; 2]
+== Pair::zeros::{constant}@27:29
+typeck Pair::zeros::{constant#0}
+  AnonConst@27:29 `<Pair as HasLen>::LEN`: usize
+  ExprPath@27:29 `<Pair as HasLen>::LEN`: usize args=[Pair]
+  Ty@27:30 `Pair`: Pair
+== Pair::zeros::{constant}@28:13
+typeck Pair::zeros::{constant#1}
+  AnonConst@28:13 `Self::LEN`: usize
+  ExprPath@28:13 `Self::LEN`: usize args=[Pair] res=AssocConst(HasLen::LEN)
+  Ty@28:13 `Self`: Pair
+== lengths
+typeck lengths
+  Param@32:16 `x`: i32
+  PatBinding@32:16 `x`: i32 mode=""
+  Block@32:33 `{ let a = [x; N]; let b = [0u8; 2 + 1...`: usize
+  ExprRepeat@33:13 `[x; N]`: [i32; 3]
+  ExprPath@33:14 `x`: i32
+  LetStmt@33:5 `let a = [x; N];`: [i32; 3]
+  PatBinding@33:9 `a`: [i32; 3] mode=""
+  ExprRepeat@34:13 `[0u8; 2 + 1]`: [u8; 3]
+  ExprLit@34:14 `0u8`: u8
+  LetStmt@34:5 `let b = [0u8; 2 + 1];`: [u8; 3]
+  PatBinding@34:9 `b`: [u8; 3] mode=""
+  Ty@35:13 `u8`: u8
+  Ty@35:12 `[u8; M]`: [u8; 5]
+  ExprRepeat@35:22 `[1; M]`: [u8; 5]
+  ExprLit@35:23 `1`: u8
+  LetStmt@35:5 `let c: [u8; M] = [1; M];`: [u8; 5]
+  PatBinding@35:9 `c`: [u8; 5] mode=""
+  Ty@36:13 `i64`: i64
+  Ty@36:12 `[i64; N + 1]`: [i64; 4]
+  ExprRepeat@36:27 `[7; 4]`: [i64; 4]
+  ExprLit@36:28 `7`: i64
+  LetStmt@36:5 `let d: [i64; N + 1] = [7; 4];`: [i64; 4]
+  PatBinding@36:9 `d`: [i64; 4] mode=""
+  ExprCall@37:13 `Holder::fill(true)`: Holder<bool>
+  ExprPath@37:13 `Holder::fill`: fn(bool) -> Holder<bool> {Holder::<bool>::fill} res=AssocFn(Holder<bool>::fill)
+  Ty@37:13 `Holder`: Holder<bool>
+  ExprLit@37:26 `true`: bool
+  LetStmt@37:5 `let h = Holder::fill(true);`: Holder<bool>
+  PatBinding@37:9 `h`: Holder<bool> mode=""
+  ExprArray@38:13 `[a, [x; 3]]`: [[i32; 3]; 2]
+  ExprPath@38:14 `a`: [i32; 3]
+  ExprRepeat@38:17 `[x; 3]`: [i32; 3]
+  ExprPath@38:18 `x`: i32
+  LetStmt@38:5 `let e = [a, [x; 3]];`: [[i32; 3]; 2]
+  PatBinding@38:9 `e`: [[i32; 3]; 2] mode=""
+  ExprBinary@39:5 `a.len_of() + b.len_of() + c.len_of() ...`: usize
+  ExprBinary@39:5 `a.len_of() + b.len_of() + c.len_of() ...`: usize
+  ExprBinary@39:5 `a.len_of() + b.len_of() + c.len_of() ...`: usize
+  ExprBinary@39:5 `a.len_of() + b.len_of() + c.len_of()`: usize
+  ExprBinary@39:5 `a.len_of() + b.len_of()`: usize
+  ExprMethodCall@39:5 `a.len_of()`: usize args=[[i32; 3]] res=AssocFn(LenOf::len_of)
+  ExprPath@39:5 `a`: [i32; 3]
+      adj Borrow(Ref(Not)) -> &[i32; 3]
+  ExprMethodCall@39:18 `b.len_of()`: usize args=[[u8; 3]] res=AssocFn(LenOf::len_of)
+  ExprPath@39:18 `b`: [u8; 3]
+      adj Borrow(Ref(Not)) -> &[u8; 3]
+  ExprMethodCall@39:31 `c.len_of()`: usize args=[[u8; 5]] res=AssocFn(LenOf::len_of)
+  ExprPath@39:31 `c`: [u8; 5]
+      adj Borrow(Ref(Not)) -> &[u8; 5]
+  ExprMethodCall@39:44 `d.len_of()`: usize args=[[i64; 4]] res=AssocFn(LenOf::len_of)
+  ExprPath@39:44 `d`: [i64; 4]
+      adj Borrow(Ref(Not)) -> &[i64; 4]
+  ExprMethodCall@39:57 `h.items.len_of()`: usize args=[[bool; 3]] res=AssocFn(LenOf::len_of)
+  ExprFieldAccess@39:57 `h.items`: [bool; 3] field=0
+      adj Borrow(Ref(Not)) -> &[bool; 3]
+  ExprPath@39:57 `h`: Holder<bool>
+  ExprMethodCall@39:76 `e.len_of()`: usize args=[[[i32; 3]; 2]] res=AssocFn(LenOf::len_of)
+  ExprPath@39:76 `e`: [[i32; 3]; 2]
+      adj Borrow(Ref(Not)) -> &[[i32; 3]; 2]
+  ExprBlock@32:33 `{ let a = [x; N]; let b = [0u8; 2 + 1...`: usize
+  sig Item@32:1 `pub fn lengths(x: i32) -> usize { let...`: fn(i32) -> usize
+== lengths::{constant}@33:17
+typeck lengths::{constant#0}
+  AnonConst@33:17 `N`: usize
+  ExprPath@33:17 `N`: usize
+== lengths::{constant}@34:19
+typeck lengths::{constant#1}
+  AnonConst@34:19 `2 + 1`: usize
+  ExprBinary@34:19 `2 + 1`: usize
+  ExprLit@34:19 `2`: usize
+  ExprLit@34:23 `1`: usize
+== lengths::{constant}@35:17
+typeck lengths::{constant#2}
+  AnonConst@35:17 `M`: usize
+  ExprPath@35:17 `M`: usize
+== lengths::{constant}@35:26
+typeck lengths::{constant#3}
+  AnonConst@35:26 `M`: usize
+  ExprPath@35:26 `M`: usize
+== lengths::{constant}@36:18
+typeck lengths::{constant#4}
+  AnonConst@36:18 `N + 1`: usize
+  ExprBinary@36:18 `N + 1`: usize
+  ExprPath@36:18 `N`: usize
+  ExprLit@36:22 `1`: usize
+== lengths::{constant}@36:31
+typeck lengths::{constant#5}
+  AnonConst@36:31 `4`: usize
+  ExprLit@36:31 `4`: usize
+== lengths::{constant}@38:21
+typeck lengths::{constant#6}
+  AnonConst@38:21 `3`: usize
+  ExprLit@38:21 `3`: usize
+== generic_len
+typeck generic_len
+  Param@42:36 `v`: [u8; K]
+  PatBinding@42:36 `v`: [u8; K] mode=""
+  Block@42:59 `{ let copy = [v[0]; K]; copy }`: [u8; K]
+  ExprRepeat@43:16 `[v[0]; K]`: [u8; K]
+  ExprIndex@43:17 `v[0]`: u8
+  ExprPath@43:17 `v`: [u8; K]
+  ExprLit@43:19 `0`: usize
+  LetStmt@43:5 `let copy = [v[0]; K];`: [u8; K]
+  PatBinding@43:9 `copy`: [u8; K] mode=""
+  ExprPath@44:5 `copy`: [u8; K]
+  ExprBlock@42:59 `{ let copy = [v[0]; K]; copy }`: [u8; K]
+  sig Item@42:1 `pub fn generic_len<const K: usize>(v:...`: fn([u8; K]) -> [u8; K]
+== call_generic
+typeck call_generic
+  Block@47:34 `{ generic_len([1, 2]) }`: [u8; 2]
+  ExprCall@48:5 `generic_len([1, 2])`: [u8; 2]
+  ExprPath@48:5 `generic_len`: fn([u8; 2]) -> [u8; 2] {generic_len::<2>} args=[2]
+  ExprArray@48:17 `[1, 2]`: [u8; 2]
+  ExprLit@48:18 `1`: u8
+  ExprLit@48:21 `2`: u8
+  ExprBlock@47:34 `{ generic_len([1, 2]) }`: [u8; 2]
+  sig Item@47:1 `pub fn call_generic() -> [u8; 2] { ge...`: fn() -> [u8; 2]
+== call_generic::{constant}@47:31
+typeck call_generic::{constant#0}
+  AnonConst@47:31 `2`: usize
+  ExprLit@47:31 `2`: usize
+== <[T;L] as LenOf>::len_of
+typeck <[T; L] as LenOf>::len_of
+  Param@56:15 `&self`: &[T; L]
+  PatBinding@56:15 `&self`: &[T; L] mode=""
+  Block@56:31 `{ L }`: usize
+  ExprPath@57:9 `L`: usize args=[T, L]
+  ExprBlock@56:31 `{ L }`: usize
+  sig ImplItem@56:5 `fn len_of(&self) -> usize { L }`: fn(&[T; L]) -> usize

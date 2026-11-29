@@ -1,0 +1,41 @@
+// MIR for `replace` before ElaborateDrops
+
+fn replace(_1: S) -> () {
+    debug x => _1;
+    let mut _0: ();
+    let mut _2: S;
+
+    bb0: {
+        StorageLive(_2);
+        _2 = S(const 5_i32);
+        drop(_1) -> [return: bb1, unwind: bb2];
+    }
+
+    bb1: {
+        _1 = move _2;
+        drop(_2) -> [return: bb3, unwind: bb5];
+    }
+
+    bb2 (cleanup): {
+        _1 = move _2;
+        drop(_2) -> [return: bb5, unwind terminate(cleanup)];
+    }
+
+    bb3: {
+        StorageDead(_2);
+        _0 = const ();
+        drop(_1) -> [return: bb4, unwind continue];
+    }
+
+    bb4: {
+        return;
+    }
+
+    bb5 (cleanup): {
+        drop(_1) -> [return: bb6, unwind terminate(cleanup)];
+    }
+
+    bb6 (cleanup): {
+        resume;
+    }
+}

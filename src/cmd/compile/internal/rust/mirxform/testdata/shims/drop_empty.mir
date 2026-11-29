@@ -1,0 +1,11 @@
+// Empty drop glue (core::ptr::drop_glue with no type): hand-written; rustc
+// builds it for types without drop glue (build_drop_shim with ty = None).
+
+fn std::ptr::drop_glue(_1: &mut T) -> () {
+    let mut _0: ();
+
+    bb0: {
+        _0 = const ();
+        return;
+    }
+}

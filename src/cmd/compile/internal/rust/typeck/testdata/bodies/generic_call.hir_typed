@@ -1,0 +1,24 @@
+// ---- end of prelude ----
+// Calls of generic functions with inferred and explicit arguments.
+fn id<T>(x: T) -> T ({ (x as T) } as T)
+
+fn pair<A, B>(a: A, b: B)
+    -> (A, B) ({ (((a as A), (b as B)) as (A, B)) } as (A, B))
+
+fn first<T>(xs: &'_ [T]) -> T where
+    T: Copy ({ ((xs as &[T])[(0 as usize)] as T) } as T)
+
+fn calls() ({
+    let a = ((id as fn(i32) -> i32 {id::<i32>})((5 as i32)) as i32);
+    let b = ((id::<u64> as fn(u64) -> u64 {id::<u64>})((5 as u64)) as u64);
+    let c: i8 = ((id as fn(i8) -> i8 {id::<i8>})((1 as i8)) as i8);
+    let p =
+        ((pair as
+                fn(i32, bool) -> (i32, bool) {pair::<i32, bool>})((a as i32),
+            (true as bool)) as (i32, bool));
+    let arr = ([(1u32 as u32), (2 as u32), (3 as u32)] as [u32; 3]);
+    let f =
+        ((first as
+                for<'a> fn(&'a [u32]) -> u32 {first::<u32>})((&(arr as
+                    [u32; 3]) as &[u32; 3])) as u32);
+} as ())

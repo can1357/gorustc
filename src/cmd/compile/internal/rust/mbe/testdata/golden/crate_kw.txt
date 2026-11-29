@@ -1,0 +1,31 @@
+== 9:11
+> expanding `ck_path! {  }`
+> to `$crate :: helpers :: f()`
+== 13:1
+> expanding `ck_use! {  }`
+> to `use $crate :: helpers :: S as Imported;`
+== 19:19
+> expanding `ck_inner_call! { 1 }`
+> to `$crate :: ck_target! (1)`
+> expanding `ck_target! { 1 }`
+> to `(1, $crate :: helpers :: S)`
+== 26:1
+> expanding `ck_forward! {  }`
+> to `ck_matcher_dollar_crate! ($crate);`
+> expanding `ck_matcher_dollar_crate! { $crate }`
+> to `const MATCHED_DOLLAR_CRATE : () = ();`
+== 27:1
+> expanding `ck_matcher_dollar_crate! { crate }`
+> to `const OTHER : () = ();`
+== 30:1
+> expanding `ck_raw_crate! { crate }`
+> to `const R : () = ();`
+== 33:1
+> expanding `ck_ty! {  }`
+> to `type T = $crate :: helpers :: S;`
+== 36:1
+> expanding `ck_in_pat! {  }`
+> to `fn p(x : X) { match x { $crate :: E :: A => {} _ => {} } }`
+== 39:1
+> expanding `ck_stringify! {  }`
+> to `const S : & str = stringify! ($crate);`

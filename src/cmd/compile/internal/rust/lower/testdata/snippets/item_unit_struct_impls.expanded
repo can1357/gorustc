@@ -1,0 +1,12 @@
+#![feature(prelude_import)]
+extern crate std;
+#[prelude_import]
+use std::prelude::rust_2024::*;
+struct Marker;
+impl Default for Marker {
+    fn default() -> Self { Marker }
+}
+impl Clone for Marker {
+    fn clone(&self) -> Self { *self }
+}
+impl Copy for Marker {}

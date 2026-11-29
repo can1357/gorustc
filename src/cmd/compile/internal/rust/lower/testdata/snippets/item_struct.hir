@@ -1,0 +1,23 @@
+extern crate std;
+#[attr = PreludeImport]
+use std::prelude::rust_2024::*;
+struct A;
+struct B(i32, u8);
+struct C {
+    x: i32,
+    y: String,
+    z: Vec<u8>,
+}
+struct D<T> {
+    t: T,
+}
+struct E<T, U = i32> where T: Clone, T: Send {
+    t: T,
+    u: U,
+}
+struct F<T>(T) where T: Copy;
+struct G<const N: usize> {
+    a: [u8; N],
+}
+struct H {
+}

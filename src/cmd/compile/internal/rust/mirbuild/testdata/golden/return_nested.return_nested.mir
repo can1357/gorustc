@@ -1,0 +1,78 @@
+fn return_nested(_1: bool) -> i32 {
+debug a => _2;
+debug b => _4;
+debug c => _1;
+let _2: D;
+let _3: ();
+let _4: D;
+let mut _0: i32;
+let mut _5: bool;
+let mut _6: !;
+bb0: {
+StorageLive(_2);
+_2 = mk() -> [return: bb1, unwind: bb16];
+}
+bb1: {
+StorageLive(_3);
+StorageLive(_4);
+_4 = mk() -> [return: bb2, unwind: bb15];
+}
+bb2: {
+StorageLive(_5);
+_5 = copy _1;
+switchInt(move _5) -> [0: bb4, otherwise: bb3];
+}
+bb3: {
+_0 = const 1_i32;
+goto -> bb11;
+}
+bb4: {
+goto -> bb7;
+}
+bb5: {
+unreachable;
+}
+bb6: {
+goto -> bb8;
+}
+bb7: {
+_3 = const ();
+goto -> bb8;
+}
+bb8: {
+StorageDead(_5);
+drop(_4) -> [return: bb9, unwind: bb15];
+}
+bb9: {
+StorageDead(_4);
+StorageDead(_3);
+_0 = const 2_i32;
+drop(_2) -> [return: bb10, unwind: bb16];
+}
+bb10: {
+StorageDead(_2);
+goto -> bb14;
+}
+bb11: {
+StorageDead(_5);
+drop(_4) -> [return: bb12, unwind: bb15];
+}
+bb12: {
+StorageDead(_4);
+StorageDead(_3);
+drop(_2) -> [return: bb13, unwind: bb16];
+}
+bb13: {
+StorageDead(_2);
+goto -> bb14;
+}
+bb14: {
+return;
+}
+bb15 (cleanup): {
+drop(_2) -> [return: bb16, unwind terminate(cleanup)];
+}
+bb16 (cleanup): {
+resume;
+}
+}

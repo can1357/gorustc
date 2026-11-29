@@ -1,0 +1,7 @@
+	
+::A	Ty PathSegment GenericParam Ctor
+::f	Block Expr PathSegment Expr Ty PathSegment GenericParam Ty PathSegment
+::g	Block Stmt Stmt Expr Expr PathSegment AnonConst Expr ConstArg LetStmt Pat Stmt Expr Expr PathSegment AnonConst Expr Block Expr Expr Expr ConstArg LetStmt Pat Stmt Expr Expr PathSegment AnonConst Expr PathSegment ConstArg LetStmt Pat Stmt Ty PathSegment AnonConst Expr Block Expr Expr PathSegment Expr ConstArg Expr PathSegment LetStmt Pat Stmt Expr Expr AnonConst Expr Block Expr Expr Expr PathSegment ConstArg LetStmt Pat Expr Expr Expr PathSegment Expr PathSegment Expr PathSegment Expr Ty PathSegment
+::g::M	Ty PathSegment Expr
+::std	
+::{use#0}	PathSegment PathSegment PathSegment

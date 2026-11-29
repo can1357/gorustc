@@ -1,0 +1,220 @@
+package collect
+
+import (
+	"cmd/compile/internal/rust/base"
+	"cmd/compile/internal/rust/middle"
+	"cmd/compile/internal/rust/syntax"
+)
+
+// Stability lookup: a port of lookup_stability and lookup_const_stability
+// of rustc_passes/src/stability.rs with the attribute parsing of
+// rustc_attr_parsing/src/attributes/stability.rs. Deprecation, default body
+// stability and the checking passes only produce diagnostics and are not
+// ported. `-Zforce-unstable-if-unmarked` is passed by the build system to
+// every sysroot crate, so it is modelled as the crate's IsSysroot flag.
+
+func init() { providers = append(providers, provideStability) }
+
+func provideStability() {
+	middle.LookupStabilityQuery.Provide(lookupStability)
+	middle.LookupConstStabilityQuery.Provide(lookupConstStability)
+}
+
+// forceUnstable is the implicit `#[unstable(feature = "rustc_private",
+// issue = "27812")]` of unmarked items under -Zforce-unstable-if-unmarked
+// (rustc FORCE_UNSTABLE). Query results are immutable, so it is shared.
+var forceUnstable = &middle.Stability{Level: middle.Unstable, Feature: "rustc_private", ForceUnstable: true}
+
+// inheritDeprecation reports whether definitions of kind k inherit their
+// parent's (in)stability; generic parameters do not.
+func inheritDeprecation(k base.DefKind) bool {
+	switch k {
+	case base.DefLifetimeParam, base.DefTyParam, base.DefConstParam:
+		return false
+	}
+	return true
+}
+
+// inheritStability reports whether definitions of kind k inherit even a
+// stable parent's stability (fields, variants, constructors).
+func inheritStability(k base.DefKind) bool {
+	switch k {
+	case base.DefField, base.DefVariant, base.DefCtor:
+		return true
+	}
+	return false
+}
+
+// inheritConstStability reports whether def inherits the const instability
+// of its parent: items of traits and impls, and closures.
+func inheritConstStability(tcx *middle.Ctxt, def base.DefId) bool {
+	switch tcx.DefKind(def) {
+	case base.DefAssocFn, base.DefAssocTy, base.DefAssocConst:
+		switch tcx.DefKind(tcx.Parent(def)) {
+		case base.DefTrait, base.DefImpl:
+			return true
+		}
+	case base.DefClosure:
+		return true
+	}
+	return false
+}
+
+// lookupStability is rustc lookup_stability.
+func lookupStability(tcx *middle.Ctxt, def base.DefId) *middle.Stability {
+	kind := tcx.DefKind(def)
+	forceIfUnmarked := tcx.Crate(def.Krate).IsSysroot
+	if !tcx.FeatureEnabled(def.Krate, "staged_api") {
+		if !forceIfUnmarked {
+			return nil
+		}
+		parent, ok := tcx.OptParent(def)
+		if !ok {
+			return forceUnstable
+		}
+		if inheritDeprecation(kind) {
+			if p := tcx.LookupStability(parent); p.IsUnstable() {
+				return p
+			}
+		}
+		return nil
+	}
+
+	if st := ParseStability(tcx.Attrs(def)); st != nil {
+		return st
+	}
+	if inheritDeprecation(kind) {
+		parent, ok := tcx.OptParent(def)
+		if !ok {
+			if forceIfUnmarked {
+				return forceUnstable
+			}
+			return nil
+		}
+		p := tcx.LookupStability(parent)
+		if p != nil && (p.IsUnstable() || inheritStability(kind)) {
+			return p
+		}
+	}
+	return nil
+}
+
+// lookupConstStability is rustc lookup_const_stability.
+func lookupConstStability(tcx *middle.Ctxt, def base.DefId) *middle.Stability {
+	if !tcx.FeatureEnabled(def.Krate, "staged_api") {
+		// Unstable const fns of -Zforce-unstable-if-unmarked crates are
+		// const-unstable too.
+		if !inheritDeprecation(tcx.DefKind(def)) {
+			return nil
+		}
+		parent, ok := tcx.OptParent(def)
+		if !ok {
+			return nil
+		}
+		if p := tcx.LookupStability(parent); p.IsUnstable() && isConstFnItem(tcx, def) {
+			return p
+		}
+		return nil
+	}
+
+	if st := ParseConstStability(tcx.Attrs(def)); st != nil {
+		return st
+	}
+	// An unmarked const fn inherits regular instability.
+	if isConstFnItem(tcx, def) {
+		if st := tcx.LookupStability(def); st.IsUnstable() {
+			return st
+		}
+	}
+	// `impl const Trait` items forward their const stability.
+	if inheritConstStability(tcx, def) {
+		if p := tcx.LookupConstStability(tcx.Parent(def)); p.IsUnstable() {
+			return p
+		}
+	}
+	return nil
+}
+
+// isConstFnItem reports whether def is a fn item, method or foreign fn
+// whose header is `const` (or comptime), as rustc's
+// `hir_node_by_def_id(def).fn_sig()` constness check.
+func isConstFnItem(tcx *middle.Ctxt, def base.DefId) bool {
+	switch tcx.DefKind(def) {
+	case base.DefFn, base.DefAssocFn:
+	default:
+		return false
+	}
+	sig := tcx.HirFnSigByHirId(tcx.LocalDefIdToHirId(def))
+	return sig != nil && sig.Header.Constness.IsConst()
+}
+
+// ParseStability parses the first `#[stable(feature, since)]` or
+// `#[unstable(feature, reason, issue, implied_by, old_name)]` of attrs; nil
+// if there is none.
+func ParseStability(attrs []*syntax.Attribute) *middle.Stability {
+	for _, a := range attrs {
+		switch {
+		case a.HasName("stable"):
+			return parseStable(a)
+		case a.HasName("unstable"):
+			return parseUnstable(a)
+		}
+	}
+	return nil
+}
+
+// ParseConstStability parses the first `#[rustc_const_stable(..)]` or
+// `#[rustc_const_unstable(..)]` of attrs (including the one generated by
+// `#[derive_const]`); nil if there is none.
+func ParseConstStability(attrs []*syntax.Attribute) *middle.Stability {
+	for _, a := range attrs {
+		switch {
+		case a.Kind == syntax.AttrGenerated && a.Generated.Kind == syntax.GenRustcConstUnstableDerived:
+			return &middle.Stability{Level: middle.Unstable, Feature: "derive_const"}
+		case a.HasName("rustc_const_stable"):
+			return parseStable(a)
+		case a.HasName("rustc_const_unstable"):
+			return parseUnstable(a)
+		}
+	}
+	return nil
+}
+
+// parseStable is rustc parse_stability; the version is not kept.
+func parseStable(a *syntax.Attribute) *middle.Stability {
+	st := &middle.Stability{Level: middle.Stable}
+	for _, mi := range attrList(a) {
+		switch key, v := metaStr(a, &mi); key {
+		case "feature":
+			st.Feature = v
+		case "since":
+		default:
+			base.Bugf("collect: malformed `#[%s]`: unexpected `%s`", attrName(a), key)
+		}
+	}
+	if st.Feature == "" {
+		base.Bugf("collect: `#[%s]` without feature", attrName(a))
+	}
+	return st
+}
+
+// parseUnstable is rustc parse_unstability; reason, issue and old_name only
+// feed diagnostics.
+func parseUnstable(a *syntax.Attribute) *middle.Stability {
+	st := &middle.Stability{Level: middle.Unstable}
+	for _, mi := range attrList(a) {
+		switch key, v := metaStr(a, &mi); key {
+		case "feature":
+			st.Feature = v
+		case "implied_by":
+			st.ImpliedBy = v
+		case "reason", "issue", "old_name":
+		default:
+			base.Bugf("collect: malformed `#[%s]`: unexpected `%s`", attrName(a), key)
+		}
+	}
+	if st.Feature == "" {
+		base.Bugf("collect: `#[%s]` without feature", attrName(a))
+	}
+	return st
+}

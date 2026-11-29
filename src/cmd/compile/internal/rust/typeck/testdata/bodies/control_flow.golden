@@ -1,0 +1,243 @@
+== area
+typeck area
+  Param@10:13 `s`: &Shape
+  PatBinding@10:13 `s`: &Shape mode=""
+  Block@10:31 `{ match s { Shape::Circle(r) if *r > ...`: u32
+  ExprMatch@11:5 `match s { Shape::Circle(r) if *r > 10...`: u32
+  ExprPath@11:11 `s`: &Shape
+  PatTupleStruct@12:9 `Shape::Circle(r)`: Shape
+      patadj BuiltinDeref from &Shape
+  PatBinding@12:23 `r`: &u32 mode="ref"
+  ExprBinary@12:29 `*r > 10`: bool
+  ExprUnary@12:29 `*r`: u32
+  ExprPath@12:30 `r`: &u32
+  ExprLit@12:34 `10`: u32
+  ExprBinary@12:40 `3 * *r * *r`: u32
+  ExprBinary@12:40 `3 * *r`: u32
+  ExprLit@12:40 `3`: u32
+  ExprUnary@12:44 `*r`: u32
+  ExprPath@12:45 `r`: &u32
+  ExprUnary@12:49 `*r`: u32
+  ExprPath@12:50 `r`: &u32
+  PatTupleStruct@13:9 `Shape::Circle(r)`: Shape
+      patadj BuiltinDeref from &Shape
+  PatBinding@13:23 `r`: &u32 mode="ref"
+  ExprBinary@13:29 `3 * *r * *r`: u32
+  ExprBinary@13:29 `3 * *r`: u32
+  ExprLit@13:29 `3`: u32
+  ExprUnary@13:33 `*r`: u32
+  ExprPath@13:34 `r`: &u32
+  ExprUnary@13:38 `*r`: u32
+  ExprPath@13:39 `r`: &u32
+  PatStruct@14:9 `Shape::Rect { w, h }`: Shape
+      patadj BuiltinDeref from &Shape
+  PatBinding@14:23 `w`: &u32 mode="ref"
+  PatBinding@14:26 `h`: &u32 mode="ref"
+  ExprBinary@14:33 `*w * *h`: u32
+  ExprUnary@14:33 `*w`: u32
+  ExprPath@14:34 `w`: &u32
+  ExprUnary@14:38 `*h`: u32
+  ExprPath@14:39 `h`: &u32
+  PatExpr@15:9 `Shape::Empty`: Shape
+  PatExpr@15:9 `Shape::Empty`: Shape
+      patadj BuiltinDeref from &Shape
+  ExprLit@15:25 `0`: u32
+  ExprBlock@10:31 `{ match s { Shape::Circle(r) if *r > ...`: u32
+  PatField@14:23 `w`: field=0
+  PatField@14:26 `h`: field=1
+  sig Item@10:1 `pub fn area(s: &Shape) -> u32 { match...`: fn(&Shape) -> u32
+== classify
+typeck classify
+  Param@19:17 `x`: i32
+  PatBinding@19:17 `x`: i32 mode=""
+  Block@19:31 `{ if x < 0 { 0 } else if x == 0 { 1 }...`: u8
+  ExprIf@20:5 `if x < 0 { 0 } else if x == 0 { 1 } e...`: u8
+  ExprBinary@20:8 `x < 0`: bool
+  ExprPath@20:8 `x`: i32
+  ExprLit@20:12 `0`: i32
+  Block@20:14 `{ 0 }`: u8
+  ExprLit@21:9 `0`: u8
+  ExprBlock@20:14 `{ 0 }`: u8
+  ExprIf@22:12 `if x == 0 { 1 } else { 2 }`: u8
+  ExprBinary@22:15 `x == 0`: bool
+  ExprPath@22:15 `x`: i32
+  ExprLit@22:20 `0`: i32
+  Block@22:22 `{ 1 }`: u8
+  ExprLit@23:9 `1`: u8
+  ExprBlock@22:22 `{ 1 }`: u8
+  ExprBlock@24:12 `{ 2 }`: u8
+  Block@24:12 `{ 2 }`: u8
+  ExprLit@25:9 `2`: u8
+  ExprBlock@19:31 `{ if x < 0 { 0 } else if x == 0 { 1 }...`: u8
+  sig Item@19:1 `pub fn classify(x: i32) -> u8 { if x ...`: fn(i32) -> u8
+== loops
+typeck loops
+  Param@29:14 `limit`: u32
+  PatBinding@29:14 `limit`: u32 mode=""
+  Block@29:33 `{ let mut total = 0; for i in 0..limi...`: u32
+  ExprLit@30:21 `0`: u32
+  LetStmt@30:5 `let mut total = 0;`: u32
+  PatBinding@30:9 `mut total`: u32 mode="mut"
+  ExprStruct@31:14 `0..limit`: Range<u32>
+  ExprLit@31:14 `0`: u32
+  ExprPath@31:17 `limit`: u32
+  PatBinding@31:9 `i`: u32 mode=""
+  ExprLoop@31:5 `for i in 0..limit { total += i; }`: ()
+  ExprBreak@31:5 `for i in 0..limit { total += i; }`: !
+      adj NeverToAny -> ()
+  PatStruct@31:5 `for i in 0..limit { total += i; }`: Option<u32>
+  PatStruct@31:9 `i`: Option<u32>
+  Block@31:23 `{ total += i; }`: ()
+  ExprAssignOp@32:9 `total += i`: ()
+  ExprPath@32:9 `total`: u32
+  ExprPath@32:18 `i`: u32
+  ExprBlock@31:23 `{ total += i; }`: ()
+  PatBinding@31:14 `0..limit`: Range<u32> mode="mut"
+  ExprPath@31:14 `0..limit`: Range<u32>
+  ExprAddrOf@31:14 `0..limit`: &mut Range<u32>
+      adj Deref(Builtin) -> Range<u32>
+      adj Borrow(Ref(Mut { allow_two_phase_borrow: Yes })) -> &mut Range<u32>
+  ExprPath@31:14 `0..limit`: fn(&mut Range<u32>) -> Option<<Range<u32> as Iterator>::Item> {<Range<u32> as Iterator>::next}
+  ExprCall@31:14 `0..limit`: Option<u32>
+  ExprMatch@31:14 `0..limit`: ()
+  Block@31:5 `for i in 0..limit { total += i; }`: ()
+  ExprPath@31:14 `0..limit`: fn(Range<u32>) -> <Range<u32> as IntoIterator>::IntoIter {<Range<u32> as IntoIterator>::into_iter}
+  ExprCall@31:14 `0..limit`: Range<u32>
+  ExprMatch@31:5 `for i in 0..limit { total += i; }`: ()
+  ExprDropTemps@31:5 `for i in 0..limit { total += i; }`: ()
+  ExprLit@34:17 `0u32`: u32
+  LetStmt@34:5 `let mut n = 0u32;`: u32
+  PatBinding@34:9 `mut n`: u32 mode="mut"
+  ExprLoop@35:5 `while n < 3 { n += 1; }`: ()
+  ExprBinary@35:11 `n < 3`: bool
+  ExprPath@35:11 `n`: u32
+  ExprLit@35:15 `3`: u32
+  Block@35:17 `{ n += 1; }`: ()
+  ExprAssignOp@36:9 `n += 1`: ()
+  ExprPath@36:9 `n`: u32
+  ExprLit@36:14 `1`: u32
+  ExprBlock@35:17 `{ n += 1; }`: ()
+  ExprBreak@35:5 `while n < 3 { n += 1; }`: !
+      adj NeverToAny -> ()
+  Block@35:5 `while n < 3 { n += 1; }`: !
+  ExprBlock@35:5 `while n < 3 { n += 1; }`: !
+      adj NeverToAny -> ()
+  ExprIf@35:5 `while n < 3 { n += 1; }`: ()
+  Block@35:5 `while n < 3 { n += 1; }`: ()
+  ExprLoop@38:17 `'outer: loop { let mut k = 0; loop { ...`: u32
+  Block@38:30 `{ let mut k = 0; loop { k += 1; if k ...`: ()
+  ExprLit@39:21 `0`: u32
+  LetStmt@39:9 `let mut k = 0;`: u32
+  PatBinding@39:13 `mut k`: u32 mode="mut"
+  ExprLoop@40:9 `loop { k += 1; if k == 5 { break 'out...`: !
+      adj NeverToAny -> ()
+  Block@40:14 `{ k += 1; if k == 5 { break 'outer k;...`: ()
+  ExprAssignOp@41:13 `k += 1`: ()
+  ExprPath@41:13 `k`: u32
+  ExprLit@41:18 `1`: u32
+  ExprIf@42:13 `if k == 5 { break 'outer k; }`: ()
+  ExprBinary@42:16 `k == 5`: bool
+  ExprPath@42:16 `k`: u32
+  ExprLit@42:21 `5`: u32
+  Block@42:23 `{ break 'outer k; }`: !
+  ExprBreak@43:17 `break 'outer k`: !
+  ExprPath@43:30 `k`: u32
+  ExprBlock@42:23 `{ break 'outer k; }`: !
+      adj NeverToAny -> ()
+  LetStmt@38:5 `let found = 'outer: loop { let mut k ...`: u32
+  PatBinding@38:9 `found`: u32 mode=""
+  ExprBinary@47:5 `total + n + found`: u32
+  ExprBinary@47:5 `total + n`: u32
+  ExprPath@47:5 `total`: u32
+  ExprPath@47:13 `n`: u32
+  ExprPath@47:17 `found`: u32
+  ExprBlock@29:33 `{ let mut total = 0; for i in 0..limi...`: u32
+  ExprField@31:14 `0`: field=0
+  ExprField@31:17 `limit`: field=1
+  PatField@31:9 `i`: field=0
+  sig Item@29:1 `pub fn loops(limit: u32) -> u32 { let...`: fn(u32) -> u32
+== options
+typeck options
+  Param@50:16 `o`: Option<u8>
+  PatBinding@50:16 `o`: Option<u8> mode=""
+  Param@50:31 `p`: Option<u8>
+  PatBinding@50:31 `p`: Option<u8> mode=""
+  Block@50:52 `{ if let Some(a) = o && let Some(b) =...`: u8
+  ExprIf@51:5 `if let Some(a) = o && let Some(b) = p...`: ()
+  ExprBinary@51:8 `let Some(a) = o && let Some(b) = p`: bool
+  LetExpr@51:8 `let Some(a) = o`: bool
+  PatTupleStruct@51:12 `Some(a)`: Option<u8> args=[u8]
+  PatBinding@51:17 `a`: u8 mode=""
+  ExprPath@51:22 `o`: Option<u8>
+  LetExpr@51:27 `let Some(b) = p`: bool
+  PatTupleStruct@51:31 `Some(b)`: Option<u8> args=[u8]
+  PatBinding@51:36 `b`: u8 mode=""
+  ExprPath@51:41 `p`: Option<u8>
+  Block@51:43 `{ return a + b; }`: !
+  ExprRet@52:9 `return a + b`: !
+  ExprBinary@52:16 `a + b`: u8
+  ExprPath@52:16 `a`: u8
+  ExprPath@52:20 `b`: u8
+  ExprBlock@51:43 `{ return a + b; }`: !
+      adj NeverToAny -> ()
+  ExprStruct@54:18 `0..3u8`: Range<u8>
+  ExprLit@54:18 `0`: u8
+  ExprLit@54:21 `3u8`: u8
+  LetStmt@54:5 `let mut it = 0..3u8;`: Range<u8>
+  PatBinding@54:9 `mut it`: Range<u8> mode="mut"
+  ExprLit@55:19 `0`: u8
+  LetStmt@55:5 `let mut sum = 0;`: u8
+  PatBinding@55:9 `mut sum`: u8 mode="mut"
+  ExprLoop@56:5 `while let Some(v) = it.next() { sum +...`: ()
+  LetExpr@56:11 `let Some(v) = it.next()`: bool
+  PatTupleStruct@56:15 `Some(v)`: Option<u8> args=[u8]
+  PatBinding@56:20 `v`: u8 mode=""
+  ExprMethodCall@56:25 `it.next()`: Option<u8> args=[Range<u8>] res=AssocFn(Iterator::next)
+  ExprPath@56:25 `it`: Range<u8>
+      adj Borrow(Ref(Mut { allow_two_phase_borrow: Yes })) -> &mut Range<u8>
+  Block@56:35 `{ sum += v; }`: ()
+  ExprAssignOp@57:9 `sum += v`: ()
+  ExprPath@57:9 `sum`: u8
+  ExprPath@57:16 `v`: u8
+  ExprBlock@56:35 `{ sum += v; }`: ()
+  ExprBreak@56:5 `while let Some(v) = it.next() { sum +...`: !
+      adj NeverToAny -> ()
+  Block@56:5 `while let Some(v) = it.next() { sum +...`: !
+  ExprBlock@56:5 `while let Some(v) = it.next() { sum +...`: !
+      adj NeverToAny -> ()
+  ExprIf@56:5 `while let Some(v) = it.next() { sum +...`: ()
+  Block@56:5 `while let Some(v) = it.next() { sum +...`: ()
+  ExprPath@59:19 `o`: Option<u8>
+  LetStmt@59:5 `let Some(z) = o else { return sum };`: Option<u8>
+  PatTupleStruct@59:9 `Some(z)`: Option<u8> args=[u8]
+  PatBinding@59:14 `z`: u8 mode=""
+  Block@59:26 `{ return sum }`: !
+  ExprRet@59:28 `return sum`: !
+      adj NeverToAny -> !
+  ExprPath@59:35 `sum`: u8
+  ExprMatch@60:5 `match (o, p) { (Some(1) | Some(2), _)...`: u8
+  ExprTup@60:11 `(o, p)`: (Option<u8>, Option<u8>)
+  ExprPath@60:12 `o`: Option<u8>
+  ExprPath@60:15 `p`: Option<u8>
+  PatOr@61:9 `(Some(1) | Some(2), _) | (_, Some(1))`: (Option<u8>, Option<u8>)
+  PatTuple@61:9 `(Some(1) | Some(2), _)`: (Option<u8>, Option<u8>)
+  PatOr@61:10 `Some(1) | Some(2)`: Option<u8>
+  PatTupleStruct@61:10 `Some(1)`: Option<u8> args=[u8]
+  PatExpr@61:15 `1`: u8
+  PatExpr@61:15 `1`: u8
+  PatTupleStruct@61:20 `Some(2)`: Option<u8> args=[u8]
+  PatExpr@61:25 `2`: u8
+  PatExpr@61:25 `2`: u8
+  PatWild@61:29 `_`: Option<u8>
+  PatTuple@61:34 `(_, Some(1))`: (Option<u8>, Option<u8>)
+  PatWild@61:35 `_`: Option<u8>
+  PatTupleStruct@61:38 `Some(1)`: Option<u8> args=[u8]
+  PatExpr@61:43 `1`: u8
+  PatExpr@61:43 `1`: u8
+  ExprPath@61:50 `z`: u8
+  PatWild@62:9 `_`: (Option<u8>, Option<u8>)
+  ExprLit@62:14 `0`: u8
+  ExprBlock@50:52 `{ if let Some(a) = o && let Some(b) =...`: u8
+  ExprField@54:18 `0`: field=0
+  ExprField@54:21 `3u8`: field=1
+  sig Item@50:1 `pub fn options(o: Option<u8>, p: Opti...`: fn(Option<u8>, Option<u8>) -> u8

@@ -1,0 +1,351 @@
+#![feature(prelude_import)]
+extern crate std;
+#[prelude_import]
+use std::prelude::rust_2021::*;
+struct Unit;
+#[automatically_derived]
+impl ::core::marker::StructuralPartialEq for Unit { }
+#[automatically_derived]
+impl ::core::cmp::PartialEq for Unit {
+    #[inline]
+    fn eq(&self, other: &Self) -> bool { true }
+}
+
+pub struct Tuple(i32, pub String);
+#[automatically_derived]
+impl ::core::marker::StructuralPartialEq for Tuple { }
+#[automatically_derived]
+impl ::core::cmp::PartialEq for Tuple {
+    #[inline]
+    fn eq(&self, other: &Self) -> bool {
+        self.0 == other.0 && self.1 == other.1
+    }
+}
+
+#[allow(dead_code)]
+struct Named {
+    a: u8,
+    pub(crate) b: Vec<u32>,
+}
+#[automatically_derived]
+#[allow(dead_code)]
+impl ::core::marker::StructuralPartialEq for Named { }
+#[automatically_derived]
+#[allow(dead_code)]
+impl ::core::cmp::PartialEq for Named {
+    #[inline]
+    fn eq(&self, other: &Self) -> bool {
+        self.a == other.a && self.b == other.b
+    }
+}
+
+struct Generic<'a, T: Copy + 'a, U> where U: Default {
+    x: &'a T,
+    y: U,
+}
+#[automatically_derived]
+impl<'a, T: ::core::cmp::PartialEq + Copy + 'a, U: ::core::cmp::PartialEq>
+    ::core::marker::StructuralPartialEq for Generic<'a, T, U> where U: Default
+    {
+}
+#[automatically_derived]
+impl<'a, T: ::core::cmp::PartialEq + Copy + 'a, U: ::core::cmp::PartialEq>
+    ::core::cmp::PartialEq for Generic<'a, T, U> where U: Default {
+    #[inline]
+    fn eq(&self, other: &Self) -> bool {
+        self.x == other.x && self.y == other.y
+    }
+}
+
+struct Lifetimes<'a, 'b: 'a> {
+    a: &'a str,
+    b: &'b [u8],
+}
+#[automatically_derived]
+impl<'a, 'b: 'a> ::core::marker::StructuralPartialEq for Lifetimes<'a, 'b> { }
+#[automatically_derived]
+impl<'a, 'b: 'a> ::core::cmp::PartialEq for Lifetimes<'a, 'b> {
+    #[inline]
+    fn eq(&self, other: &Self) -> bool {
+        self.a == other.a && self.b == other.b
+    }
+}
+
+struct Consts<T, const N : usize = 3> {
+    arr: [T; N],
+}
+#[automatically_derived]
+impl<T: ::core::cmp::PartialEq, const N : usize>
+    ::core::marker::StructuralPartialEq for Consts<T, N> {
+}
+#[automatically_derived]
+impl<T: ::core::cmp::PartialEq, const N : usize> ::core::cmp::PartialEq for
+    Consts<T, N> {
+    #[inline]
+    fn eq(&self, other: &Self) -> bool { self.arr == other.arr }
+}
+
+#[repr(packed)]
+struct Packed {
+    a: u8,
+    b: u32,
+}
+#[automatically_derived]
+impl ::core::marker::StructuralPartialEq for Packed { }
+#[automatically_derived]
+impl ::core::cmp::PartialEq for Packed {
+    #[inline]
+    fn eq(&self, other: &Self) -> bool {
+        ({ self.a }) == ({ other.a }) && ({ self.b }) == ({ other.b })
+    }
+}
+
+#[repr(C, packed(2))]
+struct PackedGeneric<T: Copy> {
+    a: T,
+    b: u16,
+}
+#[automatically_derived]
+impl<T: ::core::cmp::PartialEq + Copy> ::core::marker::StructuralPartialEq for
+    PackedGeneric<T> {
+}
+#[automatically_derived]
+impl<T: ::core::cmp::PartialEq + ::core::marker::Copy + Copy>
+    ::core::cmp::PartialEq for PackedGeneric<T> {
+    #[inline]
+    fn eq(&self, other: &Self) -> bool {
+        ({ self.b }) == ({ other.b }) && ({ self.a }) == ({ other.a })
+    }
+}
+
+struct Projections<T: Iterator, U> {
+    a: Vec<T>,
+    b: <T as Iterator>::Item,
+    c: T::Item,
+    d: fn(U) -> U,
+    e: for<'x> fn(&'x T::Item),
+    f: Option<Box<dyn Fn(T) -> U>>,
+}
+#[automatically_derived]
+impl<T: ::core::cmp::PartialEq + Iterator, U: ::core::cmp::PartialEq>
+    ::core::marker::StructuralPartialEq for Projections<T, U> where
+    T::Item: ::core::cmp::PartialEq, for<'x> T::Item: ::core::cmp::PartialEq {
+}
+#[automatically_derived]
+impl<T: ::core::cmp::PartialEq + Iterator, U: ::core::cmp::PartialEq>
+    ::core::cmp::PartialEq for Projections<T, U> where
+    T::Item: ::core::cmp::PartialEq, for<'x> T::Item: ::core::cmp::PartialEq {
+    #[inline]
+    fn eq(&self, other: &Self) -> bool {
+        self.a == other.a && self.b == other.b && self.c == other.c &&
+                    self.d == other.d && self.e == other.e && self.f == other.f
+    }
+}
+
+struct Raw {
+    r#type: u8,
+    r#fn: (),
+}
+#[automatically_derived]
+impl ::core::marker::StructuralPartialEq for Raw { }
+#[automatically_derived]
+impl ::core::cmp::PartialEq for Raw {
+    #[inline]
+    fn eq(&self, other: &Self) -> bool {
+        self.r#type == other.r#type && self.r#fn == other.r#fn
+    }
+}
+
+struct Scalars(bool, String, char, &'static u8, *const f64, ());
+#[automatically_derived]
+impl ::core::marker::StructuralPartialEq for Scalars { }
+#[automatically_derived]
+impl ::core::cmp::PartialEq for Scalars {
+    #[inline]
+    fn eq(&self, other: &Self) -> bool {
+        self.0 == other.0 && self.2 == other.2 && self.3 == other.3 &&
+                    self.4 == other.4 && self.5 == other.5 && self.1 == other.1
+    }
+}
+
+enum Empty {}
+#[automatically_derived]
+impl ::core::marker::StructuralPartialEq for Empty { }
+#[automatically_derived]
+impl ::core::cmp::PartialEq for Empty {
+    #[inline]
+    fn eq(&self, other: &Self) -> bool { match *self {} }
+}
+
+enum Fieldless { A, B, C, }
+#[automatically_derived]
+impl ::core::marker::StructuralPartialEq for Fieldless { }
+#[automatically_derived]
+impl ::core::cmp::PartialEq for Fieldless {
+    #[inline]
+    fn eq(&self, other: &Self) -> bool {
+        ::core::intrinsics::discriminant_value(self) ==
+            ::core::intrinsics::discriminant_value(other)
+    }
+}
+
+enum Single { Only(u8), }
+#[automatically_derived]
+impl ::core::marker::StructuralPartialEq for Single { }
+#[automatically_derived]
+impl ::core::cmp::PartialEq for Single {
+    #[inline]
+    fn eq(&self, other: &Self) -> bool {
+        match (self, other) {
+            (Self::Only(__self_0), Self::Only(__arg1_0)) =>
+                __self_0 == __arg1_0,
+        }
+    }
+}
+
+enum SingleUnit { Alone, }
+#[automatically_derived]
+impl ::core::marker::StructuralPartialEq for SingleUnit { }
+#[automatically_derived]
+impl ::core::cmp::PartialEq for SingleUnit {
+    #[inline]
+    fn eq(&self, other: &Self) -> bool { true }
+}
+
+enum Mixed<T> {
+    A,
+    B(T, u8),
+    C {
+        x: T,
+        y: Box<T>,
+    },
+    D,
+}
+#[automatically_derived]
+impl<T: ::core::cmp::PartialEq> ::core::marker::StructuralPartialEq for
+    Mixed<T> {
+}
+#[automatically_derived]
+impl<T: ::core::cmp::PartialEq> ::core::cmp::PartialEq for Mixed<T> {
+    #[inline]
+    fn eq(&self, other: &Self) -> bool {
+        ::core::intrinsics::discriminant_value(self) ==
+                ::core::intrinsics::discriminant_value(other) &&
+            match (self, other) {
+                (Self::B(__self_0, __self_1), Self::B(__arg1_0, __arg1_1)) =>
+                    __self_1 == __arg1_1 && __self_0 == __arg1_0,
+                (Self::C { x: __self_0, y: __self_1 }, Self::C {
+                    x: __arg1_0, y: __arg1_1 }) =>
+                    __self_0 == __arg1_0 && __self_1 == __arg1_1,
+                _ => true,
+            }
+    }
+}
+
+#[repr(u8)]
+enum Discr { A = 1, B = 5, C, }
+#[automatically_derived]
+impl ::core::marker::StructuralPartialEq for Discr { }
+#[automatically_derived]
+impl ::core::cmp::PartialEq for Discr {
+    #[inline]
+    fn eq(&self, other: &Self) -> bool {
+        ::core::intrinsics::discriminant_value(self) ==
+            ::core::intrinsics::discriminant_value(other)
+    }
+}
+
+enum Shapes { T(), S {}, U, }
+#[automatically_derived]
+impl ::core::marker::StructuralPartialEq for Shapes { }
+#[automatically_derived]
+impl ::core::cmp::PartialEq for Shapes {
+    #[inline]
+    fn eq(&self, other: &Self) -> bool {
+        ::core::intrinsics::discriminant_value(self) ==
+            ::core::intrinsics::discriminant_value(other)
+    }
+}
+
+enum Dataful {
+    A(u8),
+    B,
+    C,
+    D(u16),
+    E {
+        e: u32,
+    },
+}
+#[automatically_derived]
+impl ::core::marker::StructuralPartialEq for Dataful { }
+#[automatically_derived]
+impl ::core::cmp::PartialEq for Dataful {
+    #[inline]
+    fn eq(&self, other: &Self) -> bool {
+        ::core::intrinsics::discriminant_value(self) ==
+                ::core::intrinsics::discriminant_value(other) &&
+            match (self, other) {
+                (Self::A(__self_0), Self::A(__arg1_0)) =>
+                    __self_0 == __arg1_0,
+                (Self::D(__self_0), Self::D(__arg1_0)) =>
+                    __self_0 == __arg1_0,
+                (Self::E { e: __self_0 }, Self::E { e: __arg1_0 }) =>
+                    __self_0 == __arg1_0,
+                _ => true,
+            }
+    }
+}
+
+enum r#enum { r#struct, r#match(u8), }
+#[automatically_derived]
+impl ::core::marker::StructuralPartialEq for r#enum { }
+#[automatically_derived]
+impl ::core::cmp::PartialEq for r#enum {
+    #[inline]
+    fn eq(&self, other: &Self) -> bool {
+        ::core::intrinsics::discriminant_value(self) ==
+                ::core::intrinsics::discriminant_value(other) &&
+            match (self, other) {
+                (Self::r#match(__self_0), Self::r#match(__arg1_0)) =>
+                    __self_0 == __arg1_0,
+                _ => true,
+            }
+    }
+}
+
+#[repr(packed)]
+enum PackedEnum { A, }
+
+fn body() {
+    struct Local<T>(T);
+    #[automatically_derived]
+    impl<T: ::core::cmp::PartialEq> ::core::marker::StructuralPartialEq for
+        Local<T> {
+    }
+    #[automatically_derived]
+    impl<T: ::core::cmp::PartialEq> ::core::cmp::PartialEq for Local<T> {
+        #[inline]
+        fn eq(&self, other: &Self) -> bool { self.0 == other.0 }
+    }
+    enum LocalEnum {
+        X {
+            a: u8,
+        },
+        Y,
+    }
+    #[automatically_derived]
+    impl ::core::marker::StructuralPartialEq for LocalEnum { }
+    #[automatically_derived]
+    impl ::core::cmp::PartialEq for LocalEnum {
+        #[inline]
+        fn eq(&self, other: &Self) -> bool {
+            ::core::intrinsics::discriminant_value(self) ==
+                    ::core::intrinsics::discriminant_value(other) &&
+                match (self, other) {
+                    (Self::X { a: __self_0 }, Self::X { a: __arg1_0 }) =>
+                        __self_0 == __arg1_0,
+                    _ => true,
+                }
+        }
+    }
+}

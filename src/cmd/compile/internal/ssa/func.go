@@ -83,6 +83,8 @@ type Func struct {
 	cachedLoopnest   *loopnest  // cached loop nest information
 	cachedLineStarts *xposmap   // cached map/set of xpos to integers
 
+	privateJumpTables map[ID]*obj.LSym // jump table symbols by block, when Config.NoGoRuntime
+
 	auxmap    auxmap             // map from aux values to opaque ids used by CSE
 	constants map[int64][]*Value // constants cache, keyed by constant value; users must check value's Op and Type
 }

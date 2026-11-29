@@ -1,0 +1,102 @@
+// ---- end of prelude ----
+// Remaining pattern positions and path patterns: union field patterns,
+// associated and free constants (incl. as range ends), `Self` unit-struct
+// patterns, for-loop and closure-parameter patterns, `let ref`, and `let`
+// with a type annotation through a reference.
+union U {
+    a: u32,
+    b: f32,
+}
+
+struct Unit;
+
+struct K;
+
+impl K {
+    const
+    ONE:
+    u8
+    =
+    (1 as u8);
+}
+
+const LO: i64 = (-(5 as i64) as i64);
+const HI: i64 = (5 as i64);
+
+impl Unit {
+    fn is_unit(self)
+        -> bool ({ let Self = (self as Unit); (true as bool) } as bool)
+}
+
+fn union_pat(u: U)
+    ->
+        u32 ({ (unsafe { let U {  a } = (u as U); (a as u32) } as u32) } as
+    u32)
+
+fn assoc_const(x: u8)
+    ->
+        bool ({
+    (match (x as u8) { K::ONE => (true as bool), _ => (false as bool), } as
+        bool)
+} as bool)
+
+fn const_range(x: i64)
+    ->
+        bool ({
+    (match (x as i64) { LO...HI => (true as bool), _ => (false as bool), } as
+        bool)
+} as bool)
+
+fn for_pattern(n: u32)
+    ->
+        u32 ({
+    let mut s = (0 as u32);
+    ({
+        let _t =
+            (match ((into_iter as
+                        fn(Range<u32>) -> <Range<u32> as IntoIterator>::IntoIter {<Range<u32> as IntoIterator>::into_iter})((Range {
+                        start: (0 as u32), end: (n as u32) } as Range<u32>)) as
+                    Range<u32>) {
+                mut iter =>
+                    (loop {
+                        (match ((next as
+                                    for<'a> fn(&'a mut Range<u32>) -> Option<<Range<u32> as Iterator>::Item> {<Range<u32> as Iterator>::next})((&mut (iter
+                                        as Range<u32>) as &mut Range<u32>)) as Option<u32>) {
+                            None {} => (break as !),
+                            Some {  0: i } => {
+                                let (a, b) =
+                                    (((i as u32), ((i as u32) + (1 as u32) as u32)) as
+                                        (u32, u32));
+                                ((s as u32) += ((a as u32) * (b as u32) as u32) as ());
+                            }
+                        } as ())
+                    } as ()),
+            } as ());
+        _t
+    } as ());
+    (s as u32)
+} as u32)
+
+fn closure_params()
+    ->
+        u32 ({
+    let f =
+        (|(a, b): (u32, u32), &c: &'_ u32|
+            (((a as u32) + (b as u32) as u32) + (c as u32) as u32) as
+            {closure@t.rs:2631:13: 2631:43});
+    ((f as
+            {closure@t.rs:2631:13: 2631:43})((((1 as u32), (2 as u32)) as
+            (u32, u32)), (&(3 as u32) as &u32)) as u32)
+} as u32)
+
+fn let_ref(x: (u32, u64))
+    ->
+        u64 ({ let ref r = (x as (u32, u64)); ((r as &(u32, u64)).1 as u64) }
+    as u64)
+
+fn annotated(r: &'_ (u8, u16))
+    ->
+        u16 ({
+    let (a, b): &(u8, u16) = (r as &(u8, u16));
+    (((*(a as &u8) as u8) as u16 as u16) + (*(b as &u16) as u16) as u16)
+} as u16)

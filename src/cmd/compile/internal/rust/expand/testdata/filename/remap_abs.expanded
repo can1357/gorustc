@@ -1,0 +1,30 @@
+#![feature(prelude_import)]
+extern crate std;
+#[prelude_import]
+use std::prelude::rust_2021::*;
+pub const ROOT: &str = "/remapped/src/lib.rs";
+pub mod a {
+    pub const A: &str = "/remapped/src/a.rs";
+    pub mod b {
+        pub const B: &str = "/remapped/src/a/b.rs";
+    }
+}
+pub mod d {
+    pub const D: &str = "/remapped/src/d/mod.rs";
+    pub mod e {
+        pub const E: &str = "/remapped/src/d/e.rs";
+    }
+}
+#[path = "../extra/p.rs"]
+pub mod p {
+    pub const P: &str = "/remapped/src/../extra/p.rs";
+    pub mod q {
+        pub const Q: &str = "/remapped/src/../extra/q.rs";
+    }
+}
+pub const I: &str = "/remapped/src/inc/i.rs";
+pub mod m {
+    pub mod n {
+        pub const N: &str = "/remapped/src/m/n.rs";
+    }
+}

@@ -1,0 +1,5 @@
+#![attr = Feature([gen_blocks#0])]
+extern crate std;
+#[attr = PreludeImport]
+use std::prelude::rust_2024::*;
+fn f() -> /*impl Trait*/ { || { yield 1; yield 2; } }

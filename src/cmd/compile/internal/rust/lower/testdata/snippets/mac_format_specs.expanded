@@ -1,0 +1,46 @@
+#![feature(prelude_import)]
+extern crate std;
+#[prelude_import]
+use std::prelude::rust_2024::*;
+fn f(x: i32, y: f64, s: &str) -> String {
+    let a =
+        ::alloc::__export::must_use({
+                ::alloc::fmt::format(format_args!("{0:?}", x))
+            });
+    let b =
+        ::alloc::__export::must_use({
+                ::alloc::fmt::format(format_args!("{0:#x} {1:08b} {2:>8.3}",
+                        x, x, y))
+            });
+    let c =
+        ::alloc::__export::must_use({
+                ::alloc::fmt::format(format_args!("{0} {0} {1}", x, s))
+            });
+    let d =
+        ::alloc::__export::must_use({
+                ::alloc::fmt::format(format_args!("{0}", s))
+            });
+    let e =
+        ::alloc::__export::must_use({
+                ::alloc::fmt::format(format_args!("{0} {1:.2} {2:?}", x, y,
+                        s))
+            });
+    let g =
+        ::alloc::__export::must_use({
+                ::alloc::fmt::format(format_args!("{{literal}} {0}", x))
+            });
+    let h =
+        ::alloc::__export::must_use({
+                ::alloc::fmt::format(format_args!("{0:1$}", x, 10))
+            });
+    let i =
+        ::alloc::__export::must_use({
+                ::alloc::fmt::format(format_args!("{1:.0$}", 2, y))
+            });
+    let j =
+        ::alloc::__export::must_use({
+                ::alloc::fmt::format(format_args!("{0:+} {1:<5} {2:^5} {3:e}",
+                        x, s, s, y))
+            });
+    a
+}

@@ -1,0 +1,35 @@
+extern crate std;
+#[attr = PreludeImport]
+use std::prelude::rust_2024::*;
+struct W<T>(T, Vec<T>) where T: Clone;
+#[attr = AutomaticallyDerived]
+impl <T> ::core::fmt::Debug for W<T> where T: ::core::fmt::Debug + Clone {
+    #[attr = Inline(Hint)]
+    fn fmt(&self, f: &'_ mut ::core::fmt::Formatter<'_>)
+        ->
+            ::core::fmt::Result {
+        ::core::fmt::Formatter::debug_struct_field2_finish(f, "W", &self.0,
+            &&self.1)
+    }
+}
+#[attr = AutomaticallyDerived]
+impl <T> ::core::clone::Clone for W<T> where T: ::core::clone::Clone + Clone {
+    #[attr = Inline(Hint)]
+    fn clone(&self)
+        ->
+            Self {
+        W(::core::clone::Clone::clone(&self.0),
+            ::core::clone::Clone::clone(&self.1))
+    }
+}
+#[attr = AutomaticallyDerived]
+impl <T> ::core::marker::StructuralPartialEq for W<T> where
+    T: ::core::cmp::PartialEq + Clone {
+}
+#[attr = AutomaticallyDerived]
+impl <T> ::core::cmp::PartialEq for W<T> where T: ::core::cmp::PartialEq +
+    Clone {
+    #[attr = Inline(Hint)]
+    fn eq(&self, other: &'_ Self)
+        -> bool { self.0 == other.0 && self.1 == other.1 }
+}

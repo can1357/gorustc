@@ -1,0 +1,116 @@
+== never
+typeck never
+  Block@6:17 `{ loop {} }`: !
+  ExprLoop@6:19 `loop {}`: !
+      adj NeverToAny -> !
+  Block@6:24 `{}`: ()
+  ExprBlock@6:17 `{ loop {} }`: !
+      adj NeverToAny -> !
+  sig Item@6:1 `fn never() -> ! { loop {} }`: fn() -> !
+== let_return
+typeck let_return
+  Block@8:21 `{ let x = return; }`: !
+  ExprRet@9:13 `return`: !
+      adj NeverToAny -> !
+  LetStmt@9:5 `let x = return;`: !
+  PatBinding@9:9 `x`: ! mode=""
+  ExprBlock@8:21 `{ let x = return; }`: !
+      adj NeverToAny -> ()
+  sig Item@8:1 `pub fn let_return() { let x = return; }`: fn()
+== empty_match
+typeck empty_match
+  Param@12:20 `v`: Void
+  PatBinding@12:20 `v`: Void mode=""
+  Block@12:36 `{ match v {} }`: i32
+  ExprMatch@13:5 `match v {}`: !
+      adj NeverToAny -> i32
+  ExprPath@13:11 `v`: Void
+  ExprBlock@12:36 `{ match v {} }`: i32
+  sig Item@12:1 `pub fn empty_match(v: Void) -> i32 { ...`: fn(Void) -> i32
+== never_in_branch
+typeck never_in_branch
+  Param@16:24 `c`: bool
+  PatBinding@16:24 `c`: bool mode=""
+  Block@16:39 `{ let x = if c { 3 } else { never() }...`: u8
+  ExprIf@17:13 `if c { 3 } else { never() }`: u8
+  ExprPath@17:16 `c`: bool
+  Block@17:18 `{ 3 }`: u8
+  ExprLit@17:20 `3`: u8
+  ExprBlock@17:18 `{ 3 }`: u8
+  ExprBlock@17:29 `{ never() }`: u8
+  Block@17:29 `{ never() }`: u8
+  ExprCall@17:31 `never()`: !
+      adj NeverToAny -> u8
+  ExprPath@17:31 `never`: fn() -> ! {never}
+  LetStmt@17:5 `let x = if c { 3 } else { never() };`: u8
+  PatBinding@17:9 `x`: u8 mode=""
+  ExprPath@18:5 `x`: u8
+  ExprBlock@16:39 `{ let x = if c { 3 } else { never() }...`: u8
+  sig Item@16:1 `pub fn never_in_branch(c: bool) -> u8...`: fn(bool) -> u8
+== never_branch_unconstrained
+typeck never_branch_unconstrained
+  Param@21:35 `c`: bool
+  PatBinding@21:35 `c`: bool mode=""
+  Block@21:44 `{ let x = if c { never() } else { nev...`: !
+  ExprIf@22:13 `if c { never() } else { never() }`: !
+  ExprPath@22:16 `c`: bool
+  Block@22:18 `{ never() }`: !
+  ExprCall@22:20 `never()`: !
+      adj NeverToAny -> !
+  ExprPath@22:20 `never`: fn() -> ! {never}
+  ExprBlock@22:18 `{ never() }`: !
+  ExprBlock@22:35 `{ never() }`: !
+  Block@22:35 `{ never() }`: !
+  ExprCall@22:37 `never()`: !
+      adj NeverToAny -> !
+  ExprPath@22:37 `never`: fn() -> ! {never}
+  LetStmt@22:5 `let x = if c { never() } else { never...`: !
+  PatBinding@22:9 `x`: ! mode=""
+  ExprBlock@21:44 `{ let x = if c { never() } else { nev...`: !
+      adj NeverToAny -> ()
+  sig Item@21:1 `pub fn never_branch_unconstrained(c: ...`: fn(bool)
+== loop_value
+typeck loop_value
+  Block@25:28 `{ let a = loop {}; }`: !
+  ExprLoop@26:13 `loop {}`: !
+      adj NeverToAny -> !
+  Block@26:18 `{}`: ()
+  LetStmt@26:5 `let a = loop {};`: !
+  PatBinding@26:9 `a`: ! mode=""
+  ExprBlock@25:28 `{ let a = loop {}; }`: !
+      adj NeverToAny -> u32
+  sig Item@25:1 `pub fn loop_value() -> u32 { let a = ...`: fn() -> u32
+== never_arg
+typeck never_arg
+  Param@29:18 `c`: bool
+  PatBinding@29:18 `c`: bool mode=""
+  Block@29:27 `{ let v = match c { true => return, f...`: !
+  ExprMatch@30:13 `match c { true => return, false => ne...`: !
+  ExprPath@30:19 `c`: bool
+  PatExpr@30:23 `true`: bool
+  PatExpr@30:23 `true`: bool
+  ExprRet@30:31 `return`: !
+      adj NeverToAny -> !
+  PatExpr@30:39 `false`: bool
+  PatExpr@30:39 `false`: bool
+  ExprCall@30:48 `never()`: !
+      adj NeverToAny -> !
+  ExprPath@30:48 `never`: fn() -> ! {never}
+  LetStmt@30:5 `let v = match c { true => return, fal...`: !
+  PatBinding@30:9 `v`: ! mode=""
+  ExprBlock@29:27 `{ let v = match c { true => return, f...`: !
+      adj NeverToAny -> ()
+  sig Item@29:1 `pub fn never_arg(c: bool) { let v = m...`: fn(bool)
+== block_tail_return
+typeck block_tail_return
+  Block@33:35 `{ let y = { return 5 }; }`: !
+  ExprBlock@34:13 `{ return 5 }`: !
+  Block@34:13 `{ return 5 }`: !
+  ExprRet@34:15 `return 5`: !
+      adj NeverToAny -> !
+  ExprLit@34:22 `5`: i64
+  LetStmt@34:5 `let y = { return 5 };`: !
+  PatBinding@34:9 `y`: ! mode=""
+  ExprBlock@33:35 `{ let y = { return 5 }; }`: !
+      adj NeverToAny -> i64
+  sig Item@33:1 `pub fn block_tail_return() -> i64 { l...`: fn() -> i64

@@ -1,0 +1,23 @@
+fn coroutine() -> () {
+let _1: ();
+let mut _0: ();
+let mut _2: {coroutine};
+bb0: {
+StorageLive(_1);
+StorageLive(_2);
+_2 = {coroutine};
+_1 = take::<{coroutine}>(move _2) -> [return: bb1, unwind: bb2];
+}
+bb1: {
+StorageDead(_2);
+StorageDead(_1);
+_0 = const ();
+return;
+}
+bb2 (cleanup): {
+drop(_2) -> [return: bb3, unwind terminate(cleanup)];
+}
+bb3 (cleanup): {
+resume;
+}
+}

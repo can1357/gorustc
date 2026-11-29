@@ -145,7 +145,7 @@ func (a *AuxCall) Reg(i *regInfo, c *Config) *regInfo {
 	k := len(i.inputs)
 	for _, p := range a.abiInfo.InParams() {
 		for _, r := range p.Registers {
-			m := archRegForAbiReg(r, c)
+			m := abiRegToArch(r, a.abiInfo.Config(), false, c)
 			a.reg.inputs = append(a.reg.inputs, inputInfo{idx: k, regs: (1 << m)})
 			k++
 		}
@@ -154,7 +154,7 @@ func (a *AuxCall) Reg(i *regInfo, c *Config) *regInfo {
 	k = len(i.outputs)
 	for _, p := range a.abiInfo.OutParams() {
 		for _, r := range p.Registers {
-			m := archRegForAbiReg(r, c)
+			m := abiRegToArch(r, a.abiInfo.Config(), true, c)
 			a.reg.outputs = append(a.reg.outputs, outputInfo{idx: k, regs: (1 << m)})
 			k++
 		}
@@ -179,7 +179,7 @@ func (a *AuxCall) ResultReg(c *Config) *regInfo {
 	k := 0
 	for _, p := range a.abiInfo.OutParams() {
 		for _, r := range p.Registers {
-			m := archRegForAbiReg(r, c)
+			m := abiRegToArch(r, a.abiInfo.Config(), true, c)
 			a.reg.inputs = append(a.reg.inputs, inputInfo{idx: k, regs: (1 << m)})
 			k++
 		}
@@ -197,6 +197,26 @@ func archRegForAbiReg(r abi.RegIndex, c *Config) uint8 {
 		m = c.floatParamRegs[int(r)-len(c.intParamRegs)]
 	}
 	return uint8(m)
+}
+
+// abiRegToArch is like archRegForAbiReg but honors the register sequences
+// of foreign calling conventions (abi.RegMap). result selects the result
+// register sequences rather than the parameter ones.
+func abiRegToArch(r abi.RegIndex, ac *abi.ABIConfig, result bool, c *Config) uint8 {
+	m := ac.RegMap()
+	if m == nil {
+		return archRegForAbiReg(r, c)
+	}
+	if i := ac.FloatIndexFor(r); i >= 0 {
+		if result {
+			return uint8(m.FloatResults[i])
+		}
+		return uint8(m.FloatParams[i])
+	}
+	if result {
+		return uint8(m.IntResults[r])
+	}
+	return uint8(m.IntParams[r])
 }
 
 // For ABI register index r, returns the register number used in the obj

@@ -1,0 +1,61 @@
+// ---- end of prelude ----
+// Method probing must not let inference done while computing a later
+// autoderef step (normalizing `<Foo<?T> as Deref>::Target` with the only
+// impl sets ?T) leak into the candidates of earlier steps (rustc
+// methods/method-probe-no-guessing-dyn-trait.rs).
+trait MyTrait1 {
+    fn my_fn(&self) -> u32 ({ (1 as u32) } as u32)
+}
+struct Foo<T>(T);
+impl MyTrait1 for Foo<u32> { }
+impl Deref for Foo<()> {
+    type
+    Target
+    =
+    dyn MyTrait1 + 'static;
+    fn deref(&self)
+        -> &'_ dyn MyTrait1 + 'static ({ (loop { } as !) } as &dyn MyTrait1)
+}
+trait MyTrait2 {
+    fn my_fn2(&self) -> u32 ({ (2 as u32) } as u32)
+}
+impl MyTrait2 for u32 { }
+struct Bar<T>(T, u32);
+impl Deref for Bar<u8> {
+    type
+    Target
+    =
+    dyn MyTrait2 + 'static;
+    fn deref(&self)
+        ->
+            &'_ dyn MyTrait2 +
+            'static ({ (&((self as &Bar<u8>).1 as u32) as &u32) } as
+        &dyn MyTrait2)
+}
+fn make_foo<T>() -> Foo<T> ({ (loop { } as !) } as Foo<T>)
+fn make_bar<T>() -> Bar<T> ({ (loop { } as !) } as Bar<T>)
+
+fn earlier_step_wins()
+    ->
+        u32 ({
+    let foo =
+        ((make_foo as fn() -> Foo<u32> {make_foo::<u32>})() as Foo<u32>);
+    let r = ((foo as Foo<u32>).my_fn() as u32);
+    let _x: Foo<u32> = (foo as Foo<u32>);
+    (r as u32)
+} as u32)
+fn earlier_step_wins_through_ref()
+    ->
+        u32 ({
+    let foo =
+        ((make_foo as fn() -> Foo<u32> {make_foo::<u32>})() as Foo<u32>);
+    let r = (((&(foo as Foo<u32>) as &Foo<u32>)).my_fn() as u32);
+    let _x: Foo<u32> = (foo as Foo<u32>);
+    (r as u32)
+} as u32)
+fn only_the_dyn_step_applies()
+    ->
+        u32 ({
+    let bar = ((make_bar as fn() -> Bar<u8> {make_bar::<u8>})() as Bar<u8>);
+    ((bar as Bar<u8>).my_fn2() as u32)
+} as u32)

@@ -1,0 +1,29 @@
+// MIR for `srp_switch` after SsaRangePropagation
+
+fn srp_switch(_1: u8) -> u8 {
+    debug x => _1;
+    let mut _0: u8;
+
+    bb0: {
+        switchInt(copy _1) -> [3: bb3, 5: bb2, otherwise: bb1];
+    }
+
+    bb1: {
+        _0 = const 0_u8;
+        goto -> bb4;
+    }
+
+    bb2: {
+        _0 = Mul(const 5_u8, const 2_u8);
+        goto -> bb4;
+    }
+
+    bb3: {
+        _0 = Add(const 3_u8, const 1_u8);
+        goto -> bb4;
+    }
+
+    bb4: {
+        return;
+    }
+}

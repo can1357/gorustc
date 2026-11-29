@@ -1,0 +1,46 @@
+extern crate std;
+#[attr = PreludeImport]
+use std::prelude::rust_2024::*;
+fn f()
+    ->
+        String {
+    let a =
+        ::alloc::__export::must_use({
+                ::alloc::fmt::format({
+                        super let args = (&'c',);
+                        super let args = [format_argument::new_display(args.0)];
+                        unsafe {
+                            format_arguments::new(b"\x061 two \xc0\x00", &args)
+                        }
+                    })
+            });
+    let b =
+        ::alloc::__export::must_use({
+                ::alloc::fmt::format({
+                        super let args = (&true,);
+                        super let args = [format_argument::new_display(args.0)];
+                        unsafe { format_arguments::new(b"\xc0\x00", &args) }
+                    })
+            });
+    let c =
+        ::alloc::__export::must_use({
+                ::alloc::fmt::format({
+                        super let args = (&1.5, &-3);
+                        super let args =
+                            [format_argument::new_display(args.0),
+                                    format_argument::new_display(args.1)];
+                        unsafe {
+                            format_arguments::new(b"\xc0\x01 \xc0\x00", &args)
+                        }
+                    })
+            });
+    let d =
+        ::alloc::__export::must_use({
+                ::alloc::fmt::format({
+                        super let args = (&"dbg",);
+                        super let args = [format_argument::new_debug(args.0)];
+                        unsafe { format_arguments::new(b"\xc0\x00", &args) }
+                    })
+            });
+    a
+}

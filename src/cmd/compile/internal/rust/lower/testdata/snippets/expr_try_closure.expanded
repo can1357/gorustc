@@ -1,0 +1,8 @@
+#![feature(prelude_import)]
+extern crate std;
+#[prelude_import]
+use std::prelude::rust_2024::*;
+fn f(x: Option<i32>) -> Option<i32> {
+    let c = |y: Option<i32>| -> Option<i32> { Some(y? + 1) };
+    c(x)
+}

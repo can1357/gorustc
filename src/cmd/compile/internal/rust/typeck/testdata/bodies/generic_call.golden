@@ -1,0 +1,74 @@
+== id
+typeck id
+  Param@2:14 `x`: T
+  PatBinding@2:14 `x`: T mode=""
+  Block@2:25 `{ x }`: T
+  ExprPath@3:5 `x`: T
+  ExprBlock@2:25 `{ x }`: T
+  sig Item@2:1 `pub fn id<T>(x: T) -> T { x }`: fn(T) -> T
+== pair
+typeck pair
+  Param@6:19 `a`: A
+  PatBinding@6:19 `a`: A mode=""
+  Param@6:25 `b`: B
+  PatBinding@6:25 `b`: B mode=""
+  Block@6:41 `{ (a, b) }`: (A, B)
+  ExprTup@7:5 `(a, b)`: (A, B)
+  ExprPath@7:6 `a`: A
+  ExprPath@7:9 `b`: B
+  ExprBlock@6:41 `{ (a, b) }`: (A, B)
+  sig Item@6:1 `pub fn pair<A, B>(a: A, b: B) -> (A, ...`: fn(A, B) -> (A, B)
+== first
+typeck first
+  Param@10:23 `xs`: &[T]
+  PatBinding@10:23 `xs`: &[T] mode=""
+  Block@10:38 `{ xs[0] }`: T
+  ExprIndex@11:5 `xs[0]`: T
+  ExprPath@11:5 `xs`: &[T]
+      adj Deref(Builtin) -> [T]
+  ExprLit@11:8 `0`: usize
+  ExprBlock@10:38 `{ xs[0] }`: T
+  sig Item@10:1 `pub fn first<T: Copy>(xs: &[T]) -> T ...`: fn(&[T]) -> T
+== calls
+typeck calls
+  Block@14:16 `{ let a = id(5); let b = id::<u64>(5)...`: ()
+  ExprCall@15:13 `id(5)`: i32
+  ExprPath@15:13 `id`: fn(i32) -> i32 {id::<i32>} args=[i32]
+  ExprLit@15:16 `5`: i32
+  LetStmt@15:5 `let a = id(5);`: i32
+  PatBinding@15:9 `a`: i32 mode=""
+  ExprCall@16:13 `id::<u64>(5)`: u64
+  ExprPath@16:13 `id::<u64>`: fn(u64) -> u64 {id::<u64>} args=[u64]
+  Ty@16:18 `u64`: u64
+  ExprLit@16:23 `5`: u64
+  LetStmt@16:5 `let b = id::<u64>(5);`: u64
+  PatBinding@16:9 `b`: u64 mode=""
+  Ty@17:12 `i8`: i8
+  ExprCall@17:17 `id(1)`: i8
+  ExprPath@17:17 `id`: fn(i8) -> i8 {id::<i8>} args=[i8]
+  ExprLit@17:20 `1`: i8
+  LetStmt@17:5 `let c: i8 = id(1);`: i8
+  PatBinding@17:9 `c`: i8 mode=""
+  ExprCall@18:13 `pair(a, true)`: (i32, bool)
+  ExprPath@18:13 `pair`: fn(i32, bool) -> (i32, bool) {pair::<i32, bool>} args=[i32, bool]
+  ExprPath@18:18 `a`: i32
+  ExprLit@18:21 `true`: bool
+  LetStmt@18:5 `let p = pair(a, true);`: (i32, bool)
+  PatBinding@18:9 `p`: (i32, bool) mode=""
+  ExprArray@19:15 `[1u32, 2, 3]`: [u32; 3]
+  ExprLit@19:16 `1u32`: u32
+  ExprLit@19:22 `2`: u32
+  ExprLit@19:25 `3`: u32
+  LetStmt@19:5 `let arr = [1u32, 2, 3];`: [u32; 3]
+  PatBinding@19:9 `arr`: [u32; 3] mode=""
+  ExprCall@20:13 `first(&arr)`: u32
+  ExprPath@20:13 `first`: fn(&[u32]) -> u32 {first::<u32>} args=[u32]
+  ExprAddrOf@20:19 `&arr`: &[u32; 3]
+      adj Deref(Builtin) -> [u32; 3]
+      adj Borrow(Ref(Not)) -> &[u32; 3]
+      adj Pointer(Unsize) -> &[u32]
+  ExprPath@20:20 `arr`: [u32; 3]
+  LetStmt@20:5 `let f = first(&arr);`: u32
+  PatBinding@20:9 `f`: u32 mode=""
+  ExprBlock@14:16 `{ let a = id(5); let b = id::<u64>(5)...`: ()
+  sig Item@14:1 `pub fn calls() { let a = id(5); let b...`: fn()

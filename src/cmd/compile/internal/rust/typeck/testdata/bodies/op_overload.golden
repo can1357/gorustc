@@ -1,0 +1,319 @@
+== <V as Clone>::clone
+typeck <V as Clone>::clone
+  Param@7:14 `&self`: &V
+  PatBinding@7:14 `&self`: &V mode=""
+  Block@7:26 `{ *self }`: V
+  ExprUnary@8:9 `*self`: V
+  ExprPath@8:10 `self`: &V
+  ExprBlock@7:26 `{ *self }`: V
+  sig ImplItem@7:5 `fn clone(&self) -> V { *self }`: fn(&V) -> V
+== <V as Add>::add
+typeck <V as Add>::add
+  Param@15:12 `self`: V
+  PatBinding@15:12 `self`: V mode=""
+  Param@15:18 `o`: V
+  PatBinding@15:18 `o`: V mode=""
+  Block@15:29 `{ V(self.0 + o.0, self.1 + o.1) }`: V
+  ExprCall@16:9 `V(self.0 + o.0, self.1 + o.1)`: V
+  ExprPath@16:9 `V`: fn(i32, i32) -> V {V}
+  ExprBinary@16:11 `self.0 + o.0`: i32
+  ExprFieldAccess@16:11 `self.0`: i32 field=0
+  ExprPath@16:11 `self`: V
+  ExprFieldAccess@16:20 `o.0`: i32 field=0
+  ExprPath@16:20 `o`: V
+  ExprBinary@16:25 `self.1 + o.1`: i32
+  ExprFieldAccess@16:25 `self.1`: i32 field=1
+  ExprPath@16:25 `self`: V
+  ExprFieldAccess@16:34 `o.1`: i32 field=1
+  ExprPath@16:34 `o`: V
+  ExprBlock@15:29 `{ V(self.0 + o.0, self.1 + o.1) }`: V
+  sig ImplItem@15:5 `fn add(self, o: V) -> V { V(self.0 + ...`: fn(V, V) -> V
+== <V as Add<i32>>::add
+typeck <V as Add<i32>>::add
+  Param@22:12 `self`: V
+  PatBinding@22:12 `self`: V mode=""
+  Param@22:18 `o`: i32
+  PatBinding@22:18 `o`: i32 mode=""
+  Block@22:31 `{ V(self.0 + o, self.1 + o) }`: V
+  ExprCall@23:9 `V(self.0 + o, self.1 + o)`: V
+  ExprPath@23:9 `V`: fn(i32, i32) -> V {V}
+  ExprBinary@23:11 `self.0 + o`: i32
+  ExprFieldAccess@23:11 `self.0`: i32 field=0
+  ExprPath@23:11 `self`: V
+  ExprPath@23:20 `o`: i32
+  ExprBinary@23:23 `self.1 + o`: i32
+  ExprFieldAccess@23:23 `self.1`: i32 field=1
+  ExprPath@23:23 `self`: V
+  ExprPath@23:32 `o`: i32
+  ExprBlock@22:31 `{ V(self.0 + o, self.1 + o) }`: V
+  sig ImplItem@22:5 `fn add(self, o: i32) -> V { V(self.0 ...`: fn(V, i32) -> V
+== <&'aV as Sub<&'aV>>::sub
+typeck <&V as Sub>::sub
+  Param@29:12 `self`: &V
+  PatBinding@29:12 `self`: &V mode=""
+  Param@29:18 `o`: &V
+  PatBinding@29:18 `o`: &V mode=""
+  Block@29:30 `{ V(self.0 - o.0, self.1 - o.1) }`: V
+  ExprCall@30:9 `V(self.0 - o.0, self.1 - o.1)`: V
+  ExprPath@30:9 `V`: fn(i32, i32) -> V {V}
+  ExprBinary@30:11 `self.0 - o.0`: i32
+  ExprFieldAccess@30:11 `self.0`: i32 field=0
+  ExprPath@30:11 `self`: &V
+      adj Deref(Builtin) -> V
+  ExprFieldAccess@30:20 `o.0`: i32 field=0
+  ExprPath@30:20 `o`: &V
+      adj Deref(Builtin) -> V
+  ExprBinary@30:25 `self.1 - o.1`: i32
+  ExprFieldAccess@30:25 `self.1`: i32 field=1
+  ExprPath@30:25 `self`: &V
+      adj Deref(Builtin) -> V
+  ExprFieldAccess@30:34 `o.1`: i32 field=1
+  ExprPath@30:34 `o`: &V
+      adj Deref(Builtin) -> V
+  ExprBlock@29:30 `{ V(self.0 - o.0, self.1 - o.1) }`: V
+  sig ImplItem@29:5 `fn sub(self, o: &V) -> V { V(self.0 -...`: fn(&V, &V) -> V
+== <V as Neg>::neg
+typeck <V as Neg>::neg
+  Param@36:12 `self`: V
+  PatBinding@36:12 `self`: V mode=""
+  Block@36:23 `{ V(-self.0, -self.1) }`: V
+  ExprCall@37:9 `V(-self.0, -self.1)`: V
+  ExprPath@37:9 `V`: fn(i32, i32) -> V {V}
+  ExprUnary@37:11 `-self.0`: i32
+  ExprFieldAccess@37:12 `self.0`: i32 field=0
+  ExprPath@37:12 `self`: V
+  ExprUnary@37:20 `-self.1`: i32
+  ExprFieldAccess@37:21 `self.1`: i32 field=1
+  ExprPath@37:21 `self`: V
+  ExprBlock@36:23 `{ V(-self.0, -self.1) }`: V
+  sig ImplItem@36:5 `fn neg(self) -> V { V(-self.0, -self....`: fn(V) -> V
+== <V as Not>::not
+typeck <V as Not>::not
+  Param@43:12 `self`: V
+  PatBinding@43:12 `self`: V mode=""
+  Block@43:26 `{ self.0 == 0 && self.1 == 0 }`: bool
+  ExprBinary@44:9 `self.0 == 0 && self.1 == 0`: bool
+  ExprBinary@44:9 `self.0 == 0`: bool
+  ExprFieldAccess@44:9 `self.0`: i32 field=0
+  ExprPath@44:9 `self`: V
+  ExprLit@44:19 `0`: i32
+  ExprBinary@44:24 `self.1 == 0`: bool
+  ExprFieldAccess@44:24 `self.1`: i32 field=1
+  ExprPath@44:24 `self`: V
+  ExprLit@44:34 `0`: i32
+  ExprBlock@43:26 `{ self.0 == 0 && self.1 == 0 }`: bool
+  sig ImplItem@43:5 `fn not(self) -> bool { self.0 == 0 &&...`: fn(V) -> bool
+== <V as AddAssign<i32>>::add_assign
+typeck <V as AddAssign<i32>>::add_assign
+  Param@49:19 `&mut self`: &mut V
+  PatBinding@49:19 `&mut self`: &mut V mode=""
+  Param@49:30 `o`: i32
+  PatBinding@49:30 `o`: i32 mode=""
+  Block@49:38 `{ self.0 += o; self.1 += o; }`: ()
+  ExprAssignOp@50:9 `self.0 += o`: ()
+  ExprFieldAccess@50:9 `self.0`: i32 field=0
+  ExprPath@50:9 `self`: &mut V
+      adj Deref(Builtin) -> V
+  ExprPath@50:19 `o`: i32
+  ExprAssignOp@51:9 `self.1 += o`: ()
+  ExprFieldAccess@51:9 `self.1`: i32 field=1
+  ExprPath@51:9 `self`: &mut V
+      adj Deref(Builtin) -> V
+  ExprPath@51:19 `o`: i32
+  ExprBlock@49:38 `{ self.0 += o; self.1 += o; }`: ()
+  sig ImplItem@49:5 `fn add_assign(&mut self, o: i32) { se...`: fn(&mut V, i32)
+== <V as PartialEq>::eq
+typeck <V as PartialEq>::eq
+  Param@56:11 `&self`: &V
+  PatBinding@56:11 `&self`: &V mode=""
+  Param@56:18 `o`: &V
+  PatBinding@56:18 `o`: &V mode=""
+  Block@56:33 `{ self.0 == o.0 && self.1 == o.1 }`: bool
+  ExprBinary@57:9 `self.0 == o.0 && self.1 == o.1`: bool
+  ExprBinary@57:9 `self.0 == o.0`: bool
+  ExprFieldAccess@57:9 `self.0`: i32 field=0
+  ExprPath@57:9 `self`: &V
+      adj Deref(Builtin) -> V
+  ExprFieldAccess@57:19 `o.0`: i32 field=0
+  ExprPath@57:19 `o`: &V
+      adj Deref(Builtin) -> V
+  ExprBinary@57:26 `self.1 == o.1`: bool
+  ExprFieldAccess@57:26 `self.1`: i32 field=1
+  ExprPath@57:26 `self`: &V
+      adj Deref(Builtin) -> V
+  ExprFieldAccess@57:36 `o.1`: i32 field=1
+  ExprPath@57:36 `o`: &V
+      adj Deref(Builtin) -> V
+  ExprBlock@56:33 `{ self.0 == o.0 && self.1 == o.1 }`: bool
+  sig ImplItem@56:5 `fn eq(&self, o: &V) -> bool { self.0 ...`: fn(&V, &V) -> bool
+== <V as PartialOrd>::lt
+typeck <V as PartialOrd>::lt
+  Param@62:11 `&self`: &V
+  PatBinding@62:11 `&self`: &V mode=""
+  Param@62:18 `o`: &V
+  PatBinding@62:18 `o`: &V mode=""
+  Block@62:33 `{ self.0 < o.0 }`: bool
+  ExprBinary@63:9 `self.0 < o.0`: bool
+  ExprFieldAccess@63:9 `self.0`: i32 field=0
+  ExprPath@63:9 `self`: &V
+      adj Deref(Builtin) -> V
+  ExprFieldAccess@63:18 `o.0`: i32 field=0
+  ExprPath@63:18 `o`: &V
+      adj Deref(Builtin) -> V
+  ExprBlock@62:33 `{ self.0 < o.0 }`: bool
+  sig ImplItem@62:5 `fn lt(&self, o: &V) -> bool { self.0 ...`: fn(&V, &V) -> bool
+== <V as PartialOrd>::le
+typeck <V as PartialOrd>::le
+  Param@65:11 `&self`: &V
+  PatBinding@65:11 `&self`: &V mode=""
+  Param@65:18 `o`: &V
+  PatBinding@65:18 `o`: &V mode=""
+  Block@65:33 `{ self.0 <= o.0 }`: bool
+  ExprBinary@66:9 `self.0 <= o.0`: bool
+  ExprFieldAccess@66:9 `self.0`: i32 field=0
+  ExprPath@66:9 `self`: &V
+      adj Deref(Builtin) -> V
+  ExprFieldAccess@66:19 `o.0`: i32 field=0
+  ExprPath@66:19 `o`: &V
+      adj Deref(Builtin) -> V
+  ExprBlock@65:33 `{ self.0 <= o.0 }`: bool
+  sig ImplItem@65:5 `fn le(&self, o: &V) -> bool { self.0 ...`: fn(&V, &V) -> bool
+== <V as PartialOrd>::gt
+typeck <V as PartialOrd>::gt
+  Param@68:11 `&self`: &V
+  PatBinding@68:11 `&self`: &V mode=""
+  Param@68:18 `o`: &V
+  PatBinding@68:18 `o`: &V mode=""
+  Block@68:33 `{ self.0 > o.0 }`: bool
+  ExprBinary@69:9 `self.0 > o.0`: bool
+  ExprFieldAccess@69:9 `self.0`: i32 field=0
+  ExprPath@69:9 `self`: &V
+      adj Deref(Builtin) -> V
+  ExprFieldAccess@69:18 `o.0`: i32 field=0
+  ExprPath@69:18 `o`: &V
+      adj Deref(Builtin) -> V
+  ExprBlock@68:33 `{ self.0 > o.0 }`: bool
+  sig ImplItem@68:5 `fn gt(&self, o: &V) -> bool { self.0 ...`: fn(&V, &V) -> bool
+== <V as PartialOrd>::ge
+typeck <V as PartialOrd>::ge
+  Param@71:11 `&self`: &V
+  PatBinding@71:11 `&self`: &V mode=""
+  Param@71:18 `o`: &V
+  PatBinding@71:18 `o`: &V mode=""
+  Block@71:33 `{ self.0 >= o.0 }`: bool
+  ExprBinary@72:9 `self.0 >= o.0`: bool
+  ExprFieldAccess@72:9 `self.0`: i32 field=0
+  ExprPath@72:9 `self`: &V
+      adj Deref(Builtin) -> V
+  ExprFieldAccess@72:19 `o.0`: i32 field=0
+  ExprPath@72:19 `o`: &V
+      adj Deref(Builtin) -> V
+  ExprBlock@71:33 `{ self.0 >= o.0 }`: bool
+  sig ImplItem@71:5 `fn ge(&self, o: &V) -> bool { self.0 ...`: fn(&V, &V) -> bool
+== add_values
+typeck add_values
+  Param@76:19 `a`: V
+  PatBinding@76:19 `a`: V mode=""
+  Param@76:25 `b`: V
+  PatBinding@76:25 `b`: V mode=""
+  Block@76:36 `{ a + b + 1 }`: V
+  ExprBinary@77:5 `a + b + 1`: V args=[V, i32] res=AssocFn(Add::add)
+  ExprBinary@77:5 `a + b`: V args=[V, V] res=AssocFn(Add::add)
+  ExprPath@77:5 `a`: V
+  ExprPath@77:9 `b`: V
+  ExprLit@77:13 `1`: i32
+  ExprBlock@76:36 `{ a + b + 1 }`: V
+  sig Item@76:1 `pub fn add_values(a: V, b: V) -> V { ...`: fn(V, V) -> V
+== sub_refs
+typeck sub_refs
+  Param@80:17 `a`: &V
+  PatBinding@80:17 `a`: &V mode=""
+  Param@80:24 `b`: &V
+  PatBinding@80:24 `b`: &V mode=""
+  Block@80:36 `{ a - b }`: V
+  ExprBinary@81:5 `a - b`: V args=[&V, &V] res=AssocFn(Sub::sub)
+  ExprPath@81:5 `a`: &V
+  ExprPath@81:9 `b`: &V
+      adj Deref(Builtin) -> V
+      adj Borrow(Ref(Not)) -> &V
+  ExprBlock@80:36 `{ a - b }`: V
+  sig Item@80:1 `pub fn sub_refs(a: &V, b: &V) -> V { ...`: fn(&V, &V) -> V
+== unary
+typeck unary
+  Param@84:14 `a`: V
+  PatBinding@84:14 `a`: V mode=""
+  Block@84:33 `{ (-a, !a) }`: (V, bool)
+  ExprTup@85:5 `(-a, !a)`: (V, bool)
+  ExprUnary@85:6 `-a`: V args=[V] res=AssocFn(Neg::neg)
+  ExprPath@85:7 `a`: V
+  ExprUnary@85:10 `!a`: bool args=[V] res=AssocFn(Not::not)
+  ExprPath@85:11 `a`: V
+  ExprBlock@84:33 `{ (-a, !a) }`: (V, bool)
+  sig Item@84:1 `pub fn unary(a: V) -> (V, bool) { (-a...`: fn(V) -> (V, bool)
+== compound
+typeck compound
+  Param@88:17 `mut a`: V
+  PatBinding@88:17 `mut a`: V mode="mut"
+  Block@88:32 `{ a += 3; a }`: V
+  ExprAssignOp@89:5 `a += 3`: () args=[V, i32] res=AssocFn(AddAssign::add_assign)
+  ExprPath@89:5 `a`: V
+      adj Borrow(Ref(Mut { allow_two_phase_borrow: Yes })) -> &mut V
+  ExprLit@89:10 `3`: i32
+  ExprPath@90:5 `a`: V
+  ExprBlock@88:32 `{ a += 3; a }`: V
+  sig Item@88:1 `pub fn compound(mut a: V) -> V { a +=...`: fn(V) -> V
+== comparisons
+typeck comparisons
+  Param@93:20 `a`: V
+  PatBinding@93:20 `a`: V mode=""
+  Param@93:26 `b`: V
+  PatBinding@93:26 `b`: V mode=""
+  Block@93:40 `{ a == b || a < b || a >= b }`: bool
+  ExprBinary@94:5 `a == b || a < b || a >= b`: bool
+  ExprBinary@94:5 `a == b || a < b`: bool
+  ExprBinary@94:5 `a == b`: bool args=[V, V] res=AssocFn(PartialEq::eq)
+  ExprPath@94:5 `a`: V
+      adj Borrow(Ref(Not)) -> &V
+  ExprPath@94:10 `b`: V
+      adj Borrow(Ref(Not)) -> &V
+  ExprBinary@94:15 `a < b`: bool args=[V, V] res=AssocFn(PartialOrd::lt)
+  ExprPath@94:15 `a`: V
+      adj Borrow(Ref(Not)) -> &V
+  ExprPath@94:19 `b`: V
+      adj Borrow(Ref(Not)) -> &V
+  ExprBinary@94:24 `a >= b`: bool args=[V, V] res=AssocFn(PartialOrd::ge)
+  ExprPath@94:24 `a`: V
+      adj Borrow(Ref(Not)) -> &V
+  ExprPath@94:29 `b`: V
+      adj Borrow(Ref(Not)) -> &V
+  ExprBlock@93:40 `{ a == b || a < b || a >= b }`: bool
+  sig Item@93:1 `pub fn comparisons(a: V, b: V) -> boo...`: fn(V, V) -> bool
+== compare_refs
+typeck compare_refs
+  Param@97:21 `a`: &V
+  PatBinding@97:21 `a`: &V mode=""
+  Param@97:28 `b`: &V
+  PatBinding@97:28 `b`: &V mode=""
+  Block@97:43 `{ *a != *b }`: bool
+  ExprBinary@98:5 `*a != *b`: bool args=[V, V] res=AssocFn(PartialEq::ne)
+  ExprUnary@98:5 `*a`: V
+      adj Borrow(Ref(Not)) -> &V
+  ExprPath@98:6 `a`: &V
+  ExprUnary@98:11 `*b`: V
+      adj Borrow(Ref(Not)) -> &V
+  ExprPath@98:12 `b`: &V
+  ExprBlock@97:43 `{ *a != *b }`: bool
+  sig Item@97:1 `pub fn compare_refs(a: &V, b: &V) -> ...`: fn(&V, &V) -> bool
+== infer_rhs
+typeck infer_rhs
+  Param@101:18 `a`: V
+  PatBinding@101:18 `a`: V mode=""
+  Block@101:29 `{ let k = 2; a + k }`: V
+  ExprLit@102:13 `2`: i32
+  LetStmt@102:5 `let k = 2;`: i32
+  PatBinding@102:9 `k`: i32 mode=""
+  ExprBinary@103:5 `a + k`: V args=[V, i32] res=AssocFn(Add::add)
+  ExprPath@103:5 `a`: V
+  ExprPath@103:9 `k`: i32
+  ExprBlock@101:29 `{ let k = 2; a + k }`: V
+  sig Item@101:1 `pub fn infer_rhs(a: V) -> V { let k =...`: fn(V) -> V

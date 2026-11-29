@@ -1,0 +1,113 @@
+fn labeled_loops() -> i32 {
+debug i => _1;
+let _2: ();
+let _6: ();
+let mut _0: i32;
+let mut _10: !;
+let mut _1: i32;
+let mut _3: ();
+let mut _4: !;
+let mut _5: (i32, bool);
+let mut _7: bool;
+let mut _8: !;
+let mut _9: bool;
+bb0: {
+StorageLive(_1);
+_1 = const 0_i32;
+StorageLive(_2);
+goto -> bb1;
+}
+bb1: {
+goto -> bb2;
+}
+bb2: {
+StorageLive(_4);
+goto -> bb3;
+}
+bb3: {
+goto -> bb4;
+}
+bb4: {
+_5 = AddWithOverflow(copy _1, const 1_i32);
+assert(!move (_5.1: bool), "attempt to compute `{} + {}`, which would overflow", copy _1, const 1_i32) -> [success: bb5, unwind: bb24];
+}
+bb5: {
+_1 = move (_5.0: i32);
+StorageLive(_6);
+StorageLive(_7);
+_7 = cond() -> [return: bb6, unwind: bb24];
+}
+bb6: {
+switchInt(move _7) -> [0: bb8, otherwise: bb7];
+}
+bb7: {
+_2 = const ();
+goto -> bb22;
+}
+bb8: {
+goto -> bb11;
+}
+bb9: {
+unreachable;
+}
+bb10: {
+goto -> bb12;
+}
+bb11: {
+_6 = const ();
+goto -> bb12;
+}
+bb12: {
+StorageDead(_7);
+StorageDead(_6);
+StorageLive(_9);
+_9 = cond() -> [return: bb13, unwind: bb24];
+}
+bb13: {
+switchInt(move _9) -> [0: bb15, otherwise: bb14];
+}
+bb14: {
+goto -> bb23;
+}
+bb15: {
+goto -> bb18;
+}
+bb16: {
+unreachable;
+}
+bb17: {
+goto -> bb19;
+}
+bb18: {
+_3 = const ();
+goto -> bb19;
+}
+bb19: {
+StorageDead(_9);
+goto -> bb3;
+}
+bb20: {
+unreachable;
+}
+bb21: {
+StorageDead(_4);
+goto -> bb1;
+}
+bb22: {
+StorageDead(_7);
+StorageDead(_6);
+StorageDead(_4);
+StorageDead(_2);
+_0 = copy _1;
+StorageDead(_1);
+return;
+}
+bb23: {
+StorageDead(_9);
+StorageDead(_4);
+goto -> bb1;
+}
+bb24 (cleanup): {
+resume;
+}
+}

@@ -1,0 +1,332 @@
+#![attr = LintCheck([LintCheck {lint_name: LintName { tool: None, name: "incomplete_features" },
+kind: Allow},
+LintCheck {lint_name: LintName { tool: None, name: "unused_mut" },
+kind: Deny}])]
+#![attr = Feature([move_expr#0])]
+extern crate std;
+#[attr = PreludeImport]
+use std::prelude::rust_2021::*;
+// edition: 2021
+
+use std::cell::Cell;
+use std::future::Future;
+use std::sync::Arc;
+use std::task::{Context,Poll,Waker,};
+
+fn block_on<F>(future: F) -> F::Output where
+    F: Future {
+    let mut future = Box::pin(future);
+    let cx = &mut Context::from_waker(Waker::noop());
+    loop {
+        match future.as_mut().poll(cx) {
+            Poll::Ready(output) => return output,
+            Poll::Pending => { }
+        }
+    }
+}
+
+fn main() {
+    let created = Cell::new(0);
+    let fut =
+        {
+            let mut __move_expr_0 =
+                { created.set(created.get() + 1); created.get() };
+            |mut _task_context: ResumeTy| { let n = __move_expr_0; n }
+        };
+
+
+
+
+
+    {
+        match (&created.get(), &1) {
+            (left_val, right_val) => {
+                if !(*left_val == *right_val) {
+                    let kind = ::core::panicking::AssertKind::Eq;
+                    ::core::panicking::assert_failed(kind, &*left_val,
+                        &*right_val, ::core::option::Option::None);
+                }
+            }
+        }
+    };
+    drop(fut);
+    let x = Arc::new(String::from("hello"));
+    {
+        match (&Arc::strong_count(&x), &1) {
+            (left_val, right_val) => {
+                if !(*left_val == *right_val) {
+                    let kind = ::core::panicking::AssertKind::Eq;
+                    ::core::panicking::assert_failed(kind, &*left_val,
+                        &*right_val, ::core::option::Option::None);
+                }
+            }
+        }
+    };
+    let fut =
+        {
+            let mut __move_expr_0 = x.clone();
+            |mut _task_context: ResumeTy| { __move_expr_0 }
+        };
+    {
+        match (&Arc::strong_count(&x), &2) {
+            (left_val, right_val) => {
+                if !(*left_val == *right_val) {
+                    let kind = ::core::panicking::AssertKind::Eq;
+                    ::core::panicking::assert_failed(kind, &*left_val,
+                        &*right_val, ::core::option::Option::None);
+                }
+            }
+        }
+    };
+    drop(fut);
+    {
+        match (&Arc::strong_count(&x), &1) {
+            (left_val, right_val) => {
+                if !(*left_val == *right_val) {
+                    let kind = ::core::panicking::AssertKind::Eq;
+                    ::core::panicking::assert_failed(kind, &*left_val,
+                        &*right_val, ::core::option::Option::None);
+                }
+            }
+        }
+    };
+    let y = Arc::new(String::from("nested once"));
+    let weak = Arc::downgrade(&y);
+    let fut =
+        |mut _task_context: ResumeTy|
+            {
+                let inner =
+                    {
+                        let mut __move_expr_0 = y.clone();
+                        |mut _task_context: ResumeTy| { drop(__move_expr_0); }
+                    };
+                {
+                    match (&weak.strong_count(), &2) {
+                        (left_val, right_val) => {
+                            if !(*left_val == *right_val) {
+                                let kind = ::core::panicking::AssertKind::Eq;
+                                ::core::panicking::assert_failed(kind, &*left_val,
+                                    &*right_val, ::core::option::Option::None);
+                            }
+                        }
+                    }
+                };
+                match into_future(inner) {
+                    mut __awaitee =>
+                        loop {
+                            match unsafe {
+                                    poll(new_unchecked(&mut __awaitee),
+                                        get_context(_task_context))
+                                } {
+                                Ready {  0: result } => break result,
+                                Pending {} => { }
+                            }
+                            _task_context = (yield ());
+                        },
+                };
+                {
+                    match (&weak.strong_count(), &1) {
+                        (left_val, right_val) => {
+                            if !(*left_val == *right_val) {
+                                let kind = ::core::panicking::AssertKind::Eq;
+                                ::core::panicking::assert_failed(kind, &*left_val,
+                                    &*right_val, ::core::option::Option::None);
+                            }
+                        }
+                    }
+                };
+                drop(y);
+            };
+    {
+        match (&weak.strong_count(), &1) {
+            (left_val, right_val) => {
+                if !(*left_val == *right_val) {
+                    let kind = ::core::panicking::AssertKind::Eq;
+                    ::core::panicking::assert_failed(kind, &*left_val,
+                        &*right_val, ::core::option::Option::None);
+                }
+            }
+        }
+    };
+    block_on(fut);
+    {
+        match (&weak.strong_count(), &0) {
+            (left_val, right_val) => {
+                if !(*left_val == *right_val) {
+                    let kind = ::core::panicking::AssertKind::Eq;
+                    ::core::panicking::assert_failed(kind, &*left_val,
+                        &*right_val, ::core::option::Option::None);
+                }
+            }
+        }
+    };
+    let y = Arc::new(String::from("nested twice"));
+    let weak = Arc::downgrade(&y);
+    let fut =
+        {
+            let mut __move_expr_0 = y.clone();
+            |mut _task_context: ResumeTy|
+                {
+                    let inner =
+                        {
+                            let mut __move_expr_0 = __move_expr_0;
+                            |mut _task_context: ResumeTy| { drop(__move_expr_0); }
+                        };
+                    {
+                        match (&weak.strong_count(), &2) {
+                            (left_val, right_val) => {
+                                if !(*left_val == *right_val) {
+                                    let kind = ::core::panicking::AssertKind::Eq;
+                                    ::core::panicking::assert_failed(kind, &*left_val,
+                                        &*right_val, ::core::option::Option::None);
+                                }
+                            }
+                        }
+                    };
+                    match into_future(inner) {
+                        mut __awaitee =>
+                            loop {
+                                match unsafe {
+                                        poll(new_unchecked(&mut __awaitee),
+                                            get_context(_task_context))
+                                    } {
+                                    Ready {  0: result } => break result,
+                                    Pending {} => { }
+                                }
+                                _task_context = (yield ());
+                            },
+                    };
+                    {
+                        match (&weak.strong_count(), &1) {
+                            (left_val, right_val) => {
+                                if !(*left_val == *right_val) {
+                                    let kind = ::core::panicking::AssertKind::Eq;
+                                    ::core::panicking::assert_failed(kind, &*left_val,
+                                        &*right_val, ::core::option::Option::None);
+                                }
+                            }
+                        }
+                    };
+                }
+        };
+    {
+        match (&weak.strong_count(), &2) {
+            (left_val, right_val) => {
+                if !(*left_val == *right_val) {
+                    let kind = ::core::panicking::AssertKind::Eq;
+                    ::core::panicking::assert_failed(kind, &*left_val,
+                        &*right_val, ::core::option::Option::None);
+                }
+            }
+        }
+    };
+    block_on(fut);
+    {
+        match (&weak.strong_count(), &1) {
+            (left_val, right_val) => {
+                if !(*left_val == *right_val) {
+                    let kind = ::core::panicking::AssertKind::Eq;
+                    ::core::panicking::assert_failed(kind, &*left_val,
+                        &*right_val, ::core::option::Option::None);
+                }
+            }
+        }
+    };
+    {
+        match (&&*y, &"nested twice") {
+            (left_val, right_val) => {
+                if !(*left_val == *right_val) {
+                    let kind = ::core::panicking::AssertKind::Eq;
+                    ::core::panicking::assert_failed(kind, &*left_val,
+                        &*right_val, ::core::option::Option::None);
+                }
+            }
+        }
+    };
+    let z = Arc::new(String::from("async move"));
+    {
+        match (&Arc::strong_count(&z), &1) {
+            (left_val, right_val) => {
+                if !(*left_val == *right_val) {
+                    let kind = ::core::panicking::AssertKind::Eq;
+                    ::core::panicking::assert_failed(kind, &*left_val,
+                        &*right_val, ::core::option::Option::None);
+                }
+            }
+        }
+    };
+    let fut =
+        {
+            let mut __move_expr_0 = z.clone();
+            move |mut _task_context: ResumeTy| { __move_expr_0 }
+        };
+    {
+        match (&Arc::strong_count(&z), &2) {
+            (left_val, right_val) => {
+                if !(*left_val == *right_val) {
+                    let kind = ::core::panicking::AssertKind::Eq;
+                    ::core::panicking::assert_failed(kind, &*left_val,
+                        &*right_val, ::core::option::Option::None);
+                }
+            }
+        }
+    };
+    drop(fut);
+    {
+        match (&Arc::strong_count(&z), &1) {
+            (left_val, right_val) => {
+                if !(*left_val == *right_val) {
+                    let kind = ::core::panicking::AssertKind::Eq;
+                    ::core::panicking::assert_failed(kind, &*left_val,
+                        &*right_val, ::core::option::Option::None);
+                }
+            }
+        }
+    };
+    let data =
+        ::alloc::boxed::box_assume_init_into_vec_unsafe(::alloc::intrinsics::write_box_via_move(::alloc::boxed::Box::new_uninit(),
+                [1]));
+    let future =
+        {
+            let mut __move_expr_0 = data;
+            |mut _task_context: ResumeTy|
+                {
+                    let data = &mut __move_expr_0;
+                    data.push(2);
+                    let mut pending = true;
+                    match into_future(std::future::poll_fn(|cx|
+                                    {
+                                        if pending {
+                                            pending = false;
+                                            cx.waker().wake_by_ref();
+                                            Poll::Pending
+                                        } else { Poll::Ready(()) }
+                                    })) {
+                        mut __awaitee =>
+                            loop {
+                                match unsafe {
+                                        poll(new_unchecked(&mut __awaitee),
+                                            get_context(_task_context))
+                                    } {
+                                    Ready {  0: result } => break result,
+                                    Pending {} => { }
+                                }
+                                _task_context = (yield ());
+                            },
+                    };
+                    data.push(3);
+                    data.len()
+                }
+        };
+    {
+        match (&block_on(future), &3) {
+            (left_val, right_val) => {
+                if !(*left_val == *right_val) {
+                    let kind = ::core::panicking::AssertKind::Eq;
+                    ::core::panicking::assert_failed(kind, &*left_val,
+                        &*right_val, ::core::option::Option::None);
+                }
+            }
+        }
+    };
+}

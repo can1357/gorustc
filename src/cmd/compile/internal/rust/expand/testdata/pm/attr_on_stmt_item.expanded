@@ -1,0 +1,10 @@
+#![feature(prelude_import)]
+extern crate std;
+#[prelude_import]
+use std::prelude::rust_2021::*;
+extern crate pmtest;
+use pmtest::{ShowInput, record, replace, respan_attr, make, remember, recall};
+fn f() {
+    fn inner() {}
+    const R3: &str = "R3  | fn inner ( ) { } ";
+}

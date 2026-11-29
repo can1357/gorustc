@@ -1,0 +1,13 @@
+// MIR for `std::ops::Fn::call` before MentionedItems
+
+fn call(_1: &fn(i32, u8) -> i32, _2: (i32, u8)) -> <fn(i32, u8) -> i32 as FnOnce<(i32, u8)>>::Output {
+    let mut _0: <fn(i32, u8) -> i32 as std::ops::FnOnce<(i32, u8)>>::Output;
+
+    bb0: {
+        _0 = move (*_1)(move (_2.0: i32), move (_2.1: u8)) -> [return: bb1, unwind continue];
+    }
+
+    bb1: {
+        return;
+    }
+}

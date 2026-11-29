@@ -1,0 +1,15 @@
+// MIR for `deref_box_ref` after ElaborateBoxDerefs
+
+fn deref_box_ref(_1: &Box<S>) -> i32 {
+    debug b => _1;
+    let mut _0: i32;
+    let mut _2: std::boxed::Box<S>;
+    let mut _3: *const S;
+
+    bb0: {
+        _2 = no_retag copy (*_1);
+        _3 = copy (_2.0: std::boxed::BoxRaw<S>) as *const S (BoxDerefTransmute);
+        _0 = copy ((*_3).0: i32);
+        return;
+    }
+}

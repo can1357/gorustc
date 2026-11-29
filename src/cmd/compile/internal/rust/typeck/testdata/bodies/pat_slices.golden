@@ -1,0 +1,174 @@
+== array_exact
+typeck array_exact
+  Param@5:20 `a`: [u32; 3]
+  PatBinding@5:20 `a`: [u32; 3] mode=""
+  Block@5:40 `{ let [x, y, z] = a; x + y + z }`: u32
+  ExprPath@6:21 `a`: [u32; 3]
+  LetStmt@6:5 `let [x, y, z] = a;`: [u32; 3]
+  PatSlice@6:9 `[x, y, z]`: [u32; 3]
+  PatBinding@6:10 `x`: u32 mode=""
+  PatBinding@6:13 `y`: u32 mode=""
+  PatBinding@6:16 `z`: u32 mode=""
+  ExprBinary@7:5 `x + y + z`: u32
+  ExprBinary@7:5 `x + y`: u32
+  ExprPath@7:5 `x`: u32
+  ExprPath@7:9 `y`: u32
+  ExprPath@7:13 `z`: u32
+  ExprBlock@5:40 `{ let [x, y, z] = a; x + y + z }`: u32
+  sig Item@5:1 `pub fn array_exact(a: [u32; 3]) -> u3...`: fn([u32; 3]) -> u32
+== array_exact::{constant}@5:29
+typeck array_exact::{constant#0}
+  AnonConst@5:29 `3`: usize
+  ExprLit@5:29 `3`: usize
+== array_ends
+typeck array_ends
+  Param@10:19 `a`: &[u8; 5]
+  PatBinding@10:19 `a`: &[u8; 5] mode=""
+  Block@10:38 `{ let [first, .., last] = a; *first +...`: u8
+  ExprPath@11:29 `a`: &[u8; 5]
+  LetStmt@11:5 `let [first, .., last] = a;`: &[u8; 5]
+  PatSlice@11:9 `[first, .., last]`: [u8; 5]
+      patadj BuiltinDeref from &[u8; 5]
+  PatBinding@11:10 `first`: &u8 mode="ref"
+  PatWild@11:17 `..`: [u8; 3]
+  PatBinding@11:21 `last`: &u8 mode="ref"
+  ExprBinary@12:5 `*first + *last`: u8
+  ExprUnary@12:5 `*first`: u8
+  ExprPath@12:6 `first`: &u8
+  ExprUnary@12:14 `*last`: u8
+  ExprPath@12:15 `last`: &u8
+  ExprBlock@10:38 `{ let [first, .., last] = a; *first +...`: u8
+  sig Item@10:1 `pub fn array_ends(a: &[u8; 5]) -> u8 ...`: fn(&[u8; 5]) -> u8
+== array_ends::{constant}@10:28
+typeck array_ends::{constant#0}
+  AnonConst@10:28 `5`: usize
+  ExprLit@10:28 `5`: usize
+== array_rest
+typeck array_rest
+  Param@15:19 `a`: [u16; 4]
+  PatBinding@15:19 `a`: [u16; 4] mode=""
+  Block@15:39 `{ let [head, rest @ ..] = a; head + r...`: u16
+  ExprPath@16:29 `a`: [u16; 4]
+  LetStmt@16:5 `let [head, rest @ ..] = a;`: [u16; 4]
+  PatSlice@16:9 `[head, rest @ ..]`: [u16; 4]
+  PatBinding@16:10 `head`: u16 mode=""
+  PatWild@16:23 `..`: [u16; 3]
+  PatBinding@16:16 `rest @ ..`: [u16; 3] mode=""
+  ExprBinary@17:5 `head + rest[0]`: u16
+  ExprPath@17:5 `head`: u16
+  ExprIndex@17:12 `rest[0]`: u16
+  ExprPath@17:12 `rest`: [u16; 3]
+  ExprLit@17:17 `0`: usize
+  ExprBlock@15:39 `{ let [head, rest @ ..] = a; head + r...`: u16
+  sig Item@15:1 `pub fn array_rest(a: [u16; 4]) -> u16...`: fn([u16; 4]) -> u16
+== array_rest::{constant}@15:28
+typeck array_rest::{constant#0}
+  AnonConst@15:28 `4`: usize
+  ExprLit@15:28 `4`: usize
+== array_rest_middle
+typeck array_rest_middle
+  Param@20:26 `a`: &mut [u16; 4]
+  PatBinding@20:26 `a`: &mut [u16; 4] mode=""
+  Block@20:44 `{ let [_, mid @ .., _] = a; mid[1] = ...`: ()
+  ExprPath@21:28 `a`: &mut [u16; 4]
+  LetStmt@21:5 `let [_, mid @ .., _] = a;`: &mut [u16; 4]
+  PatSlice@21:9 `[_, mid @ .., _]`: [u16; 4]
+      patadj BuiltinDeref from &mut [u16; 4]
+  PatWild@21:10 `_`: u16
+  PatWild@21:19 `..`: [u16; 2]
+  PatBinding@21:13 `mid @ ..`: &mut [u16; 2] mode="ref mut"
+  PatWild@21:23 `_`: u16
+  ExprAssign@22:5 `mid[1] = 3`: ()
+  ExprIndex@22:5 `mid[1]`: u16
+  ExprPath@22:5 `mid`: &mut [u16; 2]
+      adj Deref(Builtin) -> [u16; 2]
+  ExprLit@22:9 `1`: usize
+  ExprLit@22:14 `3`: u16
+  ExprBlock@20:44 `{ let [_, mid @ .., _] = a; mid[1] = ...`: ()
+  sig Item@20:1 `pub fn array_rest_middle(a: &mut [u16...`: fn(&mut [u16; 4])
+== array_rest_middle::{constant}@20:40
+typeck array_rest_middle::{constant#0}
+  AnonConst@20:40 `4`: usize
+  ExprLit@20:40 `4`: usize
+== slice_match
+typeck slice_match
+  Param@25:20 `s`: &[i32]
+  PatBinding@25:20 `s`: &[i32] mode=""
+  Block@25:38 `{ match s { [] => 0, [x] => *x, [x, y...`: i32
+  ExprMatch@26:5 `match s { [] => 0, [x] => *x, [x, y] ...`: i32
+  ExprPath@26:11 `s`: &[i32]
+  PatSlice@27:9 `[]`: [i32]
+      patadj BuiltinDeref from &[i32]
+  ExprLit@27:15 `0`: i32
+  PatSlice@28:9 `[x]`: [i32]
+      patadj BuiltinDeref from &[i32]
+  PatBinding@28:10 `x`: &i32 mode="ref"
+  ExprUnary@28:16 `*x`: i32
+  ExprPath@28:17 `x`: &i32
+  PatSlice@29:9 `[x, y]`: [i32]
+      patadj BuiltinDeref from &[i32]
+  PatBinding@29:10 `x`: &i32 mode="ref"
+  PatBinding@29:13 `y`: &i32 mode="ref"
+  ExprBinary@29:19 `*x + *y`: i32
+  ExprUnary@29:19 `*x`: i32
+  ExprPath@29:20 `x`: &i32
+  ExprUnary@29:24 `*y`: i32
+  ExprPath@29:25 `y`: &i32
+  PatSlice@30:9 `[x, rest @ ..]`: [i32]
+      patadj BuiltinDeref from &[i32]
+  PatBinding@30:10 `x`: &i32 mode="ref"
+  PatWild@30:20 `..`: [i32]
+  PatBinding@30:13 `rest @ ..`: &[i32] mode="ref"
+  ExprBinary@30:27 `*x + rest[0]`: i32
+  ExprUnary@30:27 `*x`: i32
+  ExprPath@30:28 `x`: &i32
+  ExprIndex@30:32 `rest[0]`: i32
+  ExprPath@30:32 `rest`: &[i32]
+      adj Deref(Builtin) -> [i32]
+  ExprLit@30:37 `0`: usize
+  ExprBlock@25:38 `{ match s { [] => 0, [x] => *x, [x, y...`: i32
+  sig Item@25:1 `pub fn slice_match(s: &[i32]) -> i32 ...`: fn(&[i32]) -> i32
+== slice_tail
+typeck slice_tail
+  Param@34:19 `s`: &[u8]
+  PatBinding@34:19 `s`: &[u8] mode=""
+  Block@34:38 `{ if let [.., a, b] = s { (*a as usiz...`: usize
+  ExprIf@35:5 `if let [.., a, b] = s { (*a as usize)...`: usize
+  LetExpr@35:8 `let [.., a, b] = s`: bool
+  PatSlice@35:12 `[.., a, b]`: [u8]
+      patadj BuiltinDeref from &[u8]
+  PatWild@35:13 `..`: [u8]
+  PatBinding@35:17 `a`: &u8 mode="ref"
+  PatBinding@35:20 `b`: &u8 mode="ref"
+  ExprPath@35:25 `s`: &[u8]
+  Block@35:27 `{ (*a as usize) + (*b as usize) }`: usize
+  ExprBinary@36:9 `(*a as usize) + (*b as usize)`: usize
+  ExprCast@36:9 `(*a as usize)`: usize
+  ExprUnary@36:10 `*a`: u8
+  ExprPath@36:11 `a`: &u8
+  Ty@36:16 `usize`: usize
+  ExprCast@36:25 `(*b as usize)`: usize
+  ExprUnary@36:26 `*b`: u8
+  ExprPath@36:27 `b`: &u8
+  Ty@36:32 `usize`: usize
+  ExprBlock@35:27 `{ (*a as usize) + (*b as usize) }`: usize
+  ExprBlock@37:12 `{ 0 }`: usize
+  Block@37:12 `{ 0 }`: usize
+  ExprLit@38:9 `0`: usize
+  ExprBlock@34:38 `{ if let [.., a, b] = s { (*a as usiz...`: usize
+  sig Item@34:1 `pub fn slice_tail(s: &[u8]) -> usize ...`: fn(&[u8]) -> usize
+== infer_array
+typeck infer_array
+  Block@42:29 `{ let [a, b] = [1, 2]; a + b }`: u32
+  ExprArray@43:18 `[1, 2]`: [u32; 2]
+  ExprLit@43:19 `1`: u32
+  ExprLit@43:22 `2`: u32
+  LetStmt@43:5 `let [a, b] = [1, 2];`: [u32; 2]
+  PatSlice@43:9 `[a, b]`: [u32; 2]
+  PatBinding@43:10 `a`: u32 mode=""
+  PatBinding@43:13 `b`: u32 mode=""
+  ExprBinary@44:5 `a + b`: u32
+  ExprPath@44:5 `a`: u32
+  ExprPath@44:9 `b`: u32
+  ExprBlock@42:29 `{ let [a, b] = [1, 2]; a + b }`: u32
+  sig Item@42:1 `pub fn infer_array() -> u32 { let [a,...`: fn() -> u32

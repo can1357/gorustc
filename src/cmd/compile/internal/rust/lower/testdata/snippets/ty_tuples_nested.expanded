@@ -1,0 +1,6 @@
+#![feature(prelude_import)]
+extern crate std;
+#[prelude_import]
+use std::prelude::rust_2024::*;
+type T = ((i32,), ((), (u8, u16)), [(i32, i32); 2]);
+fn f(t: T) -> T { t }

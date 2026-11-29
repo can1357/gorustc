@@ -1,0 +1,36 @@
+fn closure_once() -> () {
+debug d => _1;
+let _1: D;
+let _2: ();
+let mut _0: ();
+let mut _3: {closure};
+bb0: {
+StorageLive(_1);
+_1 = mk() -> [return: bb1, unwind: bb6];
+}
+bb1: {
+StorageLive(_2);
+StorageLive(_3);
+_3 = {closure} { d: move _1 };
+_2 = call_once::<{closure}>(move _3) -> [return: bb2, unwind: bb4];
+}
+bb2: {
+StorageDead(_3);
+StorageDead(_2);
+_0 = const ();
+drop(_1) -> [return: bb3, unwind: bb6];
+}
+bb3: {
+StorageDead(_1);
+return;
+}
+bb4 (cleanup): {
+drop(_3) -> [return: bb5, unwind terminate(cleanup)];
+}
+bb5 (cleanup): {
+drop(_1) -> [return: bb6, unwind terminate(cleanup)];
+}
+bb6 (cleanup): {
+resume;
+}
+}

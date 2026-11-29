@@ -1,0 +1,6 @@
+	
+::diverge	Block Expr Block Expr Ty
+::f	Param Pat Block Stmt Ty PathSegment Expr Expr PathSegment Block Expr Expr PathSegment Expr Expr Block Expr LetStmt Pat Expr PathSegment Expr Ty PathSegment Ty PathSegment
+::g	Block Expr Block Expr Expr PathSegment PathSegment PathSegment PathSegment Expr PathSegment Ty PathSegment Expr Expr Stmt Expr Ty
+::std	
+::{use#0}	PathSegment PathSegment PathSegment

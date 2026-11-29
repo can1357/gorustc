@@ -1,0 +1,76 @@
+extern crate std;
+#[attr = PreludeImport]
+use std::prelude::rust_2024::*;
+fn f(x:
+        i32) {
+    if !(x > 0) { ::core::panicking::panic("assertion failed: x > 0") };
+    if !(x > 0) {
+        {
+            ::core::panicking::panic_fmt({
+                    super let args = (&x,);
+                    super let args = [format_argument::new_display(args.0)];
+                    unsafe {
+                        format_arguments::new(b"\x06x was \xc0\x00", &args)
+                    }
+                });
+        }
+    };
+    {
+        match (&x, &1) {
+            (left_val, right_val) => {
+                if !(*left_val == *right_val) {
+                    let kind = ::core::panicking::AssertKind::Eq;
+                    ::core::panicking::assert_failed(kind, &*left_val,
+                        &*right_val, ::core::option::Option::None);
+                }
+            }
+        }
+    };
+    {
+        match (&x, &2) {
+            (left_val, right_val) => {
+                if *left_val == *right_val {
+                    let kind = ::core::panicking::AssertKind::Ne;
+                    ::core::panicking::assert_failed(kind, &*left_val,
+                        &*right_val,
+                        ::core::option::Option::Some(format_arguments::from_str("msg")));
+                }
+            }
+        }
+    };
+    if true {
+        if !(x < 100) {
+            ::core::panicking::panic("assertion failed: x < 100")
+        };
+    };
+    if x == 3 {
+        {
+            ::core::panicking::panic_fmt({
+                    super let args = (&x,);
+                    super let args = [format_argument::new_display(args.0)];
+                    unsafe {
+                        format_arguments::new(b"\x05boom \xc0\x00", &args)
+                    }
+                });
+        };
+    }
+    if x == 4 { ::core::panicking::panic_default_msg(); }
+    if x == 5 {
+        {
+            ::core::panicking::panic_fmt({
+                    super let args = (&x,);
+                    super let args = [format_argument::new_display(args.0)];
+                    unsafe {
+                        format_arguments::new(b"0internal error: entered unreachable code: never \xc0\x00",
+                            &args)
+                    }
+                });
+        };
+    }
+    if x == 6 { ::core::panicking::todo_default_msg(); }
+    if x == 7 {
+        {
+            ::core::panicking::panic_fmt(format_arguments::from_str_nonconst("not implemented: later"));
+        };
+    }
+}

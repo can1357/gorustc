@@ -1,0 +1,7 @@
+#![feature(prelude_import)]
+extern crate std;
+#[prelude_import]
+use std::prelude::rust_2024::*;
+macro_rules! square { ($x:expr) => { $x * $x }; }
+macro_rules! many { () => {}; ($($t:tt)*) => { $($t)* }; }
+fn f() -> i32 { 3 * 3 }

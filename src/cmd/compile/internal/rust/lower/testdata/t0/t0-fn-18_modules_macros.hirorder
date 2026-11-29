@@ -1,0 +1,16 @@
+	
+::Copy	
+::MetaSized	PathSegment TraitRef
+::PointeeSized	
+::Sized	PathSegment TraitRef
+::indirect	Param Pat Param Pat Block Expr Expr PathSegment Expr PathSegment Expr Ty Ty PathSegment Ty PathSegment Ty PathSegment Ty PathSegment
+::main	Block Stmt Expr LetStmt Pat Stmt Expr Expr PathSegment LetStmt Pat Stmt Expr Expr PathSegment LetStmt Pat Stmt Ty Ty PathSegment Ty PathSegment Expr PathSegment LetStmt Pat Expr Block Expr Expr PathSegment Expr Expr Expr Ty PathSegment Ty Ty PathSegment Ty Expr Expr PathSegment Expr Expr Expr PathSegment Expr PathSegment Expr Expr Expr PathSegment Expr PathSegment Expr Block Stmt Expr LetStmt Pat Expr PathSegment Stmt Stmt Expr Expr Ty PathSegment
+::outer	
+::outer::inner	
+::outer::inner::map	Param Pat Block Expr Expr PathSegment Pat PatExpr Arm Expr Pat PatExpr Arm Expr Pat Arm Expr Expr Ty PathSegment Ty PathSegment
+::select	
+::through_refs	Param Pat Block Expr Expr Expr PathSegment Expr Ty PathSegment Ty Ty Ty PathSegment
+::{extern#0}	
+::{extern#0}::printf	Ty PathSegment Ty Ty PathSegment
+::{impl#0}	PathSegment TraitRef Ty PathSegment
+::{use#0}	PathSegment PathSegment PathSegment

@@ -1,0 +1,20 @@
+#![attr = Feature([negative_impls#0, specialization#0, const_trait_impl#0,
+auto_traits#0])]
+extern crate std;
+#[attr = PreludeImport]
+use std::prelude::rust_2024::*;
+struct S;
+impl !Send for S { }
+trait Tr {
+    fn f(&self);
+}
+impl <T> Tr for T {
+    fn f(&self) { }
+}
+const trait CT {
+    fn c(&self);
+}
+impl const CT for S {
+    fn c(&self) { }
+}
+auto trait Au { }

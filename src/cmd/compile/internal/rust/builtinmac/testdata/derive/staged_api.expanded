@@ -1,0 +1,55 @@
+#![feature(prelude_import)]
+#![feature(staged_api, derive_const, const_trait_impl, const_clone,
+const_cmp)]
+#![stable(feature = "t", since = "1.0.0")]
+extern crate std;
+#[prelude_import]
+use std::prelude::rust_2021::*;
+
+#[stable(feature = "t", since = "1.0.0")]
+pub struct S<T>(T);
+#[automatically_derived]
+#[rustc_const_unstable(feature = "derive_const", issue = "143874")]
+#[stable(feature = "t", since = "1.0.0")]
+const impl<T: [const] ::core::clone::Clone> ::core::clone::Clone for S<T> {
+    #[inline]
+    fn clone(&self) -> Self { S(::core::clone::Clone::clone(&self.0)) }
+}
+#[automatically_derived]
+#[stable(feature = "t", since = "1.0.0")]
+impl<T: ::core::cmp::PartialEq> ::core::marker::StructuralPartialEq for S<T> {
+}
+#[automatically_derived]
+#[rustc_const_unstable(feature = "derive_const", issue = "143874")]
+#[stable(feature = "t", since = "1.0.0")]
+const impl<T: [const] ::core::cmp::PartialEq> ::core::cmp::PartialEq for S<T>
+    {
+    #[inline]
+    fn eq(&self, other: &Self) -> bool { self.0 == other.0 }
+}
+
+#[unstable(feature = "u", issue = "none")]
+#[deny(missing_docs)]
+#[forbid(unsafe_code)]
+#[warn(unused)]
+pub enum E { A, }
+#[automatically_derived]
+#[unstable(feature = "u", issue = "none")]
+#[deny(missing_docs)]
+#[forbid(unsafe_code)]
+#[warn(unused)]
+impl ::core::clone::Clone for E {
+    #[inline]
+    fn clone(&self) -> Self { E::A }
+}
+#[automatically_derived]
+#[unstable(feature = "u", issue = "none")]
+#[deny(missing_docs)]
+#[forbid(unsafe_code)]
+#[warn(unused)]
+impl ::core::fmt::Debug for E {
+    #[inline]
+    fn fmt(&self, f: &mut ::core::fmt::Formatter) -> ::core::fmt::Result {
+        ::core::fmt::Formatter::write_str(f, "A")
+    }
+}

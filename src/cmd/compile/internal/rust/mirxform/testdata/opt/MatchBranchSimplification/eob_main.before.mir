@@ -1,0 +1,225 @@
+// MIR for `main` before MatchBranchSimplification
+
+fn main() -> () {
+    let mut _0: ();
+    let mut _1: *const u64;
+    scope 1 (inlined opt1) {
+        scope 2 {
+        }
+    }
+    scope 3 (inlined opt2) {
+        scope 4 {
+        }
+    }
+    scope 5 (inlined opt3) {
+        scope 6 {
+        }
+    }
+    scope 7 (inlined opt4) {
+        scope 8 {
+        }
+    }
+    scope 9 (inlined opt5) {
+    }
+    scope 10 (inlined opt5_failed) {
+    }
+    scope 11 (inlined target_self) {
+    }
+    scope 12 (inlined null::<u64>) {
+        scope 13 (inlined std::ptr::without_provenance::<()>) {
+            scope 14 (inlined std::ptr::without_provenance_mut::<()>) {
+            }
+        }
+        scope 15 (inlined std::ptr::from_raw_parts::<u64, ()>) {
+        }
+    }
+    scope 16 (inlined dont_hoist_deref) {
+    }
+
+    bb0: {
+        switchInt(const 0_isize) -> [1: bb3, 0: bb2, otherwise: bb5];
+    }
+
+    bb1: {
+        switchInt(const 0_isize) -> [0: bb9, 1: bb8, otherwise: bb5];
+    }
+
+    bb2: {
+        goto -> bb1;
+    }
+
+    bb3: {
+        switchInt(const 1_isize) -> [1: bb4, 0: bb2, otherwise: bb5];
+    }
+
+    bb4: {
+        goto -> bb1;
+    }
+
+    bb5: {
+        unreachable;
+    }
+
+    bb6: {
+        switchInt(const true) -> [0: bb17, otherwise: bb13];
+    }
+
+    bb7: {
+        goto -> bb6;
+    }
+
+    bb8: {
+        switchInt(const 1_isize) -> [1: bb11, 0: bb7, otherwise: bb5];
+    }
+
+    bb9: {
+        switchInt(const 1_isize) -> [0: bb10, 1: bb7, otherwise: bb5];
+    }
+
+    bb10: {
+        goto -> bb6;
+    }
+
+    bb11: {
+        goto -> bb6;
+    }
+
+    bb12: {
+        switchInt(const true) -> [0: bb23, otherwise: bb19];
+    }
+
+    bb13: {
+        goto -> bb12;
+    }
+
+    bb14: {
+        goto -> bb12;
+    }
+
+    bb15: {
+        goto -> bb12;
+    }
+
+    bb16: {
+        goto -> bb12;
+    }
+
+    bb17: {
+        switchInt(const 1_isize) -> [0: bb16, 1: bb15, 2: bb14, otherwise: bb5];
+    }
+
+    bb18: {
+        switchInt(const false) -> [0: bb29, otherwise: bb25];
+    }
+
+    bb19: {
+        goto -> bb18;
+    }
+
+    bb20: {
+        goto -> bb18;
+    }
+
+    bb21: {
+        goto -> bb18;
+    }
+
+    bb22: {
+        goto -> bb18;
+    }
+
+    bb23: {
+        switchInt(const 1_isize) -> [0: bb22, 1: bb21, 2: bb20, otherwise: bb5];
+    }
+
+    bb24: {
+        switchInt(const 0_u32) -> [1: bb32, 2: bb33, 3: bb34, otherwise: bb31];
+    }
+
+    bb25: {
+        goto -> bb24;
+    }
+
+    bb26: {
+        goto -> bb24;
+    }
+
+    bb27: {
+        goto -> bb24;
+    }
+
+    bb28: {
+        goto -> bb24;
+    }
+
+    bb29: {
+        switchInt(const 0_u32) -> [1: bb28, 2: bb27, 3: bb26, otherwise: bb25];
+    }
+
+    bb30: {
+        goto -> bb39;
+    }
+
+    bb31: {
+        goto -> bb30;
+    }
+
+    bb32: {
+        switchInt(const 0_u32) -> [1: bb37, otherwise: bb31];
+    }
+
+    bb33: {
+        switchInt(const 0_u32) -> [2: bb36, otherwise: bb31];
+    }
+
+    bb34: {
+        switchInt(const 0_u32) -> [2: bb35, otherwise: bb31];
+    }
+
+    bb35: {
+        goto -> bb30;
+    }
+
+    bb36: {
+        goto -> bb30;
+    }
+
+    bb37: {
+        goto -> bb30;
+    }
+
+    bb38: {
+        StorageLive(_1);
+        goto -> bb45;
+    }
+
+    bb39: {
+        switchInt(const 1_i32) -> [0: bb38, otherwise: bb39];
+    }
+
+    bb40: {
+        StorageDead(_1);
+        _0 = const ();
+        return;
+    }
+
+    bb41: {
+        switchInt(copy (*_1)) -> [1: bb43, otherwise: bb45];
+    }
+
+    bb42: {
+        switchInt(copy (*_1)) -> [2: bb44, otherwise: bb45];
+    }
+
+    bb43: {
+        goto -> bb40;
+    }
+
+    bb44: {
+        goto -> bb40;
+    }
+
+    bb45: {
+        goto -> bb40;
+    }
+}

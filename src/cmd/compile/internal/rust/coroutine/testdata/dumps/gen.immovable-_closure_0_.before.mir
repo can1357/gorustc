@@ -1,0 +1,76 @@
+// MIR for `immovable::{closure#0}` before StateTransform
+
+fn immovable::{closure#0}(_1: {static coroutine@src/gen.rs:45:28: 45:43}, _2: u32) -> ()
+yields u32
+ {
+    debug a => _2;
+    let mut _0: ();
+    let _3: u32;
+    let _6: ();
+    let mut _7: &u32;
+    scope 1 {
+        debug x => _3;
+        let _4: &u32;
+        scope 2 {
+            debug r => _4;
+            let _5: u32;
+            scope 3 {
+                debug _b => _5;
+            }
+        }
+    }
+
+    bb0: {
+        StorageLive(_3);
+        _3 = copy _2;
+        StorageLive(_4);
+        _4 = &_3;
+        StorageLive(_5);
+        _5 = yield(const 1_u32) -> [resume: bb1, drop: bb4];
+    }
+
+    bb1: {
+        StorageLive(_6);
+        StorageLive(_7);
+        _7 = &(*_4);
+        _6 = use_ref(move _7) -> [return: bb2, unwind: bb6];
+    }
+
+    bb2: {
+        StorageDead(_7);
+        StorageDead(_6);
+        _0 = const ();
+        StorageDead(_5);
+        StorageDead(_4);
+        StorageDead(_3);
+        drop(_1) -> [return: bb3, unwind: bb7];
+    }
+
+    bb3: {
+        return;
+    }
+
+    bb4: {
+        StorageDead(_5);
+        StorageDead(_4);
+        StorageDead(_3);
+        drop(_1) -> [return: bb5, unwind: bb7];
+    }
+
+    bb5: {
+        coroutine_drop;
+    }
+
+    bb6 (cleanup): {
+        StorageDead(_7);
+        StorageDead(_6);
+        StorageDead(_5);
+        StorageDead(_4);
+        StorageDead(_3);
+        drop(_1) -> [return: bb7, unwind terminate(cleanup)];
+    }
+
+    bb7 (cleanup): {
+        resume;
+    }
+}

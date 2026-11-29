@@ -1,0 +1,9 @@
+#![feature(prelude_import)]
+#![feature(extern_types)]
+extern crate std;
+#[prelude_import]
+use std::prelude::rust_2024::*;
+extern "C" {
+    type Opaque;
+}
+fn f(p: *const Opaque) {}

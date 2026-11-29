@@ -1,0 +1,6 @@
+#![feature(prelude_import)]
+extern crate std;
+#[prelude_import]
+use std::prelude::rust_2024::*;
+use std::arch::asm;
+fn f() -> i32 { unsafe { asm!("jmp {0}", label { return 1; }); } 0 }

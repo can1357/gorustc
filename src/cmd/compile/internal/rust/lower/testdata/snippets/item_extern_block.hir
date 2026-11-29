@@ -1,0 +1,16 @@
+extern crate std;
+#[attr = PreludeImport]
+use std::prelude::rust_2024::*;
+extern "C" {
+    unsafe fn abs(x: i32) -> i32;
+    unsafe fn printf(fmt: *const u8, ...) -> i32;
+    unsafe static errno: i32;
+    unsafe static mut environ: *const *const u8;
+}
+extern "C" {
+    fn sqrt(x: f64) -> f64;
+    unsafe fn strlen(s: *const u8) -> usize;
+    static SAFE: i32;
+}
+#[attr = Link([LinkEntry {kind: Unspecified, name: "m"}])]
+extern "system" { }

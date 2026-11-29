@@ -1,0 +1,33 @@
+// MIR for `is_sw` before ReorderBasicBlocks
+
+fn is_sw(_1: u8) -> i32 {
+    debug x => _1;
+    let mut _0: i32;
+
+    bb0: {
+        switchInt(copy _1) -> [0: bb4, 1: bb3, 2: bb2, otherwise: bb1];
+    }
+
+    bb1: {
+        _0 = const 1_i32;
+        goto -> bb5;
+    }
+
+    bb2: {
+        _0 = f1() -> [return: bb5, unwind continue];
+    }
+
+    bb3: {
+        _0 = const 1_i32;
+        goto -> bb5;
+    }
+
+    bb4: {
+        _0 = const 1_i32;
+        goto -> bb5;
+    }
+
+    bb5: {
+        return;
+    }
+}

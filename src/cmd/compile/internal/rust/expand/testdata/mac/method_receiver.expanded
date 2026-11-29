@@ -1,0 +1,6 @@
+#![feature(prelude_import)]
+extern crate std;
+#[prelude_import]
+use std::prelude::rust_2021::*;
+macro_rules! r { () => { 5u8 } }
+fn f() -> u8 { 5u8.clone() }

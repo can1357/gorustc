@@ -1,0 +1,131 @@
+== <Sq as Shape>::area
+typeck <Sq as Shape>::area
+  Param@9:13 `&self`: &Sq
+  PatBinding@9:13 `&self`: &Sq mode=""
+  Block@9:27 `{ self.0 }`: u32
+  ExprFieldAccess@10:9 `self.0`: u32 field=0
+  ExprPath@10:9 `self`: &Sq
+      adj Deref(Builtin) -> Sq
+  ExprBlock@9:27 `{ self.0 }`: u32
+  sig ImplItem@9:5 `fn area(&self) -> u32 { self.0 }`: fn(&Sq) -> u32
+== len_of
+typeck len_of
+  Param@19:15 `s`: &[u8]
+  PatBinding@19:15 `s`: &[u8] mode=""
+  Block@19:34 `{ 0 }`: usize
+  ExprLit@20:5 `0`: usize
+  ExprBlock@19:34 `{ 0 }`: usize
+  sig Item@19:1 `pub fn len_of(s: &[u8]) -> usize { 0 }`: fn(&[u8]) -> usize
+== array_to_slice
+typeck array_to_slice
+  Block@23:34 `{ let a = [1u8, 2, 3]; len_of(&a) }`: usize
+  ExprArray@24:13 `[1u8, 2, 3]`: [u8; 3]
+  ExprLit@24:14 `1u8`: u8
+  ExprLit@24:19 `2`: u8
+  ExprLit@24:22 `3`: u8
+  LetStmt@24:5 `let a = [1u8, 2, 3];`: [u8; 3]
+  PatBinding@24:9 `a`: [u8; 3] mode=""
+  ExprCall@25:5 `len_of(&a)`: usize
+  ExprPath@25:5 `len_of`: fn(&[u8]) -> usize {len_of}
+  ExprAddrOf@25:12 `&a`: &[u8; 3]
+      adj Deref(Builtin) -> [u8; 3]
+      adj Borrow(Ref(Not)) -> &[u8; 3]
+      adj Pointer(Unsize) -> &[u8]
+  ExprPath@25:13 `a`: [u8; 3]
+  ExprBlock@23:34 `{ let a = [1u8, 2, 3]; len_of(&a) }`: usize
+  sig Item@23:1 `pub fn array_to_slice() -> usize { le...`: fn() -> usize
+== array_to_slice_mut
+typeck array_to_slice_mut
+  Param@28:27 `a`: &mut [i32; 4]
+  PatBinding@28:27 `a`: &mut [i32; 4] mode=""
+  Block@28:59 `{ a }`: &mut [i32]
+  ExprPath@29:5 `a`: &mut [i32; 4]
+      adj Deref(Builtin) -> [i32; 4]
+      adj Borrow(Ref(Mut { allow_two_phase_borrow: No })) -> &mut [i32; 4]
+      adj Pointer(Unsize) -> &mut [i32]
+  ExprBlock@28:59 `{ a }`: &mut [i32]
+      adj Deref(Builtin) -> [i32]
+      adj Borrow(Ref(Mut { allow_two_phase_borrow: No })) -> &mut [i32]
+  sig Item@28:1 `pub fn array_to_slice_mut(a: &mut [i3...`: fn(&mut [i32; 4]) -> &mut [i32]
+== array_to_slice_mut::{constant}@28:41
+typeck array_to_slice_mut::{constant#0}
+  AnonConst@28:41 `4`: usize
+  ExprLit@28:41 `4`: usize
+== array_to_slice_ptr
+typeck array_to_slice_ptr
+  Param@32:27 `a`: *const [u16; 2]
+  PatBinding@32:27 `a`: *const [u16; 2] mode=""
+  Block@32:63 `{ a }`: *const [u16]
+  ExprPath@33:5 `a`: *const [u16; 2]
+      adj Pointer(Unsize) -> *const [u16]
+  ExprBlock@32:63 `{ a }`: *const [u16]
+  sig Item@32:1 `pub fn array_to_slice_ptr(a: *const [...`: fn(*const [u16; 2]) -> *const [u16]
+== array_to_slice_ptr::{constant}@32:43
+typeck array_to_slice_ptr::{constant#0}
+  AnonConst@32:43 `2`: usize
+  ExprLit@32:43 `2`: usize
+== to_dyn
+typeck to_dyn
+  Param@36:15 `s`: &Sq
+  PatBinding@36:15 `s`: &Sq mode=""
+  Block@36:30 `{ let d: &dyn Shape = s; d.area() }`: u32
+  Ty@37:13 `dyn Shape`: dyn Shape
+  Ty@37:12 `&dyn Shape`: &dyn Shape
+  ExprPath@37:25 `s`: &Sq
+      adj Deref(Builtin) -> Sq
+      adj Borrow(Ref(Not)) -> &Sq
+      adj Pointer(Unsize) -> &dyn Shape
+  LetStmt@37:5 `let d: &dyn Shape = s;`: &dyn Shape
+  PatBinding@37:9 `d`: &dyn Shape mode=""
+  ExprMethodCall@38:5 `d.area()`: u32 args=[dyn Shape] res=AssocFn(Shape::area)
+  ExprPath@38:5 `d`: &dyn Shape
+      adj Deref(Builtin) -> dyn Shape
+      adj Borrow(Ref(Not)) -> &dyn Shape
+  ExprBlock@36:30 `{ let d: &dyn Shape = s; d.area() }`: u32
+  sig Item@36:1 `pub fn to_dyn(s: &Sq) -> u32 { let d:...`: fn(&Sq) -> u32
+== to_dyn_let_annot
+typeck to_dyn_let_annot
+  Block@41:34 `{ let s = Sq(3); let d: &dyn Shape = ...`: u32
+  ExprCall@42:13 `Sq(3)`: Sq
+  ExprPath@42:13 `Sq`: fn(u32) -> Sq {Sq}
+  ExprLit@42:16 `3`: u32
+  LetStmt@42:5 `let s = Sq(3);`: Sq
+  PatBinding@42:9 `s`: Sq mode=""
+  Ty@43:13 `dyn Shape`: dyn Shape
+  Ty@43:12 `&dyn Shape`: &dyn Shape
+  ExprAddrOf@43:25 `&s`: &Sq
+      adj Deref(Builtin) -> Sq
+      adj Borrow(Ref(Not)) -> &Sq
+      adj Pointer(Unsize) -> &dyn Shape
+  ExprPath@43:26 `s`: Sq
+  LetStmt@43:5 `let d: &dyn Shape = &s;`: &dyn Shape
+  PatBinding@43:9 `d`: &dyn Shape mode=""
+  ExprMethodCall@44:5 `d.area()`: u32 args=[dyn Shape] res=AssocFn(Shape::area)
+  ExprPath@44:5 `d`: &dyn Shape
+      adj Deref(Builtin) -> dyn Shape
+      adj Borrow(Ref(Not)) -> &dyn Shape
+  ExprBlock@41:34 `{ let s = Sq(3); let d: &dyn Shape = ...`: u32
+  sig Item@41:1 `pub fn to_dyn_let_annot() -> u32 { le...`: fn() -> u32
+== custom_ptr
+typeck custom_ptr
+  Param@47:19 `p`: MyPtr<Sq>
+  PatBinding@47:19 `p`: MyPtr<Sq> mode=""
+  Block@47:53 `{ p }`: MyPtr<dyn Shape>
+  ExprPath@48:5 `p`: MyPtr<Sq>
+      adj Pointer(Unsize) -> MyPtr<dyn Shape>
+  ExprBlock@47:53 `{ p }`: MyPtr<dyn Shape>
+      adj Pointer(Unsize) -> MyPtr<dyn Shape>
+  sig Item@47:1 `pub fn custom_ptr(p: MyPtr<Sq>) -> My...`: fn(MyPtr<Sq>) -> MyPtr<dyn Shape>
+== custom_ptr_slice
+typeck custom_ptr_slice
+  Param@51:25 `p`: MyPtr<[u8; 8]>
+  PatBinding@51:25 `p`: MyPtr<[u8; 8]> mode=""
+  Block@51:59 `{ p }`: MyPtr<[u8]>
+  ExprPath@52:5 `p`: MyPtr<[u8; 8]>
+      adj Pointer(Unsize) -> MyPtr<[u8]>
+  ExprBlock@51:59 `{ p }`: MyPtr<[u8]>
+  sig Item@51:1 `pub fn custom_ptr_slice(p: MyPtr<[u8;...`: fn(MyPtr<[u8; 8]>) -> MyPtr<[u8]>
+== custom_ptr_slice::{constant}@51:39
+typeck custom_ptr_slice::{constant#0}
+  AnonConst@51:39 `8`: usize
+  ExprLit@51:39 `8`: usize

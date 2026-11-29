@@ -1,0 +1,6 @@
+#![feature(prelude_import)]
+extern crate std;
+#[prelude_import]
+use std::prelude::rust_2024::*;
+async fn run<F: AsyncFn(i32) -> i32>(f: F) -> i32 { f(1).await }
+async fn g() -> i32 { run(async |x| x + 1).await }

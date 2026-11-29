@@ -40,6 +40,15 @@ func (a *ABIParamResultInfo) Config() *ABIConfig {
 	return a.config
 }
 
+// Clone returns a copy of a whose parameter and result assignments can be
+// modified (for example given names) without affecting a.
+func (a *ABIParamResultInfo) Clone() *ABIParamResultInfo {
+	c := *a
+	c.inparams = append([]ABIParamAssignment(nil), a.inparams...)
+	c.outparams = append([]ABIParamAssignment(nil), a.outparams...)
+	return &c
+}
+
 func (a *ABIParamResultInfo) InParams() []ABIParamAssignment {
 	return a.inparams
 }
@@ -270,6 +279,64 @@ type ABIConfig struct {
 	offsetForLocals int64 // e.g., obj.(*Link).Arch.FixedFrameSize -- extra linkage information on some architectures.
 	regAmounts      RegAmounts
 	which           obj.ABI
+	regMap          *RegMap // non-nil for foreign (non-Go) calling conventions
+}
+
+// RegMap describes the register sequences of a foreign (non-Go) calling
+// convention, such as the SysV C ABI used by non-Go frontends of the SSA
+// backend. Entries are register numbers in the SSA backend's architecture
+// numbering (ssa.Config registers). For such an ABI, integer RegIndex
+// values 0..len(IntParams)-1 select IntParams (for parameters) or
+// IntResults (for results), and float RegIndex values
+// len(IntParams)+i select FloatParams[i] or FloatResults[i].
+type RegMap struct {
+	IntParams    []int8
+	FloatParams  []int8
+	IntResults   []int8
+	FloatResults []int8
+}
+
+// NewForeignABIConfig returns an ABI configuration for a foreign calling
+// convention whose register sequences are given by m. Parameter and result
+// assignments for such ABIs are not computed by this package; callers build
+// them with NewABIParamAssignment and NewABIParamResultInfo.
+func NewForeignABIConfig(m *RegMap, offsetForLocals int64, which obj.ABI) *ABIConfig {
+	if len(m.IntResults) > len(m.IntParams) {
+		base.Fatalf("foreign ABI has more integer result registers than parameter registers")
+	}
+	return &ABIConfig{offsetForLocals: offsetForLocals, regAmounts: RegAmounts{len(m.IntParams), len(m.FloatParams)}, which: which, regMap: m}
+}
+
+// RegMap returns the register sequences of a foreign calling convention,
+// or nil for the Go ABIs.
+func (config *ABIConfig) RegMap() *RegMap {
+	return config.regMap
+}
+
+// NewABIParamAssignment returns an assignment of a parameter or result of
+// type t to the registers regs or, if regs is empty, to the stack at the
+// given offset from the start of the argument area. It is used together
+// with NewABIParamResultInfo by foreign calling conventions.
+func NewABIParamAssignment(t *types.Type, name *ir.Name, regs []RegIndex, offset int32) ABIParamAssignment {
+	if len(regs) > 0 {
+		offset = -1
+	}
+	return ABIParamAssignment{Type: t, Name: name, Registers: regs, offset: offset}
+}
+
+// NewABIParamResultInfo assembles the parameter and result assignments of a
+// foreign calling convention, computed outside this package. stackSize is
+// the size of the stack argument area; foreign conventions have no spill
+// area for register parameters.
+func NewABIParamResultInfo(config *ABIConfig, in, out []ABIParamAssignment, stackSize int64) *ABIParamResultInfo {
+	info := &ABIParamResultInfo{inparams: in, outparams: out, offsetToSpillArea: config.offsetForLocals + stackSize, config: config}
+	for _, p := range in {
+		info.inRegistersUsed += len(p.Registers)
+	}
+	for _, p := range out {
+		info.outRegistersUsed += len(p.Registers)
+	}
+	return info
 }
 
 // NewABIConfig returns a new ABI configuration for an architecture with

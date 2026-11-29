@@ -1,0 +1,97 @@
+#![feature(prelude_import)]
+#![feature(reborrow)]
+extern crate std;
+#[prelude_import]
+use std::prelude::rust_2021::*;
+use std::marker::{CoerceShared, Reborrow};
+
+struct Unit;
+#[automatically_derived]
+impl ::core::marker::Reborrow for Unit { }
+
+struct Mut<'a, T>(&'a mut T);
+#[automatically_derived]
+impl<'a, T> ::core::marker::Reborrow for Mut<'a, T> { }
+
+#[coerce_shared(Ref<'a, T>)]
+struct MutRef<'a, T: ?Sized> {
+    r: &'a mut T,
+}
+#[automatically_derived]
+impl<'a, T: ?Sized> ::core::marker::Reborrow for MutRef<'a, T> { }
+#[automatically_derived]
+impl<'a, 'a_, T: ?Sized> ::core::marker::CoerceShared<Ref<'a_, T>> for
+    MutRef<'a, T> where 'a: 'a_ {
+}
+
+struct Ref<'a, T: ?Sized>(&'a T);
+
+#[coerce_shared(Shared<'a, 'b, U, N>)]
+struct Two<'a, 'b, U: Clone, const N : usize = 2> where U: Default {
+    a: &'a mut U,
+    b: &'b mut [U; N],
+}
+#[automatically_derived]
+impl<'a, 'b, U: Clone, const N : usize> ::core::marker::Reborrow for
+    Two<'a, 'b, U, N> where U: Default {
+}
+#[automatically_derived]
+impl<'a, 'b, 'a_, 'b_, U: Clone, const N : usize>
+    ::core::marker::CoerceShared<Shared<'a_, 'b_, U, N>> for Two<'a, 'b, U, N>
+    where U: Default, 'a: 'a_, 'b: 'b_ {
+}
+
+struct Shared<'a, 'b, U, const N : usize>(&'a U, &'b [U; N]);
+
+#[coerce_shared(Clash<'a, 'a_>)]
+struct Clash<'a, 'a_> {
+    a: &'a mut u8,
+    b: &'a_ mut u8,
+}
+#[automatically_derived]
+impl<'a, 'a_> ::core::marker::Reborrow for Clash<'a, 'a_> { }
+#[automatically_derived]
+impl<'a, 'a_, 'a__, 'a___> ::core::marker::CoerceShared<Clash<'a__, 'a___>>
+    for Clash<'a, 'a_> where 'a: 'a__, 'a_: 'a___ {
+}
+
+#[coerce_shared(NoLifetimes<T>)]
+struct NoLifetimes<T = u8>(T);
+#[automatically_derived]
+impl<T> ::core::marker::CoerceShared<NoLifetimes<T>> for NoLifetimes<T> { }
+
+struct Defaults<'a, T = u32, const N : usize = 1>(&'a mut [T; N]);
+#[automatically_derived]
+impl<'a, T, const N : usize> ::core::marker::Reborrow for Defaults<'a, T, N> {
+}
+
+struct Raw<'a>(&'a mut ());
+#[automatically_derived]
+impl<'a> ::core::marker::Reborrow for Raw<'a> { }
+
+#[coerce_shared(crate::Ref<'a, str>)]
+struct Path<'a>(&'a mut str);
+#[automatically_derived]
+impl<'a, 'a_> ::core::marker::CoerceShared<crate::Ref<'a_, str>> for Path<'a>
+    where 'a: 'a_ {
+}
+
+#[allow(dead_code)]
+struct Attrs<'a, #[allow(unused)] T>(&'a mut T);
+#[automatically_derived]
+impl<'a, T> ::core::marker::Reborrow for Attrs<'a, T> { }
+
+#[coerce_shared(Ref<'x, X>)]
+struct Rename<'x, X>(&'x mut X);
+#[automatically_derived]
+impl<'x, X> ::core::marker::Reborrow for Rename<'x, X> { }
+#[automatically_derived]
+impl<'x, 'x_, X> ::core::marker::CoerceShared<Ref<'x_, X>> for Rename<'x, X>
+    where 'x: 'x_ {
+}
+
+fn body() {
+    struct Local<'a>(&'a mut u8);
+    #[automatically_derived]
+    impl<'a> ::core::marker::Reborrow for Local<'a> { }
+}

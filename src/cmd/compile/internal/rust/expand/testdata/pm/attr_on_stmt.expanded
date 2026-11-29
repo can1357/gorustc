@@ -1,0 +1,10 @@
+#![feature(prelude_import)]
+#![feature(proc_macro_hygiene, stmt_expr_attributes)]
+extern crate std;
+#[prelude_import]
+use std::prelude::rust_2021::*;
+extern crate pmtest;
+use pmtest::{ShowInput, record, replace, respan_attr, make, remember, recall};
+fn f() {
+    fn replaced() {}
+}

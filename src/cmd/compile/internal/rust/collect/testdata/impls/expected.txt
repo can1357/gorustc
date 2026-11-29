@@ -1,0 +1,6 @@
+b_allowed: accepted
+b_empty: accepted
+b_missing_attr: rejected: error[E0390]: cannot define inherent `impl` for a type outside of the crate where the type is defined
+b_no_marker: accepted
+b_prim_missing_attr: rejected: error[E0390]: cannot define inherent `impl` for primitive types outside of `core`
+core_prims: accepted

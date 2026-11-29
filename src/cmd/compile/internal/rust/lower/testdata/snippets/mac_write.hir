@@ -1,0 +1,22 @@
+extern crate std;
+#[attr = PreludeImport]
+use std::prelude::rust_2024::*;
+use std::fmt;
+struct P(i32);
+impl fmt::Display for P {
+    fn fmt(&self, f: &'_ mut fmt::Formatter<'_>)
+        ->
+            fmt::Result {
+        match branch(f.write_fmt({
+                        super let args = (&self.0,);
+                        super let args = [format_argument::new_display(args.0)];
+                        unsafe {
+                            format_arguments::new(b"\x02P(\xc0\x01)\x00", &args)
+                        }
+                    })) {
+            Break {  0: residual } => return from_residual(residual),
+            Continue {  0: val } => val,
+        };
+        f.write_fmt(format_arguments::from_str("\n"))
+    }
+}

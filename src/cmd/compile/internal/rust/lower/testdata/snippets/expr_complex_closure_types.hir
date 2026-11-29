@@ -1,0 +1,6 @@
+extern crate std;
+#[attr = PreludeImport]
+use std::prelude::rust_2024::*;
+fn apply<F>(f: F) -> i32 where F: for Fn(&'_ dyn Fn(i32) -> i32) ->
+    i32 { f(&(|x| x)) }
+fn g() -> i32 { apply(|h| h(1) + h(2)) }

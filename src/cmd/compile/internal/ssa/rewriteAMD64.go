@@ -2420,12 +2420,24 @@ func rewriteValueAMD64(v *Value) bool {
 		return rewriteValueAMD64_OpAtomicCompareAndSwap32(v)
 	case OpAtomicCompareAndSwap64:
 		return rewriteValueAMD64_OpAtomicCompareAndSwap64(v)
+	case OpAtomicCompareAndSwapOld16:
+		return rewriteValueAMD64_OpAtomicCompareAndSwapOld16(v)
+	case OpAtomicCompareAndSwapOld32:
+		return rewriteValueAMD64_OpAtomicCompareAndSwapOld32(v)
+	case OpAtomicCompareAndSwapOld64:
+		return rewriteValueAMD64_OpAtomicCompareAndSwapOld64(v)
+	case OpAtomicCompareAndSwapOld8:
+		return rewriteValueAMD64_OpAtomicCompareAndSwapOld8(v)
+	case OpAtomicExchange16:
+		return rewriteValueAMD64_OpAtomicExchange16(v)
 	case OpAtomicExchange32:
 		return rewriteValueAMD64_OpAtomicExchange32(v)
 	case OpAtomicExchange64:
 		return rewriteValueAMD64_OpAtomicExchange64(v)
 	case OpAtomicExchange8:
 		return rewriteValueAMD64_OpAtomicExchange8(v)
+	case OpAtomicLoad16:
+		return rewriteValueAMD64_OpAtomicLoad16(v)
 	case OpAtomicLoad32:
 		return rewriteValueAMD64_OpAtomicLoad32(v)
 	case OpAtomicLoad64:
@@ -2442,6 +2454,8 @@ func rewriteValueAMD64(v *Value) bool {
 		return rewriteValueAMD64_OpAtomicOr64value(v)
 	case OpAtomicOr8:
 		return rewriteValueAMD64_OpAtomicOr8(v)
+	case OpAtomicStore16:
+		return rewriteValueAMD64_OpAtomicStore16(v)
 	case OpAtomicStore32:
 		return rewriteValueAMD64_OpAtomicStore32(v)
 	case OpAtomicStore64:
@@ -3801,6 +3815,9 @@ func rewriteValueAMD64(v *Value) bool {
 		return rewriteValueAMD64_OpIsSliceInBounds(v)
 	case OpIsZeroVec:
 		return rewriteValueAMD64_OpIsZeroVec(v)
+	case OpLandingPad:
+		v.Op = OpAMD64LoweredLandingPad
+		return true
 	case OpLeadingZerosInt32x16:
 		v.Op = OpAMD64VPLZCNTD512
 		return true
@@ -4071,6 +4088,8 @@ func rewriteValueAMD64(v *Value) bool {
 	case OpMaxUint8x64:
 		v.Op = OpAMD64VPMAXUB512
 		return true
+	case OpMemFence:
+		return rewriteValueAMD64_OpMemFence(v)
 	case OpMin32F:
 		return rewriteValueAMD64_OpMin32F(v)
 	case OpMin64F:
@@ -5758,6 +5777,9 @@ func rewriteValueAMD64(v *Value) bool {
 		return rewriteValueAMD64_OpSpectreIndex(v)
 	case OpSpectreSliceIndex:
 		return rewriteValueAMD64_OpSpectreSliceIndex(v)
+	case OpSpinHint:
+		v.Op = OpAMD64PAUSE
+		return true
 	case OpSqrt:
 		v.Op = OpAMD64SQRTSD
 		return true
@@ -5995,6 +6017,12 @@ func rewriteValueAMD64(v *Value) bool {
 		return true
 	case OpTailCall:
 		v.Op = OpAMD64CALLtail
+		return true
+	case OpTailInterCall:
+		v.Op = OpAMD64CALLtailinter
+		return true
+	case OpTrap:
+		v.Op = OpAMD64UD2
 		return true
 	case OpTrunc:
 		return rewriteValueAMD64_OpTrunc(v)
@@ -65991,6 +66019,89 @@ func rewriteValueAMD64_OpAtomicCompareAndSwap64(v *Value) bool {
 		return true
 	}
 }
+func rewriteValueAMD64_OpAtomicCompareAndSwapOld16(v *Value) bool {
+	v_3 := v.Args[3]
+	v_2 := v.Args[2]
+	v_1 := v.Args[1]
+	v_0 := v.Args[0]
+	// match: (AtomicCompareAndSwapOld16 ptr old new_ mem)
+	// result: (CMPXCHGWlockold ptr old new_ mem)
+	for {
+		ptr := v_0
+		old := v_1
+		new_ := v_2
+		mem := v_3
+		v.reset(OpAMD64CMPXCHGWlockold)
+		v.AddArg4(ptr, old, new_, mem)
+		return true
+	}
+}
+func rewriteValueAMD64_OpAtomicCompareAndSwapOld32(v *Value) bool {
+	v_3 := v.Args[3]
+	v_2 := v.Args[2]
+	v_1 := v.Args[1]
+	v_0 := v.Args[0]
+	// match: (AtomicCompareAndSwapOld32 ptr old new_ mem)
+	// result: (CMPXCHGLlockold ptr old new_ mem)
+	for {
+		ptr := v_0
+		old := v_1
+		new_ := v_2
+		mem := v_3
+		v.reset(OpAMD64CMPXCHGLlockold)
+		v.AddArg4(ptr, old, new_, mem)
+		return true
+	}
+}
+func rewriteValueAMD64_OpAtomicCompareAndSwapOld64(v *Value) bool {
+	v_3 := v.Args[3]
+	v_2 := v.Args[2]
+	v_1 := v.Args[1]
+	v_0 := v.Args[0]
+	// match: (AtomicCompareAndSwapOld64 ptr old new_ mem)
+	// result: (CMPXCHGQlockold ptr old new_ mem)
+	for {
+		ptr := v_0
+		old := v_1
+		new_ := v_2
+		mem := v_3
+		v.reset(OpAMD64CMPXCHGQlockold)
+		v.AddArg4(ptr, old, new_, mem)
+		return true
+	}
+}
+func rewriteValueAMD64_OpAtomicCompareAndSwapOld8(v *Value) bool {
+	v_3 := v.Args[3]
+	v_2 := v.Args[2]
+	v_1 := v.Args[1]
+	v_0 := v.Args[0]
+	// match: (AtomicCompareAndSwapOld8 ptr old new_ mem)
+	// result: (CMPXCHGBlockold ptr old new_ mem)
+	for {
+		ptr := v_0
+		old := v_1
+		new_ := v_2
+		mem := v_3
+		v.reset(OpAMD64CMPXCHGBlockold)
+		v.AddArg4(ptr, old, new_, mem)
+		return true
+	}
+}
+func rewriteValueAMD64_OpAtomicExchange16(v *Value) bool {
+	v_2 := v.Args[2]
+	v_1 := v.Args[1]
+	v_0 := v.Args[0]
+	// match: (AtomicExchange16 ptr val mem)
+	// result: (XCHGW val ptr mem)
+	for {
+		ptr := v_0
+		val := v_1
+		mem := v_2
+		v.reset(OpAMD64XCHGW)
+		v.AddArg3(val, ptr, mem)
+		return true
+	}
+}
 func rewriteValueAMD64_OpAtomicExchange32(v *Value) bool {
 	v_2 := v.Args[2]
 	v_1 := v.Args[1]
@@ -66033,6 +66144,19 @@ func rewriteValueAMD64_OpAtomicExchange8(v *Value) bool {
 		mem := v_2
 		v.reset(OpAMD64XCHGB)
 		v.AddArg3(val, ptr, mem)
+		return true
+	}
+}
+func rewriteValueAMD64_OpAtomicLoad16(v *Value) bool {
+	v_1 := v.Args[1]
+	v_0 := v.Args[0]
+	// match: (AtomicLoad16 ptr mem)
+	// result: (MOVWatomicload ptr mem)
+	for {
+		ptr := v_0
+		mem := v_1
+		v.reset(OpAMD64MOVWatomicload)
+		v.AddArg2(ptr, mem)
 		return true
 	}
 }
@@ -66145,6 +66269,25 @@ func rewriteValueAMD64_OpAtomicOr8(v *Value) bool {
 		mem := v_2
 		v.reset(OpAMD64ORBlock)
 		v.AddArg3(ptr, val, mem)
+		return true
+	}
+}
+func rewriteValueAMD64_OpAtomicStore16(v *Value) bool {
+	v_2 := v.Args[2]
+	v_1 := v.Args[1]
+	v_0 := v.Args[0]
+	b := v.Block
+	typ := &b.Func.Config.Types
+	// match: (AtomicStore16 ptr val mem)
+	// result: (Select1 (XCHGW <types.NewTuple(typ.UInt16,types.TypeMem)> val ptr mem))
+	for {
+		ptr := v_0
+		val := v_1
+		mem := v_2
+		v.reset(OpSelect1)
+		v0 := b.NewValue0(v.Pos, OpAMD64XCHGW, types.NewTuple(typ.UInt16, types.TypeMem))
+		v0.AddArg3(val, ptr, mem)
+		v.AddArg(v0)
 		return true
 	}
 }
@@ -72949,6 +73092,32 @@ func rewriteValueAMD64_OpMax64F(v *Value) bool {
 		v.AddArg(v0)
 		return true
 	}
+}
+func rewriteValueAMD64_OpMemFence(v *Value) bool {
+	v_0 := v.Args[0]
+	// match: (MemFence [true] mem)
+	// result: (MFENCE mem)
+	for {
+		if auxIntToBool(v.AuxInt) != true {
+			break
+		}
+		mem := v_0
+		v.reset(OpAMD64MFENCE)
+		v.AddArg(mem)
+		return true
+	}
+	// match: (MemFence [false] mem)
+	// result: (LoweredCompilerBarrier mem)
+	for {
+		if auxIntToBool(v.AuxInt) != false {
+			break
+		}
+		mem := v_0
+		v.reset(OpAMD64LoweredCompilerBarrier)
+		v.AddArg(mem)
+		return true
+	}
+	return false
 }
 func rewriteValueAMD64_OpMin32F(v *Value) bool {
 	v_1 := v.Args[1]

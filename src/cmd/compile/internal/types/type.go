@@ -1626,6 +1626,22 @@ func init() {
 	TypeMask.align = 8
 }
 
+// NewMemBlock returns a new pointer-free TSSA type of the given size and
+// alignment (a power of two, at most 128), describing an opaque block of
+// memory. Non-Go frontends of the SSA backend
+// (cmd/compile/internal/rust/backend) use it for stack slots and by-value
+// memory arguments. Values of this type are never SSA'd; only its address
+// is used.
+func NewMemBlock(size, align int64) *Type {
+	if align <= 0 || align > 128 || align&(align-1) != 0 || size < 0 {
+		base.Fatalf("NewMemBlock: bad size %d / alignment %d", size, align)
+	}
+	t := newSSA(fmt.Sprintf("mem%d_%d", size, align))
+	t.width = size
+	t.align = uint8(align)
+	return t
+}
+
 // NewNamed returns a new named type for the given type name. obj should be an
 // ir.Name. The new type is incomplete (marked as TFORW kind), and the underlying
 // type should be set later via SetUnderlying(). References to the type are

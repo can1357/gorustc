@@ -1,0 +1,5 @@
+#![attr = Feature([unsafe_binders#0])]
+extern crate std;
+#[attr = PreludeImport]
+use std::prelude::rust_2024::*;
+fn f(x: unsafe<'a> &'a i32) { }

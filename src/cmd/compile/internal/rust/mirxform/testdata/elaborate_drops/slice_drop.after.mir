@@ -1,0 +1,19 @@
+// MIR for `slice_drop` after ElaborateDrops
+
+fn slice_drop(_1: Box<[S]>) -> () {
+    debug a => _1;
+    let mut _0: ();
+
+    bb0: {
+        _0 = const ();
+        drop(_1) -> [return: bb1, unwind: bb2];
+    }
+
+    bb1: {
+        return;
+    }
+
+    bb2 (cleanup): {
+        resume;
+    }
+}

@@ -1,0 +1,14 @@
+#![feature(prelude_import)]
+extern crate std;
+#[prelude_import]
+use std::prelude::rust_2018::*;
+// edition:2018
+pub fn r#async(r#async: bool, r#await: i32) {
+    if !r#async { ::core::panicking::panic("assertion failed: r#async") };
+    if !(r#await > 1) {
+        { ::std::rt::panic_fmt(format_args!("raw {0} message", r#await)); }
+    };
+    if !(r#async || r#await == 2) {
+        ::core::panicking::panic("assertion failed: r#async || r#await == 2")
+    };
+}

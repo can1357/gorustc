@@ -1,0 +1,22 @@
+fn index_assign(_1: &mut [i32; 3], _2: usize) -> () {
+debug a => _1;
+debug i => _2;
+let _3: usize;
+let mut _0: ();
+let mut _4: bool;
+bb0: {
+StorageLive(_3);
+_3 = copy _2;
+_4 = Lt(copy _3, const 3_usize);
+assert(move _4, "index out of bounds: the length is {} but the index is {}", const 3_usize, copy _3) -> [success: bb1, unwind: bb2];
+}
+bb1: {
+(*_1)[_3] = const 7_i32;
+StorageDead(_3);
+_0 = const ();
+return;
+}
+bb2 (cleanup): {
+resume;
+}
+}

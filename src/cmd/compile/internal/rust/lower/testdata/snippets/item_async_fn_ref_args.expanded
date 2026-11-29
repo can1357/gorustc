@@ -1,0 +1,5 @@
+#![feature(prelude_import)]
+extern crate std;
+#[prelude_import]
+use std::prelude::rust_2024::*;
+async fn f(x: &i32, s: &str) -> usize { s.len() + *x as usize }

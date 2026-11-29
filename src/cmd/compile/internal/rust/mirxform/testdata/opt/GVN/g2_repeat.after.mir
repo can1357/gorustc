@@ -1,0 +1,43 @@
+// MIR for `g2_repeat` after GVN
+
+fn g2_repeat(_1: u8) -> [u8; 8] {
+    debug x => _1;
+    let mut _0: [u8; 8];
+    let mut _2: u8;
+    let mut _3: u8;
+    let mut _4: u8;
+    let mut _5: u8;
+    let mut _6: u8;
+    let mut _7: u8;
+    let mut _8: u8;
+    let mut _9: u8;
+
+    bb0: {
+        StorageLive(_2);
+        _2 = copy _1;
+        StorageLive(_3);
+        _3 = copy _1;
+        StorageLive(_4);
+        _4 = copy _1;
+        StorageLive(_5);
+        _5 = copy _1;
+        StorageLive(_6);
+        _6 = copy _1;
+        StorageLive(_7);
+        _7 = copy _1;
+        StorageLive(_8);
+        _8 = copy _1;
+        StorageLive(_9);
+        _9 = copy _1;
+        _0 = [copy _1; 8];
+        StorageDead(_9);
+        StorageDead(_8);
+        StorageDead(_7);
+        StorageDead(_6);
+        StorageDead(_5);
+        StorageDead(_4);
+        StorageDead(_3);
+        StorageDead(_2);
+        return;
+    }
+}

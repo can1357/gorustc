@@ -1,0 +1,21 @@
+// MIR for `mb_u8_u16` after MatchBranchSimplification
+
+fn mb_u8_u16(_1: u8) -> u16 {
+    debug x => _1;
+    let mut _0: u16;
+    let mut _2: u8;
+    scope 1 (inlined #[track_caller] unreachable_unchecked) {
+        scope 2 (inlined ub_checks::check_language_ub) {
+            scope 3 (inlined ub_checks::check_language_ub::runtime) {
+            }
+        }
+    }
+
+    bb0: {
+        StorageLive(_2);
+        _2 = no_retag copy _1;
+        _0 = copy _2 as u16 (IntToInt);
+        StorageDead(_2);
+        return;
+    }
+}

@@ -1985,8 +1985,9 @@ func makePjcCtx(ctxt *obj.Link) padJumpsCtx {
 		return padJumpsCtx(0)
 	}
 
-	// Disable jump padding for hand written assembly code.
-	if ctxt.IsAsm {
+	// Disable jump padding for hand written assembly code, and when
+	// asked to.
+	if ctxt.IsAsm || ctxt.NoJumpPadding {
 		return padJumpsCtx(0)
 	}
 

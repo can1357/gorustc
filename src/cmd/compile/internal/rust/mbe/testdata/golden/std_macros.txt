@@ -1,0 +1,298 @@
+== 453:13
+> expanding `matches! { x, Some(1..=5) | None }`
+> to `#[allow(non_exhaustive_omitted_patterns)] match x
+| { Some(1..=5) | None => true, _ => false }`
+== 454:13
+> expanding `matches! { x, Some(y) if y > 2 }`
+> to `#[allow(non_exhaustive_omitted_patterns)] match x
+| { Some(y) if y > 2 => true, _ => false }`
+== 455:13
+> expanding `vec! {  }`
+> to `$crate :: vec :: Vec :: new()`
+== 456:13
+> expanding `vec! { 0u8; 16 }`
+> to `$crate :: vec :: from_elem_global(0u8, 16)`
+== 457:13
+> expanding `vec! { 1, 2, 3, }`
+> to `$crate :: boxed ::
+| box_assume_init_into_vec_unsafe($crate :: intrinsics ::
+| write_box_via_move($crate :: boxed :: Box :: new_uninit(), [1, 2, 3]))`
+== 458:13
+> expanding `write! { f, "{} {}", 1, x }`
+> to `f.write_fmt($crate :: format_args! ("{} {}", 1, x))`
+== 459:13
+> expanding `writeln! { f }`
+> to `$crate :: write! (f, "\n")`
+> expanding `write! { f, "\n" }`
+> to `f.write_fmt($crate :: format_args! ("\n"))`
+== 460:13
+> expanding `writeln! { f, "x = {x}" }`
+> to `f.write_fmt($crate :: format_args_nl! ("x = {x}"))`
+== 461:5
+> expanding `assert_eq! { 1 + 1, 2 }`
+> to `{
+|     match (& 1 + 1, & 2)
+|     {
+|         (left_val, right_val) =>
+|         {
+|             if ! (* left_val == * right_val)
+|             {
+|                 let kind = $crate :: panicking :: AssertKind :: Eq; $crate ::
+|                 panicking ::
+|                 assert_failed(kind, & * left_val, & * right_val, $crate ::
+|                 option :: Option :: None);
+|             }
+|         }
+|     }
+| }`
+== 462:5
+> expanding `assert_eq! { a, b, "values differ: {}", c }`
+> to `{
+|     match (& a, & b)
+|     {
+|         (left_val, right_val) =>
+|         {
+|             if ! (* left_val == * right_val)
+|             {
+|                 let kind = $crate :: panicking :: AssertKind :: Eq; $crate ::
+|                 panicking ::
+|                 assert_failed(kind, & * left_val, & * right_val, $crate ::
+|                 option :: Option ::
+|                 Some($crate :: format_args! ("values differ: {}", c)));
+|             }
+|         }
+|     }
+| }`
+== 463:5
+> expanding `debug_assert! { x.is_ok(), "msg" }`
+> to `if $crate :: cfg! (debug_assertions) { $crate :: assert! (x.is_ok(), "msg"); }`
+== 464:13
+> expanding `r#try! { f.call() }`
+> to `match f.call()
+| {
+|     $crate :: result :: Result :: Ok(val) => val, $crate :: result :: Result
+|     :: Err(err) =>
+|     {
+|         return $crate :: result :: Result ::
+|         Err($crate :: convert :: From :: from(err));
+|     }
+| }`
+== 465:13
+> expanding `dbg! {  }`
+> to `$crate :: eprintln!
+| ("[{}:{}:{}]", $crate :: file! (), $crate :: line! (), $crate :: column! ())`
+== 466:13
+> expanding `dbg! { x + 1 }`
+> to `match x + 1
+| {
+|     tmp =>
+|     {
+|         $crate :: eprintln!
+|         ("[{}:{}:{}] {} = {:#?}", $crate :: file! (), $crate :: line! (),
+|         $crate :: column! (), $crate :: stringify! (x + 1), && tmp as & dyn
+|         $crate :: fmt :: Debug,); tmp
+|     }
+| }`
+== 467:13
+> expanding `dbg! { a, b, }`
+> to `($crate :: dbg! (a), $crate :: dbg! (b),)`
+> expanding `dbg! { a }`
+> to `match a
+| {
+|     tmp =>
+|     {
+|         $crate :: eprintln!
+|         ("[{}:{}:{}] {} = {:#?}", $crate :: file! (), $crate :: line! (),
+|         $crate :: column! (), $crate :: stringify! (a), && tmp as & dyn $crate
+|         :: fmt :: Debug,); tmp
+|     }
+| }`
+> expanding `dbg! { b }`
+> to `match b
+| {
+|     tmp =>
+|     {
+|         $crate :: eprintln!
+|         ("[{}:{}:{}] {} = {:#?}", $crate :: file! (), $crate :: line! (),
+|         $crate :: column! (), $crate :: stringify! (b), && tmp as & dyn $crate
+|         :: fmt :: Debug,); tmp
+|     }
+| }`
+== 468:13
+> expanding `hash_map! { 1 => "a", 2 => "b" }`
+> to `{
+|     let mut map = $crate :: collections :: HashMap ::
+|     with_capacity(const { $crate :: repetition_utils! (@ count 1, 2) });
+|     map.insert(1, "a"); map.insert(2, "b"); map
+| }`
+== 469:13
+> expanding `hash_map! {  }`
+> to `{ $crate :: collections :: HashMap :: new() }`
+== 472:1
+> expanding `thread_local! { static FOO: Cell<u32> = Cell::new(1); }`
+> to `$crate :: thread_local_process_attrs!
+| ([] []; static FOO: Cell<u32> = Cell::new(1););`
+> expanding `thread_local_process_attrs! { [] []; static FOO: Cell<u32> = Cell::new(1); }`
+> to ` const FOO : $crate :: thread :: LocalKey < Cell<u32> > = $crate ::
+| thread_local_inner! (@ key Cell<u32>, , Cell::new(1));`
+> expanding `thread_local_inner! { @ key Cell<u32>, , Cell::new(1) }`
+> to `{
+|     #[allow(mismatched_lifetime_syntaxes)] #[inline] fn
+|     __rust_std_internal_init_fn(_lifetime_elision : $crate :: marker ::
+|     PhantomData < & 'static ()>) -> Cell<u32> { Cell::new(1) } unsafe
+|     {
+|         $crate :: thread :: LocalKey ::
+|         new(| __rust_std_internal_init |
+|         {
+|             static __RUST_STD_INTERNAL_VAL : $crate :: Storage < Cell<u32>,
+|             {
+|                 #[allow(unused_mut)] let mut final_align = $crate ::
+|                 value_align :: < Cell<u32> > (); final_align
+|             }> = $crate :: Storage :: new();
+|             __RUST_STD_INTERNAL_VAL.get(__rust_std_internal_init, ||
+|             __rust_std_internal_init_fn($crate :: marker :: PhantomData))
+|         })
+|     }
+| }`
+== 476:1
+> expanding `thread_local! { /// Documented.
+| #[allow(unused)] pub static BAR: RefCell<Vec<u8>> = const
+| { RefCell::new(Vec::new()) }; static BAZ: u8 = 0; }`
+> to `$crate :: thread_local_process_attrs!
+| ([] []; #[doc = r" Documented."] #[allow(unused)] pub static BAR:
+| RefCell<Vec<u8>> = const { RefCell::new(Vec::new()) }; static BAZ: u8 = 0;);`
+> expanding `thread_local_process_attrs! { [] []; #[doc = r" Documented."] #[allow(unused)] pub static BAR:
+| RefCell<Vec<u8>> = const { RefCell::new(Vec::new()) }; static BAZ: u8 = 0; }`
+> to `$crate :: thread_local_process_attrs!
+| ([] [#[doc = r" Documented."]]; #[allow(unused)] pub static BAR:
+| RefCell<Vec<u8>> = const { RefCell::new(Vec::new()) }; static BAZ: u8 = 0;);`
+> expanding `thread_local_process_attrs! { [] [#[doc = r" Documented."]]; #[allow(unused)] pub static BAR:
+| RefCell<Vec<u8>> = const { RefCell::new(Vec::new()) }; static BAZ: u8 = 0; }`
+> to `$crate :: thread_local_process_attrs!
+| ([] [#[doc = r" Documented."] #[allow(unused)]]; pub static BAR:
+| RefCell<Vec<u8>> = const { RefCell::new(Vec::new()) }; static BAZ: u8 = 0;);`
+> expanding `thread_local_process_attrs! { [] [#[doc = r" Documented."] #[allow(unused)]]; pub static BAR:
+| RefCell<Vec<u8>> = const { RefCell::new(Vec::new()) }; static BAZ: u8 = 0; }`
+> to `#[doc = r" Documented."] #[allow(unused)] pub const BAR : $crate :: thread ::
+| LocalKey < RefCell<Vec<u8>> > = $crate :: thread_local_inner!
+| (@ key RefCell<Vec<u8>>, , const { RefCell::new(Vec::new()) }); $crate ::
+| thread_local_process_attrs! ([] []; static BAZ: u8 = 0;);`
+> expanding `thread_local_inner! { @ key RefCell<Vec<u8>>, , const { RefCell::new(Vec::new()) } }`
+> to `{
+|     #[allow(mismatched_lifetime_syntaxes)] #[inline] fn
+|     __rust_std_internal_init_fn(_lifetime_elision : $crate :: marker ::
+|     PhantomData < & 'static ()>) -> RefCell<Vec<u8>>
+|     { const { RefCell::new(Vec::new()) } } unsafe
+|     {
+|         $crate :: thread :: LocalKey ::
+|         new(| __rust_std_internal_init |
+|         {
+|             static __RUST_STD_INTERNAL_VAL : $crate :: Storage <
+|             RefCell<Vec<u8>>,
+|             {
+|                 #[allow(unused_mut)] let mut final_align = $crate ::
+|                 value_align :: < RefCell<Vec<u8>> > (); final_align
+|             }> = $crate :: Storage :: new();
+|             __RUST_STD_INTERNAL_VAL.get(__rust_std_internal_init, ||
+|             __rust_std_internal_init_fn($crate :: marker :: PhantomData))
+|         })
+|     }
+| }`
+> expanding `thread_local_process_attrs! { [] []; static BAZ: u8 = 0; }`
+> to ` const BAZ : $crate :: thread :: LocalKey < u8 > = $crate ::
+| thread_local_inner! (@ key u8, , 0);`
+> expanding `thread_local_inner! { @ key u8, , 0 }`
+> to `{
+|     #[allow(mismatched_lifetime_syntaxes)] #[inline] fn
+|     __rust_std_internal_init_fn(_lifetime_elision : $crate :: marker ::
+|     PhantomData < & 'static ()>) -> u8 { 0 } unsafe
+|     {
+|         $crate :: thread :: LocalKey ::
+|         new(| __rust_std_internal_init |
+|         {
+|             static __RUST_STD_INTERNAL_VAL : $crate :: Storage < u8,
+|             {
+|                 #[allow(unused_mut)] let mut final_align = $crate ::
+|                 value_align :: < u8 > (); final_align
+|             }> = $crate :: Storage :: new();
+|             __RUST_STD_INTERNAL_VAL.get(__rust_std_internal_init, ||
+|             __rust_std_internal_init_fn($crate :: marker :: PhantomData))
+|         })
+|     }
+| }`
+== 483:1
+> expanding `thread_local! { #[rustc_align_static(64)] static ALIGNED: u64 = 0; }`
+> to `$crate :: thread_local_process_attrs!
+| ([] []; #[rustc_align_static(64)] static ALIGNED: u64 = 0;);`
+> expanding `thread_local_process_attrs! { [] []; #[rustc_align_static(64)] static ALIGNED: u64 = 0; }`
+> to `$crate :: thread_local_process_attrs!
+| ([#[rustc_align_static(64)]] []; static ALIGNED: u64 = 0;);`
+> expanding `thread_local_process_attrs! { [#[rustc_align_static(64)]] []; static ALIGNED: u64 = 0; }`
+> to ` const ALIGNED : $crate :: thread :: LocalKey < u64 > = $crate ::
+| thread_local_inner! (@ key u64, #[rustc_align_static(64)], 0);`
+> expanding `thread_local_inner! { @ key u64, #[rustc_align_static(64)], 0 }`
+> to `{
+|     #[allow(mismatched_lifetime_syntaxes)] #[inline] fn
+|     __rust_std_internal_init_fn(_lifetime_elision : $crate :: marker ::
+|     PhantomData < & 'static ()>) -> u64 { 0 } unsafe
+|     {
+|         $crate :: thread :: LocalKey ::
+|         new(| __rust_std_internal_init |
+|         {
+|             static __RUST_STD_INTERNAL_VAL : $crate :: Storage < u64,
+|             {
+|                 {
+|                     #[rustc_align_static(64)] #[allow(unused)] static DUMMY : ()
+|                     = ();
+|                 }#[allow(unused_mut)] let mut final_align = $crate ::
+|                 value_align :: < u64 > (); $crate :: thread_local_inner!
+|                 (@ align final_align, rustc_align_static(64)); final_align
+|             }> = $crate :: Storage :: new();
+|             __RUST_STD_INTERNAL_VAL.get(__rust_std_internal_init, ||
+|             __rust_std_internal_init_fn($crate :: marker :: PhantomData))
+|         })
+|     }
+| }`
+> expanding `thread_local_inner! { @ align final_align, rustc_align_static(64) }`
+> to `let new_align : $crate :: primitive :: usize = 64; if new_align > final_align
+| { final_align = new_align; }`
+== 488:1
+> expanding `impl_float_to_int! { f32 => u8, i64 }`
+> to `#[unstable(feature = "convert_float_to_int", issue = "67057")] impl FloatToInt
+| < u8 > for f32
+| {
+|     #[inline] unsafe fn to_int_unchecked(self) -> u8
+|     { unsafe { crate :: intrinsics :: float_to_int_unchecked(self) } }
+|     #[inline] fn to_int_saturating(self) -> u8 { self as u8 } #[inline] fn
+|     to_int_checked(self) -> Option < u8 >
+|     {
+|         const LOW_THRESHOLD : f32 =
+|         {
+|             let int_min = < u8 > :: MIN as f32; let one_below_if_representable
+|             = int_min - 1.0; if one_below_if_representable == int_min
+|             { int_min.next_down() } else { one_below_if_representable }
+|         }; const HIGH_THRESHOLD : f32 =
+|         { let half = (< u8 > :: MAX / 2) + 1; half as f32 + half as f32 }; if
+|         LOW_THRESHOLD < self && self < HIGH_THRESHOLD
+|         { Some(unsafe { self.to_int_unchecked() }) } else { None }
+|     }
+| } #[unstable(feature = "convert_float_to_int", issue = "67057")] impl
+| FloatToInt < i64 > for f32
+| {
+|     #[inline] unsafe fn to_int_unchecked(self) -> i64
+|     { unsafe { crate :: intrinsics :: float_to_int_unchecked(self) } }
+|     #[inline] fn to_int_saturating(self) -> i64 { self as i64 } #[inline] fn
+|     to_int_checked(self) -> Option < i64 >
+|     {
+|         const LOW_THRESHOLD : f32 =
+|         {
+|             let int_min = < i64 > :: MIN as f32; let
+|             one_below_if_representable = int_min - 1.0; if
+|             one_below_if_representable == int_min { int_min.next_down() } else
+|             { one_below_if_representable }
+|         }; const HIGH_THRESHOLD : f32 =
+|         { let half = (< i64 > :: MAX / 2) + 1; half as f32 + half as f32 }; if
+|         LOW_THRESHOLD < self && self < HIGH_THRESHOLD
+|         { Some(unsafe { self.to_int_unchecked() }) } else { None }
+|     }
+| }`

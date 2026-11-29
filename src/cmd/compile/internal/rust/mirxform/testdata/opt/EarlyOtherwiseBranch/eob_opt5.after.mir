@@ -1,0 +1,41 @@
+// MIR for `opt5` after EarlyOtherwiseBranch
+
+fn opt5(_1: u32, _2: u32) -> u32 {
+    debug x => _1;
+    debug y => _2;
+    let mut _0: u32;
+    let mut _3: bool;
+
+    bb0: {
+        _3 = Ne(copy _1, copy _2);
+        switchInt(move _3) -> [0: bb6, otherwise: bb1];
+    }
+
+    bb1: {
+        _0 = const 0_u32;
+        goto -> bb5;
+    }
+
+    bb2: {
+        _0 = const 6_u32;
+        goto -> bb5;
+    }
+
+    bb3: {
+        _0 = const 5_u32;
+        goto -> bb5;
+    }
+
+    bb4: {
+        _0 = const 4_u32;
+        goto -> bb5;
+    }
+
+    bb5: {
+        return;
+    }
+
+    bb6: {
+        switchInt(copy _1) -> [1: bb4, 2: bb3, 3: bb2, otherwise: bb1];
+    }
+}

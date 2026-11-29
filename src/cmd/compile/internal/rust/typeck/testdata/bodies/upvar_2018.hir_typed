@@ -1,0 +1,48 @@
+// ---- end of prelude ----
+//@ edition: 2018
+// Edition 2018: closures capture whole variables, not disjoint fields.
+struct P {
+    x: i32,
+    y: i32,
+}
+
+struct NC {
+    v: i32,
+}
+
+fn take<T>(_t: T) ({ } as ())
+
+fn whole_var_read(p: P)
+    ->
+        i32 ({
+    let c =
+        (|| (((p as P).x as i32) + (1 as i32) as i32) as
+            {closure@t.rs:2584:13: 2584:15});
+    ((c as {closure@t.rs:2584:13: 2584:15})() as i32)
+} as i32)
+
+fn whole_var_mut(mut p:
+        P) ({
+    let mut c =
+        (|| (((p as P).y as i32) = (2 as i32) as ()) as
+            {closure@t.rs:2589:17: 2589:19});
+    ((c as {closure@t.rs:2589:17: 2589:19})() as ());
+} as ())
+
+fn whole_var_move(p: P,
+    n:
+        NC) ({
+    let c =
+        (move || (((p as P).x as i32) + ((n as NC).v as i32) as i32) as
+            {closure@t.rs:2594:13: 2594:20});
+    ((c as {closure@t.rs:2594:13: 2594:20})() as i32);
+} as ())
+
+fn whole_var_consume_field(p:
+        (NC,
+        i32)) ({
+    let c =
+        (|| ((take as fn(NC) {take::<NC>})(((p as (NC, i32)).0 as NC)) as ())
+            as {closure@t.rs:2599:13: 2599:15});
+    ((c as {closure@t.rs:2599:13: 2599:15})() as ());
+} as ())

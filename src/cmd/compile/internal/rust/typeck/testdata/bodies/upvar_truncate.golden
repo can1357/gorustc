@@ -1,0 +1,242 @@
+== <HasDrop as Drop>::drop
+typeck <HasDrop as Drop>::drop
+  Param@25:13 `&mut self`: &mut HasDrop
+  PatBinding@25:13 `&mut self`: &mut HasDrop mode=""
+  Block@25:24 `{}`: ()
+  ExprBlock@25:24 `{}`: ()
+  sig ImplItem@25:5 `fn drop(&mut self) {}`: fn(&mut HasDrop)
+== take
+typeck take
+  Param@33:16 `_t`: T
+  PatBinding@33:16 `_t`: T mode=""
+  Block@33:23 `{}`: ()
+  ExprBlock@33:23 `{}`: ()
+  sig Item@33:1 `pub fn take<T>(_t: T) {}`: fn(T)
+== raw_ptr_deref
+typeck raw_ptr_deref
+  Param@35:22 `p`: *const Pt
+  PatBinding@35:22 `p`: *const Pt mode=""
+  Block@35:43 `{ let c = || unsafe { (*p).x }; c() }`: i32
+  Closure@36:13 `|| unsafe { (*p).x }`: {closure@t.rs:36:13: 36:15}
+  ExprBlock@36:16 `unsafe { (*p).x }`: i32
+  Block@36:16 `unsafe { (*p).x }`: i32
+  ExprFieldAccess@36:25 `(*p).x`: i32 field=0
+  ExprUnary@36:25 `(*p)`: Pt
+  ExprPath@36:27 `p`: *const Pt
+  LetStmt@36:5 `let c = || unsafe { (*p).x };`: {closure@t.rs:36:13: 36:15}
+  PatBinding@36:9 `c`: {closure@t.rs:36:13: 36:15} mode=""
+  ExprCall@37:5 `c()`: i32 args=[{closure@t.rs:36:13: 36:15}, ()] res=AssocFn(Fn::call)
+  ExprPath@37:5 `c`: {closure@t.rs:36:13: 36:15}
+      adj Borrow(Ref(Not)) -> &{closure@t.rs:36:13: 36:15}
+  ExprBlock@35:43 `{ let c = || unsafe { (*p).x }; c() }`: i32
+  sig Item@35:1 `pub fn raw_ptr_deref(p: *const Pt) ->...`: fn(*const Pt) -> i32
+  sig Closure@36:13 `|| unsafe { (*p).x }`: extern "rust-call" fn() -> i32
+  captures raw_ptr_deref::{closure#0}:
+    p ByRef(Immutable) mut=false ty=*const Pt
+== union_field
+typeck union_field
+  Param@40:20 `u`: U
+  PatBinding@40:20 `u`: U mode=""
+  Block@40:33 `{ let c = || unsafe { u.i }; c() }`: u32
+  Closure@41:13 `|| unsafe { u.i }`: {closure@t.rs:41:13: 41:15}
+  ExprBlock@41:16 `unsafe { u.i }`: u32
+  Block@41:16 `unsafe { u.i }`: u32
+  ExprFieldAccess@41:25 `u.i`: u32 field=0
+  ExprPath@41:25 `u`: U
+  LetStmt@41:5 `let c = || unsafe { u.i };`: {closure@t.rs:41:13: 41:15}
+  PatBinding@41:9 `c`: {closure@t.rs:41:13: 41:15} mode=""
+  ExprCall@42:5 `c()`: u32 args=[{closure@t.rs:41:13: 41:15}, ()] res=AssocFn(Fn::call)
+  ExprPath@42:5 `c`: {closure@t.rs:41:13: 41:15}
+      adj Borrow(Ref(Not)) -> &{closure@t.rs:41:13: 41:15}
+  ExprBlock@40:33 `{ let c = || unsafe { u.i }; c() }`: u32
+  sig Item@40:1 `pub fn union_field(u: U) -> u32 { let...`: fn(U) -> u32
+  sig Closure@41:13 `|| unsafe { u.i }`: extern "rust-call" fn() -> u32
+  captures union_field::{closure#0}:
+    u ByRef(Immutable) mut=false ty=U
+== packed_field_ref
+typeck packed_field_ref
+  Param@45:25 `p`: Packed
+  PatBinding@45:25 `p`: Packed mode=""
+  Block@45:36 `{ let c = || { let _r = &p.a; }; c(); }`: ()
+  Closure@46:13 `|| { let _r = &p.a; }`: {closure@t.rs:46:13: 46:15}
+  ExprBlock@46:16 `{ let _r = &p.a; }`: ()
+  Block@46:16 `{ let _r = &p.a; }`: ()
+  ExprAddrOf@47:18 `&p.a`: &u8
+  ExprFieldAccess@47:19 `p.a`: u8 field=0
+  ExprPath@47:19 `p`: Packed
+  LetStmt@47:9 `let _r = &p.a;`: &u8
+  PatBinding@47:13 `_r`: &u8 mode=""
+  LetStmt@46:5 `let c = || { let _r = &p.a; };`: {closure@t.rs:46:13: 46:15}
+  PatBinding@46:9 `c`: {closure@t.rs:46:13: 46:15} mode=""
+  ExprCall@49:5 `c()`: () args=[{closure@t.rs:46:13: 46:15}, ()] res=AssocFn(Fn::call)
+  ExprPath@49:5 `c`: {closure@t.rs:46:13: 46:15}
+      adj Borrow(Ref(Not)) -> &{closure@t.rs:46:13: 46:15}
+  ExprBlock@45:36 `{ let c = || { let _r = &p.a; }; c(); }`: ()
+  sig Item@45:1 `pub fn packed_field_ref(p: Packed) { ...`: fn(Packed)
+  sig Closure@46:13 `|| { let _r = &p.a; }`: extern "rust-call" fn()
+  captures packed_field_ref::{closure#0}:
+    p ByRef(Immutable) mut=false ty=Packed
+== packed_field_assign
+typeck packed_field_assign
+  Param@52:28 `mut p`: Packed
+  PatBinding@52:28 `mut p`: Packed mode="mut"
+  Block@52:43 `{ let mut c = || p.b = 7; c(); }`: ()
+  Closure@53:17 `|| p.b = 7`: {closure@t.rs:53:17: 53:19}
+  ExprAssign@53:20 `p.b = 7`: ()
+  ExprFieldAccess@53:20 `p.b`: u32 field=1
+  ExprPath@53:20 `p`: Packed
+  ExprLit@53:26 `7`: u32
+  LetStmt@53:5 `let mut c = || p.b = 7;`: {closure@t.rs:53:17: 53:19}
+  PatBinding@53:9 `mut c`: {closure@t.rs:53:17: 53:19} mode="mut"
+  ExprCall@54:5 `c()`: () args=[{closure@t.rs:53:17: 53:19}, ()] res=AssocFn(FnMut::call_mut)
+  ExprPath@54:5 `c`: {closure@t.rs:53:17: 53:19}
+      adj Borrow(Ref(Mut { allow_two_phase_borrow: No })) -> &mut {closure@t.rs:53:17: 53:19}
+  ExprBlock@52:43 `{ let mut c = || p.b = 7; c(); }`: ()
+  sig Item@52:1 `pub fn packed_field_assign(mut p: Pac...`: fn(Packed)
+  sig Closure@53:17 `|| p.b = 7`: extern "rust-call" fn()
+  captures packed_field_assign::{closure#0}:
+    p ByRef(Mutable) mut=true ty=Packed
+== packed_field_copy
+typeck packed_field_copy
+  Param@57:26 `p`: Packed
+  PatBinding@57:26 `p`: Packed mode=""
+  Block@57:44 `{ let c = || p.b; c() }`: u32
+  Closure@58:13 `|| p.b`: {closure@t.rs:58:13: 58:15}
+  ExprFieldAccess@58:16 `p.b`: u32 field=1
+  ExprPath@58:16 `p`: Packed
+  LetStmt@58:5 `let c = || p.b;`: {closure@t.rs:58:13: 58:15}
+  PatBinding@58:9 `c`: {closure@t.rs:58:13: 58:15} mode=""
+  ExprCall@59:5 `c()`: u32 args=[{closure@t.rs:58:13: 58:15}, ()] res=AssocFn(Fn::call)
+  ExprPath@59:5 `c`: {closure@t.rs:58:13: 58:15}
+      adj Borrow(Ref(Not)) -> &{closure@t.rs:58:13: 58:15}
+  ExprBlock@57:44 `{ let c = || p.b; c() }`: u32
+  sig Item@57:1 `pub fn packed_field_copy(p: Packed) -...`: fn(Packed) -> u32
+  sig Closure@58:13 `|| p.b`: extern "rust-call" fn() -> u32
+  captures packed_field_copy::{closure#0}:
+    p ByRef(Immutable) mut=false ty=Packed
+== drop_type_move_field
+typeck drop_type_move_field
+  Param@62:29 `h`: HasDrop
+  PatBinding@62:29 `h`: HasDrop mode=""
+  Block@62:41 `{ let c = move || { let _t = &h.tag; ...`: ()
+  Closure@63:13 `move || { let _t = &h.tag; }`: {closure@t.rs:63:13: 63:20}
+  ExprBlock@63:21 `{ let _t = &h.tag; }`: ()
+  Block@63:21 `{ let _t = &h.tag; }`: ()
+  ExprAddrOf@64:18 `&h.tag`: &Tag
+  ExprFieldAccess@64:19 `h.tag`: Tag field=1
+  ExprPath@64:19 `h`: HasDrop
+  LetStmt@64:9 `let _t = &h.tag;`: &Tag
+  PatBinding@64:13 `_t`: &Tag mode=""
+  LetStmt@63:5 `let c = move || { let _t = &h.tag; };`: {closure@t.rs:63:13: 63:20}
+  PatBinding@63:9 `c`: {closure@t.rs:63:13: 63:20} mode=""
+  ExprCall@66:5 `c()`: () args=[{closure@t.rs:63:13: 63:20}, ()] res=AssocFn(Fn::call)
+  ExprPath@66:5 `c`: {closure@t.rs:63:13: 63:20}
+      adj Borrow(Ref(Not)) -> &{closure@t.rs:63:13: 63:20}
+  ExprBlock@62:41 `{ let c = move || { let _t = &h.tag; ...`: ()
+  sig Item@62:1 `pub fn drop_type_move_field(h: HasDro...`: fn(HasDrop)
+  sig Closure@63:13 `move || { let _t = &h.tag; }`: extern "rust-call" fn()
+  captures drop_type_move_field::{closure#0}:
+    h ByValue mut=false ty=HasDrop
+== drop_type_ref_field
+typeck drop_type_ref_field
+  Param@69:28 `h`: HasDrop
+  PatBinding@69:28 `h`: HasDrop mode=""
+  Block@69:47 `{ let c = || h.inner.x; c() }`: i32
+  Closure@70:13 `|| h.inner.x`: {closure@t.rs:70:13: 70:15}
+  ExprFieldAccess@70:16 `h.inner.x`: i32 field=0
+  ExprFieldAccess@70:16 `h.inner`: Pt field=0
+  ExprPath@70:16 `h`: HasDrop
+  LetStmt@70:5 `let c = || h.inner.x;`: {closure@t.rs:70:13: 70:15}
+  PatBinding@70:9 `c`: {closure@t.rs:70:13: 70:15} mode=""
+  ExprCall@71:5 `c()`: i32 args=[{closure@t.rs:70:13: 70:15}, ()] res=AssocFn(Fn::call)
+  ExprPath@71:5 `c`: {closure@t.rs:70:13: 70:15}
+      adj Borrow(Ref(Not)) -> &{closure@t.rs:70:13: 70:15}
+  ExprBlock@69:47 `{ let c = || h.inner.x; c() }`: i32
+  sig Item@69:1 `pub fn drop_type_ref_field(h: HasDrop...`: fn(HasDrop) -> i32
+  sig Closure@70:13 `|| h.inner.x`: extern "rust-call" fn() -> i32
+  captures drop_type_ref_field::{closure#0}:
+    h.inner.x ByRef(Immutable) mut=false ty=i32
+== shared_ref_deref
+typeck shared_ref_deref
+  Param@74:25 `r`: &Pt
+  PatBinding@74:25 `r`: &Pt mode=""
+  Block@74:40 `{ let c = || r.x + r.y; c() }`: i32
+  Closure@75:13 `|| r.x + r.y`: {closure@t.rs:75:13: 75:15}
+  ExprBinary@75:16 `r.x + r.y`: i32
+  ExprFieldAccess@75:16 `r.x`: i32 field=0
+  ExprPath@75:16 `r`: &Pt
+      adj Deref(Builtin) -> Pt
+  ExprFieldAccess@75:22 `r.y`: i32 field=1
+  ExprPath@75:22 `r`: &Pt
+      adj Deref(Builtin) -> Pt
+  LetStmt@75:5 `let c = || r.x + r.y;`: {closure@t.rs:75:13: 75:15}
+  PatBinding@75:9 `c`: {closure@t.rs:75:13: 75:15} mode=""
+  ExprCall@76:5 `c()`: i32 args=[{closure@t.rs:75:13: 75:15}, ()] res=AssocFn(Fn::call)
+  ExprPath@76:5 `c`: {closure@t.rs:75:13: 75:15}
+      adj Borrow(Ref(Not)) -> &{closure@t.rs:75:13: 75:15}
+  ExprBlock@74:40 `{ let c = || r.x + r.y; c() }`: i32
+  sig Item@74:1 `pub fn shared_ref_deref(r: &Pt) -> i3...`: fn(&Pt) -> i32
+  sig Closure@75:13 `|| r.x + r.y`: extern "rust-call" fn() -> i32
+  captures shared_ref_deref::{closure#0}:
+    *r ByRef(Immutable) mut=false ty=Pt
+== mut_ref_field_write
+typeck mut_ref_field_write
+  Param@79:28 `r`: &mut Pt
+  PatBinding@79:28 `r`: &mut Pt mode=""
+  Block@79:40 `{ let mut c = || r.x = 1; c(); }`: ()
+  Closure@80:17 `|| r.x = 1`: {closure@t.rs:80:17: 80:19}
+  ExprAssign@80:20 `r.x = 1`: ()
+  ExprFieldAccess@80:20 `r.x`: i32 field=0
+  ExprPath@80:20 `r`: &mut Pt
+      adj Deref(Builtin) -> Pt
+  ExprLit@80:26 `1`: i32
+  LetStmt@80:5 `let mut c = || r.x = 1;`: {closure@t.rs:80:17: 80:19}
+  PatBinding@80:9 `mut c`: {closure@t.rs:80:17: 80:19} mode="mut"
+  ExprCall@81:5 `c()`: () args=[{closure@t.rs:80:17: 80:19}, ()] res=AssocFn(FnMut::call_mut)
+  ExprPath@81:5 `c`: {closure@t.rs:80:17: 80:19}
+      adj Borrow(Ref(Mut { allow_two_phase_borrow: No })) -> &mut {closure@t.rs:80:17: 80:19}
+  ExprBlock@79:40 `{ let mut c = || r.x = 1; c(); }`: ()
+  sig Item@79:1 `pub fn mut_ref_field_write(r: &mut Pt...`: fn(&mut Pt)
+  sig Closure@80:17 `|| r.x = 1`: extern "rust-call" fn()
+  captures mut_ref_field_write::{closure#0}:
+    *r.x ByRef(Mutable) mut=true ty=i32
+== move_through_ref
+typeck move_through_ref
+  Param@84:25 `r`: &Pt
+  PatBinding@84:25 `r`: &Pt mode=""
+  Block@84:40 `{ let c = move || r.y; c() }`: i32
+  Closure@85:13 `move || r.y`: {closure@t.rs:85:13: 85:20}
+  ExprFieldAccess@85:21 `r.y`: i32 field=1
+  ExprPath@85:21 `r`: &Pt
+      adj Deref(Builtin) -> Pt
+  LetStmt@85:5 `let c = move || r.y;`: {closure@t.rs:85:13: 85:20}
+  PatBinding@85:9 `c`: {closure@t.rs:85:13: 85:20} mode=""
+  ExprCall@86:5 `c()`: i32 args=[{closure@t.rs:85:13: 85:20}, ()] res=AssocFn(Fn::call)
+  ExprPath@86:5 `c`: {closure@t.rs:85:13: 85:20}
+      adj Borrow(Ref(Not)) -> &{closure@t.rs:85:13: 85:20}
+  ExprBlock@84:40 `{ let c = move || r.y; c() }`: i32
+  sig Item@84:1 `pub fn move_through_ref(r: &Pt) -> i3...`: fn(&Pt) -> i32
+  sig Closure@85:13 `move || r.y`: extern "rust-call" fn() -> i32
+  captures move_through_ref::{closure#0}:
+    r ByValue mut=false ty=&Pt
+== move_through_mut_ref
+typeck move_through_mut_ref
+  Param@89:29 `r`: &mut Pt
+  PatBinding@89:29 `r`: &mut Pt mode=""
+  Block@89:41 `{ let mut c = move || r.x += 1; c(); }`: ()
+  Closure@90:17 `move || r.x += 1`: {closure@t.rs:90:17: 90:24}
+  ExprAssignOp@90:25 `r.x += 1`: ()
+  ExprFieldAccess@90:25 `r.x`: i32 field=0
+  ExprPath@90:25 `r`: &mut Pt
+      adj Deref(Builtin) -> Pt
+  ExprLit@90:32 `1`: i32
+  LetStmt@90:5 `let mut c = move || r.x += 1;`: {closure@t.rs:90:17: 90:24}
+  PatBinding@90:9 `mut c`: {closure@t.rs:90:17: 90:24} mode="mut"
+  ExprCall@91:5 `c()`: () args=[{closure@t.rs:90:17: 90:24}, ()] res=AssocFn(FnMut::call_mut)
+  ExprPath@91:5 `c`: {closure@t.rs:90:17: 90:24}
+      adj Borrow(Ref(Mut { allow_two_phase_borrow: No })) -> &mut {closure@t.rs:90:17: 90:24}
+  ExprBlock@89:41 `{ let mut c = move || r.x += 1; c(); }`: ()
+  sig Item@89:1 `pub fn move_through_mut_ref(r: &mut P...`: fn(&mut Pt)
+  sig Closure@90:17 `move || r.x += 1`: extern "rust-call" fn()
+  captures move_through_mut_ref::{closure#0}:
+    r ByValue mut=false ty=&mut Pt

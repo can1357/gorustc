@@ -1,0 +1,37 @@
+fn match_int(_1: i32) -> i32 {
+debug x => _1;
+let mut _0: i32;
+bb0: {
+switchInt(copy _1) -> [0: bb2, 7: bb4, otherwise: bb1];
+}
+bb1: {
+_0 = const 30_i32;
+goto -> bb9;
+}
+bb2: {
+goto -> bb8;
+}
+bb3: {
+goto -> bb1;
+}
+bb4: {
+goto -> bb7;
+}
+bb5: {
+goto -> bb1;
+}
+bb6: {
+unreachable;
+}
+bb7: {
+_0 = const 20_i32;
+goto -> bb9;
+}
+bb8: {
+_0 = const 10_i32;
+goto -> bb9;
+}
+bb9: {
+return;
+}
+}

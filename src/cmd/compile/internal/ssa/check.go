@@ -562,6 +562,12 @@ func memCheck(f *Func) {
 		for _, v := range b.Values {
 			if v.Op == OpPhi && v.Type.IsMemory() {
 				for i, a := range v.Args {
+					if lastmem[b.Preds[i].b.ID] == nil {
+						// The predecessor is unreachable (memory
+						// propagates from the entry to every reachable
+						// block); deadcode will remove it.
+						continue
+					}
 					if a != lastmem[b.Preds[i].b.ID] {
 						f.Fatalf("inconsistent memory phi %s %d %s %s", v.LongString(), i, a, lastmem[b.Preds[i].b.ID])
 					}

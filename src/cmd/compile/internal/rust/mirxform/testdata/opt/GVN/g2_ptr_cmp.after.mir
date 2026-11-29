@@ -1,0 +1,28 @@
+// MIR for `g2_ptr_cmp` after GVN
+
+fn g2_ptr_cmp(_1: *const u32, _2: *const u32) -> bool {
+    debug p => _1;
+    debug q => _2;
+    let mut _0: bool;
+    let mut _3: *const u8;
+    let mut _4: *const u32;
+    let mut _5: *const u8;
+    let mut _6: *const u32;
+
+    bb0: {
+        StorageLive(_3);
+        StorageLive(_4);
+        _4 = copy _1;
+        _3 = copy _1 as *const u8 (PtrToPtr);
+        StorageDead(_4);
+        StorageLive(_5);
+        StorageLive(_6);
+        _6 = copy _2;
+        _5 = copy _2 as *const u8 (PtrToPtr);
+        StorageDead(_6);
+        _0 = Eq(copy _1, copy _2);
+        StorageDead(_5);
+        StorageDead(_3);
+        return;
+    }
+}

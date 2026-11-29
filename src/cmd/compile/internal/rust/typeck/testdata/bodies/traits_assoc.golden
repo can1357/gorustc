@@ -1,0 +1,133 @@
+== Animal::twice
+typeck Animal::twice
+  Param@10:14 `&self`: &Self
+  PatBinding@10:14 `&self`: &Self mode=""
+  Block@10:28 `{ self.name() * 2 }`: u32
+  ExprBinary@11:9 `self.name() * 2`: u32
+  ExprMethodCall@11:9 `self.name()`: u32 args=[Self] res=AssocFn(Animal::name)
+  ExprPath@11:9 `self`: &Self
+      adj Deref(Builtin) -> Self
+      adj Borrow(Ref(Not)) -> &Self
+  ExprLit@11:23 `2`: u32
+  ExprBlock@10:28 `{ self.name() * 2 }`: u32
+  sig TraitItem@10:5 `fn twice(&self) -> u32 { self.name() ...`: fn(&Self) -> u32
+== <Dog as Animal>::name
+typeck <Dog as Animal>::name
+  Param@21:13 `&self`: &Dog
+  PatBinding@21:13 `&self`: &Dog mode=""
+  Block@21:27 `{ self.age }`: u32
+  ExprFieldAccess@22:9 `self.age`: u32 field=0
+  ExprPath@22:9 `self`: &Dog
+      adj Deref(Builtin) -> Dog
+  ExprBlock@21:27 `{ self.age }`: u32
+  sig ImplItem@21:5 `fn name(&self) -> u32 { self.age }`: fn(&Dog) -> u32
+== <Dog as Animal>::eat
+typeck <Dog as Animal>::eat
+  Param@24:12 `&self`: &Dog
+  PatBinding@24:12 `&self`: &Dog mode=""
+  Param@24:19 `f`: u8
+  PatBinding@24:19 `f`: u8 mode=""
+  Block@24:33 `{ self.age + f as u32 }`: u32
+  ExprBinary@25:9 `self.age + f as u32`: u32
+  ExprFieldAccess@25:9 `self.age`: u32 field=0
+  ExprPath@25:9 `self`: &Dog
+      adj Deref(Builtin) -> Dog
+  ExprCast@25:20 `f as u32`: u32
+  ExprPath@25:20 `f`: u8
+  Ty@25:25 `u32`: u32
+  ExprBlock@24:33 `{ self.age + f as u32 }`: u32
+  sig ImplItem@24:5 `fn eat(&self, f: u8) -> u32 { self.ag...`: fn(&Dog, u8) -> u32
+== <Dog as Animal>::make
+typeck <Dog as Animal>::make
+  Block@27:22 `{ Dog { age: 1 } }`: Dog
+  ExprStruct@28:9 `Dog { age: 1 }`: Dog
+  ExprLit@28:20 `1`: u32
+  ExprBlock@27:22 `{ Dog { age: 1 } }`: Dog
+  ExprField@28:15 `age: 1`: field=0
+  sig ImplItem@27:5 `fn make() -> Dog { Dog { age: 1 } }`: fn() -> Dog
+== feed
+typeck feed
+  Param@32:24 `a`: &A
+  PatBinding@32:24 `a`: &A mode=""
+  Param@32:31 `food`: <A as Animal>::Food
+  PatBinding@32:31 `food`: <A as Animal>::Food mode=""
+  Block@32:53 `{ a.eat(food) + a.twice() }`: u32
+  ExprBinary@33:5 `a.eat(food) + a.twice()`: u32
+  ExprMethodCall@33:5 `a.eat(food)`: u32 args=[A] res=AssocFn(Animal::eat)
+  ExprPath@33:5 `a`: &A
+      adj Deref(Builtin) -> A
+      adj Borrow(Ref(Not)) -> &A
+  ExprPath@33:11 `food`: <A as Animal>::Food
+  ExprMethodCall@33:19 `a.twice()`: u32 args=[A] res=AssocFn(Animal::twice)
+  ExprPath@33:19 `a`: &A
+      adj Deref(Builtin) -> A
+      adj Borrow(Ref(Not)) -> &A
+  ExprBlock@32:53 `{ a.eat(food) + a.twice() }`: u32
+  sig Item@32:1 `pub fn feed<A: Animal>(a: &A, food: A...`: fn(&A, <A as Animal>::Food) -> u32
+== make_two
+typeck make_two
+  Block@36:40 `{ (A::make(), <A as Animal>::make()) }`: (A, A)
+  ExprTup@37:5 `(A::make(), <A as Animal>::make())`: (A, A)
+  ExprCall@37:6 `A::make()`: A
+  ExprPath@37:6 `A::make`: fn() -> A {<A as Animal>::make} args=[A] res=AssocFn(Animal::make)
+  Ty@37:6 `A`: A
+  ExprCall@37:17 `<A as Animal>::make()`: A
+  ExprPath@37:17 `<A as Animal>::make`: fn() -> A {<A as Animal>::make} args=[A]
+  Ty@37:18 `A`: A
+  ExprBlock@36:40 `{ (A::make(), <A as Animal>::make()) }`: (A, A)
+  sig Item@36:1 `pub fn make_two<A: Animal>() -> (A, A...`: fn() -> (A, A)
+== dynamic
+typeck dynamic
+  Param@40:16 `a`: &dyn Animal<Food = u8>
+  PatBinding@40:16 `a`: &dyn Animal<Food = u8> mode=""
+  Block@40:50 `{ a.name() }`: u32
+  ExprMethodCall@41:5 `a.name()`: u32 args=[dyn Animal<Food = u8>] res=AssocFn(Animal::name)
+  ExprPath@41:5 `a`: &dyn Animal<Food = u8>
+      adj Deref(Builtin) -> dyn Animal<Food = u8>
+      adj Borrow(Ref(Not)) -> &dyn Animal<Food = u8>
+  ExprBlock@40:50 `{ a.name() }`: u32
+  sig Item@40:1 `pub fn dynamic(a: &dyn Animal<Food = ...`: fn(&dyn Animal<Food = u8>) -> u32
+== autoderef
+typeck autoderef
+  Param@44:18 `d`: &&Dog
+  PatBinding@44:18 `d`: &&Dog mode=""
+  Block@44:35 `{ let x = d.age; let y = d.name(); le...`: u32
+  ExprFieldAccess@45:13 `d.age`: u32 field=0
+  ExprPath@45:13 `d`: &&Dog
+      adj Deref(Builtin) -> &Dog
+      adj Deref(Builtin) -> Dog
+  LetStmt@45:5 `let x = d.age;`: u32
+  PatBinding@45:9 `x`: u32 mode=""
+  ExprMethodCall@46:13 `d.name()`: u32 args=[Dog] res=AssocFn(Animal::name)
+  ExprPath@46:13 `d`: &&Dog
+      adj Deref(Builtin) -> &Dog
+      adj Deref(Builtin) -> Dog
+      adj Borrow(Ref(Not)) -> &Dog
+  LetStmt@46:5 `let y = d.name();`: u32
+  PatBinding@46:9 `y`: u32 mode=""
+  ExprCall@47:13 `Dog::make()`: Dog
+  ExprPath@47:13 `Dog::make`: fn() -> Dog {<Dog as Animal>::make} args=[Dog] res=AssocFn(Animal::make)
+  Ty@47:13 `Dog`: Dog
+  LetStmt@47:5 `let z = Dog::make();`: Dog
+  PatBinding@47:9 `z`: Dog mode=""
+  ExprBinary@48:5 `x + y + feed(&z, 3u8) + dynamic(*d)`: u32
+  ExprBinary@48:5 `x + y + feed(&z, 3u8)`: u32
+  ExprBinary@48:5 `x + y`: u32
+  ExprPath@48:5 `x`: u32
+  ExprPath@48:9 `y`: u32
+  ExprCall@48:13 `feed(&z, 3u8)`: u32
+  ExprPath@48:13 `feed`: fn(&Dog, <Dog as Animal>::Food) -> u32 {feed::<Dog>} args=[Dog]
+  ExprAddrOf@48:18 `&z`: &Dog
+      adj Deref(Builtin) -> Dog
+      adj Borrow(Ref(Not)) -> &Dog
+  ExprPath@48:19 `z`: Dog
+  ExprLit@48:22 `3u8`: u8
+  ExprCall@48:29 `dynamic(*d)`: u32
+  ExprPath@48:29 `dynamic`: fn(&dyn Animal<Food = u8>) -> u32 {dynamic}
+  ExprUnary@48:37 `*d`: &Dog
+      adj Deref(Builtin) -> Dog
+      adj Borrow(Ref(Not)) -> &Dog
+      adj Pointer(Unsize) -> &dyn Animal<Food = u8>
+  ExprPath@48:38 `d`: &&Dog
+  ExprBlock@44:35 `{ let x = d.age; let y = d.name(); le...`: u32
+  sig Item@44:1 `pub fn autoderef(d: &&Dog) -> u32 { l...`: fn(&&Dog) -> u32

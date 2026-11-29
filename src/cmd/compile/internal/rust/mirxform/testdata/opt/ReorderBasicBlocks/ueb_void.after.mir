@@ -1,0 +1,32 @@
+// MIR for `ueb_void` after ReorderBasicBlocks
+
+fn ueb_void(_1: WV) -> i32 {
+    debug e => _1;
+    let mut _0: i32;
+    let mut _2: isize;
+    scope 1 {
+        debug x => _0;
+    }
+
+    bb0: {
+        _2 = discriminant(_1);
+        switchInt(move _2) -> [0: bb1, 2: bb2, otherwise: bb4];
+    }
+
+    bb1: {
+        _0 = copy ((_1 as A).0: i32);
+        goto -> bb3;
+    }
+
+    bb2: {
+        _0 = f1() -> [return: bb3, unwind continue];
+    }
+
+    bb3: {
+        return;
+    }
+
+    bb4: {
+        unreachable;
+    }
+}

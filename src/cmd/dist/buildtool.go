@@ -185,6 +185,11 @@ func bootstrapBuildTools() {
 				if !recurse && path != dir || name == "testdata" {
 					return filepath.SkipDir
 				}
+				// The Rust frontend (cmd/compile/gorustc) is not imported by
+				// cmd/compile and is not needed to bootstrap the Go toolchain.
+				if filepath.ToSlash(path) == "cmd/compile/internal/rust" {
+					return filepath.SkipDir
+				}
 
 				xmkdirall(dst)
 				if path == "cmd/cgo" {

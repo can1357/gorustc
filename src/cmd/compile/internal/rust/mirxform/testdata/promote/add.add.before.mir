@@ -1,0 +1,28 @@
+// MIR for `add` before PromoteTemps
+
+fn add() -> &i32 {
+    let mut _0: &i32;
+    let _1: &i32;
+    let _2: i32;
+    let mut _3: (i32, bool);
+
+    bb0: {
+        StorageLive(_1);
+        StorageLive(_2);
+        _3 = AddWithOverflow(const 1_i32, const 2_i32);
+        assert(!move (_3.1: bool), "attempt to compute `{} + {}`, which would overflow", const 1_i32, const 2_i32) -> [success: bb1, unwind: bb2];
+    }
+
+    bb1: {
+        _2 = move (_3.0: i32);
+        _1 = &_2;
+        _0 = &(*_1);
+        StorageDead(_2);
+        StorageDead(_1);
+        return;
+    }
+
+    bb2 (cleanup): {
+        resume;
+    }
+}

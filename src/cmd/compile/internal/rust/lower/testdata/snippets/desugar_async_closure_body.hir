@@ -1,0 +1,53 @@
+extern crate std;
+#[attr = PreludeImport]
+use std::prelude::rust_2024::*;
+async fn run<F>(f: F) -> /*impl Trait*/ where F: AsyncFn(i32) ->
+    i32 |mut _task_context: ResumeTy|
+    {
+        let f = f;
+        {
+            let _t =
+                {
+                    match into_future(f(1)) {
+                        mut __awaitee =>
+                            loop {
+                                match unsafe {
+                                        poll(new_unchecked(&mut __awaitee),
+                                            get_context(_task_context))
+                                    } {
+                                    Ready {  0: result } => break result,
+                                    Pending {} => { }
+                                }
+                                _task_context = (yield ());
+                            },
+                    }
+                };
+            _t
+        }
+    }
+async fn g()
+    ->
+        /*impl Trait*/ |mut _task_context: ResumeTy|
+    {
+        {
+            let _t =
+                {
+                    match into_future(run(|x|
+                                    |mut _task_context: ResumeTy|
+                                        { let x = x; { let _t = x + 1; _t } })) {
+                        mut __awaitee =>
+                            loop {
+                                match unsafe {
+                                        poll(new_unchecked(&mut __awaitee),
+                                            get_context(_task_context))
+                                    } {
+                                    Ready {  0: result } => break result,
+                                    Pending {} => { }
+                                }
+                                _task_context = (yield ());
+                            },
+                    }
+                };
+            _t
+        }
+    }

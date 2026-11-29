@@ -1,0 +1,10 @@
+#![feature(prelude_import)]
+extern crate std;
+#[prelude_import]
+use std::prelude::rust_2021::*;
+pub fn concat_fmt(a: i32, b: i32) {
+    let _ = format_args!("a{0}", a);
+    let _ = format_args!("{0} {1}!", a, b);
+    let _ = format_args!("x=1 {0} {0}", a);
+    let _ = format_args!("{{}}");
+}

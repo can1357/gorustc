@@ -1,0 +1,20 @@
+// MIR for `C` before PromoteTemps
+
+| User Type Annotations
+| 0: user_ty: Canonical { value: TypeOf(Cell<^c_0>::new at <impl cell::<{impl#9}> for Cell<^c_1>>), max_universe: U0, var_kinds: [Ty { ui: U0, sub_root: 0 }, Ty { ui: U0, sub_root: 1 }] }, span: interior_mut.rs:2:26: 2:35, inferred_ty: fn(i32) -> std::cell::Cell<i32> {std::cell::Cell::<i32>::new}
+|
+const C: Cell<i32> = {
+    let mut _0: std::cell::Cell<i32>;
+
+    bb0: {
+        _0 = Cell::<i32>::new(const 1_i32) -> [return: bb1, unwind: bb2];
+    }
+
+    bb1: {
+        return;
+    }
+
+    bb2 (cleanup): {
+        resume;
+    }
+}

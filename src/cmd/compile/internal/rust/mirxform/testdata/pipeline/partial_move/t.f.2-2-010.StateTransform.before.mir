@@ -1,0 +1,103 @@
+// MIR for `f` before StateTransform
+
+fn f(_1: bool) -> () {
+    debug c => _1;
+    let mut _0: ();
+    let _2: P;
+    let mut _3: S;
+    let mut _4: S;
+    let mut _5: bool;
+    let mut _7: bool;
+    scope 1 {
+        debug p => _2;
+        let _6: S;
+        scope 2 {
+            debug _x => _6;
+        }
+    }
+
+    bb0: {
+        _7 = const false;
+        StorageLive(_2);
+        StorageLive(_3);
+        _3 = S(const 1_i32);
+        StorageLive(_4);
+        _4 = S(const 2_i32);
+        _7 = const true;
+        _2 = P { a: move _3, b: move _4 };
+        goto -> bb1;
+    }
+
+    bb1: {
+        StorageDead(_4);
+        goto -> bb2;
+    }
+
+    bb2: {
+        StorageDead(_3);
+        StorageLive(_5);
+        _5 = copy _1;
+        switchInt(move _5) -> [0: bb5, otherwise: bb3];
+    }
+
+    bb3: {
+        StorageLive(_6);
+        _7 = const false;
+        _6 = move (_2.0: S);
+        _0 = const ();
+        drop(_6) -> [return: bb4, unwind: bb8];
+    }
+
+    bb4: {
+        StorageDead(_6);
+        goto -> bb6;
+    }
+
+    bb5: {
+        _0 = const ();
+        goto -> bb6;
+    }
+
+    bb6: {
+        StorageDead(_5);
+        goto -> bb12;
+    }
+
+    bb7: {
+        _7 = const false;
+        StorageDead(_2);
+        return;
+    }
+
+    bb8 (cleanup): {
+        goto -> bb15;
+    }
+
+    bb9 (cleanup): {
+        resume;
+    }
+
+    bb10 (cleanup): {
+        drop((_2.1: S)) -> [return: bb9, unwind terminate(cleanup)];
+    }
+
+    bb11: {
+        drop((_2.1: S)) -> [return: bb7, unwind: bb9];
+    }
+
+    bb12: {
+        goto -> bb14;
+    }
+
+    bb13: {
+        drop((_2.0: S)) -> [return: bb11, unwind: bb10];
+    }
+
+    bb14: {
+        switchInt(copy _7) -> [0: bb11, otherwise: bb13];
+    }
+
+    bb15 (cleanup): {
+        drop((_2.1: S)) -> [return: bb9, unwind terminate(cleanup)];
+    }
+}

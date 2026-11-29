@@ -1,0 +1,158 @@
+MetadataDropInPlace
+MetadataSize
+MetadataAlign
+Method(<S1 as A1>::a)
+Method(<S1 as A1>::b)
+---
+MetadataDropInPlace
+MetadataSize
+MetadataAlign
+Method(<S2 as A2>::a)
+Method(<S2 as B2>::b)
+Method(<S2 as C2>::c)
+Method(<S2 as D2>::d)
+---
+MetadataDropInPlace
+MetadataSize
+MetadataAlign
+Method(<S3 as A3>::a)
+Method(<S3 as B3>::b)
+Method(<S3 as C3>::c)
+TraitVPtr(<S3 as C3>)
+Method(<S3 as D3>::d)
+---
+MetadataDropInPlace
+MetadataSize
+MetadataAlign
+Method(<S4 as A4>::a)
+Method(<S4 as B4>::b)
+TraitVPtr(<S4 as B4>)
+Method(<S4 as C4>::c)
+Method(<S4 as D4>::d)
+---
+MetadataDropInPlace
+MetadataSize
+MetadataAlign
+Method(<S5 as A5>::a)
+Method(<S5 as B5>::b)
+TraitVPtr(<S5 as B5>)
+Method(<S5 as C5>::c)
+Method(<S5 as D5>::d)
+TraitVPtr(<S5 as D5>)
+Method(<S5 as E5>::e)
+TraitVPtr(<S5 as E5>)
+Method(<S5 as F5>::f)
+TraitVPtr(<S5 as F5>)
+Method(<S5 as G5>::g)
+Method(<S5 as H5>::h)
+TraitVPtr(<S5 as H5>)
+Method(<S5 as I5>::i)
+TraitVPtr(<S5 as I5>)
+Method(<S5 as J5>::j)
+TraitVPtr(<S5 as J5>)
+Method(<S5 as K5>::k)
+TraitVPtr(<S5 as K5>)
+Method(<S5 as L5>::l)
+TraitVPtr(<S5 as L5>)
+Method(<S5 as M5>::m)
+TraitVPtr(<S5 as M5>)
+Method(<S5 as N5>::n)
+TraitVPtr(<S5 as N5>)
+Method(<S5 as O5>::o)
+---
+MetadataDropInPlace
+MetadataSize
+MetadataAlign
+Method(<S6 as A6>::a)
+Method(<S6 as A6>::z)
+---
+MetadataDropInPlace
+MetadataSize
+MetadataAlign
+Method(<S7 as G7<u8>>::g)
+Method(<S7 as G7<u16>>::g)
+TraitVPtr(<S7 as G7<u16>>)
+Method(<S7 as H7>::h)
+---
+MetadataDropInPlace
+MetadataSize
+MetadataAlign
+Method(<S8 as F8>::f)
+Method(<S8 as K8>::k)
+---
+MetadataDropInPlace
+MetadataSize
+MetadataAlign
+Method(<S9 as C9>::c)
+Method(<S9 as A9>::a)
+TraitVPtr(<S9 as A9>)
+TraitVPtr(<S9 as B9>)
+Method(<S9 as D9>::d)
+---
+MetadataDropInPlace
+MetadataSize
+MetadataAlign
+Vacant
+Method(<S10 as X10<String>>::g)
+---
+MetadataDropInPlace
+MetadataSize
+MetadataAlign
+Method(<S11 as It11>::next)
+Method(<S11 as It11>::peek)
+---
+MetadataDropInPlace
+MetadataSize
+MetadataAlign
+Method(<u32 as Show12<u8>>::show)
+Method(<u32 as Show12<u8>>::id)
+---
+MetadataDropInPlace
+MetadataSize
+MetadataAlign
+Method(<S13 as A13>::a - shim(reify))
+Method(<S13 as A13>::b)
+---
+MetadataDropInPlace
+MetadataSize
+MetadataAlign
+Method(<S14 as A14>::consume - shim(vtable))
+Method(<S14 as A14>::boxed)
+Method(<S14 as A14>::r)
+---
+MetadataDropInPlace
+MetadataSize
+MetadataAlign
+Method(<S15 as T15<u8>>::t)
+Method(<S15 as L15>::l)
+Method(<S15 as T15<i8>>::t)
+TraitVPtr(<S15 as T15<i8>>)
+Method(<S15 as R15>::r)
+TraitVPtr(<S15 as R15>)
+Method(<S15 as B15>::b)
+---
+MetadataDropInPlace
+MetadataSize
+MetadataAlign
+Method(<dyn D3 as A3>::a - shim(reify))
+Method(<dyn D3 as B3>::b - shim(reify))
+Method(<dyn D3 as C3>::c - shim(reify))
+TraitVPtr(<dyn D3 as C3>)
+Method(<dyn D3 as D3>::d - shim(reify))
+---
+MetadataDropInPlace
+MetadataSize
+MetadataAlign
+Method(<dyn H7 as G7<u8>>::g - shim(reify))
+Method(<dyn H7 as G7<u16>>::g - shim(reify))
+TraitVPtr(<dyn H7 as G7<u16>>)
+Method(<dyn H7 as H7>::h - shim(reify))
+---
+MetadataDropInPlace
+MetadataSize
+MetadataAlign
+Method(<S18 as A18>::a)
+Method(<S18 as B18>::b)
+TraitVPtr(<S18 as C18>)
+Method(<S18 as D18>::d)
+---

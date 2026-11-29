@@ -1,0 +1,12 @@
+	
+::a	Block Expr Expr Ty PathSegment
+::b	Block Expr
+::c	Param Pat Block Expr PathSegment Expr Ty PathSegment Ty PathSegment
+::d	Block Expr
+::e	Block Expr
+::g	PathSegment Ty Pat Param Block Expr Expr Block Expr Expr OpaqueTy Ty AssocItemConstraint PathSegment TraitRef Ty
+::h	Block Expr
+::i	Block Expr
+::j	Block Expr
+::std	
+::{use#0}	PathSegment PathSegment PathSegment

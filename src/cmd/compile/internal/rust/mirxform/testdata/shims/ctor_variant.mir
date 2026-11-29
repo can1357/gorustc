@@ -1,0 +1,10 @@
+// MIR for `V::X` after runtime-optimized
+
+fn V::X(_1: i32, _2: u64) -> V {
+    let mut _0: V;
+
+    bb0: {
+        _0 = V::X(move _1, move _2);
+        return;
+    }
+}

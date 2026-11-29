@@ -1,0 +1,34 @@
+// ---- end of prelude ----
+// Method lookup through a trait alias in scope: the aliased traits' items
+// are candidates (rustc assemble_extension_candidates_for_trait).
+mod m {
+    trait Shape {
+        fn area(&self)
+        -> u32;
+    }
+    trait Named {
+        fn id(&self)
+        -> u8;
+    }
+    trait Both = Shape + Named;
+    struct Sq(u32);
+    impl Shape for Sq {
+        fn area(&self)
+            ->
+                u32 ({
+            (((self as &Sq).0 as u32) * ((self as &Sq).0 as u32) as u32)
+        } as u32)
+    }
+    impl Named for Sq {
+        fn id(&self) -> u8 ({ (1 as u8) } as u8)
+    }
+}
+
+use m::Both;
+
+fn via_alias(s: &'_ m::Sq)
+    ->
+        u32 ({
+    (((s as &Sq).area() as u32) + (((s as &Sq).id() as u8) as u32 as u32) as
+        u32)
+} as u32)

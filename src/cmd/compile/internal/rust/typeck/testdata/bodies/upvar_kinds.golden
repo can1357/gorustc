@@ -1,0 +1,169 @@
+== take
+typeck take
+  Param@7:16 `_t`: T
+  PatBinding@7:16 `_t`: T mode=""
+  Block@7:23 `{}`: ()
+  ExprBlock@7:23 `{}`: ()
+  sig Item@7:1 `pub fn take<T>(_t: T) {}`: fn(T)
+== by_ref
+typeck by_ref
+  Block@9:24 `{ let a = 1; let c = || a + 1; c() }`: i32
+  ExprLit@10:13 `1`: i32
+  LetStmt@10:5 `let a = 1;`: i32
+  PatBinding@10:9 `a`: i32 mode=""
+  Closure@11:13 `|| a + 1`: {closure@t.rs:11:13: 11:15}
+  ExprBinary@11:16 `a + 1`: i32
+  ExprPath@11:16 `a`: i32
+  ExprLit@11:20 `1`: i32
+  LetStmt@11:5 `let c = || a + 1;`: {closure@t.rs:11:13: 11:15}
+  PatBinding@11:9 `c`: {closure@t.rs:11:13: 11:15} mode=""
+  ExprCall@12:5 `c()`: i32 args=[{closure@t.rs:11:13: 11:15}, ()] res=AssocFn(Fn::call)
+  ExprPath@12:5 `c`: {closure@t.rs:11:13: 11:15}
+      adj Borrow(Ref(Not)) -> &{closure@t.rs:11:13: 11:15}
+  ExprBlock@9:24 `{ let a = 1; let c = || a + 1; c() }`: i32
+  sig Item@9:1 `pub fn by_ref() -> i32 { let a = 1; l...`: fn() -> i32
+  sig Closure@11:13 `|| a + 1`: extern "rust-call" fn() -> i32
+  captures by_ref::{closure#0}:
+    a ByRef(Immutable) mut=false ty=i32
+== by_mut_ref
+typeck by_mut_ref
+  Block@15:28 `{ let mut n = 0; let mut inc = || n +...`: i32
+  ExprLit@16:17 `0`: i32
+  LetStmt@16:5 `let mut n = 0;`: i32
+  PatBinding@16:9 `mut n`: i32 mode="mut"
+  Closure@17:19 `|| n += 1`: {closure@t.rs:17:19: 17:21}
+  ExprAssignOp@17:22 `n += 1`: ()
+  ExprPath@17:22 `n`: i32
+  ExprLit@17:27 `1`: i32
+  LetStmt@17:5 `let mut inc = || n += 1;`: {closure@t.rs:17:19: 17:21}
+  PatBinding@17:9 `mut inc`: {closure@t.rs:17:19: 17:21} mode="mut"
+  ExprCall@18:5 `inc()`: () args=[{closure@t.rs:17:19: 17:21}, ()] res=AssocFn(FnMut::call_mut)
+  ExprPath@18:5 `inc`: {closure@t.rs:17:19: 17:21}
+      adj Borrow(Ref(Mut { allow_two_phase_borrow: No })) -> &mut {closure@t.rs:17:19: 17:21}
+  ExprCall@19:5 `inc()`: () args=[{closure@t.rs:17:19: 17:21}, ()] res=AssocFn(FnMut::call_mut)
+  ExprPath@19:5 `inc`: {closure@t.rs:17:19: 17:21}
+      adj Borrow(Ref(Mut { allow_two_phase_borrow: No })) -> &mut {closure@t.rs:17:19: 17:21}
+  ExprPath@20:5 `n`: i32
+  ExprBlock@15:28 `{ let mut n = 0; let mut inc = || n +...`: i32
+  sig Item@15:1 `pub fn by_mut_ref() -> i32 { let mut ...`: fn() -> i32
+  sig Closure@17:19 `|| n += 1`: extern "rust-call" fn()
+  captures by_mut_ref::{closure#0}:
+    n ByRef(Mutable) mut=true ty=i32
+== by_value_consume
+typeck by_value_consume
+  Block@23:27 `{ let t = Tok { n: 1 }; let c = || ta...`: ()
+  ExprStruct@24:13 `Tok { n: 1 }`: Tok
+  ExprLit@24:22 `1`: i32
+  LetStmt@24:5 `let t = Tok { n: 1 };`: Tok
+  PatBinding@24:9 `t`: Tok mode=""
+  Closure@25:13 `|| take(t)`: {closure@t.rs:25:13: 25:15}
+  ExprCall@25:16 `take(t)`: ()
+  ExprPath@25:16 `take`: fn(Tok) {take::<Tok>} args=[Tok]
+  ExprPath@25:21 `t`: Tok
+  LetStmt@25:5 `let c = || take(t);`: {closure@t.rs:25:13: 25:15}
+  PatBinding@25:9 `c`: {closure@t.rs:25:13: 25:15} mode=""
+  ExprCall@26:5 `c()`: () args=[{closure@t.rs:25:13: 25:15}, ()] res=AssocFn(FnOnce::call_once)
+  ExprPath@26:5 `c`: {closure@t.rs:25:13: 25:15}
+  ExprBlock@23:27 `{ let t = Tok { n: 1 }; let c = || ta...`: ()
+  ExprField@24:19 `n: 1`: field=0
+  sig Item@23:1 `pub fn by_value_consume() { let t = T...`: fn()
+  sig Closure@25:13 `|| take(t)`: extern "rust-call" fn()
+  captures by_value_consume::{closure#0}:
+    t ByValue mut=false ty=Tok
+== move_copy
+typeck move_copy
+  Block@29:27 `{ let a = 5; let c = move || a * 2; c...`: i32
+  ExprLit@30:13 `5`: i32
+  LetStmt@30:5 `let a = 5;`: i32
+  PatBinding@30:9 `a`: i32 mode=""
+  Closure@31:13 `move || a * 2`: {closure@t.rs:31:13: 31:20}
+  ExprBinary@31:21 `a * 2`: i32
+  ExprPath@31:21 `a`: i32
+  ExprLit@31:25 `2`: i32
+  LetStmt@31:5 `let c = move || a * 2;`: {closure@t.rs:31:13: 31:20}
+  PatBinding@31:9 `c`: {closure@t.rs:31:13: 31:20} mode=""
+  ExprBinary@32:5 `c() + a`: i32
+  ExprCall@32:5 `c()`: i32 args=[{closure@t.rs:31:13: 31:20}, ()] res=AssocFn(Fn::call)
+  ExprPath@32:5 `c`: {closure@t.rs:31:13: 31:20}
+      adj Borrow(Ref(Not)) -> &{closure@t.rs:31:13: 31:20}
+  ExprPath@32:11 `a`: i32
+  ExprBlock@29:27 `{ let a = 5; let c = move || a * 2; c...`: i32
+  sig Item@29:1 `pub fn move_copy() -> i32 { let a = 5...`: fn() -> i32
+  sig Closure@31:13 `move || a * 2`: extern "rust-call" fn() -> i32
+  captures move_copy::{closure#0}:
+    a ByValue mut=false ty=i32
+== move_non_copy
+typeck move_non_copy
+  Block@35:24 `{ let t = Tok { n: 3 }; let c = move ...`: ()
+  ExprStruct@36:13 `Tok { n: 3 }`: Tok
+  ExprLit@36:22 `3`: i32
+  LetStmt@36:5 `let t = Tok { n: 3 };`: Tok
+  PatBinding@36:9 `t`: Tok mode=""
+  Closure@37:13 `move || { let _r = &t; }`: {closure@t.rs:37:13: 37:20}
+  ExprBlock@37:21 `{ let _r = &t; }`: ()
+  Block@37:21 `{ let _r = &t; }`: ()
+  ExprAddrOf@38:18 `&t`: &Tok
+  ExprPath@38:19 `t`: Tok
+  LetStmt@38:9 `let _r = &t;`: &Tok
+  PatBinding@38:13 `_r`: &Tok mode=""
+  LetStmt@37:5 `let c = move || { let _r = &t; };`: {closure@t.rs:37:13: 37:20}
+  PatBinding@37:9 `c`: {closure@t.rs:37:13: 37:20} mode=""
+  ExprCall@40:5 `c()`: () args=[{closure@t.rs:37:13: 37:20}, ()] res=AssocFn(Fn::call)
+  ExprPath@40:5 `c`: {closure@t.rs:37:13: 37:20}
+      adj Borrow(Ref(Not)) -> &{closure@t.rs:37:13: 37:20}
+  ExprBlock@35:24 `{ let t = Tok { n: 3 }; let c = move ...`: ()
+  ExprField@36:19 `n: 3`: field=0
+  sig Item@35:1 `pub fn move_non_copy() { let t = Tok ...`: fn()
+  sig Closure@37:13 `move || { let _r = &t; }`: extern "rust-call" fn()
+  captures move_non_copy::{closure#0}:
+    t ByValue mut=false ty=Tok
+== kind_fnmut_assign_field
+typeck kind_fnmut_assign_field
+  Block@43:41 `{ let mut t = Tok { n: 0 }; let mut s...`: i32
+  ExprStruct@44:17 `Tok { n: 0 }`: Tok
+  ExprLit@44:26 `0`: i32
+  LetStmt@44:5 `let mut t = Tok { n: 0 };`: Tok
+  PatBinding@44:9 `mut t`: Tok mode="mut"
+  Closure@45:19 `|v: i32| t.n = v`: {closure@t.rs:45:19: 45:27}
+  Param@45:20 `v`: i32
+  PatBinding@45:20 `v`: i32 mode=""
+  ExprAssign@45:28 `t.n = v`: ()
+  ExprFieldAccess@45:28 `t.n`: i32 field=0
+  ExprPath@45:28 `t`: Tok
+  ExprPath@45:34 `v`: i32
+  Ty@45:23 `i32`: i32
+  LetStmt@45:5 `let mut set = |v: i32| t.n = v;`: {closure@t.rs:45:19: 45:27}
+  PatBinding@45:9 `mut set`: {closure@t.rs:45:19: 45:27} mode="mut"
+  ExprCall@46:5 `set(4)`: () args=[{closure@t.rs:45:19: 45:27}, (i32,)] res=AssocFn(FnMut::call_mut)
+  ExprPath@46:5 `set`: {closure@t.rs:45:19: 45:27}
+      adj Borrow(Ref(Mut { allow_two_phase_borrow: No })) -> &mut {closure@t.rs:45:19: 45:27}
+  ExprLit@46:9 `4`: i32
+  ExprFieldAccess@47:5 `t.n`: i32 field=0
+  ExprPath@47:5 `t`: Tok
+  ExprBlock@43:41 `{ let mut t = Tok { n: 0 }; let mut s...`: i32
+  ExprField@44:23 `n: 0`: field=0
+  sig Item@43:1 `pub fn kind_fnmut_assign_field() -> i...`: fn() -> i32
+  sig Closure@45:19 `|v: i32| t.n = v`: extern "rust-call" fn(i32)
+  captures kind_fnmut_assign_field::{closure#0}:
+    t.n ByRef(Mutable) mut=true ty=i32
+== copy_field_read
+typeck copy_field_read
+  Block@50:33 `{ let t = Tok { n: 9 }; let get = || ...`: i32
+  ExprStruct@51:13 `Tok { n: 9 }`: Tok
+  ExprLit@51:22 `9`: i32
+  LetStmt@51:5 `let t = Tok { n: 9 };`: Tok
+  PatBinding@51:9 `t`: Tok mode=""
+  Closure@52:15 `|| t.n`: {closure@t.rs:52:15: 52:17}
+  ExprFieldAccess@52:18 `t.n`: i32 field=0
+  ExprPath@52:18 `t`: Tok
+  LetStmt@52:5 `let get = || t.n;`: {closure@t.rs:52:15: 52:17}
+  PatBinding@52:9 `get`: {closure@t.rs:52:15: 52:17} mode=""
+  ExprCall@53:5 `get()`: i32 args=[{closure@t.rs:52:15: 52:17}, ()] res=AssocFn(Fn::call)
+  ExprPath@53:5 `get`: {closure@t.rs:52:15: 52:17}
+      adj Borrow(Ref(Not)) -> &{closure@t.rs:52:15: 52:17}
+  ExprBlock@50:33 `{ let t = Tok { n: 9 }; let get = || ...`: i32
+  ExprField@51:19 `n: 9`: field=0
+  sig Item@50:1 `pub fn copy_field_read() -> i32 { let...`: fn() -> i32
+  sig Closure@52:15 `|| t.n`: extern "rust-call" fn() -> i32
+  captures copy_field_read::{closure#0}:
+    t.n ByRef(Immutable) mut=false ty=i32

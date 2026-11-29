@@ -1,0 +1,36 @@
+// MIR for `box_static` after ElaborateDrops
+
+fn box_static() -> () {
+    let mut _0: ();
+    let _1: std::boxed::Box<S>;
+    let mut _2: S;
+    scope 1 {
+        debug _b => _1;
+    }
+
+    bb0: {
+        StorageLive(_1);
+        StorageLive(_2);
+        _2 = S(const 1_i32);
+        _1 = Box::<S>::new(move _2) -> [return: bb1, unwind: bb3];
+    }
+
+    bb1: {
+        StorageDead(_2);
+        _0 = const ();
+        drop(_1) -> [return: bb2, unwind: bb4];
+    }
+
+    bb2: {
+        StorageDead(_1);
+        return;
+    }
+
+    bb3 (cleanup): {
+        goto -> bb4;
+    }
+
+    bb4 (cleanup): {
+        resume;
+    }
+}

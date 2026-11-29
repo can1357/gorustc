@@ -1,0 +1,65 @@
+// ---- end of prelude ----
+// Array-to-slice unsizing in method probes, method turbofish and
+// inferred method generics, `*mut` to `*const` receivers.
+trait SliceExt {
+    fn first_or(&self, d: u32)
+    -> u32;
+    fn set_first(&mut self, v: u32);
+}
+impl SliceExt for [u32] {
+    fn first_or(&self, d: u32) -> u32 ({ (d as u32) } as u32)
+    fn set_first(&mut self,
+        v:
+            u32) ({
+        (((self as &mut [u32])[(0 as usize)] as u32) = (v as u32) as ());
+    } as ())
+}
+trait Conv<T> {
+    fn conv(&self)
+    -> T;
+}
+impl Conv<u64> for u32 {
+    fn conv(&self) -> u64 ({ (0 as u64) } as u64)
+}
+impl Conv<u8> for u32 {
+    fn conv(&self) -> u8 ({ (0 as u8) } as u8)
+}
+struct W {
+    n: u32,
+}
+impl W {
+    fn cast<T>(&self, t: T) -> T ({ (t as T) } as T)
+    fn pick<A, B>(&self, a: A, b: B) -> B ({ (b as B) } as B)
+    fn make<T>(&self, t: T) -> u64 where
+        T: Conv<u64> ({ ((t as T).conv() as u64) } as u64)
+}
+trait ConstPtr {
+    fn addr(self)
+    -> u32;
+}
+impl ConstPtr for *const u8 {
+    fn addr(self) -> u32 ({ (0 as u32) } as u32)
+}
+
+fn array_shared(a: [u32; (3 as usize)])
+    -> u32 ({ ((a as [u32; 3]).first_or((1 as u32)) as u32) } as u32)
+fn array_mut(mut a:
+        [u32; (2 as
+            usize)]) ({ ((a as [u32; 2]).set_first((5 as u32)) as ()) } as ())
+fn array_through_ref(a: &'_ [u32; (4 as usize)])
+    -> u32 ({ ((a as &[u32; 4]).first_or((2 as u32)) as u32) } as u32)
+fn turbofish_one(w: &'_ W)
+    -> u8 ({ ((w as &W).cast::<u8>((3 as u8)) as u8) } as u8)
+fn turbofish_infer_hole(w: &'_ W)
+    ->
+        u16 ({
+    ((w as &W).pick::<bool, _>((true as bool), (7u16 as u16)) as u16)
+} as u16)
+fn inferred_generic(w: W)
+    -> i64 ({ ((w as W).cast((1 as i64)) as i64) } as i64)
+fn trait_param_selected_by_annotation(x: u32)
+    -> u64 ({ let y: u64 = ((x as u32).conv() as u64); (y as u64) } as u64)
+fn bounded_method_generic(w: &'_ W)
+    -> u64 ({ ((w as &W).make((1u32 as u32)) as u64) } as u64)
+fn mut_ptr_to_const(p: *mut u8)
+    -> u32 ({ ((p as *mut u8).addr() as u32) } as u32)

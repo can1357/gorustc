@@ -1,0 +1,92 @@
+// ---- end of prelude ----
+// Array lengths and repeat counts that need const evaluation: const item
+// paths, const expressions, associated consts and const params (repeat
+// counts naming a const item inside a generic body are not covered yet).
+const N: usize = (3 as usize);
+const M: usize =
+    (((N as usize) * (2 as usize) as usize) - (1 as usize) as usize);
+
+trait HasLen {
+    const
+    LEN:
+    usize;
+}
+
+struct Pair;
+impl HasLen for Pair {
+    const
+    LEN:
+    usize
+    =
+    (2 as usize);
+}
+
+struct Holder<T> {
+    items: [T; (N as usize)],
+}
+
+impl Holder<bool> {
+    fn fill(x: bool)
+        ->
+            Self ({
+        (Holder { items: ([(x as bool); (N as usize)] as [bool; 3]) } as
+            Holder<bool>)
+    } as Holder<bool>)
+}
+
+impl Pair {
+    fn zeros()
+        ->
+            [u16; (<Pair as HasLen>::LEN as
+                usize)] ({ ([(0 as u16); (Self::LEN as usize)] as [u16; 2]) }
+        as [u16; 2])
+}
+
+fn lengths(x: i32)
+    ->
+        usize ({
+    let a = ([(x as i32); (N as usize)] as [i32; 3]);
+    let b =
+        ([(0u8 as u8); ((2 as usize) + (1 as usize) as usize)] as [u8; 3]);
+    let c: [u8; (M as usize)] = ([(1 as u8); (M as usize)] as [u8; 5]);
+    let d: [i64; ((N as usize) + (1 as usize) as usize)] =
+        ([(7 as i64); (4 as usize)] as [i64; 4]);
+    let h =
+        ((Holder::fill as
+                fn(bool) -> Holder<bool> {Holder::<bool>::fill})((true as
+                bool)) as Holder<bool>);
+    let e =
+        ([(a as [i32; 3]), ([(x as i32); (3 as usize)] as [i32; 3])] as
+            [[i32; 3]; 2]);
+    (((((((a as [i32; 3]).len_of() as usize) +
+                        ((b as [u8; 3]).len_of() as usize) as usize) +
+                    ((c as [u8; 5]).len_of() as usize) as usize) +
+                ((d as [i64; 4]).len_of() as usize) as usize) +
+            (((h as Holder<bool>).items as [bool; 3]).len_of() as usize) as
+            usize) + ((e as [[i32; 3]; 2]).len_of() as usize) as usize)
+} as usize)
+
+fn generic_len<const K: usize>(v: [u8; K])
+    ->
+        [u8; K] ({
+    let copy = ([((v as [u8; K])[(0 as usize)] as u8); K] as [u8; K]);
+    (copy as [u8; K])
+} as [u8; K])
+
+fn call_generic()
+    ->
+        [u8; (2 as
+            usize)] ({
+    ((generic_len as
+            fn([u8; 2]) -> [u8; 2] {generic_len::<2>})(([(1 as u8), (2 as u8)]
+            as [u8; 2])) as [u8; 2])
+} as [u8; 2])
+
+trait LenOf {
+    fn len_of(&self)
+    -> usize;
+}
+
+impl <T, const L: usize> LenOf for [T; L] {
+    fn len_of(&self) -> usize ({ (L as usize) } as usize)
+}

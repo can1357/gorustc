@@ -1,0 +1,31 @@
+// MIR for `gvn_consts` before SingleUseConsts
+
+fn gvn_consts() -> u32 {
+    let mut _0: u32;
+    let _1: u32;
+    scope 1 {
+        debug a => _1;
+        let _2: u32;
+        scope 2 {
+            debug b => _2;
+            let _3: u32;
+            scope 3 {
+                debug c => _3;
+            }
+        }
+    }
+
+    bb0: {
+        StorageLive(_1);
+        _1 = const 3_u32;
+        StorageLive(_2);
+        _2 = const 13_u32;
+        StorageLive(_3);
+        _3 = const 52_u32;
+        _0 = const 53_u32;
+        StorageDead(_3);
+        StorageDead(_2);
+        StorageDead(_1);
+        return;
+    }
+}

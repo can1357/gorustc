@@ -1,0 +1,89 @@
+// ---- end of prelude ----
+// Edition 2021+ precise disjoint captures: fields, nested fields, tuple
+// fields, ancestor/descendant merging and capture ordering by field.
+struct Inner {
+    x: i32,
+    y: i32,
+}
+
+struct Outer {
+    a: Inner,
+    b: u8,
+    name: Name,
+}
+
+struct Name {
+    len: usize,
+}
+
+fn take<T>(_t: T) ({ } as ())
+
+fn disjoint_fields(o: Outer)
+    ->
+        i32 ({
+    let mut o = (o as Outer);
+    let mut c =
+        (||
+            ({
+                (((o as Outer).b as u8) += (1 as u8) as ());
+                (((o as Outer).a as Inner).x as i32)
+            } as i32) as {closure@t.rs:2591:17: 2591:19});
+    ((c as {closure@t.rs:2591:17: 2591:19})() as i32)
+} as i32)
+
+fn descendant_then_ancestor(o:
+        Outer) ({
+    let c =
+        (||
+            ({
+                let _x = (&(((o as Outer).a as Inner).x as i32) as &i32);
+                let _a = (&((o as Outer).a as Inner) as &Inner);
+            } as ()) as {closure@t.rs:2599:13: 2599:15});
+    ((c as {closure@t.rs:2599:13: 2599:15})() as ());
+} as ())
+
+fn ancestor_mut_and_descendant_read(mut o:
+        Outer) ({
+    let mut c =
+        (||
+            ({
+                let _x = (((o as Outer).a as Inner).y as i32);
+                let _m = (&mut ((o as Outer).a as Inner) as &mut Inner);
+            } as ()) as {closure@t.rs:2607:17: 2607:19});
+    ((c as {closure@t.rs:2607:17: 2607:19})() as ());
+} as ())
+
+fn field_order_sorted(o:
+        Outer) ({
+    let c =
+        (||
+            ({
+                let _n = (&((o as Outer).name as Name) as &Name);
+                let _b = (&((o as Outer).b as u8) as &u8);
+                let _x = (&(((o as Outer).a as Inner).x as i32) as &i32);
+            } as ()) as {closure@t.rs:2615:13: 2615:15});
+    ((c as {closure@t.rs:2615:13: 2615:15})() as ());
+} as ())
+
+fn tuple_fields(t:
+        (Name,
+        u8)) ({
+    let c =
+        (||
+            ({
+                ((take as
+                        fn(Name) {take::<Name>})(((t as (Name, u8)).0 as Name)) as
+                    ());
+                let _b = ((t as (Name, u8)).1 as u8);
+            } as ()) as {closure@t.rs:2624:13: 2624:15});
+    ((c as {closure@t.rs:2624:13: 2624:15})() as ());
+} as ())
+
+fn move_out_of_field(o:
+        Outer) ({
+    let c =
+        (||
+            ((take as fn(Name) {take::<Name>})(((o as Outer).name as Name)) as
+                ()) as {closure@t.rs:2632:13: 2632:15});
+    ((c as {closure@t.rs:2632:13: 2632:15})() as ());
+} as ())

@@ -1,0 +1,10 @@
+#![feature(prelude_import)]
+extern crate std;
+#[prelude_import]
+use std::prelude::rust_2021::*;
+#[path = "other/thing.rs"]
+mod t {
+    mod sib {
+        pub fn s() {}
+    }
+}

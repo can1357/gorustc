@@ -1,0 +1,219 @@
+== 6:1
+> expanding `f_ident! { alpha }`
+> to `fn alpha () {}`
+== 7:1
+> expanding `f_ident! { r#type }`
+> to `fn r#type () {}`
+== 8:1
+> expanding `f_ident! { _under }`
+> to `fn _under () {}`
+== 11:1
+> expanding `f_tt! { () }`
+> to `const _ : () = ();`
+== 12:1
+> expanding `f_tt! { { let a = 1; } }`
+> to `const _ : () = { let a = 1; };`
+== 13:1
+> expanding `f_tt! { [1, 2,3] }`
+> to `const _ : () = [1, 2,3];`
+== 16:1
+> expanding `f_expr! { 1 + 2 }`
+> to `fn g() -> i32 { 1 + 2 * 2 }`
+== 17:1
+> expanding `f_expr! { if a { b } else { c } }`
+> to `fn g() -> i32 { if a { b } else { c } * 2 }`
+== 18:1
+> expanding `f_expr! { x.foo::<u8>(y)?.await }`
+> to `fn g() -> i32 { x.foo::<u8>(y)?.await * 2 }`
+== 19:1
+> expanding `f_expr! { -5 }`
+> to `fn g() -> i32 { -5 * 2 }`
+== 20:1
+> expanding `f_expr! { "lit" }`
+> to `fn g() -> i32 { "lit" * 2 }`
+== 21:1
+> expanding `f_expr! { |a, b| a + b }`
+> to `fn g() -> i32 { |a, b| a + b * 2 }`
+== 22:1
+> expanding `f_expr! { match x { _ => 1 } }`
+> to `fn g() -> i32 { match x { _ => 1 } * 2 }`
+== 23:1
+> expanding `f_expr! { S { a: 1, ..Default::default() } }`
+> to `fn g() -> i32 { S { a: 1, ..Default::default() } * 2 }`
+== 26:1
+> expanding `f_ty! { u8 }`
+> to `type Alias = Vec < u8 > ;`
+== 27:1
+> expanding `f_ty! { &'a mut [T; 3] }`
+> to `type Alias = Vec < &'a mut [T; 3] > ;`
+== 28:1
+> expanding `f_ty! { fn(i32) -> Option<String> }`
+> to `type Alias = Vec < fn(i32) -> Option<String> > ;`
+== 29:1
+> expanding `f_ty! { dyn Fn() + Send + 'static }`
+> to `type Alias = Vec < dyn Fn() + Send + 'static > ;`
+== 30:1
+> expanding `f_ty! { <T as Iterator>::Item }`
+> to `type Alias = Vec < <T as Iterator>::Item > ;`
+== 31:1
+> expanding `f_ty! { (A, B,) }`
+> to `type Alias = Vec < (A, B,) > ;`
+== 32:1
+> expanding `f_ty! { impl Iterator<Item = u8> }`
+> to `type Alias = Vec < impl Iterator<Item = u8> > ;`
+== 35:1
+> expanding `f_pat! { x }`
+> to `fn h() { let x = v; }`
+== 36:1
+> expanding `f_pat! { Some(mut y) }`
+> to `fn h() { let Some(mut y) = v; }`
+== 37:1
+> expanding `f_pat! { (a, b, ..) }`
+> to `fn h() { let (a, b, ..) = v; }`
+== 38:1
+> expanding `f_pat! { Foo { x, y: 1 } }`
+> to `fn h() { let Foo { x, y: 1 } = v; }`
+== 39:1
+> expanding `f_pat! { (A | B) }`
+> to `fn h() { let (A | B) = v; }`
+== 41:1
+> expanding `f_pat_or! { A | B | C(_) }`
+> to `fn ho() { match v { A | B | C(_) => () } }`
+== 42:1
+> expanding `f_pat! { 1..=5 }`
+> to `fn h() { let 1..=5 = v; }`
+== 43:1
+> expanding `f_pat! { &[first, .., last] }`
+> to `fn h() { let &[first, .., last] = v; }`
+== 44:1
+> expanding `f_pat! { name @ Some(_) }`
+> to `fn h() { let name @ Some(_) = v; }`
+== 47:1
+> expanding `f_pat_param! { Some(_) | None }`
+> to `fn k() { match v { Some(_) => 1, None => 2 } }`
+== 48:1
+> expanding `f_pat_param! { 0 | _ }`
+> to `fn k() { match v { 0 => 1, _ => 2 } }`
+== 51:1
+> expanding `f_path! { std::collections::HashMap }`
+> to `use std::collections::HashMap as P;`
+== 52:1
+> expanding `f_path! { ::core::mem }`
+> to `use ::core::mem as P;`
+== 53:1
+> expanding `f_path! { crate::a::b }`
+> to `use crate::a::b as P;`
+== 55:1
+> expanding `f_path_ty! { a::b::<u8>::C<T> }`
+> to `type T = a::b::<u8>::C<T>;`
+== 56:1
+> expanding `f_path! { self::x }`
+> to `use self::x as P;`
+== 59:1
+> expanding `f_block! { {} }`
+> to `fn bl() {}`
+== 60:1
+> expanding `f_block! { { let a = 1; a + 2 } }`
+> to `fn bl() { let a = 1; a + 2 }`
+== 61:1
+> expanding `f_block! { { unsafe { f() } } }`
+> to `fn bl() { unsafe { f() } }`
+== 64:1
+> expanding `f_stmt! { let x = 1 }`
+> to `fn st() { let x = 1; }`
+== 65:1
+> expanding `f_stmt! { x += 1 }`
+> to `fn st() { x += 1; }`
+== 66:1
+> expanding `f_stmt! { fn inner() {} }`
+> to `fn st() { fn inner() {}; }`
+== 67:1
+> expanding `f_stmt! { struct S; }`
+> to `fn st() { struct S;; }`
+== 70:1
+> expanding `f_item! { fn a() {} }`
+> to `mod m { fn a() {} }`
+== 71:1
+> expanding `f_item! { pub struct S { x: u8 } }`
+> to `mod m { pub struct S { x: u8 } }`
+== 72:1
+> expanding `f_item! { #[derive(Debug)] enum E { A, B(u8) } }`
+> to `mod m { #[derive(Debug)] enum E { A, B(u8) } }`
+== 73:1
+> expanding `f_item! { impl<T> Trait for Vec<T> where T: Clone {} }`
+> to `mod m { impl<T> Trait for Vec<T> where T: Clone {} }`
+== 74:1
+> expanding `f_item! { use a::{b, c::*}; }`
+> to `mod m { use a::{b, c::*}; }`
+== 77:1
+> expanding `f_meta! { inline }`
+> to `#[inline] fn mt() {}`
+== 78:1
+> expanding `f_meta! { cfg(all(unix, not(test))) }`
+> to `#[cfg(all(unix, not(test)))] fn mt() {}`
+== 79:1
+> expanding `f_meta! { doc = "hello" }`
+> to `#[doc = "hello"] fn mt() {}`
+== 80:1
+> expanding `f_meta! { path::to::attr(a, b = 1) }`
+> to `#[path::to::attr(a, b = 1)] fn mt() {}`
+== 83:1
+> expanding `f_vis! { pub struct A1 }`
+> to `pub struct A1;`
+== 84:1
+> expanding `f_vis! { pub(crate) struct A2 }`
+> to `pub(crate) struct A2;`
+== 85:1
+> expanding `f_vis! { struct A3 }`
+> to ` struct A3;`
+== 86:1
+> expanding `f_vis! { pub(in crate::m) struct A4 }`
+> to `pub(in crate::m) struct A4;`
+== 89:1
+> expanding `f_literal! { 1 }`
+> to `const L : X = 1;`
+== 90:1
+> expanding `f_literal! { -2.5e3 }`
+> to `const L : X = -2.5e3;`
+== 91:1
+> expanding `f_literal! { "s\n" }`
+> to `const L : X = "s\n";`
+== 92:1
+> expanding `f_literal! { b'x' }`
+> to `const L : X = b'x';`
+== 93:1
+> expanding `f_literal! { true }`
+> to `const L : X = true;`
+== 94:1
+> expanding `f_literal! { r#"raw"# }`
+> to `const L : X = r#"raw"#;`
+== 95:1
+> expanding `f_literal! { 1u64 }`
+> to `const L : X = 1u64;`
+== 98:1
+> expanding `f_lifetime! { 'a }`
+> to `struct R < 'a > (& 'a u8);`
+== 99:1
+> expanding `f_lifetime! { 'static }`
+> to `struct R < 'static > (& 'static u8);`
+== 100:1
+> expanding `f_lifetime! { '_ }`
+> to `struct R < '_ > (& '_ u8);`
+== 103:1
+> expanding `f_guard! { Some(x) }`
+> to `fn gu() { match v { Some(x) => (), _ => () } }`
+== 108:1
+> expanding `f_mixed! { ABC: u32 = 4 * 5; fn after() {} }`
+> to `static ABC : u32 = 4 * 5; fn after() {}`
+== 109:1
+> expanding `f_mixed! { DEF: &str = "x"; }`
+> to `static DEF : &str = "x";`
+== 112:1
+> expanding `f_spacing! { a+b c.d e::f g<h>i j-=k l=>m }`
+> to `const S : & str = stringify! (a+b c.d e::f g<h>i j-=k l=>m);`
+== 113:1
+> expanding `f_spacing! { #[attr] $x x! y!z [a]b }`
+> to `const S : & str = stringify! (#[attr] $x x! y!z [a]b);`
+== 114:1
+> expanding `f_spacing! { a, b; c :: d, &&x, ||y, ..=z }`
+> to `const S : & str = stringify! (a, b; c :: d, &&x, ||y, ..=z);`

@@ -1,0 +1,10 @@
+fn str_lit() -> &str {
+let mut _0: &str;
+bb0: {
+_0 = const "hi";
+return;
+}
+}
+alloc1 (size: 2, align: 1) {
+68 69                                           │ hi
+}

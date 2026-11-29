@@ -1,0 +1,22 @@
+	
+::Add	Ty PathSegment GenericParam
+::Add::Output	
+::Add::add	PathSegment Ty Ty PathSegment Ty PathSegment Ty PathSegment
+::Copy	
+::Freeze	
+::MetaSized	PathSegment TraitRef
+::Pair	Ty PathSegment FieldDef Ty PathSegment FieldDef
+::PanicLocation	Ty PathSegment Ty FieldDef Ty PathSegment FieldDef Ty PathSegment FieldDef
+::PointeeSized	
+::Sized	PathSegment TraitRef
+::array_value	Param Pat Pat Pat Pat Pat Block Expr Expr Expr Expr PathSegment Expr PathSegment Expr PathSegment Expr PathSegment Expr Ty PathSegment AnonConst Expr ConstArg Ty Ty PathSegment
+::by_ref	Param Pat Block Expr Expr PathSegment Expr Ty PathSegment Ty Ty PathSegment
+::by_value	Param Pat PathSegment PatField Pat PatField Pat Block Expr Expr PathSegment Expr PathSegment Expr Ty PathSegment Ty PathSegment Ty PathSegment Ty
+::main	Block Stmt Expr PathSegment ExprField Expr ExprField Expr LetStmt Pat Stmt Expr Expr PathSegment Expr Expr PathSegment LetStmt Pat Stmt Expr Expr PathSegment Expr PathSegment LetStmt Pat Pat Pat Stmt Expr Expr PathSegment Expr Expr Expr Expr Expr LetStmt Pat Expr Block Expr Expr PathSegment Expr Expr Expr Ty PathSegment Ty Ty PathSegment Ty Expr PathSegment Expr PathSegment Expr PathSegment Expr PathSegment Stmt Stmt Expr Expr Ty PathSegment
+::po	Block Expr Block Expr Ty
+::{extern#0}	
+::{extern#0}::printf	Ty PathSegment Ty Ty PathSegment
+::{impl#0}	PathSegment TraitRef Ty PathSegment
+::{impl#1}	PathSegment TraitRef Ty PathSegment
+::{impl#1}::Output	Ty PathSegment
+::{impl#1}::add	Param Pat Param Pat Block Expr Expr PathSegment Expr PathSegment Expr PathSegment Ty Ty PathSegment Ty PathSegment

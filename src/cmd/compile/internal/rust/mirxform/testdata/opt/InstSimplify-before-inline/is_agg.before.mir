@@ -1,0 +1,10 @@
+// MIR for `is_agg` before InstSimplify-before-inline
+
+fn is_agg() -> [i32; 5] {
+    let mut _0: [i32; 5];
+
+    bb0: {
+        _0 = [const 7_i32, const 7_i32, const 7_i32, const 7_i32, const 7_i32];
+        return;
+    }
+}

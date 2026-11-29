@@ -1,0 +1,13 @@
+// MIR for `box_field` before EraseDerefTemps
+
+fn box_field(_1: &mut W) -> i32 {
+    debug w => _1;
+    let mut _0: i32;
+    let mut _2: std::boxed::Box<(i32, S)>;
+
+    bb0: {
+        _2 = deref_copy ((*_1).0: std::boxed::Box<(i32, S)>);
+        _0 = copy ((*_2).0: i32);
+        return;
+    }
+}

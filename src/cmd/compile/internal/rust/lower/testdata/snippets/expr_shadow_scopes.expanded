@@ -1,0 +1,10 @@
+#![feature(prelude_import)]
+extern crate std;
+#[prelude_import]
+use std::prelude::rust_2024::*;
+fn f(x: i32) -> i32 {
+    let x = x + 1;
+    let x = { let x = x * 2; x };
+    { let y = x; }
+    x
+}

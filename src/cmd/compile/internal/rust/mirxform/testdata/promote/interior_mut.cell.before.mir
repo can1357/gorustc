@@ -1,0 +1,33 @@
+// MIR for `cell` before PromoteTemps
+
+fn cell() -> i32 {
+    let mut _0: i32;
+    let _1: &std::cell::Cell<i32>;
+    let _2: std::cell::Cell<i32>;
+    let mut _3: &std::cell::Cell<i32>;
+    scope 1 {
+        debug r => _1;
+    }
+
+    bb0: {
+        StorageLive(_1);
+        StorageLive(_2);
+        _2 = const C;
+        _1 = &_2;
+        FakeRead(ForLet(None), _1);
+        StorageLive(_3);
+        _3 = &(*_1);
+        _0 = Cell::<i32>::get(move _3) -> [return: bb1, unwind: bb2];
+    }
+
+    bb1: {
+        StorageDead(_3);
+        StorageDead(_2);
+        StorageDead(_1);
+        return;
+    }
+
+    bb2 (cleanup): {
+        resume;
+    }
+}

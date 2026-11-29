@@ -1,0 +1,16 @@
+	
+::Add	Ty PathSegment GenericParam
+::Add::Output	
+::Add::add	PathSegment Ty Ty PathSegment Ty PathSegment Ty PathSegment
+::Copy	
+::MetaSized	PathSegment TraitRef
+::PanicLocation	Ty PathSegment Ty FieldDef Ty PathSegment FieldDef Ty PathSegment FieldDef
+::PointeeSized	
+::Sized	PathSegment TraitRef
+::add_overflow	Block Expr Block Expr Ty
+::main	Block Expr Expr Expr Expr Ty PathSegment
+::{extern#0}	
+::{impl#0}	PathSegment TraitRef Ty PathSegment
+::{impl#1}	PathSegment TraitRef Ty PathSegment
+::{impl#1}::Output	Ty PathSegment
+::{impl#1}::add	Param Pat Param Pat Block Expr Expr PathSegment Expr PathSegment Expr PathSegment Ty Ty PathSegment Ty PathSegment

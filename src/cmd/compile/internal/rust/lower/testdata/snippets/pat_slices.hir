@@ -1,0 +1,21 @@
+extern crate std;
+#[attr = PreludeImport]
+use std::prelude::rust_2024::*;
+fn f(v: &'_ [i32])
+    ->
+        i32 {
+    match v {
+        [] => 0,
+        [x] => *x,
+        [a, b] => a + b,
+        [first, .., last] => first + last,
+    }
+}
+fn g(a: [i32; 4])
+    ->
+        i32 {
+    let [x, rest@_..] = a;
+    let [.., y] = a;
+    let [p, q, ..] = a;
+    match &a[RangeFull {  }] { [head, tail@_..] => *head, [] => 0, }
+}

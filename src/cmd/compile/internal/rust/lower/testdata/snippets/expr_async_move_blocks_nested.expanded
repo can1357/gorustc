@@ -1,0 +1,5 @@
+#![feature(prelude_import)]
+extern crate std;
+#[prelude_import]
+use std::prelude::rust_2024::*;
+async fn f() -> i32 { let a = async move { async { 1 }.await + 1 }; a.await }

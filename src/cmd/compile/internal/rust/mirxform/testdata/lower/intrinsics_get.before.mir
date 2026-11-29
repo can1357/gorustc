@@ -1,0 +1,133 @@
+// MIR for `get` before LowerIntrinsics
+
+fn get(_1: &[u32], _2: usize, _3: &mut [u32], _4: *const [u32], _5: *mut [u32]) -> u32 {
+    debug s => _1;
+    debug i => _2;
+    debug m => _3;
+    debug r => _4;
+    debug w => _5;
+    let mut _0: u32;
+    let _6: &u32;
+    let mut _7: &[u32];
+    let mut _8: usize;
+    let mut _10: &mut u32;
+    let mut _11: &mut [u32];
+    let mut _12: usize;
+    let mut _14: *const [u32];
+    let mut _15: usize;
+    let mut _17: *mut [u32];
+    let mut _18: usize;
+    let mut _19: u32;
+    let mut _20: u32;
+    let mut _21: u32;
+    let mut _22: (u32, bool);
+    let mut _23: u32;
+    let mut _24: u32;
+    let mut _25: u32;
+    let mut _26: (u32, bool);
+    let mut _27: (u32, bool);
+    scope 1 {
+        debug a => _6;
+        let _9: &mut u32;
+        scope 2 {
+            debug b => _9;
+            let _13: *const u32;
+            scope 3 {
+                debug c => _13;
+                let _16: *mut u32;
+                scope 4 {
+                    debug d => _16;
+                }
+            }
+        }
+    }
+
+    bb0: {
+        StorageLive(_6);
+        StorageLive(_7);
+        _7 = copy _1;
+        StorageLive(_8);
+        _8 = copy _2;
+        _6 = slice_get_unchecked::<&u32, &[u32], u32>(move _7, move _8) -> [return: bb1, unwind unreachable];
+    }
+
+    bb1: {
+        StorageDead(_8);
+        StorageDead(_7);
+        StorageLive(_9);
+        StorageLive(_10);
+        StorageLive(_11);
+        _11 = move _3;
+        StorageLive(_12);
+        _12 = copy _2;
+        _10 = slice_get_unchecked::<&mut u32, &mut [u32], u32>(move _11, move _12) -> [return: bb2, unwind unreachable];
+    }
+
+    bb2: {
+        StorageDead(_12);
+        StorageDead(_11);
+        _9 = &mut (*_10);
+        StorageDead(_10);
+        StorageLive(_13);
+        StorageLive(_14);
+        _14 = copy _4;
+        StorageLive(_15);
+        _15 = copy _2;
+        _13 = slice_get_unchecked::<*const u32, *const [u32], u32>(move _14, move _15) -> [return: bb3, unwind unreachable];
+    }
+
+    bb3: {
+        StorageDead(_15);
+        StorageDead(_14);
+        StorageLive(_16);
+        StorageLive(_17);
+        _17 = copy _5;
+        StorageLive(_18);
+        _18 = copy _2;
+        _16 = slice_get_unchecked::<*mut u32, *mut [u32], u32>(move _17, move _18) -> [return: bb4, unwind unreachable];
+    }
+
+    bb4: {
+        StorageDead(_18);
+        StorageDead(_17);
+        StorageLive(_19);
+        StorageLive(_20);
+        _20 = copy (*_6);
+        StorageLive(_21);
+        _21 = copy (*_9);
+        _22 = AddWithOverflow(copy _20, copy _21);
+        assert(!move (_22.1: bool), "attempt to compute `{} + {}`, which would overflow", move _20, move _21) -> [success: bb5, unwind continue];
+    }
+
+    bb5: {
+        _19 = move (_22.0: u32);
+        StorageDead(_21);
+        StorageDead(_20);
+        StorageLive(_23);
+        StorageLive(_24);
+        _24 = copy (*_13);
+        StorageLive(_25);
+        _25 = copy (*_16);
+        _26 = AddWithOverflow(copy _24, copy _25);
+        assert(!move (_26.1: bool), "attempt to compute `{} + {}`, which would overflow", move _24, move _25) -> [success: bb6, unwind continue];
+    }
+
+    bb6: {
+        _23 = move (_26.0: u32);
+        StorageDead(_25);
+        StorageDead(_24);
+        _27 = AddWithOverflow(copy _19, copy _23);
+        assert(!move (_27.1: bool), "attempt to compute `{} + {}`, which would overflow", move _19, move _23) -> [success: bb7, unwind continue];
+    }
+
+    bb7: {
+        _0 = move (_27.0: u32);
+        StorageDead(_23);
+        StorageDead(_19);
+        StorageDead(_16);
+        StorageDead(_13);
+        StorageDead(_9);
+        StorageDead(_6);
+        return;
+    }
+}

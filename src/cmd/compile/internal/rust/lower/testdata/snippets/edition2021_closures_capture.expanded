@@ -1,0 +1,10 @@
+#![feature(prelude_import)]
+extern crate std;
+#[prelude_import]
+use std::prelude::rust_2021::*;
+// edition: 2021
+struct S {
+    a: String,
+    b: String,
+}
+fn f(s: S) -> impl FnOnce() -> String { move || s.a }

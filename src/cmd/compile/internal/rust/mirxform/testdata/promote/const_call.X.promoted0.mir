@@ -1,0 +1,15 @@
+// MIR for `X::promoted[0]` before ImpossibleClauses
+
+const X::promoted[0]: &i32 = {
+    let mut _0: &i32;
+    let mut _1: i32;
+
+    bb0: {
+        _1 = f() -> [return: bb1, unwind continue];
+    }
+
+    bb1: {
+        _0 = &_1;
+        return;
+    }
+}

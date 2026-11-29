@@ -1,0 +1,5 @@
+	
+::Shape	Variant Ty PathSegment FieldDef Variant Ty PathSegment FieldDef Ty PathSegment FieldDef Variant Ctor Ty PathSegment FieldDef Ty PathSegment FieldDef Ty PathSegment FieldDef
+::area	Param Pat Block Expr Expr PathSegment Pat PathSegment PathSegment PatField Pat Arm Expr Expr Expr Expr PathSegment Expr PathSegment Pat Pat PathSegment PathSegment PatField Pat PatField Pat Expr Expr PathSegment Expr Arm Expr Expr PathSegment Expr PathSegment Pat PathSegment PathSegment Arm Expr Pat PathSegment PathSegment Pat Pat Pat Arm Expr Block Stmt Expr Expr Expr Expr PathSegment Expr PathSegment Expr PathSegment Expr LetStmt Pat Expr PathSegment Expr Ty PathSegment Ty Ty PathSegment
+::std	
+::{use#0}	PathSegment PathSegment PathSegment

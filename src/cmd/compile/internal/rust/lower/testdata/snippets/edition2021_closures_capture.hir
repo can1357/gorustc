@@ -1,0 +1,9 @@
+extern crate std;
+#[attr = PreludeImport]
+use std::prelude::rust_2021::*;
+// edition: 2021
+struct S {
+    a: String,
+    b: String,
+}
+fn f(s: S) -> /*impl Trait*/ { move || s.a }

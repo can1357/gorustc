@@ -1,0 +1,7 @@
+fn char_float_lits() -> (char, f64, f32, u64, bool) {
+let mut _0: (char, f64, f32, u64, bool);
+bb0: {
+_0 = (const 'x', const 1.5f64, const -2f32, const 7_u64, const false);
+return;
+}
+}

@@ -1,0 +1,6 @@
+	
+::P	Ty PathSegment FieldDef Ty PathSegment FieldDef Ty PathSegment FieldDef
+::T	Ctor Ty PathSegment FieldDef Ty PathSegment FieldDef Ty PathSegment FieldDef
+::f	Param Pat Param Pat Param Pat Block Stmt Expr PathSegment LetStmt Pat PathSegment PatField Pat PatField Pat Stmt Expr PathSegment LetStmt Pat PathSegment Pat Stmt Expr PathSegment LetStmt Pat Pat Pat Stmt Expr PathSegment LetStmt Pat Pat Stmt Expr PathSegment LetStmt Pat Pat Stmt Expr PathSegment LetStmt Pat Pat Pat Pat Pat Stmt Expr Expr PathSegment Expr Expr Expr LetStmt Pat PathSegment Pat Stmt Expr Expr PathSegment Expr Expr Expr LetStmt Pat PathSegment Pat Pat Pat Stmt Expr PathSegment ExprField Expr ExprField Expr ExprField Expr LetStmt Pat PathSegment PatField Pat PatField Pat PatField Pat Stmt Expr Expr LetStmt Pat Pat Expr Expr Expr Expr Expr PathSegment Expr PathSegment Expr PathSegment Expr PathSegment Expr PathSegment Expr Ty PathSegment Ty PathSegment Ty PathSegment Ty PathSegment Ty PathSegment Ty PathSegment Ty Ty PathSegment
+::std	
+::{use#0}	PathSegment PathSegment PathSegment

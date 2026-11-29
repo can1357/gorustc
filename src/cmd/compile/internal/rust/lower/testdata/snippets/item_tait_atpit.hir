@@ -1,0 +1,22 @@
+#![attr = Feature([impl_trait_in_assoc_type#0, type_alias_impl_trait#0])]
+extern crate std;
+#[attr = PreludeImport]
+use std::prelude::rust_2024::*;
+trait Tr {
+    type
+    It: Iterator<Item
+    =
+    u8>;
+    fn it(&self)
+    -> Self::It;
+}
+struct S;
+impl Tr for S {
+    type
+    It
+    =
+    /*impl Trait*/;
+    fn it(&self) -> Self::It { std::iter::empty() }
+}
+type Opaque = /*impl Trait*/;
+fn mk() -> Opaque { 1 }

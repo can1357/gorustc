@@ -1,0 +1,64 @@
+fn div_rem(_1: i32, _2: i32) -> i32 {
+debug a => _1;
+debug b => _2;
+let mut _0: i32;
+let mut _10: i32;
+let mut _11: i32;
+let mut _12: i32;
+let mut _13: bool;
+let mut _14: bool;
+let mut _15: bool;
+let mut _16: bool;
+let mut _3: i32;
+let mut _4: i32;
+let mut _5: i32;
+let mut _6: bool;
+let mut _7: bool;
+let mut _8: bool;
+let mut _9: bool;
+bb0: {
+StorageLive(_3);
+StorageLive(_4);
+_4 = copy _1;
+StorageLive(_5);
+_5 = copy _2;
+_6 = Eq(copy _5, const 0_i32);
+assert(!move _6, "attempt to divide `{}` by zero", copy _4) -> [success: bb1, unwind: bb5];
+}
+bb1: {
+_7 = Eq(copy _5, const -1_i32);
+_8 = Eq(copy _4, const MIN);
+_9 = BitAnd(move _7, move _8);
+assert(!move _9, "attempt to compute `{} / {}`, which would overflow", copy _4, copy _5) -> [success: bb2, unwind: bb5];
+}
+bb2: {
+_3 = Div(move _4, move _5);
+StorageDead(_5);
+StorageDead(_4);
+StorageLive(_10);
+StorageLive(_11);
+_11 = copy _1;
+StorageLive(_12);
+_12 = copy _2;
+_13 = Eq(copy _12, const 0_i32);
+assert(!move _13, "attempt to calculate the remainder of `{}` with a divisor of zero", copy _11) -> [success: bb3, unwind: bb5];
+}
+bb3: {
+_14 = Eq(copy _12, const -1_i32);
+_15 = Eq(copy _11, const MIN);
+_16 = BitAnd(move _14, move _15);
+assert(!move _16, "attempt to compute the remainder of `{} % {}`, which would overflow", copy _11, copy _12) -> [success: bb4, unwind: bb5];
+}
+bb4: {
+_10 = Rem(move _11, move _12);
+StorageDead(_12);
+StorageDead(_11);
+_0 = BitXor(move _3, move _10);
+StorageDead(_10);
+StorageDead(_3);
+return;
+}
+bb5 (cleanup): {
+resume;
+}
+}

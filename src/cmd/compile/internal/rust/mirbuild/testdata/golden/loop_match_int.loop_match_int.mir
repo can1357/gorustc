@@ -1,0 +1,158 @@
+fn loop_match_int(_1: i32) -> i32 {
+debug n => _1;
+debug state => _2;
+let _3: ();
+let mut _0: i32;
+let mut _10: !;
+let mut _11: u8;
+let mut _12: !;
+let mut _13: u8;
+let mut _14: !;
+let mut _2: u8;
+let mut _4: u8;
+let mut _5: !;
+let mut _6: (i32, bool);
+let mut _7: u8;
+let mut _8: bool;
+let mut _9: i32;
+bb0: {
+StorageLive(_2);
+_2 = const 0_u8;
+StorageLive(_3);
+goto -> bb1;
+}
+bb1: {
+goto -> bb2;
+}
+bb2: {
+switchInt(copy _2) -> [0: bb4, 1: bb6, otherwise: bb3];
+}
+bb3: {
+_3 = const ();
+goto -> bb36;
+}
+bb4: {
+goto -> bb10;
+}
+bb5: {
+goto -> bb3;
+}
+bb6: {
+goto -> bb9;
+}
+bb7: {
+goto -> bb3;
+}
+bb8: {
+unreachable;
+}
+bb9: {
+StorageLive(_8);
+StorageLive(_9);
+_9 = copy _1;
+_8 = Gt(move _9, const 3_i32);
+switchInt(move _8) -> [0: bb17, otherwise: bb16];
+}
+bb10: {
+_6 = AddWithOverflow(copy _1, const 1_i32);
+assert(!move (_6.1: bool), "attempt to compute `{} + {}`, which would overflow", copy _1, const 1_i32) -> [success: bb11, unwind: bb37];
+}
+bb11: {
+_1 = move (_6.0: i32);
+_2 = const 1_u8;
+_7 = copy _2;
+goto -> bb12;
+}
+bb12: {
+goto -> bb9;
+}
+bb13: {
+goto -> bb34;
+}
+bb14: {
+unreachable;
+}
+bb15: {
+goto -> bb32;
+}
+bb16: {
+StorageDead(_9);
+_2 = const 2_u8;
+_11 = copy _2;
+goto -> bb18;
+}
+bb17: {
+goto -> bb23;
+}
+bb18: {
+goto -> bb20;
+}
+bb19: {
+goto -> bb33;
+}
+bb20: {
+StorageDead(_8);
+goto -> bb3;
+}
+bb21: {
+unreachable;
+}
+bb22: {
+goto -> bb29;
+}
+bb23: {
+StorageDead(_9);
+_2 = const 0_u8;
+_13 = copy _2;
+goto -> bb24;
+}
+bb24: {
+goto -> bb26;
+}
+bb25: {
+goto -> bb33;
+}
+bb26: {
+StorageDead(_8);
+goto -> bb10;
+}
+bb27: {
+unreachable;
+}
+bb28: {
+goto -> bb29;
+}
+bb29: {
+StorageDead(_8);
+goto -> bb32;
+}
+bb30: {
+unreachable;
+}
+bb31: {
+goto -> bb32;
+}
+bb32: {
+_2 = copy _4;
+goto -> bb35;
+}
+bb33: {
+StorageDead(_8);
+goto -> bb34;
+}
+bb34: {
+goto -> bb35;
+}
+bb35: {
+goto -> bb1;
+}
+bb36: {
+StorageDead(_3);
+_0 = copy _1;
+StorageDead(_2);
+return;
+}
+bb37 (cleanup): {
+resume;
+}
+}

@@ -1,0 +1,129 @@
+// MIR for `nested` before CtfeLimit
+
+fn nested(_1: u32) -> u32 {
+    debug n => _1;
+    let mut _0: u32;
+    let mut _2: u32;
+    let _4: ();
+    let mut _5: ();
+    let _6: ();
+    let mut _7: bool;
+    let mut _8: u32;
+    let mut _9: u32;
+    let mut _10: !;
+    let _12: ();
+    let mut _13: bool;
+    let mut _14: u32;
+    let mut _15: u32;
+    let mut _16: (u32, bool);
+    let mut _17: (u32, bool);
+    let mut _18: !;
+    let _19: ();
+    let mut _20: !;
+    let mut _21: (u32, bool);
+    scope 1 {
+        debug i => _2;
+        let mut _3: u32;
+        scope 2 {
+            debug s => _3;
+            let mut _11: u32;
+            scope 3 {
+                debug j => _11;
+            }
+        }
+    }
+
+    bb0: {
+        StorageLive(_2);
+        _2 = const 0_u32;
+        StorageLive(_3);
+        _3 = const 0_u32;
+        StorageLive(_4);
+        goto -> bb1;
+    }
+
+    bb1: {
+        StorageLive(_6);
+        StorageLive(_7);
+        StorageLive(_8);
+        _8 = copy _2;
+        StorageLive(_9);
+        _9 = copy _1;
+        _7 = Ge(move _8, move _9);
+        switchInt(move _7) -> [0: bb3, otherwise: bb2];
+    }
+
+    bb2: {
+        StorageDead(_9);
+        StorageDead(_8);
+        _4 = const ();
+        StorageDead(_7);
+        StorageDead(_6);
+        StorageDead(_4);
+        _0 = copy _3;
+        StorageDead(_3);
+        StorageDead(_2);
+        return;
+    }
+
+    bb3: {
+        StorageDead(_9);
+        StorageDead(_8);
+        _6 = const ();
+        StorageDead(_7);
+        StorageDead(_6);
+        StorageLive(_11);
+        _11 = const 0_u32;
+        StorageLive(_12);
+        goto -> bb4;
+    }
+
+    bb4: {
+        StorageLive(_13);
+        StorageLive(_14);
+        _14 = copy _11;
+        StorageLive(_15);
+        _15 = copy _2;
+        _13 = Lt(move _14, move _15);
+        switchInt(move _13) -> [0: bb8, otherwise: bb5];
+    }
+
+    bb5: {
+        StorageDead(_15);
+        StorageDead(_14);
+        _16 = AddWithOverflow(copy _3, const 1_u32);
+        assert(!move (_16.1: bool), "attempt to compute `{} + {}`, which would overflow", copy _3, const 1_u32) -> [success: bb6, unwind continue];
+    }
+
+    bb6: {
+        _3 = move (_16.0: u32);
+        _17 = AddWithOverflow(copy _11, const 1_u32);
+        assert(!move (_17.1: bool), "attempt to compute `{} + {}`, which would overflow", copy _11, const 1_u32) -> [success: bb7, unwind continue];
+    }
+
+    bb7: {
+        _11 = move (_17.0: u32);
+        _5 = const ();
+        StorageDead(_13);
+        goto -> bb4;
+    }
+
+    bb8: {
+        StorageDead(_15);
+        StorageDead(_14);
+        StorageLive(_19);
+        _12 = const ();
+        StorageDead(_19);
+        StorageDead(_13);
+        StorageDead(_12);
+        _21 = AddWithOverflow(copy _2, const 1_u32);
+        assert(!move (_21.1: bool), "attempt to compute `{} + {}`, which would overflow", copy _2, const 1_u32) -> [success: bb9, unwind continue];
+    }
+
+    bb9: {
+        _2 = move (_21.0: u32);
+        _5 = const ();
+        StorageDead(_11);
+        goto -> bb1;
+    }
+}

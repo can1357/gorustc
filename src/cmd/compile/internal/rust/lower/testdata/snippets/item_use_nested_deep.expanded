@@ -1,0 +1,23 @@
+#![feature(prelude_import)]
+extern crate std;
+#[prelude_import]
+use std::prelude::rust_2024::*;
+mod m {
+    pub mod a {
+        pub mod b {
+            pub fn c() {}
+            pub fn d() {}
+        }
+        pub fn e() {}
+    }
+}
+use m::{
+    a::{
+        b::{c, d},
+        e,
+    },
+    a::b::c as cc,
+};
+use m::a::{self as aa, b};
+use ::std::mem;
+use std::{};

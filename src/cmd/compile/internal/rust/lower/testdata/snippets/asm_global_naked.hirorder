@@ -1,0 +1,6 @@
+	
+::naked	Block Expr Expr Ty PathSegment
+::std	
+::{global_asm#0}	Expr
+::{use#0}	PathSegment PathSegment PathSegment
+::{use#1}	PathSegment PathSegment UseTree PathSegment UseTree PathSegment

@@ -1,0 +1,112 @@
+// MIR for `ladder` before ElaborateDrops
+
+fn ladder(_1: bool) -> () {
+    debug c => _1;
+    let mut _0: ();
+    let _2: S;
+    let mut _5: S;
+    let mut _6: S;
+    let mut _7: bool;
+    let _8: ();
+    let mut _9: S;
+    scope 1 {
+        debug a => _2;
+        let _3: S;
+        scope 2 {
+            debug b => _3;
+            let _4: P;
+            scope 3 {
+                debug p => _4;
+            }
+        }
+    }
+
+    bb0: {
+        StorageLive(_2);
+        _2 = S(const 1_i32);
+        StorageLive(_3);
+        _3 = S(const 2_i32);
+        StorageLive(_4);
+        StorageLive(_5);
+        _5 = S(const 3_i32);
+        StorageLive(_6);
+        _6 = S(const 4_i32);
+        _4 = P { a: move _5, b: move _6 };
+        drop(_6) -> [return: bb1, unwind: bb12];
+    }
+
+    bb1: {
+        StorageDead(_6);
+        drop(_5) -> [return: bb2, unwind: bb13];
+    }
+
+    bb2: {
+        StorageDead(_5);
+        StorageLive(_7);
+        _7 = copy _1;
+        switchInt(move _7) -> [0: bb5, otherwise: bb3];
+    }
+
+    bb3: {
+        StorageLive(_8);
+        StorageLive(_9);
+        _9 = move _3;
+        _8 = std::mem::drop::<S>(move _9) -> [return: bb4, unwind: bb10];
+    }
+
+    bb4: {
+        StorageDead(_9);
+        StorageDead(_8);
+        _0 = const ();
+        goto -> bb6;
+    }
+
+    bb5: {
+        _0 = const ();
+        goto -> bb6;
+    }
+
+    bb6: {
+        StorageDead(_7);
+        drop(_4) -> [return: bb7, unwind: bb13];
+    }
+
+    bb7: {
+        StorageDead(_4);
+        drop(_3) -> [return: bb8, unwind: bb14];
+    }
+
+    bb8: {
+        StorageDead(_3);
+        drop(_2) -> [return: bb9, unwind: bb15];
+    }
+
+    bb9: {
+        StorageDead(_2);
+        return;
+    }
+
+    bb10 (cleanup): {
+        drop(_9) -> [return: bb11, unwind terminate(cleanup)];
+    }
+
+    bb11 (cleanup): {
+        drop(_4) -> [return: bb13, unwind terminate(cleanup)];
+    }
+
+    bb12 (cleanup): {
+        drop(_5) -> [return: bb13, unwind terminate(cleanup)];
+    }
+
+    bb13 (cleanup): {
+        drop(_3) -> [return: bb14, unwind terminate(cleanup)];
+    }
+
+    bb14 (cleanup): {
+        drop(_2) -> [return: bb15, unwind terminate(cleanup)];
+    }
+
+    bb15 (cleanup): {
+        resume;
+    }
+}

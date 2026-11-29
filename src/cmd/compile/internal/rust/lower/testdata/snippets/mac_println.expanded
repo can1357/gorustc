@@ -1,0 +1,12 @@
+#![feature(prelude_import)]
+extern crate std;
+#[prelude_import]
+use std::prelude::rust_2024::*;
+fn f(x: i32, s: &str) {
+    { ::std::io::_print(format_args!("hello\n")); };
+    { ::std::io::_print(format_args!("x = {0}\n", x)); };
+    { ::std::io::_print(format_args!("{0} {1}\n", x, s)); };
+    { ::std::io::_print(format_args!("no newline")); };
+    { ::std::io::_eprint(format_args!("err {0}\n", x)); };
+    { ::std::io::_print(format_args!("\n")); };
+}

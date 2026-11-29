@@ -1,0 +1,94 @@
+== mut_resets
+typeck mut_resets
+  Param@6:19 `o`: &Option<u32>
+  PatBinding@6:19 `o`: &Option<u32> mode=""
+  Block@6:43 `{ match o { Some(mut x) => { x += 1; ...`: u32
+  ExprMatch@7:5 `match o { Some(mut x) => { x += 1; x ...`: u32
+  ExprPath@7:11 `o`: &Option<u32>
+  PatTupleStruct@8:9 `Some(mut x)`: Option<u32> args=[u32]
+      patadj BuiltinDeref from &Option<u32>
+  PatBinding@8:14 `mut x`: u32 mode="mut"
+  ExprBlock@8:24 `{ x += 1; x }`: u32
+  Block@8:24 `{ x += 1; x }`: u32
+  ExprAssignOp@9:13 `x += 1`: ()
+  ExprPath@9:13 `x`: u32
+  ExprLit@9:18 `1`: u32
+  ExprPath@10:13 `x`: u32
+  PatExpr@12:9 `None`: Option<u32>
+      patadj BuiltinDeref from &Option<u32>
+  PatExpr@12:9 `None`: Option<u32> args=[u32]
+  ExprLit@12:17 `0`: u32
+  ExprBlock@6:43 `{ match o { Some(mut x) => { x += 1; ...`: u32
+  sig Item@6:1 `pub fn mut_resets(o: &Option<u32>) ->...`: fn(&Option<u32>) -> u32
+== ref_under_inherited
+typeck ref_under_inherited
+  Param@16:28 `o`: &Option<u32>
+  PatBinding@16:28 `o`: &Option<u32> mode=""
+  Block@16:52 `{ match o { Some(ref x) => *x, None =...`: u32
+  ExprMatch@17:5 `match o { Some(ref x) => *x, None => ...`: u32
+  ExprPath@17:11 `o`: &Option<u32>
+  PatTupleStruct@18:9 `Some(ref x)`: Option<u32> args=[u32]
+      patadj BuiltinDeref from &Option<u32>
+  PatBinding@18:14 `ref x`: &u32 mode="ref"
+  ExprUnary@18:24 `*x`: u32
+  ExprPath@18:25 `x`: &u32
+  PatExpr@19:9 `None`: Option<u32>
+      patadj BuiltinDeref from &Option<u32>
+  PatExpr@19:9 `None`: Option<u32> args=[u32]
+  ExprLit@19:17 `0`: u32
+  ExprBlock@16:52 `{ match o { Some(ref x) => *x, None =...`: u32
+  sig Item@16:1 `pub fn ref_under_inherited(o: &Option...`: fn(&Option<u32>) -> u32
+== and_under_inherited
+typeck and_under_inherited
+  Param@23:28 `o`: &Option<&u32>
+  PatBinding@23:28 `o`: &Option<&u32> mode=""
+  Block@23:53 `{ match o { Some(&x) => x, None => 0,...`: u32
+  ExprMatch@24:5 `match o { Some(&x) => x, None => 0, }`: u32
+  ExprPath@24:11 `o`: &Option<&u32>
+  PatTupleStruct@25:9 `Some(&x)`: Option<&u32> args=[&u32]
+      patadj BuiltinDeref from &Option<&u32>
+  PatRef@25:14 `&x`: &u32
+  PatBinding@25:15 `x`: u32 mode=""
+  ExprPath@25:21 `x`: u32
+  PatExpr@26:9 `None`: Option<&u32>
+      patadj BuiltinDeref from &Option<&u32>
+  PatExpr@26:9 `None`: Option<&u32> args=[&u32]
+  ExprLit@26:17 `0`: u32
+  ExprBlock@23:53 `{ match o { Some(&x) => x, None => 0,...`: u32
+  sig Item@23:1 `pub fn and_under_inherited(o: &Option...`: fn(&Option<&u32>) -> u32
+== and_mut_under_inherited
+typeck and_mut_under_inherited
+  Param@30:32 `o`: &mut Option<&mut u32>
+  PatBinding@30:32 `o`: &mut Option<&mut u32> mode=""
+  Block@30:65 `{ match o { Some(&mut x) => x, None =...`: u32
+  ExprMatch@31:5 `match o { Some(&mut x) => x, None => ...`: u32
+  ExprPath@31:11 `o`: &mut Option<&mut u32>
+  PatTupleStruct@32:9 `Some(&mut x)`: Option<&mut u32> args=[&mut u32]
+      patadj BuiltinDeref from &mut Option<&mut u32>
+  PatRef@32:14 `&mut x`: &mut u32
+  PatBinding@32:19 `x`: u32 mode=""
+  ExprPath@32:25 `x`: u32
+  PatExpr@33:9 `None`: Option<&mut u32>
+      patadj BuiltinDeref from &mut Option<&mut u32>
+  PatExpr@33:9 `None`: Option<&mut u32> args=[&mut u32]
+  ExprLit@33:17 `0`: u32
+  ExprBlock@30:65 `{ match o { Some(&mut x) => x, None =...`: u32
+  sig Item@30:1 `pub fn and_mut_under_inherited(o: &mu...`: fn(&mut Option<&mut u32>) -> u32
+== tuple_mut_reset
+typeck tuple_mut_reset
+  Param@37:24 `t`: &(u32, u32)
+  PatBinding@37:24 `t`: &(u32, u32) mode=""
+  Block@37:47 `{ let (mut a, b) = t; a += *b; a }`: u32
+  ExprPath@38:22 `t`: &(u32, u32)
+  LetStmt@38:5 `let (mut a, b) = t;`: &(u32, u32)
+  PatTuple@38:9 `(mut a, b)`: (u32, u32)
+      patadj BuiltinDeref from &(u32, u32)
+  PatBinding@38:10 `mut a`: u32 mode="mut"
+  PatBinding@38:17 `b`: &u32 mode="ref"
+  ExprAssignOp@39:5 `a += *b`: ()
+  ExprPath@39:5 `a`: u32
+  ExprUnary@39:10 `*b`: u32
+  ExprPath@39:11 `b`: &u32
+  ExprPath@40:5 `a`: u32
+  ExprBlock@37:47 `{ let (mut a, b) = t; a += *b; a }`: u32
+  sig Item@37:1 `pub fn tuple_mut_reset(t: &(u32, u32)...`: fn(&(u32, u32)) -> u32

@@ -1,0 +1,41 @@
+// MIR for `gvn_slice` after GVN
+
+fn gvn_slice(_1: &[u8]) -> usize {
+    debug s => _1;
+    let mut _0: usize;
+    let _2: usize;
+    let mut _3: &[u8];
+    let mut _5: &[u8];
+    let mut _6: usize;
+    let mut _7: usize;
+    scope 1 {
+        debug a => _2;
+        let _4: usize;
+        scope 2 {
+            debug b => _4;
+        }
+    }
+
+    bb0: {
+        StorageLive(_2);
+        StorageLive(_3);
+        _3 = copy _1;
+        _2 = PtrMetadata(copy _1);
+        StorageDead(_3);
+        StorageLive(_4);
+        StorageLive(_5);
+        _5 = copy _1;
+        _4 = copy _2;
+        StorageDead(_5);
+        StorageLive(_6);
+        _6 = copy _2;
+        StorageLive(_7);
+        _7 = copy _2;
+        _0 = Add(copy _2, copy _2);
+        StorageDead(_7);
+        StorageDead(_6);
+        StorageDead(_4);
+        StorageDead(_2);
+        return;
+    }
+}

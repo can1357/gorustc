@@ -1,0 +1,10 @@
+#![feature(prelude_import)]
+extern crate std;
+#[prelude_import]
+use std::prelude::rust_2021::*;
+extern crate pmtest;
+use pmtest::{ShowInput, record, replace, respan_attr, make, remember, recall};
+struct Q {
+    a: u8,
+}
+const RESPANNED: &str = "RESPANNED  | struct Q { a : u8 , } ";

@@ -1,0 +1,55 @@
+// MIR for `ptrs` after LowerIntrinsics
+
+fn ptrs(_1: *const u8, _2: usize, _3: *const [u16]) -> (*const u8, usize) {
+    debug p => _1;
+    debug n => _2;
+    debug s => _3;
+    let mut _0: (*const u8, usize);
+    let _4: *const u8;
+    let mut _5: *const u8;
+    let mut _6: usize;
+    let mut _8: *const [u16];
+    let mut _9: *const u8;
+    let mut _10: usize;
+    scope 1 {
+        debug q => _4;
+        let _7: usize;
+        scope 2 {
+            debug m => _7;
+        }
+    }
+
+    bb0: {
+        StorageLive(_4);
+        StorageLive(_5);
+        _5 = copy _1;
+        StorageLive(_6);
+        _6 = copy _2;
+        _4 = Offset(move _5, move _6);
+        goto -> bb1;
+    }
+
+    bb1: {
+        StorageDead(_6);
+        StorageDead(_5);
+        StorageLive(_7);
+        StorageLive(_8);
+        _8 = copy _3;
+        _7 = PtrMetadata(move _8);
+        goto -> bb2;
+    }
+
+    bb2: {
+        StorageDead(_8);
+        StorageLive(_9);
+        _9 = copy _4;
+        StorageLive(_10);
+        _10 = copy _7;
+        _0 = (move _9, move _10);
+        StorageDead(_10);
+        StorageDead(_9);
+        StorageDead(_7);
+        StorageDead(_4);
+        return;
+    }
+}

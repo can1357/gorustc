@@ -1,0 +1,78 @@
+// ---- end of prelude ----
+// Match expressions: arms of type `!` (return, loop) coerced with the
+// others, all arms diverging, an empty match on an uninhabited enum,
+// guards, explicit `ref mut` bindings making the scrutinee a mutable
+// place, matches on references with mixed `&` and plain arms, and a match
+// used as a statement with unit arms.
+enum Void { }
+
+fn never_arm(x: u32)
+    ->
+        u32 ({
+    let y =
+        (match (x as u32) {
+            0 => (return (1 as u32) as !),
+            1 => (loop { } as !),
+            n => ((n as u32) * (2 as u32) as u32),
+        } as u32);
+    (y as u32)
+} as u32)
+
+fn first_arm_never(o: Option<u8>)
+    ->
+        u8 ({
+    (match (o as Option<u8>) {
+        None => (return (0 as u8) as !),
+        Some(v) => (v as u8),
+    } as u8)
+} as u8)
+
+fn all_diverge(x: bool)
+    ->
+        u32 ({
+    (match (x as bool) {
+        true => (return (1 as u32) as !),
+        false => (loop { } as !),
+    } as u32)
+} as u32)
+
+fn empty_match(v: Void) -> u32 ({ (match (v as Void) { } as !) } as u32)
+
+fn guards(x: Option<i32>)
+    ->
+        i32 ({
+    (match (x as Option<i32>) {
+        Some(n) if ((n as i32) > (10 as i32) as bool) => (n as i32),
+        Some(n) if ((n as i32) < (0 as i32) as bool) => (-(n as i32) as i32),
+        Some(_) => (1 as i32),
+        None => (0 as i32),
+    } as i32)
+} as i32)
+
+fn ref_mut_scrutinee(mut t: (u32, u32))
+    ->
+        u32 ({
+    (match (t as (u32, u32)) {
+        (ref mut a, b) => { ((*(a as &mut u32) as u32) += (b as u32) as ()); }
+    } as ())
+    ((t as (u32, u32)).0 as u32)
+} as u32)
+
+fn mixed_ref_arms(r: &'_ Option<u32>)
+    ->
+        u32 ({
+    (match (r as &Option<u32>) {
+        &None => (0 as u32),
+        Some(x) => (*(x as &u32) as u32),
+    } as u32)
+} as u32)
+
+fn match_statement(x:
+        u8) ({ (match (x as u8) { 0 => { } _ => (() as ()), } as ()) } as ())
+
+fn arm_coercion(b: bool, s: &'static [u8; (2 as usize)], t: &'static [u8])
+    ->
+        &'static [u8] ({
+    (match (b as bool) { true => (s as &[u8; 2]), false => (t as &[u8]), } as
+        &[u8])
+} as &[u8])

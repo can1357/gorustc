@@ -1,0 +1,22 @@
+extern crate std;
+#[attr = PreludeImport]
+use std::prelude::rust_2024::*;
+fn f(x: i32)
+    ->
+        i32 {
+    match x {
+            tmp => {
+                {
+                    ::std::io::_eprint({
+                            super let args = (&(&&tmp as &dyn ::std::fmt::Debug),);
+                            super let args = [format_argument::new_debug(args.0)];
+                            unsafe {
+                                format_arguments::new(b"\x1f[snippets/expr_dbg.rs:2:5] x = \xc1 \x00\x80`\x01\n\x00",
+                                    &args)
+                            }
+                        });
+                };
+                tmp
+            }
+        } + 1
+}

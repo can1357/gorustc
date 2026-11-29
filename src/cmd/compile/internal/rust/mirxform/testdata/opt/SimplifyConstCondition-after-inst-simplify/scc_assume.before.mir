@@ -1,0 +1,47 @@
+// MIR for `scc_assume` before SimplifyConstCondition-after-inst-simplify
+
+fn scc_assume(_1: i32) -> i32 {
+    debug x => _1;
+    let mut _0: i32;
+    let _2: ();
+    let mut _3: bool;
+    let mut _4: i32;
+    let _5: ();
+    let mut _6: bool;
+    let mut _7: i32;
+
+    bb0: {
+        assume(const true);
+        _2 = const ();
+        StorageLive(_3);
+        StorageLive(_4);
+        _4 = copy _1;
+        _3 = Gt(move _4, const 0_i32);
+        switchInt(move _3) -> [0: bb2, otherwise: bb1];
+    }
+
+    bb1: {
+        StorageDead(_4);
+        StorageLive(_6);
+        StorageLive(_7);
+        _7 = Add(const 1_i32, const 1_i32);
+        _6 = Eq(move _7, const 3_i32);
+        StorageDead(_7);
+        assume(move _6);
+        _5 = const ();
+        StorageDead(_6);
+        _0 = const 7_i32;
+        goto -> bb3;
+    }
+
+    bb2: {
+        StorageDead(_4);
+        _0 = copy _1;
+        goto -> bb3;
+    }
+
+    bb3: {
+        StorageDead(_3);
+        return;
+    }
+}

@@ -1,0 +1,20 @@
+// MIR for `plain::{closure#0}` 0 coroutine_drop_proxy_async
+
+fn plain::{closure#0}(_1: Pin<&mut {coroutine@src/gen.rs:34:28: 34:36}>, _2: u32) -> Poll<()> {
+    let mut _0: std::task::Poll<()>;
+    let mut _3: &mut {coroutine@src/gen.rs:34:28: 34:36};
+    scope 1 {
+        scope 2 {
+        }
+    }
+
+    bb0: {
+        _3 = copy (_1.0: &mut {coroutine@src/gen.rs:34:28: 34:36});
+        drop((*_3)) -> [return: bb1, unwind continue];
+    }
+
+    bb1: {
+        _0 = Poll::<()>::Ready(const ());
+        return;
+    }
+}

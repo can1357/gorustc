@@ -1,0 +1,86 @@
+// ---- end of prelude ----
+// Struct, tuple-struct and tuple patterns: `..` at every position, field
+// shorthand and renaming, struct-like and tuple-like enum variants, unit
+// structs and constants as patterns.
+struct P3 {
+    x: u8,
+    y: u16,
+    z: u32,
+}
+
+struct T4(u8, u16, u32, u64);
+
+struct Unit;
+
+enum Msg {
+    Quit,
+    Move {
+            x: i32,
+            y: i32,
+        },
+    Write(u32, u8),
+}
+
+const LIMIT: u32 = (7 as u32);
+
+fn struct_rest(p: P3)
+    -> u32 ({ let P3 {  z, .. } = (p as P3); (z as u32) } as u32)
+
+fn struct_rename(p: &'_ P3)
+    ->
+        u16 ({
+    let P3 {  y: yy,  x: _,  z: _ } = (p as &P3);
+    (*(yy as &u16) as u16)
+} as u16)
+
+fn tuple_struct_rest(t: T4)
+    ->
+        u64 ({
+    let T4(a, ..,d) = (t as T4);
+    (((a as u8) as u64 as u64) + (d as u64) as u64)
+} as u64)
+
+fn tuple_struct_rest_front(t: &'_ T4)
+    ->
+        u64 ({
+    let T4(..,c, d) = (t as &T4);
+    (((*(c as &u32) as u32) as u64 as u64) + (*(d as &u64) as u64) as u64)
+} as u64)
+
+fn tuple_rest(t: (u8, u16, u32, u64))
+    ->
+        u32 ({ let (_, ..,c, _) = (t as (u8, u16, u32, u64)); (c as u32) } as
+    u32)
+
+fn tuple_rest_end(t: &'_ (u8, u16, u32))
+    ->
+        u8 ({ let (a, ..) = (t as &(u8, u16, u32)); (*(a as &u8) as u8) } as
+    u8)
+
+fn variants(m: &'_ Msg)
+    ->
+        i32 ({
+    (match (m as &Msg) {
+        Msg::Quit => (0 as i32),
+        Msg::Move {  x, .. } => (*(x as &i32) as i32),
+        Msg::Write(n, _) => ((*(n as &u32) as u32) as i32 as i32),
+    } as i32)
+} as i32)
+
+fn unit_and_const(u: Unit, n: u32)
+    ->
+        bool ({
+    let Unit = (u as Unit);
+    (match (n as u32) { LIMIT => (true as bool), _ => (false as bool), } as
+        bool)
+} as bool)
+
+fn nested(o: Option<(P3, T4)>)
+    ->
+        u64 ({
+    (match (o as Option<(P3, T4)>) {
+        Some((P3 {  x, .. }, T4(_, _, _, w))) =>
+            (((x as u8) as u64 as u64) + (w as u64) as u64),
+        None => (0 as u64),
+    } as u64)
+} as u64)

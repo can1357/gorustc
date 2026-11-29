@@ -1,0 +1,7 @@
+	
+::B	PathSegment TraitRef WherePredicate PathSegment Ty GenericParam Ty PathSegment Ty PathSegment FieldDef
+::Tr	
+::Tr::g	WherePredicate Ty PathSegment PathSegment TraitRef GenericParam Ty PathSegment Ty
+::f	Param Pat Block Expr PathSegment TraitRef PathSegment TraitRef WherePredicate PathSegment Ty GenericParam Ty PathSegment Ty
+::std	
+::{use#0}	PathSegment PathSegment PathSegment

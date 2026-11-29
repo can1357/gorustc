@@ -1,0 +1,51 @@
+fn casts(_1: i32, _2: f64, _3: char, _4: bool) -> (i64, u8, f32, u32, i32) {
+debug a => _1;
+debug b => _4;
+debug c => _3;
+debug f => _2;
+let mut _0: (i64, u8, f32, u32, i32);
+let mut _10: i32;
+let mut _11: u32;
+let mut _12: char;
+let mut _13: i32;
+let mut _14: bool;
+let mut _5: i64;
+let mut _6: i32;
+let mut _7: u8;
+let mut _8: f64;
+let mut _9: f32;
+bb0: {
+StorageLive(_5);
+StorageLive(_6);
+_6 = copy _1;
+_5 = move _6 as i64 (IntToInt);
+StorageDead(_6);
+StorageLive(_7);
+StorageLive(_8);
+_8 = copy _2;
+_7 = move _8 as u8 (FloatToInt);
+StorageDead(_8);
+StorageLive(_9);
+StorageLive(_10);
+_10 = copy _1;
+_9 = move _10 as f32 (IntToFloat);
+StorageDead(_10);
+StorageLive(_11);
+StorageLive(_12);
+_12 = copy _3;
+_11 = move _12 as u32 (IntToInt);
+StorageDead(_12);
+StorageLive(_13);
+StorageLive(_14);
+_14 = copy _4;
+_13 = move _14 as i32 (IntToInt);
+StorageDead(_14);
+_0 = (move _5, move _7, move _9, move _11, move _13);
+StorageDead(_13);
+StorageDead(_11);
+StorageDead(_9);
+StorageDead(_7);
+StorageDead(_5);
+return;
+}
+}

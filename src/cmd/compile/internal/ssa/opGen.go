@@ -1060,6 +1060,7 @@ const (
 	OpAMD64CALLstatic
 	OpAMD64CALLtail
 	OpAMD64CALLclosure
+	OpAMD64CALLtailinter
 	OpAMD64CALLinter
 	OpAMD64LoweredMove
 	OpAMD64LoweredMoveLoop
@@ -1084,7 +1085,9 @@ const (
 	OpAMD64MOVBatomicload
 	OpAMD64MOVLatomicload
 	OpAMD64MOVQatomicload
+	OpAMD64MOVWatomicload
 	OpAMD64XCHGB
+	OpAMD64XCHGW
 	OpAMD64XCHGL
 	OpAMD64XCHGQ
 	OpAMD64XADDLlock
@@ -1092,6 +1095,10 @@ const (
 	OpAMD64AddTupleFirst32
 	OpAMD64AddTupleFirst64
 	OpAMD64CMPXCHGLlock
+	OpAMD64CMPXCHGBlockold
+	OpAMD64CMPXCHGWlockold
+	OpAMD64CMPXCHGLlockold
+	OpAMD64CMPXCHGQlockold
 	OpAMD64CMPXCHGQlock
 	OpAMD64ANDBlock
 	OpAMD64ANDLlock
@@ -1103,6 +1110,11 @@ const (
 	OpAMD64LoweredAtomicAnd32
 	OpAMD64LoweredAtomicOr64
 	OpAMD64LoweredAtomicOr32
+	OpAMD64MFENCE
+	OpAMD64LoweredCompilerBarrier
+	OpAMD64LoweredLandingPad
+	OpAMD64PAUSE
+	OpAMD64UD2
 	OpAMD64PrefetchT0
 	OpAMD64PrefetchNTA
 	OpAMD64ANDNQ
@@ -5985,10 +5997,12 @@ const (
 	OpStaticCall
 	OpInterCall
 	OpTailCall
+	OpTailInterCall
 	OpClosureLECall
 	OpStaticLECall
 	OpInterLECall
 	OpTailLECall
+	OpTailInterLECall
 	OpSignExt8to16
 	OpSignExt8to32
 	OpSignExt8to64
@@ -6133,6 +6147,17 @@ const (
 	OpAtomicAnd8valueVariant
 	OpAtomicOr8valueVariant
 	OpPubBarrier
+	OpAtomicLoad16
+	OpAtomicStore16
+	OpAtomicExchange16
+	OpAtomicCompareAndSwapOld8
+	OpAtomicCompareAndSwapOld16
+	OpAtomicCompareAndSwapOld32
+	OpAtomicCompareAndSwapOld64
+	OpMemFence
+	OpSpinHint
+	OpTrap
+	OpLandingPad
 	OpClobber
 	OpClobberReg
 	OpPrefetchCache
@@ -18076,6 +18101,20 @@ var opcodeTable = [...]opInfo{
 		},
 	},
 	{
+		name:         "CALLtailinter",
+		auxType:      auxCallOff,
+		argLen:       -1,
+		clobberFlags: true,
+		call:         true,
+		tailCall:     true,
+		reg: regInfo{
+			inputs: []inputInfo{
+				{0, 4096}, // R12
+			},
+			clobbers: 2147483631, // AX CX DX BX BP SI DI R8 R9 R10 R11 R12 R13 g R15 X0 X1 X2 X3 X4 X5 X6 X7 X8 X9 X10 X11 X12 X13 X14
+		},
+	},
+	{
 		name:         "CALLinter",
 		auxType:      auxCallOff,
 		argLen:       -1,
@@ -18329,6 +18368,22 @@ var opcodeTable = [...]opInfo{
 		},
 	},
 	{
+		name:           "MOVWatomicload",
+		auxType:        auxSymOff,
+		argLen:         2,
+		faultOnNilArg0: true,
+		symEffect:      SymRead,
+		asm:            x86.AMOVW,
+		reg: regInfo{
+			inputs: []inputInfo{
+				{0, 72057594037993471}, // AX CX DX BX SP BP SI DI R8 R9 R10 R11 R12 R13 g R15 SB
+			},
+			outputs: []outputInfo{
+				{0, 49135}, // AX CX DX BX BP SI DI R8 R9 R10 R11 R12 R13 R15
+			},
+		},
+	},
+	{
 		name:           "XCHGB",
 		auxType:        auxSymOff,
 		argLen:         3,
@@ -18337,6 +18392,25 @@ var opcodeTable = [...]opInfo{
 		hasSideEffects: true,
 		symEffect:      SymRdWr,
 		asm:            x86.AXCHGB,
+		reg: regInfo{
+			inputs: []inputInfo{
+				{0, 49135},             // AX CX DX BX BP SI DI R8 R9 R10 R11 R12 R13 R15
+				{1, 72057594037993471}, // AX CX DX BX SP BP SI DI R8 R9 R10 R11 R12 R13 g R15 SB
+			},
+			outputs: []outputInfo{
+				{0, 49135}, // AX CX DX BX BP SI DI R8 R9 R10 R11 R12 R13 R15
+			},
+		},
+	},
+	{
+		name:           "XCHGW",
+		auxType:        auxSymOff,
+		argLen:         3,
+		resultInArg0:   true,
+		faultOnNilArg1: true,
+		hasSideEffects: true,
+		symEffect:      SymRdWr,
+		asm:            x86.AXCHGW,
 		reg: regInfo{
 			inputs: []inputInfo{
 				{0, 49135},             // AX CX DX BX BP SI DI R8 R9 R10 R11 R12 R13 R15
@@ -18454,6 +18528,90 @@ var opcodeTable = [...]opInfo{
 			outputs: []outputInfo{
 				{1, 0},
 				{0, 49135}, // AX CX DX BX BP SI DI R8 R9 R10 R11 R12 R13 R15
+			},
+		},
+	},
+	{
+		name:           "CMPXCHGBlockold",
+		auxType:        auxSymOff,
+		argLen:         4,
+		clobberFlags:   true,
+		faultOnNilArg0: true,
+		hasSideEffects: true,
+		symEffect:      SymRdWr,
+		asm:            x86.ACMPXCHGB,
+		reg: regInfo{
+			inputs: []inputInfo{
+				{1, 1},     // AX
+				{0, 49135}, // AX CX DX BX BP SI DI R8 R9 R10 R11 R12 R13 R15
+				{2, 49135}, // AX CX DX BX BP SI DI R8 R9 R10 R11 R12 R13 R15
+			},
+			outputs: []outputInfo{
+				{1, 0},
+				{0, 1}, // AX
+			},
+		},
+	},
+	{
+		name:           "CMPXCHGWlockold",
+		auxType:        auxSymOff,
+		argLen:         4,
+		clobberFlags:   true,
+		faultOnNilArg0: true,
+		hasSideEffects: true,
+		symEffect:      SymRdWr,
+		asm:            x86.ACMPXCHGW,
+		reg: regInfo{
+			inputs: []inputInfo{
+				{1, 1},     // AX
+				{0, 49135}, // AX CX DX BX BP SI DI R8 R9 R10 R11 R12 R13 R15
+				{2, 49135}, // AX CX DX BX BP SI DI R8 R9 R10 R11 R12 R13 R15
+			},
+			outputs: []outputInfo{
+				{1, 0},
+				{0, 1}, // AX
+			},
+		},
+	},
+	{
+		name:           "CMPXCHGLlockold",
+		auxType:        auxSymOff,
+		argLen:         4,
+		clobberFlags:   true,
+		faultOnNilArg0: true,
+		hasSideEffects: true,
+		symEffect:      SymRdWr,
+		asm:            x86.ACMPXCHGL,
+		reg: regInfo{
+			inputs: []inputInfo{
+				{1, 1},     // AX
+				{0, 49135}, // AX CX DX BX BP SI DI R8 R9 R10 R11 R12 R13 R15
+				{2, 49135}, // AX CX DX BX BP SI DI R8 R9 R10 R11 R12 R13 R15
+			},
+			outputs: []outputInfo{
+				{1, 0},
+				{0, 1}, // AX
+			},
+		},
+	},
+	{
+		name:           "CMPXCHGQlockold",
+		auxType:        auxSymOff,
+		argLen:         4,
+		clobberFlags:   true,
+		faultOnNilArg0: true,
+		hasSideEffects: true,
+		symEffect:      SymRdWr,
+		asm:            x86.ACMPXCHGQ,
+		reg: regInfo{
+			inputs: []inputInfo{
+				{1, 1},     // AX
+				{0, 49135}, // AX CX DX BX BP SI DI R8 R9 R10 R11 R12 R13 R15
+				{2, 49135}, // AX CX DX BX BP SI DI R8 R9 R10 R11 R12 R13 R15
+			},
+			outputs: []outputInfo{
+				{1, 0},
+				{0, 1}, // AX
 			},
 		},
 	},
@@ -18666,6 +18824,43 @@ var opcodeTable = [...]opInfo{
 				{0, 1}, // AX
 			},
 		},
+	},
+	{
+		name:           "MFENCE",
+		argLen:         1,
+		hasSideEffects: true,
+		asm:            x86.AMFENCE,
+		reg:            regInfo{},
+	},
+	{
+		name:           "LoweredCompilerBarrier",
+		argLen:         1,
+		hasSideEffects: true,
+		reg:            regInfo{},
+	},
+	{
+		name:           "LoweredLandingPad",
+		argLen:         1,
+		hasSideEffects: true,
+		reg: regInfo{
+			outputs: []outputInfo{
+				{0, 1}, // AX
+			},
+		},
+	},
+	{
+		name:           "PAUSE",
+		argLen:         1,
+		hasSideEffects: true,
+		asm:            x86.APAUSE,
+		reg:            regInfo{},
+	},
+	{
+		name:           "UD2",
+		argLen:         1,
+		hasSideEffects: true,
+		asm:            x86.AUD2,
+		reg:            regInfo{},
 	},
 	{
 		name:           "PrefetchT0",
@@ -88106,6 +88301,13 @@ var opcodeTable = [...]opInfo{
 		generic: true,
 	},
 	{
+		name:    "TailInterCall",
+		auxType: auxCallOff,
+		argLen:  -1,
+		call:    true,
+		generic: true,
+	},
+	{
 		name:    "ClosureLECall",
 		auxType: auxCallOff,
 		argLen:  -1,
@@ -88128,6 +88330,13 @@ var opcodeTable = [...]opInfo{
 	},
 	{
 		name:    "TailLECall",
+		auxType: auxCallOff,
+		argLen:  -1,
+		call:    true,
+		generic: true,
+	},
+	{
+		name:    "TailInterLECall",
 		auxType: auxCallOff,
 		argLen:  -1,
 		call:    true,
@@ -88913,6 +89122,72 @@ var opcodeTable = [...]opInfo{
 	},
 	{
 		name:           "PubBarrier",
+		argLen:         1,
+		hasSideEffects: true,
+		generic:        true,
+	},
+	{
+		name:    "AtomicLoad16",
+		argLen:  2,
+		generic: true,
+	},
+	{
+		name:           "AtomicStore16",
+		argLen:         3,
+		hasSideEffects: true,
+		generic:        true,
+	},
+	{
+		name:           "AtomicExchange16",
+		argLen:         3,
+		hasSideEffects: true,
+		generic:        true,
+	},
+	{
+		name:           "AtomicCompareAndSwapOld8",
+		argLen:         4,
+		hasSideEffects: true,
+		generic:        true,
+	},
+	{
+		name:           "AtomicCompareAndSwapOld16",
+		argLen:         4,
+		hasSideEffects: true,
+		generic:        true,
+	},
+	{
+		name:           "AtomicCompareAndSwapOld32",
+		argLen:         4,
+		hasSideEffects: true,
+		generic:        true,
+	},
+	{
+		name:           "AtomicCompareAndSwapOld64",
+		argLen:         4,
+		hasSideEffects: true,
+		generic:        true,
+	},
+	{
+		name:           "MemFence",
+		auxType:        auxBool,
+		argLen:         1,
+		hasSideEffects: true,
+		generic:        true,
+	},
+	{
+		name:           "SpinHint",
+		argLen:         1,
+		hasSideEffects: true,
+		generic:        true,
+	},
+	{
+		name:           "Trap",
+		argLen:         1,
+		hasSideEffects: true,
+		generic:        true,
+	},
+	{
+		name:           "LandingPad",
 		argLen:         1,
 		hasSideEffects: true,
 		generic:        true,

@@ -1,0 +1,259 @@
+error: rustc_dump_clauses
+   --> a.rs:103:1
+    |
+103 | impl<T: Copy> S<T> {
+    | ^^^^^^^^^^^^^^^^^^
+    |
+    = note: Binder { value: TraitClause(<T as Sized>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: TraitClause(<T as Copy>, polarity:Positive), bound_vars: [] }
+
+error: rustc_dump_clauses
+   --> a.rs:125:1
+    |
+125 | / impl<T: Iterator<Item = U>, U: Debug> Tr<U> for S<T>
+126 | | where
+127 | |     T: Clone,
+    | |_____________^
+    |
+    = note: Binder { value: ProjectionClause(Alias { kind: ProjectionTy { def_id: DefId(0:32 ~ a[e920]::Iterator::Item) }, args: [T/#0], .. }, Term::Ty(U/#1)), bound_vars: [] }
+    = note: Binder { value: TraitClause(<U as Sized>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: TraitClause(<T as Iterator>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: TraitClause(<T as Sized>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: TraitClause(<U as Debug>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: TraitClause(<T as Clone>, polarity:Positive), bound_vars: [] }
+
+error: rustc_dump_clauses
+   --> a.rs:145:1
+    |
+145 | impl<T: ?Sized> Tr for &T {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: Binder { value: TraitClause(<T as MetaSized>, polarity:Positive), bound_vars: [] }
+
+error: rustc_dump_clauses
+   --> a.rs:154:1
+    |
+154 | impl<A: Clone, B> Tr<(B, A)> for (A, B) {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: Binder { value: TraitClause(<A as Sized>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: TraitClause(<B as Sized>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: TraitClause(<A as Clone>, polarity:Positive), bound_vars: [] }
+
+error: rustc_dump_clauses
+   --> a.rs:164:1
+    |
+164 | impl<T, const N: usize> Tr for [T; N] {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: Binder { value: TraitClause(<T as Sized>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: ConstArgHasType(N/#1, usize), bound_vars: [] }
+
+error: rustc_dump_clauses
+   --> a.rs:201:1
+    |
+201 | impl<T: Copy> Tr<u8> for [T] {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: Binder { value: TraitClause(<T as Sized>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: TraitClause(<T as Copy>, polarity:Positive), bound_vars: [] }
+
+error: rustc_dump_clauses
+   --> a.rs:215:1
+    |
+215 | default impl<T: Clone> Tr for Option<T> {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: Binder { value: TraitClause(<Option<T> as Tr>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: TraitClause(<T as Sized>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: TraitClause(<T as Clone>, polarity:Positive), bound_vars: [] }
+
+error: rustc_dump_clauses
+   --> a.rs:233:1
+    |
+233 | impl<T: Debug, X> Blanket<X> for T where X: Blanket<T> {}
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: Binder { value: TraitClause(<T as Sized>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: TraitClause(<X as Sized>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: TraitClause(<T as Debug>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: TraitClause(<X as Blanket<T>>, polarity:Positive), bound_vars: [] }
+
+error: rustc_dump_clauses
+   --> a.rs:106:5
+    |
+106 | /     pub fn new<U>(t: T, u: U) -> Self
+107 | |     where
+108 | |         U: Clone,
+    | |_________________^
+    |
+    = note: Binder { value: TraitClause(<T as Sized>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: TraitClause(<T as Copy>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: TraitClause(<U as Sized>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: TraitClause(<U as Clone>, polarity:Positive), bound_vars: [] }
+
+error: rustc_dump_clauses
+   --> a.rs:130:5
+    |
+130 |     type Out = Option<U>;
+    |     ^^^^^^^^
+    |
+    = note: Binder { value: ProjectionClause(Alias { kind: ProjectionTy { def_id: DefId(0:32 ~ a[e920]::Iterator::Item) }, args: [T/#0], .. }, Term::Ty(U/#1)), bound_vars: [] }
+    = note: Binder { value: TraitClause(<U as Sized>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: TraitClause(<T as Iterator>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: TraitClause(<T as Sized>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: TraitClause(<U as Debug>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: TraitClause(<T as Clone>, polarity:Positive), bound_vars: [] }
+
+error: rustc_dump_clauses
+   --> a.rs:133:5
+    |
+133 |     fn f(&self, x: U) -> Option<U> {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: Binder { value: ProjectionClause(Alias { kind: ProjectionTy { def_id: DefId(0:32 ~ a[e920]::Iterator::Item) }, args: [T/#0], .. }, Term::Ty(U/#1)), bound_vars: [] }
+    = note: Binder { value: TraitClause(<U as Sized>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: TraitClause(<T as Iterator>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: TraitClause(<T as Sized>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: TraitClause(<U as Debug>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: TraitClause(<T as Clone>, polarity:Positive), bound_vars: [] }
+
+error: rustc_dump_generics: DefId(0:79 ~ a[e920]::{impl#5})
+   --> a.rs:103:1
+    |
+103 | impl<T: Copy> S<T> {
+    | ^^^^^^^^^^^^^^^^^^
+    |
+note: Generics {
+          parent: None,
+          parent_count: 0,
+          own_params: [
+              GenericParamDef {
+                  name: "T",
+                  def_id: DefId(0:80 ~ a[e920]::{impl#5}::T),
+                  index: 0,
+                  pure_wrt_drop: false,
+                  kind: Type {
+                      has_default: false,
+                      synthetic: false,
+                  },
+              },
+          ],
+          param_def_id_to_index: [
+              (
+                  DefId(0:80 ~ a[e920]::{impl#5}::T),
+                  0,
+              ),
+          ],
+          has_self: false,
+          has_late_bound_regions: None,
+      }
+   --> a.rs:103:1
+    |
+103 | impl<T: Copy> S<T> {
+    | ^^^^^^^^^^^^^^^^^^
+
+error: rustc_dump_generics: DefId(0:81 ~ a[e920]::{impl#5}::new)
+   --> a.rs:106:5
+    |
+106 | /     pub fn new<U>(t: T, u: U) -> Self
+107 | |     where
+108 | |         U: Clone,
+    | |_________________^
+    |
+note: Generics {
+          parent: Some(
+              DefId(0:79 ~ a[e920]::{impl#5}),
+          ),
+          parent_count: 1,
+          own_params: [
+              GenericParamDef {
+                  name: "U",
+                  def_id: DefId(0:82 ~ a[e920]::{impl#5}::new::U),
+                  index: 1,
+                  pure_wrt_drop: false,
+                  kind: Type {
+                      has_default: false,
+                      synthetic: false,
+                  },
+              },
+          ],
+          param_def_id_to_index: [
+              (
+                  DefId(0:82 ~ a[e920]::{impl#5}::new::U),
+                  1,
+              ),
+          ],
+          has_self: false,
+          has_late_bound_regions: None,
+      }
+   --> a.rs:106:5
+    |
+106 | /     pub fn new<U>(t: T, u: U) -> Self
+107 | |     where
+108 | |         U: Clone,
+    | |_________________^
+
+warning: unused variable: `t`
+   --> a.rs:106:19
+    |
+106 |     pub fn new<U>(t: T, u: U) -> Self
+    |                   ^ help: if this is intentional, prefix it with an underscore: `_t`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `u`
+   --> a.rs:106:25
+    |
+106 |     pub fn new<U>(t: T, u: U) -> Self
+    |                         ^ help: if this is intentional, prefix it with an underscore: `_u`
+
+warning: function cannot return without recursing
+   --> a.rs:120:1
+    |
+120 | pub fn loop_forever<T>() -> T {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ cannot return without recursing
+121 |     loop_forever()
+    |     -------------- recursive call site
+    |
+    = help: a `loop` may express intention better if this is on purpose
+    = note: `#[warn(unconditional_recursion)]` on by default
+
+warning: unused variable: `x`
+   --> a.rs:133:17
+    |
+133 |     fn f(&self, x: U) -> Option<U> {
+    |                 ^ help: if this is intentional, prefix it with an underscore: `_x`
+
+warning: unused variable: `x`
+   --> a.rs:148:17
+    |
+148 |     fn f(&self, x: &T) {}
+    |                 ^ help: if this is intentional, prefix it with an underscore: `_x`
+
+warning: unused variable: `x`
+   --> a.rs:157:17
+    |
+157 |     fn f(&self, x: (B, A)) -> [A; 4] {
+    |                 ^ help: if this is intentional, prefix it with an underscore: `_x`
+
+warning: unused variable: `x`
+   --> a.rs:167:17
+    |
+167 |     fn f(&self, x: [T; N]) -> T {
+    |                 ^ help: if this is intentional, prefix it with an underscore: `_x`
+
+warning: unused variable: `x`
+   --> a.rs:194:17
+    |
+194 |     fn f(&self, x: fn(u8) -> u16) -> u16 {
+    |                 ^ help: if this is intentional, prefix it with an underscore: `_x`
+
+warning: unused variable: `x`
+   --> a.rs:204:25
+    |
+204 |     default fn f(&self, x: u8) -> Self::Out {
+    |                         ^ help: if this is intentional, prefix it with an underscore: `_x`
+
+error: aborting due to 13 previous errors; 9 warnings emitted
+

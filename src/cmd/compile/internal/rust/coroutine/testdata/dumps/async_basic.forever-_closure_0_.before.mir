@@ -1,0 +1,220 @@
+// MIR for `forever::{closure#0}` before StateTransform
+
+fn forever::{closure#0}(_1: {async fn body of forever()}, _2: std::future::ResumeTy) -> u32
+yields ()
+ {
+    debug _task_context => _2;
+    let mut _0: u32;
+    let mut _3: !;
+    let mut _4: ();
+    let _5: ();
+    let mut _6: {async fn body of noop()};
+    let mut _7: {async fn body of noop()};
+    let mut _8: {async fn body of noop()};
+    let _9: ();
+    let mut _10: std::task::Poll<()>;
+    let mut _11: std::pin::Pin<&mut {async fn body of noop()}>;
+    let mut _12: &mut {async fn body of noop()};
+    let mut _13: &mut {async fn body of noop()};
+    let mut _14: &mut std::task::Context<'_>;
+    let mut _15: &mut std::task::Context<'_>;
+    let mut _16: std::future::ResumeTy;
+    let mut _17: isize;
+    let mut _19: !;
+    let mut _20: std::future::ResumeTy;
+    let mut _21: ();
+    scope 1 {
+        debug __awaitee => _8;
+        let _18: ();
+        scope 2 {
+            debug result => _18;
+        }
+    }
+
+    bb0: {
+        StorageLive(_3);
+        goto -> bb1;
+    }
+
+    bb1: {
+        StorageLive(_5);
+        StorageLive(_6);
+        StorageLive(_7);
+        _7 = noop() -> [return: bb2, unwind: bb24];
+    }
+
+    bb2: {
+        _6 = <{async fn body of noop()} as IntoFuture>::into_future(move _7) -> [return: bb3, unwind: bb23];
+    }
+
+    bb3: {
+        StorageDead(_7);
+        PlaceMention(_6);
+        StorageLive(_8);
+        _8 = move _6;
+        goto -> bb4;
+    }
+
+    bb4: {
+        StorageLive(_9);
+        StorageLive(_10);
+        StorageLive(_11);
+        StorageLive(_12);
+        StorageLive(_13);
+        _13 = &mut _8;
+        _12 = &mut (*_13);
+        _11 = Pin::<&mut {async fn body of noop()}>::new_unchecked(move _12) -> [return: bb5, unwind: bb20];
+    }
+
+    bb5: {
+        StorageDead(_12);
+        StorageLive(_14);
+        StorageLive(_15);
+        StorageLive(_16);
+        _16 = copy _2;
+        _15 = std::future::get_context::<'_, '_>(move _16) -> [return: bb6, unwind: bb18];
+    }
+
+    bb6: {
+        _14 = &mut (*_15);
+        StorageDead(_16);
+        _10 = <{async fn body of noop()} as Future>::poll(move _11, move _14) -> [return: bb7, unwind: bb19];
+    }
+
+    bb7: {
+        StorageDead(_15);
+        StorageDead(_14);
+        StorageDead(_13);
+        StorageDead(_11);
+        PlaceMention(_10);
+        _17 = discriminant(_10);
+        switchInt(move _17) -> [0: bb10, 1: bb9, otherwise: bb8];
+    }
+
+    bb8: {
+        unreachable;
+    }
+
+    bb9: {
+        _9 = const ();
+        StorageDead(_10);
+        StorageDead(_9);
+        StorageLive(_20);
+        StorageLive(_21);
+        _21 = ();
+        _20 = yield(move _21) -> [resume: bb11, drop: bb14];
+    }
+
+    bb10: {
+        StorageLive(_18);
+        _18 = copy ((_10 as Ready).0: ());
+        _5 = copy _18;
+        StorageDead(_18);
+        StorageDead(_10);
+        StorageDead(_9);
+        drop(_8) -> [return: bb12, unwind: bb22];
+    }
+
+    bb11: {
+        StorageDead(_21);
+        _2 = move _20;
+        StorageDead(_20);
+        _4 = const ();
+        goto -> bb4;
+    }
+
+    bb12: {
+        StorageDead(_8);
+        goto -> bb13;
+    }
+
+    bb13: {
+        StorageDead(_6);
+        StorageDead(_5);
+        _4 = const ();
+        goto -> bb1;
+    }
+
+    bb14: {
+        StorageDead(_21);
+        StorageDead(_20);
+        drop(_8) -> [return: bb15, unwind: bb27];
+    }
+
+    bb15: {
+        StorageDead(_8);
+        goto -> bb16;
+    }
+
+    bb16: {
+        StorageDead(_6);
+        StorageDead(_5);
+        StorageDead(_3);
+        drop(_1) -> [return: bb17, unwind: bb26];
+    }
+
+    bb17: {
+        coroutine_drop;
+    }
+
+    bb18 (cleanup): {
+        StorageDead(_16);
+        goto -> bb19;
+    }
+
+    bb19 (cleanup): {
+        StorageDead(_15);
+        StorageDead(_14);
+        goto -> bb21;
+    }
+
+    bb20 (cleanup): {
+        StorageDead(_12);
+        goto -> bb21;
+    }
+
+    bb21 (cleanup): {
+        StorageDead(_13);
+        StorageDead(_11);
+        StorageDead(_10);
+        StorageDead(_9);
+        drop(_8) -> [return: bb22, unwind terminate(cleanup)];
+    }
+
+    bb22 (cleanup): {
+        StorageDead(_8);
+        goto -> bb25;
+    }
+
+    bb23 (cleanup): {
+        goto -> bb24;
+    }
+
+    bb24 (cleanup): {
+        StorageDead(_7);
+        goto -> bb25;
+    }
+
+    bb25 (cleanup): {
+        StorageDead(_6);
+        StorageDead(_5);
+        StorageDead(_3);
+        drop(_1) -> [return: bb26, unwind terminate(cleanup)];
+    }
+
+    bb26 (cleanup): {
+        resume;
+    }
+
+    bb27 (cleanup): {
+        StorageDead(_8);
+        goto -> bb28;
+    }
+
+    bb28 (cleanup): {
+        StorageDead(_6);
+        StorageDead(_5);
+        StorageDead(_3);
+        drop(_1) -> [return: bb26, unwind terminate(cleanup)];
+    }
+}

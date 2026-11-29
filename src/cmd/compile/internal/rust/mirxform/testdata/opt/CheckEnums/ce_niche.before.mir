@@ -1,0 +1,15 @@
+// MIR for `ce_niche` before CheckEnums
+
+fn ce_niche(_1: usize) -> Option<&u8> {
+    debug x => _1;
+    let mut _0: std::option::Option<&u8>;
+    let mut _2: usize;
+
+    bb0: {
+        StorageLive(_2);
+        _2 = copy _1;
+        _0 = move _2 as std::option::Option<&u8> (Transmute);
+        StorageDead(_2);
+        return;
+    }
+}

@@ -1,0 +1,155 @@
+== 138:1
+> expanding `lazy_static! { static ref NUMBER: u32 = times_two(21); pub static ref MAP: HashMap<u32,
+| &'static str> = { let mut m = HashMap::new(); m.insert(0, "foo"); m };
+| /// Documented.
+| pub(crate) static ref COUNT: usize = MAP.len(); }`
+> to `__lazy_static_internal!
+| (() static ref NUMBER : u32 = times_two(21); pub static ref MAP: HashMap<u32,
+| &'static str> = { let mut m = HashMap::new(); m.insert(0, "foo"); m };
+| #[doc = r" Documented."] pub(crate) static ref COUNT: usize = MAP.len(););`
+> expanding `__lazy_static_internal! { () static ref NUMBER : u32 = times_two(21); pub static ref MAP: HashMap<u32,
+| &'static str> = { let mut m = HashMap::new(); m.insert(0, "foo"); m };
+| #[doc = r" Documented."] pub(crate) static ref COUNT: usize = MAP.len(); }`
+> to `__lazy_static_internal! (@ MAKE TY, , (), NUMBER); __lazy_static_internal!
+| (@ TAIL, NUMBER : u32 = times_two(21)); lazy_static!
+| (pub static ref MAP: HashMap<u32, &'static str> =
+| { let mut m = HashMap::new(); m.insert(0, "foo"); m };
+| #[doc = r" Documented."] pub(crate) static ref COUNT: usize = MAP.len(););`
+> expanding `__lazy_static_internal! { @ MAKE TY, , (), NUMBER }`
+> to `#[allow(missing_copy_implementations)] #[allow(non_camel_case_types)]
+| #[allow(dead_code)] struct NUMBER {__private_field : ()} #[doc(hidden)]
+| #[allow(non_upper_case_globals)] static NUMBER : NUMBER = NUMBER
+| {__private_field : ()};`
+> expanding `__lazy_static_internal! { @ TAIL, NUMBER : u32 = times_two(21) }`
+> to `impl $crate :: __Deref for NUMBER
+| {
+|     type Target = u32; fn deref(& self) -> & u32
+|     {
+|         #[inline(always)] fn __static_ref_initialize() -> u32
+|         { times_two(21) } #[inline(always)] fn __stability() -> & 'static u32
+|         {
+|             __lazy_static_create! (LAZY, u32);
+|             LAZY.get(__static_ref_initialize)
+|         } __stability()
+|     }
+| } impl $crate :: LazyStatic for NUMBER
+| { fn initialize(lazy : & Self) { let _ = & * * lazy; } }`
+> expanding `__lazy_static_create! { LAZY, u32 }`
+> to `static LAZY : $crate :: lazy :: Lazy < u32 > = $crate :: lazy :: Lazy :: INIT;`
+> expanding `lazy_static! { pub static ref MAP: HashMap<u32, &'static str> =
+| { let mut m = HashMap::new(); m.insert(0, "foo"); m };
+| #[doc = r" Documented."] pub(crate) static ref COUNT: usize = MAP.len(); }`
+> to `__lazy_static_internal!
+| ((pub) static ref MAP : HashMap<u32, &'static str> =
+| { let mut m = HashMap::new(); m.insert(0, "foo"); m };
+| #[doc = r" Documented."] pub(crate) static ref COUNT: usize = MAP.len(););`
+> expanding `__lazy_static_internal! { (pub) static ref MAP : HashMap<u32, &'static str> =
+| { let mut m = HashMap::new(); m.insert(0, "foo"); m };
+| #[doc = r" Documented."] pub(crate) static ref COUNT: usize = MAP.len(); }`
+> to `__lazy_static_internal! (@ MAKE TY, , (pub), MAP); __lazy_static_internal!
+| (@ TAIL, MAP : HashMap<u32, &'static str> =
+| { let mut m = HashMap::new(); m.insert(0, "foo"); m }); lazy_static!
+| (#[doc = r" Documented."] pub(crate) static ref COUNT: usize = MAP.len(););`
+> expanding `__lazy_static_internal! { @ MAKE TY, , (pub), MAP }`
+> to `#[allow(missing_copy_implementations)] #[allow(non_camel_case_types)]
+| #[allow(dead_code)] pub struct MAP {__private_field : ()} #[doc(hidden)]
+| #[allow(non_upper_case_globals)] pub static MAP : MAP = MAP
+| {__private_field : ()};`
+> expanding `__lazy_static_internal! { @ TAIL, MAP : HashMap<u32, &'static str> =
+| { let mut m = HashMap::new(); m.insert(0, "foo"); m } }`
+> to `impl $crate :: __Deref for MAP
+| {
+|     type Target = HashMap<u32, &'static str>; fn deref(& self) -> &
+|     HashMap<u32, &'static str>
+|     {
+|         #[inline(always)] fn __static_ref_initialize() ->
+|         HashMap<u32, &'static str>
+|         { { let mut m = HashMap::new(); m.insert(0, "foo"); m } }
+|         #[inline(always)] fn __stability() -> & 'static
+|         HashMap<u32, &'static str>
+|         {
+|             __lazy_static_create! (LAZY, HashMap<u32, &'static str>);
+|             LAZY.get(__static_ref_initialize)
+|         } __stability()
+|     }
+| } impl $crate :: LazyStatic for MAP
+| { fn initialize(lazy : & Self) { let _ = & * * lazy; } }`
+> expanding `__lazy_static_create! { LAZY, HashMap<u32, &'static str> }`
+> to `static LAZY : $crate :: lazy :: Lazy < HashMap<u32, &'static str> > = $crate
+| :: lazy :: Lazy :: INIT;`
+> expanding `lazy_static! { #[doc = r" Documented."] pub(crate) static ref COUNT: usize = MAP.len(); }`
+> to `__lazy_static_internal!
+| (#[doc = r" Documented."] (pub(crate)) static ref COUNT : usize = MAP.len(););`
+> expanding `__lazy_static_internal! { #[doc = r" Documented."] (pub(crate)) static ref COUNT : usize = MAP.len(); }`
+> to `__lazy_static_internal!
+| (@ MAKE TY, #[doc = r" Documented."], (pub(crate)), COUNT);
+| __lazy_static_internal! (@ TAIL, COUNT : usize = MAP.len()); lazy_static! ();`
+> expanding `__lazy_static_internal! { @ MAKE TY, #[doc = r" Documented."], (pub(crate)), COUNT }`
+> to `#[allow(missing_copy_implementations)] #[allow(non_camel_case_types)]
+| #[allow(dead_code)] #[doc = r" Documented."] pub(crate)struct COUNT
+| {__private_field : ()} #[doc(hidden)] #[allow(non_upper_case_globals)]
+| pub(crate)static COUNT : COUNT = COUNT {__private_field : ()};`
+> expanding `__lazy_static_internal! { @ TAIL, COUNT : usize = MAP.len() }`
+> to `impl $crate :: __Deref for COUNT
+| {
+|     type Target = usize; fn deref(& self) -> & usize
+|     {
+|         #[inline(always)] fn __static_ref_initialize() -> usize { MAP.len() }
+|         #[inline(always)] fn __stability() -> & 'static usize
+|         {
+|             __lazy_static_create! (LAZY, usize);
+|             LAZY.get(__static_ref_initialize)
+|         } __stability()
+|     }
+| } impl $crate :: LazyStatic for COUNT
+| { fn initialize(lazy : & Self) { let _ = & * * lazy; } }`
+> expanding `__lazy_static_create! { LAZY, usize }`
+> to `static LAZY : $crate :: lazy :: Lazy < usize > = $crate :: lazy :: Lazy ::
+| INIT;`
+> expanding `lazy_static! {  }`
+> to ``
+== 149:1
+> expanding `cfg_if! { if #[cfg(unix)] { fn which() -> &'static str { "unix" } } else if
+| #[cfg(windows)] { fn which() -> &'static str { "windows" } } else
+| { fn which() -> &'static str { "other" } } }`
+> to `$crate :: cfg_if!
+| {
+|     @ __items(); ((unix) (fn which() -> &'static str { "unix" })),
+|     ((windows) (fn which() -> &'static str { "windows" })),
+|     (() (fn which() -> &'static str { "other" })),
+| }`
+> expanding `cfg_if! { @ __items(); ((unix) (fn which() -> &'static str { "unix" })),
+| ((windows) (fn which() -> &'static str { "windows" })),
+| (() (fn which() -> &'static str { "other" })), }`
+> to `#[cfg(all(unix, not(any())))] $crate :: cfg_if!
+| { @ __temp_group fn which() -> &'static str { "unix" } } $crate :: cfg_if!
+| {
+|     @ __items((unix),);
+|     ((windows) (fn which() -> &'static str { "windows" })),
+|     (() (fn which() -> &'static str { "other" })),
+| }`
+> expanding `cfg_if! { @ __temp_group fn which() -> &'static str { "unix" } }`
+> to `fn which() -> &'static str { "unix" }`
+> expanding `cfg_if! { @ __items((unix),); ((windows) (fn which() -> &'static str { "windows" })),
+| (() (fn which() -> &'static str { "other" })), }`
+> to `#[cfg(all(windows, not(any(unix))))] $crate :: cfg_if!
+| { @ __temp_group fn which() -> &'static str { "windows" } } $crate :: cfg_if!
+| {
+|     @ __items((unix), (windows),);
+|     (() (fn which() -> &'static str { "other" })),
+| }`
+> expanding `cfg_if! { @ __items((unix), (windows),); (() (fn which() -> &'static str { "other" })), }`
+> to `#[cfg(all(not(any(unix, windows))))] $crate :: cfg_if!
+| { @ __temp_group fn which() -> &'static str { "other" } } $crate :: cfg_if!
+| { @ __items((unix), (windows),); }`
+> expanding `cfg_if! { @ __items((unix), (windows),); }`
+> to ``
+== 159:1
+> expanding `cfg_if! { if #[cfg(feature = "x")] { pub use a::b; mod a; } }`
+> to `$crate :: cfg_if! { @ __items(); ((feature = "x") (pub use a::b; mod a;)), }`
+> expanding `cfg_if! { @ __items(); ((feature = "x") (pub use a::b; mod a;)), }`
+> to `#[cfg(all(feature = "x", not(any())))] $crate :: cfg_if!
+| { @ __temp_group pub use a::b; mod a; } $crate :: cfg_if!
+| { @ __items((feature = "x"),); }`
+> expanding `cfg_if! { @ __items((feature = "x"),); }`
+> to ``

@@ -1,0 +1,35 @@
+// MIR for `box_deref` after ElaborateBoxDerefs
+
+fn box_deref(_1: Box<i32>) -> i32 {
+    debug b => _1;
+    let mut _0: i32;
+    let mut _2: i32;
+    let mut _3: (i32, bool);
+    let mut _4: *const i32;
+
+    bb0: {
+        StorageLive(_2);
+        _4 = copy (_1.0: std::boxed::BoxRaw<i32>) as *const i32 (BoxDerefTransmute);
+        _2 = copy (*_4);
+        _3 = AddWithOverflow(copy _2, const 1_i32);
+        assert(!move (_3.1: bool), "attempt to compute `{} + {}`, which would overflow", move _2, const 1_i32) -> [success: bb1, unwind: bb3];
+    }
+
+    bb1: {
+        _0 = move (_3.0: i32);
+        StorageDead(_2);
+        drop(_1) -> [return: bb2, unwind: bb4];
+    }
+
+    bb2: {
+        return;
+    }
+
+    bb3 (cleanup): {
+        drop(_1) -> [return: bb4, unwind terminate(cleanup)];
+    }
+
+    bb4 (cleanup): {
+        resume;
+    }
+}

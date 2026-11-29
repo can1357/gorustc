@@ -1,0 +1,13 @@
+// MIR for `std::ops::FnOnce::call_once` before MentionedItems
+
+fn call_once(_1: *mut Self, _2: Args) -> <Self as FnOnce<Args>>::Output {
+    let mut _0: <Self as std::ops::FnOnce<Args>>::Output;
+
+    bb0: {
+        _0 = <Self as FnOnce<Args>>::call_once(move (*_1), move _2) -> [return: bb1, unwind continue];
+    }
+
+    bb1: {
+        return;
+    }
+}

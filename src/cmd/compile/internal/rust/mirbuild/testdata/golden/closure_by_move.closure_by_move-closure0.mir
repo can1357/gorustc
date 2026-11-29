@@ -1,0 +1,8 @@
+fn {closure#0}(_1: &{closure}) -> i32 {
+debug p__a => ((*_1).0: i32);
+let mut _0: i32;
+bb0: {
+_0 = copy ((*_1).0: i32);
+return;
+}
+}

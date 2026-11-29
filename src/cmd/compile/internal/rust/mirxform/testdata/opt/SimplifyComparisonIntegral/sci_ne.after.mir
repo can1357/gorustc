@@ -1,0 +1,26 @@
+// MIR for `sci_ne` after SimplifyComparisonIntegral
+
+fn sci_ne(_1: char) -> i32 {
+    debug x => _1;
+    let mut _0: i32;
+    let mut _2: bool;
+
+    bb0: {
+        StorageLive(_2);
+        _2 = Ne(copy _1, const 'a');
+        switchInt(copy _1) -> [97: bb2, otherwise: bb1];
+    }
+
+    bb1: {
+        _0 = f1() -> [return: bb3, unwind continue];
+    }
+
+    bb2: {
+        _0 = f2() -> [return: bb3, unwind continue];
+    }
+
+    bb3: {
+        StorageDead(_2);
+        return;
+    }
+}

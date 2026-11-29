@@ -1,0 +1,14 @@
+	
+::Au	
+::CT	
+::CT::c	PathSegment Ty Ty
+::S	Ctor
+::Tr	
+::Tr::f	PathSegment Ty Ty
+::std	
+::{impl#0}	PathSegment TraitRef Ty PathSegment
+::{impl#1}	GenericParam PathSegment TraitRef Ty PathSegment
+::{impl#1}::f	Param Pat Block Expr PathSegment Ty Ty
+::{impl#2}	PathSegment TraitRef Ty PathSegment
+::{impl#2}::c	Param Pat Block Expr PathSegment Ty Ty
+::{use#0}	PathSegment PathSegment PathSegment

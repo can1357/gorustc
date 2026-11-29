@@ -1,0 +1,111 @@
+// ---- end of prelude ----
+// Calls: fn items, fn pointers, generic fns with arguments inferred from
+// the expected return type, closures called directly (deferred call
+// resolution), Fn/FnMut/FnOnce bounds, `&dyn Fn`, `&mut F` (no extra
+// autoref), tuple struct and variant constructors,.
+fn id<T>(x: T) -> T ({ (x as T) } as T)
+
+fn pair<A, B>(a: A, b: B)
+    -> (A, B) ({ (((a as A), (b as B)) as (A, B)) } as (A, B))
+
+fn fn_items()
+    ->
+        (u8,
+        (i64,
+        bool)) ({
+    let a = ((id as fn(u8) -> u8 {id::<u8>})((3u8 as u8)) as u8);
+    let b: (i64, bool) =
+        ((pair as
+                fn(i64, bool) -> (i64, bool) {pair::<i64, bool>})((1 as i64),
+            (true as bool)) as (i64, bool));
+    (((a as u8), (b as (i64, bool))) as (u8, (i64, bool)))
+} as (u8, (i64, bool)))
+
+fn fn_ptr(f: fn(u32) -> u32, x: u32)
+    ->
+        u32 ({
+    let g: fn(u32) -> u32 = (f as fn(u32) -> u32);
+    ((g as fn(u32) -> u32)(((f as fn(u32) -> u32)((x as u32)) as u32)) as u32)
+} as u32)
+
+fn closure_direct()
+    ->
+        i32 ({
+    let add =
+        (|a, b| ((a as i32) + (b as i32) as i32) as
+            {closure@t.rs:2601:15: 2601:21});
+    let k = (5 as i32);
+    let mul =
+        (|x: i32| ((x as i32) * (k as i32) as i32) as
+            {closure@t.rs:2603:15: 2603:23});
+    ((mul as
+            {closure@t.rs:2603:15: 2603:23})(((add as
+                {closure@t.rs:2601:15: 2601:21})((1 as i32), (2 as i32)) as
+            i32)) as i32)
+} as i32)
+
+fn closure_mut()
+    ->
+        u32 ({
+    let mut n = (0u32 as u32);
+    let mut inc =
+        (|| ((n as u32) += (1 as u32) as ()) as
+            {closure@t.rs:2609:19: 2609:21});
+    ((inc as {closure@t.rs:2609:19: 2609:21})() as ());
+    ((inc as {closure@t.rs:2609:19: 2609:21})() as ());
+    (n as u32)
+} as u32)
+
+fn call_fn<F>(f: F) -> u8 where F: Fn(u8) ->
+    u8 ({ ((f as F)((1 as u8)) as u8) } as u8)
+
+fn call_fn_mut<F>(mut f: F) where F: FnMut() ->
+    () ({ ((f as F)() as ()); } as ())
+
+fn call_fn_once<F>(f: F) -> u16 where F: FnOnce() ->
+    u16 ({ ((f as F)() as u16) } as u16)
+
+fn call_ref_mut<F>(f: &'_ mut F) where F: FnMut(i32) ->
+    () ({ ((f as &mut F)((3 as i32)) as ()); } as ())
+
+fn call_dyn(f: &'_ dyn Fn(i64) -> i64)
+    -> i64 ({ ((f as &dyn Fn(i64) -> i64)((2 as i64)) as i64) } as i64)
+
+fn generic_callers()
+    ->
+        u8 ({
+    let a =
+        ((call_fn as
+                fn({closure@t.rs:2636:21: 2636:24}) -> u8 {call_fn::<{closure@t.rs:2636:21: 2636:24}>})((|x|
+                ((x as u8) + (1 as u8) as u8) as
+                {closure@t.rs:2636:21: 2636:24})) as u8);
+    ((call_fn_mut as
+            fn({closure@t.rs:2637:17: 2637:19}) {call_fn_mut::<{closure@t.rs:2637:17: 2637:19}>})((||
+            ({ } as ()) as {closure@t.rs:2637:17: 2637:19})) as ());
+    let b =
+        ((call_fn_once as
+                fn({closure@t.rs:2638:26: 2638:28}) -> u16 {call_fn_once::<{closure@t.rs:2638:26: 2638:28}>})((||
+                (7 as u16) as {closure@t.rs:2638:26: 2638:28})) as u16);
+    ((a as u8) + ((b as u16) as u8 as u8) as u8)
+} as u8)
+
+struct Wrap(u32, bool);
+
+enum E { A(i8), B, }
+
+fn constructors()
+    ->
+        (Wrap, E, E,
+        Option<u8>) ({
+    let w =
+        ((Wrap as fn(u32, bool) -> Wrap {Wrap})((1 as u32), (false as bool))
+            as Wrap);
+    let mk = (Wrap as fn(u32, bool) -> Wrap {Wrap});
+    let _w2 =
+        ((mk as fn(u32, bool) -> Wrap {Wrap})((2 as u32), (true as bool)) as
+            Wrap);
+    (((w as Wrap), ((E::A as fn(i8) -> E {E::A})((-(1 as i8) as i8)) as E),
+        (E::B as E),
+        ((Some as fn(u8) -> Option<u8> {Option::<u8>::Some})((4 as u8)) as
+            Option<u8>)) as (Wrap, E, E, Option<u8>))
+} as (Wrap, E, E, Option<u8>))

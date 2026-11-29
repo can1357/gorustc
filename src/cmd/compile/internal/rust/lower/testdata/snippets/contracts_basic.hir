@@ -1,0 +1,67 @@
+#![attr = Feature([contracts#0])]
+#![attr = LintCheck([LintCheck {lint_name: LintName { tool: None, name: "incomplete_features" },
+kind: Allow}])]
+extern crate std;
+#[attr = PreludeImport]
+use std::prelude::rust_2024::*;
+fn inc(x: i32)
+    ->
+        i32 {
+    let __ensures_checker =
+        if false {
+            contract_check_requires(|| x > 0);
+            Some {
+                0: contract_build_check_ensures({ |ret: &'_ i32| *ret > x }) }
+        } else { None {  } };
+    {
+        let __ret =
+            {
+                if x > 100 {
+                    return {
+                            let __ret = x * 2;
+                            if false {
+                                contract_check_ensures(__ensures_checker, __ret)
+                            } else { __ret }
+                        };
+                }
+                x + 1
+            };
+        if false {
+            contract_check_ensures(__ensures_checker, __ret)
+        } else { __ret }
+    }
+}
+fn q(v: Option<u8>)
+    ->
+        Option<u8> {
+    let __ensures_checker =
+        if false {
+            Some {
+                0:
+                    contract_build_check_ensures({
+                            |r: &'_ Option<u8>| r.is_some()
+                        }) }
+        } else { None {  } };
+    {
+        let __ret =
+            {
+                let w =
+                    match branch(v) {
+                        Break {  0: residual } =>
+                            return {
+                                    let __ret = from_residual(residual);
+                                    if false {
+                                        contract_check_ensures(__ensures_checker, __ret)
+                                    } else { __ret }
+                                },
+                        Continue {  0: val } => val,
+                    };
+                Some(w)
+            };
+        if false {
+            contract_check_ensures(__ensures_checker, __ret)
+        } else { __ret }
+    }
+}
+fn only_pre(n: u32)
+    -> u32 { if false { contract_check_requires(|| n != 0); } { 10 / n } }

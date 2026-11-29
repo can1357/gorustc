@@ -1,0 +1,10 @@
+#![feature(prelude_import)]
+extern crate std;
+#[prelude_import]
+use std::prelude::rust_2021::*;
+#[path = "dir"]
+mod m {
+    mod n {
+        pub fn n() {}
+    }
+}

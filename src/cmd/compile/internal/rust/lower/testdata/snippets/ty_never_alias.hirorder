@@ -1,0 +1,5 @@
+	
+::N	Ty
+::f	Block Expr Expr PathSegment Expr Expr Ty PathSegment Ty PathSegment Ty
+::std	
+::{use#0}	PathSegment PathSegment PathSegment

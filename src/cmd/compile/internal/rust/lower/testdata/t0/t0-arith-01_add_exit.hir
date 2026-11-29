@@ -1,0 +1,41 @@
+#![attr = Feature([no_core#0, lang_items#0])]
+#![attr = NoCore]
+#![attr = NoMain]
+#![attr = LintCheck([LintCheck {lint_name: LintName { tool: None, name: "internal_features" },
+kind: Allow}])]
+//@ exit: 42
+#[attr = Lang(PointeeSized)]
+trait PointeeSized { }
+#[attr = Lang(MetaSized)]
+trait MetaSized: PointeeSized { }
+#[attr = Lang(Sized)]
+trait Sized: MetaSized { }
+#[attr = Lang(Copy)]
+trait Copy { }
+impl Copy for i32 { }
+#[attr = Lang(PanicLocation)]
+struct PanicLocation {
+    file: &'static str,
+    line: u32,
+    column: u32,
+}
+#[attr = Lang(Add)]
+trait Add<R = Self> {
+    type
+    Output;
+    fn add(self, r: R)
+    -> Self::Output;
+}
+impl Add for i32 {
+    type
+    Output
+    =
+    i32;
+    fn add(self, r: i32) -> i32 { self + r }
+}
+#[attr = Lang(PanicAddOverflow)]
+fn add_overflow() -> ! { loop { } }
+#[attr = Link([LinkEntry {kind: Unspecified, name: "c"}])]
+extern "C" { }
+#[attr = NoMangle]
+extern "C" fn main() -> i32 { 19 + 23 }

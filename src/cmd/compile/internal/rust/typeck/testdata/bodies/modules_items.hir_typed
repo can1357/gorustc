@@ -1,0 +1,64 @@
+// ---- end of prelude ----
+// Modules, imports (single, renamed, glob, self/super), nested items in
+// bodies, literal array lengths, statics, struct update syntax, tuple and
+// unit structs, enum discriminants, references and raw pointers.
+mod geo {
+    const DIM: usize = (2 as usize);
+    struct Point {
+        coords: [i64; (2 as usize)],
+        tag: u8,
+    }
+    mod ops {
+        use super::Point;
+        fn origin()
+            ->
+                Point ({
+            (Point {
+                coords: ([(0 as i64); (2 as usize)] as [i64; 2]),
+                tag: ((super::DIM as usize) as u8 as u8) } as Point)
+        } as Point)
+    }
+}
+
+use geo::ops::*;
+use geo::Point as P;
+
+struct Meters(f64);
+struct Marker;
+
+#[attr = Repr {reprs: [ReprInt(UnsignedInt(u8))]}]
+enum Level { Low = (1 as u8), High = ((2 as u8) + (3 as u8) as u8), }
+
+static LIMIT: u32 = (10 as u32);
+
+fn build()
+    ->
+        i64 ({
+    fn helper(p: &'_ P)
+        ->
+            i64 ({
+        ((((p as &Point).coords as [i64; 2])[(0 as usize)] as i64) +
+            (((p as &Point).coords as [i64; 2])[(1 as usize)] as i64) as i64)
+    } as i64)
+    let base = ((origin as fn() -> Point {ops::origin})() as Point);
+    let p = (P { tag: (7 as u8), ..(base as Point) } as Point);
+    let m = ((Meters as fn(f64) -> Meters {Meters})((1.5 as f64)) as Meters);
+    let _k = (Marker as Marker);
+    let raw: *const P = (&(p as Point) as &Point);
+    let lvl = ((Level::High as Level) as u8 as u8);
+    let arr: [u8; (3 as usize)] = ([(lvl as u8); (3 as usize)] as [u8; 3]);
+    (((((helper as
+                        for<'a> fn(&'a Point) -> i64 {helper})((&(p as Point) as
+                        &Point)) as i64) + (((m as Meters).0 as f64) as i64 as i64)
+                as i64) + ((arr as [u8; 3]).len_hint() as i64) as i64) +
+        ((LIMIT as u32) as i64 as i64) as i64)
+} as i64)
+
+trait LenHint {
+    fn len_hint(&self)
+    -> i64;
+}
+
+impl <const N: usize> LenHint for [u8; N] {
+    fn len_hint(&self) -> i64 ({ ((N as usize) as i64 as i64) } as i64)
+}

@@ -1,0 +1,61 @@
+// ---- end of prelude ----
+// Slice and array patterns: fixed arrays, `..` in the middle, rest
+// bindings `rest @ ..` on arrays (array-typed rest) and slices, slice
+// patterns through references, and array type inference from an
+// irrefutable pattern.
+fn array_exact(a: [u32; (3 as usize)])
+    ->
+        u32 ({
+    let [x, y, z] = (a as [u32; 3]);
+    (((x as u32) + (y as u32) as u32) + (z as u32) as u32)
+} as u32)
+
+fn array_ends(a: &'_ [u8; (5 as usize)])
+    ->
+        u8 ({
+    let [first, .., last] = (a as &[u8; 5]);
+    ((*(first as &u8) as u8) + (*(last as &u8) as u8) as u8)
+} as u8)
+
+fn array_rest(a: [u16; (4 as usize)])
+    ->
+        u16 ({
+    let [head, rest@_..] = (a as [u16; 4]);
+    ((head as u16) + ((rest as [u16; 3])[(0 as usize)] as u16) as u16)
+} as u16)
+
+fn array_rest_middle(a:
+        &'_ mut [u16; (4 as
+            usize)]) ({
+    let [_, mid@_.., _] = (a as &mut [u16; 4]);
+    (((mid as &mut [u16; 2])[(1 as usize)] as u16) = (3 as u16) as ());
+} as ())
+
+fn slice_match(s: &'_ [i32])
+    ->
+        i32 ({
+    (match (s as &[i32]) {
+        [] => (0 as i32),
+        [x] => (*(x as &i32) as i32),
+        [x, y] => ((*(x as &i32) as i32) + (*(y as &i32) as i32) as i32),
+        [x, rest@_..] =>
+            ((*(x as &i32) as i32) + ((rest as &[i32])[(0 as usize)] as i32)
+                as i32),
+    } as i32)
+} as i32)
+
+fn slice_tail(s: &'_ [u8])
+    ->
+        usize ({
+    (if (let [.., a, b] = (s as &[u8]) as bool) {
+        (((*(a as &u8) as u8) as usize as usize) +
+            ((*(b as &u8) as u8) as usize as usize) as usize)
+    } else { (0 as usize) } as usize)
+} as usize)
+
+fn infer_array()
+    ->
+        u32 ({
+    let [a, b] = ([(1 as u32), (2 as u32)] as [u32; 2]);
+    ((a as u32) + (b as u32) as u32)
+} as u32)

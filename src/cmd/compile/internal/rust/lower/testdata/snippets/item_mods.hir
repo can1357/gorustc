@@ -1,0 +1,14 @@
+extern crate std;
+#[attr = PreludeImport]
+use std::prelude::rust_2024::*;
+mod a {
+    fn f() { }
+    mod b {
+        fn g() { super::f(); }
+    }
+    mod c {
+        struct S;
+    }
+}
+mod empty { }
+fn h() { a::f(); let _ = a::c::S; }

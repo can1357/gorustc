@@ -1,0 +1,118 @@
+#![feature(prelude_import)]
+#![feature(derive_from)]
+extern crate std;
+#[prelude_import]
+use std::prelude::rust_2021::*;
+use std::from::From;
+
+struct Tuple(u32);
+#[automatically_derived]
+impl ::core::convert::From<u32> for Tuple {
+    #[inline]
+    fn from(value: u32) -> Self { Self(value) }
+}
+
+pub struct Named {
+    pub inner: String,
+}
+#[automatically_derived]
+impl ::core::convert::From<String> for Named {
+    #[inline]
+    fn from(value: String) -> Self { Self { inner: value } }
+}
+
+struct Generic<T: Clone>(T);
+#[automatically_derived]
+impl<T: Clone> ::core::convert::From<T> for Generic<T> {
+    #[inline]
+    fn from(value: T) -> Self { Self(value) }
+}
+
+struct GenericNamed<'a, T: Copy + 'a, U> where U: Default {
+    x: &'a (T, U),
+}
+#[automatically_derived]
+impl<'a, T: Copy + 'a, U> ::core::convert::From<&'a (T, U)> for
+    GenericNamed<'a, T, U> where U: Default {
+    #[inline]
+    fn from(value: &'a (T, U)) -> Self { Self { x: value } }
+}
+
+struct Consts<T, const N : usize = 3>([T; N]);
+#[automatically_derived]
+impl<T, const N : usize> ::core::convert::From<[T; N]> for Consts<T, N> {
+    #[inline]
+    fn from(value: [T; N]) -> Self { Self(value) }
+}
+
+#[repr(packed)]
+struct Packed(u64);
+#[automatically_derived]
+impl ::core::convert::From<u64> for Packed {
+    #[inline]
+    fn from(value: u64) -> Self { Self(value) }
+}
+
+struct Projection<T: Iterator>(<T as Iterator>::Item);
+#[automatically_derived]
+impl<T: Iterator> ::core::convert::From<<T as Iterator>::Item> for
+    Projection<T> {
+    #[inline]
+    fn from(value: <T as Iterator>::Item) -> Self { Self(value) }
+}
+
+struct VecOf<T>(Vec<T>);
+#[automatically_derived]
+impl<T> ::core::convert::From<Vec<T>> for VecOf<T> {
+    #[inline]
+    fn from(value: Vec<T>) -> Self { Self(value) }
+}
+
+struct FnPtr<U>(for<'x> fn(&'x U) -> U);
+#[automatically_derived]
+impl<U> ::core::convert::From<for<'x> fn(&'x U) -> U> for FnPtr<U> {
+    #[inline]
+    fn from(value: for<'x> fn(&'x U) -> U) -> Self { Self(value) }
+}
+
+struct Raw {
+    r#type: u8,
+}
+#[automatically_derived]
+impl ::core::convert::From<u8> for Raw {
+    #[inline]
+    fn from(value: u8) -> Self { Self { r#type: value } }
+}
+
+#[allow(dead_code)]
+struct Lifetime<'a>(&'a str);
+#[automatically_derived]
+#[allow(dead_code)]
+impl<'a> ::core::convert::From<&'a str> for Lifetime<'a> {
+    #[inline]
+    fn from(value: &'a str) -> Self { Self(value) }
+}
+
+struct Unit2(());
+#[automatically_derived]
+impl ::core::convert::From<()> for Unit2 {
+    #[inline]
+    fn from(value: ()) -> Self { Self(value) }
+}
+
+fn body() {
+    struct Local<T>(T);
+    #[automatically_derived]
+    impl<T> ::core::convert::From<T> for Local<T> {
+        #[inline]
+        fn from(value: T) -> Self { Self(value) }
+    }
+    struct LocalNamed {
+        v: i8,
+    }
+    #[automatically_derived]
+    impl ::core::convert::From<i8> for LocalNamed {
+        #[inline]
+        fn from(value: i8) -> Self { Self { v: value } }
+    }
+}

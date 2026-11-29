@@ -1,0 +1,73 @@
+// MIR for `force` after ForceInline
+
+fn force(_1: u32) -> u32 {
+    debug x => _1;
+    let mut _0: u32;
+    let mut _2: u32;
+    scope 1 (inlined forced) {
+        let _3: ();
+        let _4: ();
+        let _5: ();
+        let _6: ();
+        let _7: ();
+        let _8: ();
+        let _9: ();
+        let _10: ();
+    }
+
+    bb0: {
+        StorageLive(_2);
+        _2 = copy _1;
+        StorageLive(_3);
+        StorageLive(_4);
+        StorageLive(_5);
+        StorageLive(_6);
+        StorageLive(_7);
+        StorageLive(_8);
+        StorageLive(_9);
+        StorageLive(_10);
+        _3 = sink(copy _2) -> [return: bb1, unwind continue];
+    }
+
+    bb1: {
+        _4 = sink(copy _2) -> [return: bb2, unwind continue];
+    }
+
+    bb2: {
+        _5 = sink(copy _2) -> [return: bb3, unwind continue];
+    }
+
+    bb3: {
+        _6 = sink(copy _2) -> [return: bb4, unwind continue];
+    }
+
+    bb4: {
+        _7 = sink(copy _2) -> [return: bb5, unwind continue];
+    }
+
+    bb5: {
+        _8 = sink(copy _2) -> [return: bb6, unwind continue];
+    }
+
+    bb6: {
+        _9 = sink(copy _2) -> [return: bb7, unwind continue];
+    }
+
+    bb7: {
+        _10 = sink(copy _2) -> [return: bb8, unwind continue];
+    }
+
+    bb8: {
+        _0 = copy _2;
+        StorageDead(_10);
+        StorageDead(_9);
+        StorageDead(_8);
+        StorageDead(_7);
+        StorageDead(_6);
+        StorageDead(_5);
+        StorageDead(_4);
+        StorageDead(_3);
+        StorageDead(_2);
+        return;
+    }
+}

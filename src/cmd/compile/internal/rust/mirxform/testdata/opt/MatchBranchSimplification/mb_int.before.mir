@@ -1,0 +1,35 @@
+// MIR for `mb_int` before MatchBranchSimplification
+
+fn mb_int(_1: E) -> i16 {
+    debug e => _1;
+    let mut _0: i16;
+    let mut _2: isize;
+
+    bb0: {
+        _2 = discriminant(_1);
+        switchInt(move _2) -> [0: bb4, 1: bb3, 2: bb2, otherwise: bb1];
+    }
+
+    bb1: {
+        unreachable;
+    }
+
+    bb2: {
+        _0 = const 2_i16;
+        goto -> bb5;
+    }
+
+    bb3: {
+        _0 = const 1_i16;
+        goto -> bb5;
+    }
+
+    bb4: {
+        _0 = const 0_i16;
+        goto -> bb5;
+    }
+
+    bb5: {
+        return;
+    }
+}

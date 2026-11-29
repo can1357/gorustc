@@ -1,0 +1,155 @@
+== literals
+typeck literals
+  Block@7:19 `{ let a = U; let b = T2(1, 2.0); let ...`: ()
+  ExprPath@8:13 `U`: U
+  LetStmt@8:5 `let a = U;`: U
+  PatBinding@8:9 `a`: U mode=""
+  ExprCall@9:13 `T2(1, 2.0)`: T2
+  ExprPath@9:13 `T2`: fn(u32, f64) -> T2 {T2}
+  ExprLit@9:16 `1`: u32
+  ExprLit@9:19 `2.0`: f64
+  LetStmt@9:5 `let b = T2(1, 2.0);`: T2
+  PatBinding@9:9 `b`: T2 mode=""
+  ExprStruct@10:13 `S { x: 1, y: (2, true) }`: S
+  ExprLit@10:20 `1`: i64
+  ExprTup@10:26 `(2, true)`: (u8, bool)
+  ExprLit@10:27 `2`: u8
+  ExprLit@10:30 `true`: bool
+  LetStmt@10:5 `let c = S { x: 1, y: (2, true) };`: S
+  PatBinding@10:9 `c`: S mode=""
+  ExprTup@11:13 `((), (1,), [b.0; 2])`: ((), (i32,), [u32; 2])
+  ExprTup@11:14 `()`: ()
+  ExprTup@11:18 `(1,)`: (i32,)
+  ExprLit@11:19 `1`: i32
+  ExprRepeat@11:24 `[b.0; 2]`: [u32; 2]
+  ExprFieldAccess@11:25 `b.0`: u32 field=0
+  ExprPath@11:25 `b`: T2
+  LetStmt@11:5 `let d = ((), (1,), [b.0; 2]);`: ((), (i32,), [u32; 2])
+  PatBinding@11:9 `d`: ((), (i32,), [u32; 2]) mode=""
+  ExprBlock@7:19 `{ let a = U; let b = T2(1, 2.0); let ...`: ()
+  ExprField@10:17 `x: 1`: field=0
+  ExprField@10:23 `y: (2, true)`: field=1
+  sig Item@7:1 `pub fn literals() { let a = U; let b ...`: fn()
+== literals::{constant}@11:30
+typeck literals::{constant#0}
+  AnonConst@11:30 `2`: usize
+  ExprLit@11:30 `2`: usize
+== typed_lets
+typeck typed_lets
+  Param@14:19 `r`: &mut [u8; 3]
+  PatBinding@14:19 `r`: &mut [u8; 3] mode=""
+  Block@14:36 `{ let a: &[u8] = r; let b: &[u8; 3] =...`: ()
+  Ty@15:14 `u8`: u8
+  Ty@15:13 `[u8]`: [u8]
+  Ty@15:12 `&[u8]`: &[u8]
+  ExprPath@15:20 `r`: &mut [u8; 3]
+      adj Deref(Builtin) -> [u8; 3]
+      adj Borrow(Ref(Not)) -> &[u8; 3]
+      adj Pointer(Unsize) -> &[u8]
+  LetStmt@15:5 `let a: &[u8] = r;`: &[u8]
+  PatBinding@15:9 `a`: &[u8] mode=""
+  Ty@16:14 `u8`: u8
+  Ty@16:13 `[u8; 3]`: [u8; 3]
+  Ty@16:12 `&[u8; 3]`: &[u8; 3]
+  ExprPath@16:23 `r`: &mut [u8; 3]
+      adj Deref(Builtin) -> [u8; 3]
+      adj Borrow(Ref(Not)) -> &[u8; 3]
+  LetStmt@16:5 `let b: &[u8; 3] = r;`: &[u8; 3]
+  PatBinding@16:9 `b`: &[u8; 3] mode=""
+  Ty@17:20 `u8`: u8
+  Ty@17:19 `[u8; 3]`: [u8; 3]
+  Ty@17:12 `*const [u8; 3]`: *const [u8; 3]
+  ExprPath@17:29 `r`: &mut [u8; 3]
+      adj Deref(Builtin) -> [u8; 3]
+      adj Borrow(RawPtr(Not)) -> *const [u8; 3]
+  LetStmt@17:5 `let c: *const [u8; 3] = r;`: *const [u8; 3]
+  PatBinding@17:9 `c`: *const [u8; 3] mode=""
+  Ty@18:12 `Option<&u8>`: Option<&u8>
+  Ty@18:20 `u8`: u8
+  Ty@18:19 `&u8`: &u8
+  ExprPath@18:26 `Option::None`: Option<&u8> args=[&u8]
+  LetStmt@18:5 `let d: Option<&u8> = Option::None;`: Option<&u8>
+  PatBinding@18:9 `d`: Option<&u8> mode=""
+  ExprBlock@14:36 `{ let a: &[u8] = r; let b: &[u8; 3] =...`: ()
+  sig Item@14:1 `pub fn typed_lets(r: &mut [u8; 3]) { ...`: fn(&mut [u8; 3])
+== typed_lets::{constant}@14:32
+typeck typed_lets::{constant#0}
+  AnonConst@14:32 `3`: usize
+  ExprLit@14:32 `3`: usize
+== typed_lets::{constant}@16:18
+typeck typed_lets::{constant#1}
+  AnonConst@16:18 `3`: usize
+  ExprLit@16:18 `3`: usize
+== typed_lets::{constant}@17:24
+typeck typed_lets::{constant#2}
+  AnonConst@17:24 `3`: usize
+  ExprLit@17:24 `3`: usize
+== labeled_breaks
+typeck labeled_breaks
+  Param@21:23 `c`: bool
+  PatBinding@21:23 `c`: bool mode=""
+  Block@21:39 `{ let v = 'outer: loop { loop { if c ...`: u16
+  ExprLoop@22:13 `'outer: loop { loop { if c { break 'o...`: u16
+  Block@22:26 `{ loop { if c { break 'outer 1; } bre...`: ()
+  ExprLoop@23:9 `loop { if c { break 'outer 1; } break...`: !
+      adj NeverToAny -> ()
+  Block@23:14 `{ if c { break 'outer 1; } break 'out...`: !
+  ExprIf@24:13 `if c { break 'outer 1; }`: ()
+  ExprPath@24:16 `c`: bool
+  Block@24:18 `{ break 'outer 1; }`: !
+  ExprBreak@24:20 `break 'outer 1`: !
+  ExprLit@24:33 `1`: u16
+  ExprBlock@24:18 `{ break 'outer 1; }`: !
+      adj NeverToAny -> ()
+  ExprBreak@25:13 `break 'outer 2`: !
+  ExprLit@25:26 `2`: u16
+  LetStmt@22:5 `let v = 'outer: loop { loop { if c { ...`: u16
+  PatBinding@22:9 `v`: u16 mode=""
+  ExprBlock@28:13 `'blk: { if c { break 'blk 10; } 20 }`: u16
+  Block@28:13 `'blk: { if c { break 'blk 10; } 20 }`: u16
+  ExprIf@29:9 `if c { break 'blk 10; }`: ()
+  ExprPath@29:12 `c`: bool
+  Block@29:14 `{ break 'blk 10; }`: !
+  ExprBreak@29:16 `break 'blk 10`: !
+  ExprLit@29:27 `10`: u16
+  ExprBlock@29:14 `{ break 'blk 10; }`: !
+      adj NeverToAny -> ()
+  ExprLit@30:9 `20`: u16
+  LetStmt@28:5 `let w = 'blk: { if c { break 'blk 10;...`: u16
+  PatBinding@28:9 `w`: u16 mode=""
+  ExprBinary@32:5 `v + w`: u16
+  ExprPath@32:5 `v`: u16
+  ExprPath@32:9 `w`: u16
+  ExprBlock@21:39 `{ let v = 'outer: loop { loop { if c ...`: u16
+  sig Item@21:1 `pub fn labeled_breaks(c: bool) -> u16...`: fn(bool) -> u16
+== while_and_loop_break
+typeck while_and_loop_break
+  Block@35:38 `{ let mut i = 0; while i < 10 { i += ...`: i32
+  ExprLit@36:17 `0`: i32
+  LetStmt@36:5 `let mut i = 0;`: i32
+  PatBinding@36:9 `mut i`: i32 mode="mut"
+  ExprLoop@37:5 `while i < 10 { i += 1; }`: ()
+  ExprBinary@37:11 `i < 10`: bool
+  ExprPath@37:11 `i`: i32
+  ExprLit@37:15 `10`: i32
+  Block@37:18 `{ i += 1; }`: ()
+  ExprAssignOp@37:20 `i += 1`: ()
+  ExprPath@37:20 `i`: i32
+  ExprLit@37:25 `1`: i32
+  ExprBlock@37:18 `{ i += 1; }`: ()
+  ExprBreak@37:5 `while i < 10 { i += 1; }`: !
+      adj NeverToAny -> ()
+  Block@37:5 `while i < 10 { i += 1; }`: !
+  ExprBlock@37:5 `while i < 10 { i += 1; }`: !
+      adj NeverToAny -> ()
+  ExprIf@37:5 `while i < 10 { i += 1; }`: ()
+  Block@37:5 `while i < 10 { i += 1; }`: ()
+  ExprLoop@38:13 `loop { break i; }`: i32
+  Block@38:18 `{ break i; }`: !
+  ExprBreak@38:20 `break i`: !
+  ExprPath@38:26 `i`: i32
+  LetStmt@38:5 `let x = loop { break i; };`: i32
+  PatBinding@38:9 `x`: i32 mode=""
+  ExprPath@39:5 `x`: i32
+  ExprBlock@35:38 `{ let mut i = 0; while i < 10 { i += ...`: i32
+  sig Item@35:1 `pub fn while_and_loop_break() -> i32 ...`: fn() -> i32

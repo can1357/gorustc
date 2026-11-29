@@ -1,0 +1,65 @@
+// ---- end of prelude ----
+// Reference and raw-pointer coercions: reborrows, deref coercion through a
+// user Deref impl, mutability weakening, ref-to-raw and `!` to any type.
+struct Wrap<T> {
+    inner: T,
+}
+impl <T> Deref for Wrap<T> {
+    type
+    Target
+    =
+    T;
+    fn deref(&self)
+        -> &'_ T ({ (&((self as &Wrap<T>).inner as T) as &T) } as &T)
+}
+
+fn take_ref(x: &'_ i32) -> i32 ({ (*(x as &i32) as i32) } as i32)
+fn take_mut(x:
+        &'_ mut i32) ({ ((*(x as &mut i32) as i32) = (1 as i32) as ()); } as
+    ())
+
+fn reborrow_mut_to_shared(x: &'_ mut i32)
+    ->
+        i32 ({
+    ((take_ref as for<'a> fn(&'a i32) -> i32 {take_ref})((x as &mut i32)) as
+        i32)
+} as i32)
+
+fn reborrow_mut_arg(x:
+        &'_ mut i32) ({
+    ((take_mut as for<'a> fn(&'a mut i32) {take_mut})((x as &mut i32)) as ());
+    ((take_mut as for<'a> fn(&'a mut i32) {take_mut})((x as &mut i32)) as ());
+} as ())
+
+fn deref_coercion(w: &'_ Wrap<i32>)
+    ->
+        i32 ({
+    ((take_ref as for<'a> fn(&'a i32) -> i32 {take_ref})((w as &Wrap<i32>)) as
+        i32)
+} as i32)
+
+fn double_ref(x: &'_ &'_ i32)
+    ->
+        i32 ({
+    ((take_ref as for<'a> fn(&'a i32) -> i32 {take_ref})((x as &&i32)) as i32)
+} as i32)
+
+fn ref_to_raw(x: &'_ i32,
+    y:
+        &'_ mut i32) ({
+    let a: *const i32 = (x as &i32);
+    let b: *mut i32 = (y as &mut i32);
+    let c: *const i32 = (y as &mut i32);
+} as ())
+
+fn mut_ptr_to_const(p: *mut u8) -> *const u8 ({ (p as *mut u8) } as *const u8)
+
+fn never_to_any(b: bool)
+    ->
+        i32 ({
+    let x: i32 =
+        (if (b as bool) { (1 as i32) } else { (loop { } as !) } as i32);
+    (x as i32)
+} as i32)
+
+fn never_return() -> u64 ({ (return (5 as u64) as !); } as !)

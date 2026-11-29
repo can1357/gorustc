@@ -1,0 +1,24 @@
+#![feature(prelude_import)]
+extern crate std;
+#[prelude_import]
+use std::prelude::rust_2024::*;
+trait Show {
+    fn show(&self)
+    -> String;
+}
+impl Show for i32 {
+    fn show(&self) -> String {
+        ::alloc::__export::must_use({
+                ::alloc::fmt::format(format_args!("{0}", self))
+            })
+    }
+}
+impl<T: Show> Show for &T {
+    fn show(&self) -> String { (**self).show() }
+}
+impl<T: Show> Show for [T] {
+    fn show(&self) -> String { String::new() }
+}
+impl<T: Show, const N : usize> Show for [T; N] {
+    fn show(&self) -> String { String::new() }
+}

@@ -1,0 +1,23 @@
+extern crate std;
+#[attr = PreludeImport]
+use std::prelude::rust_2024::*;
+fn f(mut v:
+        Vec<i32>) {
+    {
+        let _t =
+            match into_iter(v.iter_mut()) {
+                mut iter =>
+                    loop {
+                        match next(&mut iter) {
+                            None {} => break,
+                            Some {  0: x } => { *x += 1; }
+                        }
+                    },
+            };
+        _t
+    };
+    if let Some(ref mut first) = v.first_mut() { **first = 0; }
+    let (mut a, mut b) = (1, 2);
+    a += b;
+    b += a;
+}

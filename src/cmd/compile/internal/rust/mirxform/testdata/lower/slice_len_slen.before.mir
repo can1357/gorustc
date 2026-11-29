@@ -1,0 +1,18 @@
+// MIR for `slen` before LowerSliceLenCalls
+
+fn slen(_1: &[u8]) -> usize {
+    debug s => _1;
+    let mut _0: usize;
+    let mut _2: &[u8];
+
+    bb0: {
+        StorageLive(_2);
+        _2 = &(*_1);
+        _0 = core::slice::<impl [u8]>::len(move _2) -> [return: bb1, unwind continue];
+    }
+
+    bb1: {
+        StorageDead(_2);
+        return;
+    }
+}

@@ -1,0 +1,133 @@
+// ---- end of prelude ----
+// Overloaded index and deref with the mutable fix-up: `v[i] = x`,
+// `v[i] += x`, `&mut v[i]`, `*p += 1`, `*p = x`, method calls through
+// IndexMut/DerefMut, builtin slice/array indexing.
+struct Vec3 {
+    a: [u32; (3 as usize)],
+}
+impl Index<usize> for Vec3 {
+    type
+    Output
+    =
+    u32;
+    fn index(&self, i: usize)
+        ->
+            &'_ u32 ({
+        (&(((self as &Vec3).a as [u32; 3])[(i as usize)] as u32) as &u32)
+    } as &u32)
+}
+impl IndexMut<usize> for Vec3 {
+    fn index_mut(&mut self, i: usize)
+        ->
+            &'_ mut u32 ({
+        (&mut (((self as &mut Vec3).a as [u32; 3])[(i as usize)] as u32) as
+            &mut u32)
+    } as &mut u32)
+}
+struct Cell<T> {
+    t: T,
+}
+impl <T> Deref for Cell<T> {
+    type
+    Target
+    =
+    T;
+    fn deref(&self) -> &'_ T ({ (&((self as &Cell<T>).t as T) as &T) } as &T)
+}
+impl <T> DerefMut for Cell<T> {
+    fn deref_mut(&mut self)
+        ->
+            &'_ mut T ({ (&mut ((self as &mut Cell<T>).t as T) as &mut T) } as
+        &mut T)
+}
+struct Pt {
+    x: u32,
+}
+impl Pt {
+    fn inc(&mut self) ({ (((self as &mut Pt).x as u32) += (1 as u32) as ()); }
+        as ())
+}
+
+fn index_read(v: &'_ Vec3)
+    -> u32 ({ ((v as &Vec3)[(1 as usize)] as u32) } as u32)
+fn index_assign(mut v:
+        Vec3) ({ (((v as Vec3)[(0 as usize)] as u32) = (3 as u32) as ()); } as
+    ())
+fn index_compound(mut v:
+        Vec3) ({ (((v as Vec3)[(2 as usize)] as u32) += (4 as u32) as ()); }
+    as ())
+fn index_borrow_mut(v: &'_ mut Vec3)
+    ->
+        &'_ mut u32 ({
+    (&mut ((v as &mut Vec3)[(1 as usize)] as u32) as &mut u32)
+} as &mut u32)
+fn deref_compound(mut c: Cell<u32>)
+    ->
+        u32 ({
+    ((*(c as Cell<u32>) as u32) += (1 as u32) as ());
+    (*(c as Cell<u32>) as u32)
+} as u32)
+fn deref_assign(c:
+        &'_ mut Cell<u32>) ({
+    ((*(*(c as &mut Cell<u32>) as Cell<u32>) as u32) = (9 as u32) as ());
+} as ())
+fn deref_method_mut(mut c:
+        Cell<Pt>) ({
+    (((*(c as Cell<Pt>) as Pt)).inc() as ());
+    ((c as Cell<Pt>).inc() as ());
+} as ())
+fn index_through_deref(mut c: Cell<Vec3>)
+    ->
+        u32 ({
+    (((c as Cell<Vec3>)[(0 as usize)] as u32) = (1 as u32) as ());
+    ((c as Cell<Vec3>)[(1 as usize)] as u32)
+} as u32)
+fn field_assign_through_deref(mut c:
+        Cell<Pt>) ({ (((c as Cell<Pt>).x as u32) = (2 as u32) as ()); } as ())
+fn builtin_slice_index(s: &'_ mut [u32], i: usize)
+    ->
+        u32 ({
+    (((s as &mut [u32])[(i as usize)] as u32) = (1 as u32) as ());
+    ((s as &mut [u32])[(0 as usize)] as u32)
+} as u32)
+fn builtin_array_index(mut a: [u32; (4 as usize)])
+    ->
+        u32 ({
+    (((a as [u32; 4])[(3 as usize)] as u32) = (2 as u32) as ());
+    ((a as [u32; 4])[(0 as usize)] as u32)
+} as u32)
+
+// Indexing with a `&&K` key: the target `&?Q` is structured by selecting
+// `K: Borrow<?Q>` before the coercion (rustc demand_coerce_diag), so the
+// key is dereferenced twice and reborrowed.
+struct Map<K>(K);
+
+trait Borrow2<Q> where Q: ?Sized {
+    fn borrow2(&self)
+    -> &'_ Q;
+}
+
+impl <T> Borrow2<T> for T {
+    fn borrow2(&self) -> &'_ T ({ (self as &T) } as &T)
+}
+
+impl <'a, K, Q> Index<&'a Q> for Map<K> where K: Borrow2<Q> {
+    type
+    Output
+    =
+    u32;
+    fn index(&self, _q: &'_ Q) -> &'_ u32 ({ (&(5 as u32) as &u32) } as &u32)
+}
+
+fn index_by_double_ref<K>(m: &'_ Map<K>, key: &'_ &'_ K)
+    -> u32 ({ ((m as &Map<K>)[(key as &&K)] as u32) } as u32)
+
+// A compound assignment on a scalar element of an overloaded index uses
+// IndexMut (the `*_assign` autoref makes the place mutable), also when the
+// operation itself is builtin.
+fn compound_on_index_mut(v: &'_ mut Vec3, i: usize)
+    ->
+        u32 ({
+    (((v as &mut Vec3)[(i as usize)] as u32) += (10 as u32) as ());
+    ((v as &mut Vec3)[(i as usize)] as u32)
+} as u32)

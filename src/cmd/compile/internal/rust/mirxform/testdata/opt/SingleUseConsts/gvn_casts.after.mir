@@ -1,0 +1,32 @@
+// MIR for `gvn_casts` after SingleUseConsts
+
+fn gvn_casts(_1: u8) -> u64 {
+    debug x => _1;
+    let mut _0: u64;
+    let _2: u32;
+    scope 1 {
+        debug a => _2;
+        let _3: u64;
+        scope 2 {
+            debug b => _3;
+            let _4: u8;
+            scope 3 {
+                debug c => const 44_u8;
+            }
+        }
+    }
+
+    bb0: {
+        StorageLive(_2);
+        _2 = copy _1 as u32 (IntToInt);
+        StorageLive(_3);
+        _3 = copy _2 as u64 (IntToInt);
+        StorageLive(_4);
+        nop;
+        _0 = Add(copy _3, const 44_u64);
+        StorageDead(_4);
+        StorageDead(_3);
+        StorageDead(_2);
+        return;
+    }
+}

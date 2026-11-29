@@ -1,0 +1,37 @@
+#![feature(prelude_import)]
+extern crate std;
+#[prelude_import]
+use std::prelude::rust_2021::*;
+// edition:2021
+// rustc-flags: --crate-type proc-macro
+extern crate proc_macro;
+use proc_macro::TokenStream;
+
+#[proc_macro]
+pub fn bang(input: TokenStream) -> TokenStream { input }
+
+#[proc_macro_derive(MyDerive, attributes(helper))]
+pub fn derive(input: TokenStream) -> TokenStream {
+    let _ = input;
+    TokenStream::new()
+}
+
+#[proc_macro_attribute]
+pub fn attr(_a: TokenStream, item: TokenStream) -> TokenStream { item }
+
+fn private_helper() {}
+
+#[proc_macro_derive(Other)]
+pub fn other(input: TokenStream) -> TokenStream { input }
+const _: () =
+    {
+        extern crate proc_macro;
+        #[rustc_proc_macro_decls]
+        #[used]
+        #[allow(deprecated)]
+        static _DECLS: &[proc_macro::bridge::client::Client] =
+            &[proc_macro::bridge::client::Client::expand1(bang),
+                        proc_macro::bridge::client::Client::expand1(derive),
+                        proc_macro::bridge::client::Client::expand2(attr),
+                        proc_macro::bridge::client::Client::expand1(other)];
+    };

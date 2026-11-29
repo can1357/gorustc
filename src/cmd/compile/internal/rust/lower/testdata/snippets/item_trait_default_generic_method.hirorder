@@ -1,0 +1,7 @@
+	
+::Visitor	
+::Visitor::Out	
+::Visitor::done	Param Pat Block Expr Expr PathSegment PathSegment PathSegment PathSegment Expr WherePredicate Ty PathSegment PathSegment TraitRef PathSegment Ty Ty PathSegment Ty PathSegment
+::Visitor::visit	PathSegment TraitRef WherePredicate PathSegment Ty WherePredicate Ty PathSegment PathSegment TraitRef GenericParam PathSegment Ty Ty Ty PathSegment Ty Ty PathSegment Ty PathSegment
+::std	
+::{use#0}	PathSegment PathSegment PathSegment

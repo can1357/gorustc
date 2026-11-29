@@ -1,0 +1,17 @@
+#![feature(prelude_import)]
+#![feature(macro_derive)]
+extern crate std;
+#[prelude_import]
+use std::prelude::rust_2021::*;
+trait Named {
+    fn name()
+    -> &'static str;
+}
+macro_rules! Named {
+    derive() (struct $n:ident;) =>
+    { impl Named for $n { fn name() -> &'static str { stringify!($n) } } }
+}
+struct Foo;
+impl Named for Foo {
+    fn name() -> &'static str { "Foo" }
+}

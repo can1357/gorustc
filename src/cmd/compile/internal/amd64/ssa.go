@@ -1294,11 +1294,14 @@ func ssaGenValue(s *ssagen.State, v *ssa.Value) {
 		r := v.Reg()
 		getgFromTLS(s, r)
 	case ssa.OpAMD64CALLstatic, ssa.OpAMD64CALLtail:
+		noG := v.Block.Func.Config.NoGoRuntime
 		if s.ABI == obj.ABI0 && v.Aux.(*ssa.AuxCall).Fn.ABI() == obj.ABIInternal {
 			// zeroing X15 when entering ABIInternal from ABI0
 			zeroX15(s)
 			// set G register from TLS
-			getgFromTLS(s, x86.REG_R14)
+			if !noG {
+				getgFromTLS(s, x86.REG_R14)
+			}
 		}
 		if v.Op == ssa.OpAMD64CALLtail {
 			s.TailCall(v)
@@ -1309,10 +1312,30 @@ func ssaGenValue(s *ssagen.State, v *ssa.Value) {
 			// zeroing X15 when entering ABIInternal from ABI0
 			zeroX15(s)
 			// set G register from TLS
-			getgFromTLS(s, x86.REG_R14)
+			if !noG {
+				getgFromTLS(s, x86.REG_R14)
+			}
 		}
+	case ssa.OpAMD64CALLtailinter:
+		// Tail call through R12; the epilogue (see obj6.go) turns the RET
+		// into JMP R12.
+		s.TailCall(v)
 	case ssa.OpAMD64CALLclosure, ssa.OpAMD64CALLinter:
+		// Without the Go runtime, indirect calls may cross between
+		// ABIInternal and a foreign ABI (identified by the call's ABI
+		// configuration); X15 must be zero whenever ABIInternal code runs.
+		if !v.Block.Func.Config.NoGoRuntime {
+			s.Call(v)
+			break
+		}
+		calleeABI := v.Aux.(*ssa.AuxCall).ABI().Which()
+		if s.ABI != obj.ABIInternal && calleeABI == obj.ABIInternal {
+			zeroX15(s)
+		}
 		s.Call(v)
+		if s.ABI == obj.ABIInternal && calleeABI != obj.ABIInternal {
+			zeroX15(s)
+		}
 
 	case ssa.OpAMD64LoweredGetCallerPC:
 		p := s.Prog(x86.AMOVQ)
@@ -1588,14 +1611,14 @@ func ssaGenValue(s *ssagen.State, v *ssa.Value) {
 		if base.Debug.Nil != 0 && v.Pos.Line() > 1 { // v.Pos.Line()==1 in generated wrappers
 			base.WarnfAt(v.Pos, "generated nil check")
 		}
-	case ssa.OpAMD64MOVBatomicload, ssa.OpAMD64MOVLatomicload, ssa.OpAMD64MOVQatomicload:
+	case ssa.OpAMD64MOVBatomicload, ssa.OpAMD64MOVWatomicload, ssa.OpAMD64MOVLatomicload, ssa.OpAMD64MOVQatomicload:
 		p := s.Prog(v.Op.Asm())
 		p.From.Type = obj.TYPE_MEM
 		p.From.Reg = v.Args[0].Reg()
 		ssagen.AddAux(&p.From, v)
 		p.To.Type = obj.TYPE_REG
 		p.To.Reg = v.Reg0()
-	case ssa.OpAMD64XCHGB, ssa.OpAMD64XCHGL, ssa.OpAMD64XCHGQ:
+	case ssa.OpAMD64XCHGB, ssa.OpAMD64XCHGW, ssa.OpAMD64XCHGL, ssa.OpAMD64XCHGQ:
 		p := s.Prog(v.Op.Asm())
 		p.From.Type = obj.TYPE_REG
 		p.From.Reg = v.Reg0()
@@ -1624,6 +1647,31 @@ func ssaGenValue(s *ssagen.State, v *ssa.Value) {
 		p = s.Prog(x86.ASETEQ)
 		p.To.Type = obj.TYPE_REG
 		p.To.Reg = v.Reg0()
+	case ssa.OpAMD64CMPXCHGBlockold, ssa.OpAMD64CMPXCHGWlockold, ssa.OpAMD64CMPXCHGLlockold, ssa.OpAMD64CMPXCHGQlockold:
+		// The old contents of memory are left in AX, which is also the result register.
+		if v.Args[1].Reg() != x86.REG_AX || v.Reg0() != x86.REG_AX {
+			v.Fatalf("input[1] or output not in AX %s", v.LongString())
+		}
+		s.Prog(x86.ALOCK)
+		p := s.Prog(v.Op.Asm())
+		p.From.Type = obj.TYPE_REG
+		p.From.Reg = v.Args[2].Reg()
+		p.To.Type = obj.TYPE_MEM
+		p.To.Reg = v.Args[0].Reg()
+		ssagen.AddAux(&p.To, v)
+	case ssa.OpAMD64MFENCE, ssa.OpAMD64PAUSE, ssa.OpAMD64UD2:
+		s.Prog(v.Op.Asm())
+	case ssa.OpAMD64LoweredCompilerBarrier:
+		// Orders memory operations in SSA; no instruction needed on amd64.
+	case ssa.OpAMD64LoweredLandingPad:
+		// The unwinder left the exception pointer in AX and arbitrary
+		// contents in X15.
+		if v.Reg() != x86.REG_AX {
+			v.Fatalf("landing pad result not in AX: %s", v.LongString())
+		}
+		if s.ABI == obj.ABIInternal {
+			zeroX15(s)
+		}
 	case ssa.OpAMD64ANDBlock, ssa.OpAMD64ANDLlock, ssa.OpAMD64ANDQlock, ssa.OpAMD64ORBlock, ssa.OpAMD64ORLlock, ssa.OpAMD64ORQlock:
 		// Atomic memory operations that don't need to return the old value.
 		s.Prog(x86.ALOCK)

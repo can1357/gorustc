@@ -1,0 +1,11 @@
+extern crate std;
+#[attr = PreludeImport]
+use std::prelude::rust_2024::*;
+fn f(x: Option<i32>)
+    ->
+        i32 {
+    let Some(y) = x else { return 0 };
+    let Some(z) = x else { ::core::panicking::panic_default_msg() };
+    let (a, b) = (1, 2) else { ::core::panicking::unreachable_default_msg() };
+    y + z
+}

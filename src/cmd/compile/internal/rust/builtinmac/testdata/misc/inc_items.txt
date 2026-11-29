@@ -1,0 +1,2 @@
+pub fn from_include() -> u8 { 7 }
+pub struct Inc(u8);

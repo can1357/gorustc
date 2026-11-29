@@ -1,0 +1,6 @@
+	
+::M	Ty PathSegment GenericParam Ty PathSegment GenericParam Ctor Ty PathSegment PathSegment ConstArg Ty PathSegment ConstArg Ty FieldDef
+::N	Ty PathSegment Expr
+::f	Param Pat Param Pat Param Pat Param Pat Param Pat Param Pat Block Expr Ty PathSegment AnonConst Expr PathSegment ConstArg Ty Ty PathSegment AnonConst Expr Expr PathSegment Expr ConstArg Ty Ty PathSegment AnonConst Expr Block Expr Expr PathSegment Expr ConstArg Ty Ty PathSegment AnonConst Expr Expr Expr ConstArg Ty Ty PathSegment AnonConst Expr ConstArg AnonConst Expr PathSegment ConstArg Ty PathSegment AnonConst Expr Block Expr Expr PathSegment Expr ConstArg AnonConst Expr ConstArg
+::std	
+::{use#0}	PathSegment PathSegment PathSegment

@@ -1,0 +1,11 @@
+extern crate std;
+#[attr = PreludeImport]
+use std::prelude::rust_2024::*;
+fn a<T>(t: T) -> T { t }
+fn b<T, U>(t: &'_ T, u: U) -> (T, U) where T: Clone, U: Default +
+    Copy { (t.clone(), u) }
+fn c<T>(t: T) where T: Clone + Send, Vec<T>: Clone { }
+fn d<T>(t: &'_ T) where T: ?Sized { }
+fn e<const N: usize>() -> usize { N }
+fn g<const B: bool, T, const C: char>(t: T) { }
+fn h<T = i32>() { }

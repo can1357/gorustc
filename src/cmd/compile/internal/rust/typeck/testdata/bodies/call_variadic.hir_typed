@@ -1,0 +1,15 @@
+// ---- end of prelude ----
+// C-variadic calls: extra arguments are checked without expectation.
+extern "C" {
+    unsafe fn vprint(fmt: *const u8, ...) -> i32;
+}
+
+fn variadic(p: *const u8, x: i32, y: f64)
+    ->
+        i32 ({
+    (unsafe {
+        ((vprint as
+                unsafe extern "C" fn(*const u8, ...) -> i32 {vprint})((p as
+                *const u8), (x as i32), (y as f64), (5u64 as u64)) as i32)
+    } as i32)
+} as i32)

@@ -1,0 +1,101 @@
+// MIR for `set_discr` after JumpThreading
+
+fn set_discr(_1: u8) -> u32 {
+    debug x => _1;
+    let mut _0: u32;
+    let _2: E;
+    let mut _3: bool;
+    let mut _4: bool;
+    let mut _5: isize;
+    scope 1 {
+        debug e => _2;
+    }
+
+    bb0: {
+        StorageLive(_2);
+        StorageLive(_3);
+        _3 = Eq(copy _1, const 0_u8);
+        switchInt(move _3) -> [0: bb2, otherwise: bb1];
+    }
+
+    bb1: {
+        _2 = E::B(const 7_u16);
+        goto -> bb12;
+    }
+
+    bb2: {
+        StorageLive(_4);
+        _4 = Eq(copy _1, const 1_u8);
+        switchInt(move _4) -> [0: bb4, otherwise: bb3];
+    }
+
+    bb3: {
+        _2 = E::C(const 9_u32);
+        goto -> bb13;
+    }
+
+    bb4: {
+        _2 = E::A(copy _1);
+        goto -> bb15;
+    }
+
+    bb5: {
+        StorageDead(_4);
+        goto -> bb6;
+    }
+
+    bb6: {
+        StorageDead(_3);
+        _5 = discriminant(_2);
+        switchInt(move _5) -> [0: bb10, 1: bb9, 2: bb8, otherwise: bb7];
+    }
+
+    bb7: {
+        unreachable;
+    }
+
+    bb8: {
+        _0 = opaque(const 3_u32) -> [return: bb11, unwind continue];
+    }
+
+    bb9: {
+        _0 = opaque(const 2_u32) -> [return: bb11, unwind continue];
+    }
+
+    bb10: {
+        _0 = opaque(const 1_u32) -> [return: bb11, unwind continue];
+    }
+
+    bb11: {
+        StorageDead(_2);
+        return;
+    }
+
+    bb12: {
+        StorageDead(_3);
+        _5 = discriminant(_2);
+        goto -> bb9;
+    }
+
+    bb13: {
+        StorageDead(_4);
+        goto -> bb14;
+    }
+
+    bb14: {
+        StorageDead(_3);
+        _5 = discriminant(_2);
+        goto -> bb8;
+    }
+
+    bb15: {
+        StorageDead(_4);
+        goto -> bb16;
+    }
+
+    bb16: {
+        StorageDead(_3);
+        _5 = discriminant(_2);
+        goto -> bb10;
+    }
+}

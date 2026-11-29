@@ -1,0 +1,307 @@
+== Vec3::{constant}@5:18
+typeck Vec3::a::{constant#0}
+  AnonConst@5:18 `3`: usize
+  ExprLit@5:18 `3`: usize
+== <Vec3 as Index<usize>>::index
+typeck <Vec3 as Index<usize>>::index
+  Param@9:14 `&self`: &Vec3
+  PatBinding@9:14 `&self`: &Vec3 mode=""
+  Param@9:21 `i`: usize
+  PatBinding@9:21 `i`: usize mode=""
+  Block@9:39 `{ &self.a[i] }`: &u32
+  ExprAddrOf@10:9 `&self.a[i]`: &u32
+      adj Deref(Builtin) -> u32
+      adj Borrow(Ref(Not)) -> &u32
+  ExprIndex@10:10 `self.a[i]`: u32
+  ExprFieldAccess@10:10 `self.a`: [u32; 3] field=0
+  ExprPath@10:10 `self`: &Vec3
+      adj Deref(Builtin) -> Vec3
+  ExprPath@10:17 `i`: usize
+  ExprBlock@9:39 `{ &self.a[i] }`: &u32
+  sig ImplItem@9:5 `fn index(&self, i: usize) -> &u32 { &...`: fn(&Vec3, usize) -> &u32
+== <Vec3 as IndexMut<usize>>::index_mut
+typeck <Vec3 as IndexMut<usize>>::index_mut
+  Param@14:18 `&mut self`: &mut Vec3
+  PatBinding@14:18 `&mut self`: &mut Vec3 mode=""
+  Param@14:29 `i`: usize
+  PatBinding@14:29 `i`: usize mode=""
+  Block@14:51 `{ &mut self.a[i] }`: &mut u32
+  ExprAddrOf@15:9 `&mut self.a[i]`: &mut u32
+      adj Deref(Builtin) -> u32
+      adj Borrow(Ref(Mut { allow_two_phase_borrow: No })) -> &mut u32
+  ExprIndex@15:14 `self.a[i]`: u32
+  ExprFieldAccess@15:14 `self.a`: [u32; 3] field=0
+  ExprPath@15:14 `self`: &mut Vec3
+      adj Deref(Builtin) -> Vec3
+  ExprPath@15:21 `i`: usize
+  ExprBlock@14:51 `{ &mut self.a[i] }`: &mut u32
+      adj Deref(Builtin) -> u32
+      adj Borrow(Ref(Mut { allow_two_phase_borrow: No })) -> &mut u32
+  sig ImplItem@14:5 `fn index_mut(&mut self, i: usize) -> ...`: fn(&mut Vec3, usize) -> &mut u32
+== <Cell<T> as Deref>::deref
+typeck <Cell<T> as Deref>::deref
+  Param@23:14 `&self`: &Cell<T>
+  PatBinding@23:14 `&self`: &Cell<T> mode=""
+  Block@23:27 `{ &self.t }`: &T
+  ExprAddrOf@24:9 `&self.t`: &T
+      adj Deref(Builtin) -> T
+      adj Borrow(Ref(Not)) -> &T
+  ExprFieldAccess@24:10 `self.t`: T field=0
+  ExprPath@24:10 `self`: &Cell<T>
+      adj Deref(Builtin) -> Cell<T>
+  ExprBlock@23:27 `{ &self.t }`: &T
+  sig ImplItem@23:5 `fn deref(&self) -> &T { &self.t }`: fn(&Cell<T>) -> &T
+== <Cell<T> as DerefMut>::deref_mut
+typeck <Cell<T> as DerefMut>::deref_mut
+  Param@28:18 `&mut self`: &mut Cell<T>
+  PatBinding@28:18 `&mut self`: &mut Cell<T> mode=""
+  Block@28:39 `{ &mut self.t }`: &mut T
+  ExprAddrOf@29:9 `&mut self.t`: &mut T
+      adj Deref(Builtin) -> T
+      adj Borrow(Ref(Mut { allow_two_phase_borrow: No })) -> &mut T
+  ExprFieldAccess@29:14 `self.t`: T field=0
+  ExprPath@29:14 `self`: &mut Cell<T>
+      adj Deref(Builtin) -> Cell<T>
+  ExprBlock@28:39 `{ &mut self.t }`: &mut T
+      adj Deref(Builtin) -> T
+      adj Borrow(Ref(Mut { allow_two_phase_borrow: No })) -> &mut T
+  sig ImplItem@28:5 `fn deref_mut(&mut self) -> &mut T { &...`: fn(&mut Cell<T>) -> &mut T
+== Pt::inc
+typeck Pt::inc
+  Param@36:16 `&mut self`: &mut Pt
+  PatBinding@36:16 `&mut self`: &mut Pt mode=""
+  Block@36:27 `{ self.x += 1; }`: ()
+  ExprAssignOp@37:9 `self.x += 1`: ()
+  ExprFieldAccess@37:9 `self.x`: u32 field=0
+  ExprPath@37:9 `self`: &mut Pt
+      adj Deref(Builtin) -> Pt
+  ExprLit@37:19 `1`: u32
+  ExprBlock@36:27 `{ self.x += 1; }`: ()
+  sig ImplItem@36:5 `pub fn inc(&mut self) { self.x += 1; }`: fn(&mut Pt)
+== index_read
+typeck index_read
+  Param@41:19 `v`: &Vec3
+  PatBinding@41:19 `v`: &Vec3 mode=""
+  Block@41:36 `{ v[1] }`: u32
+  ExprIndex@42:5 `v[1]`: u32 args=[Vec3, usize] res=AssocFn(Index::index)
+  ExprPath@42:5 `v`: &Vec3
+      adj Deref(Builtin) -> Vec3
+      adj Borrow(Ref(Not)) -> &Vec3
+  ExprLit@42:7 `1`: usize
+  ExprBlock@41:36 `{ v[1] }`: u32
+  sig Item@41:1 `pub fn index_read(v: &Vec3) -> u32 { ...`: fn(&Vec3) -> u32
+== index_assign
+typeck index_assign
+  Param@44:21 `mut v`: Vec3
+  PatBinding@44:21 `mut v`: Vec3 mode="mut"
+  Block@44:34 `{ v[0] = 3; }`: ()
+  ExprAssign@45:5 `v[0] = 3`: ()
+  ExprIndex@45:5 `v[0]`: u32 args=[Vec3, usize] res=AssocFn(IndexMut::index_mut)
+  ExprPath@45:5 `v`: Vec3
+      adj Borrow(Ref(Mut { allow_two_phase_borrow: No })) -> &mut Vec3
+  ExprLit@45:7 `0`: usize
+  ExprLit@45:12 `3`: u32
+  ExprBlock@44:34 `{ v[0] = 3; }`: ()
+  sig Item@44:1 `pub fn index_assign(mut v: Vec3) { v[...`: fn(Vec3)
+== index_compound
+typeck index_compound
+  Param@47:23 `mut v`: Vec3
+  PatBinding@47:23 `mut v`: Vec3 mode="mut"
+  Block@47:36 `{ v[2] += 4; }`: ()
+  ExprAssignOp@48:5 `v[2] += 4`: ()
+  ExprIndex@48:5 `v[2]`: u32 args=[Vec3, usize] res=AssocFn(IndexMut::index_mut)
+  ExprPath@48:5 `v`: Vec3
+      adj Borrow(Ref(Mut { allow_two_phase_borrow: No })) -> &mut Vec3
+  ExprLit@48:7 `2`: usize
+  ExprLit@48:13 `4`: u32
+  ExprBlock@47:36 `{ v[2] += 4; }`: ()
+  sig Item@47:1 `pub fn index_compound(mut v: Vec3) { ...`: fn(Vec3)
+== index_borrow_mut
+typeck index_borrow_mut
+  Param@50:25 `v`: &mut Vec3
+  PatBinding@50:25 `v`: &mut Vec3 mode=""
+  Block@50:51 `{ &mut v[1] }`: &mut u32
+  ExprAddrOf@51:5 `&mut v[1]`: &mut u32
+      adj Deref(Builtin) -> u32
+      adj Borrow(Ref(Mut { allow_two_phase_borrow: No })) -> &mut u32
+  ExprIndex@51:10 `v[1]`: u32 args=[Vec3, usize] res=AssocFn(IndexMut::index_mut)
+  ExprPath@51:10 `v`: &mut Vec3
+      adj Deref(Builtin) -> Vec3
+      adj Borrow(Ref(Mut { allow_two_phase_borrow: No })) -> &mut Vec3
+  ExprLit@51:12 `1`: usize
+  ExprBlock@50:51 `{ &mut v[1] }`: &mut u32
+      adj Deref(Builtin) -> u32
+      adj Borrow(Ref(Mut { allow_two_phase_borrow: No })) -> &mut u32
+  sig Item@50:1 `pub fn index_borrow_mut(v: &mut Vec3)...`: fn(&mut Vec3) -> &mut u32
+== deref_compound
+typeck deref_compound
+  Param@53:23 `mut c`: Cell<u32>
+  PatBinding@53:23 `mut c`: Cell<u32> mode="mut"
+  Block@53:48 `{ *c += 1; *c }`: u32
+  ExprAssignOp@54:5 `*c += 1`: ()
+  ExprUnary@54:5 `*c`: u32 args=[Cell<u32>] res=AssocFn(DerefMut::deref_mut)
+  ExprPath@54:6 `c`: Cell<u32>
+      adj Borrow(Ref(Mut { allow_two_phase_borrow: No })) -> &mut Cell<u32>
+  ExprLit@54:11 `1`: u32
+  ExprUnary@55:5 `*c`: u32 args=[Cell<u32>] res=AssocFn(Deref::deref)
+  ExprPath@55:6 `c`: Cell<u32>
+      adj Borrow(Ref(Not)) -> &Cell<u32>
+  ExprBlock@53:48 `{ *c += 1; *c }`: u32
+  sig Item@53:1 `pub fn deref_compound(mut c: Cell<u32...`: fn(Cell<u32>) -> u32
+== deref_assign
+typeck deref_assign
+  Param@57:21 `c`: &mut Cell<u32>
+  PatBinding@57:21 `c`: &mut Cell<u32> mode=""
+  Block@57:40 `{ **c = 9; }`: ()
+  ExprAssign@58:5 `**c = 9`: ()
+  ExprUnary@58:5 `**c`: u32 args=[Cell<u32>] res=AssocFn(DerefMut::deref_mut)
+  ExprUnary@58:6 `*c`: Cell<u32>
+      adj Borrow(Ref(Mut { allow_two_phase_borrow: No })) -> &mut Cell<u32>
+  ExprPath@58:7 `c`: &mut Cell<u32>
+  ExprLit@58:11 `9`: u32
+  ExprBlock@57:40 `{ **c = 9; }`: ()
+  sig Item@57:1 `pub fn deref_assign(c: &mut Cell<u32>...`: fn(&mut Cell<u32>)
+== deref_method_mut
+typeck deref_method_mut
+  Param@60:25 `mut c`: Cell<Pt>
+  PatBinding@60:25 `mut c`: Cell<Pt> mode="mut"
+  Block@60:42 `{ (*c).inc(); c.inc(); }`: ()
+  ExprMethodCall@61:5 `(*c).inc()`: () res=AssocFn(Pt::inc)
+  ExprUnary@61:5 `(*c)`: Pt args=[Cell<Pt>] res=AssocFn(DerefMut::deref_mut)
+      adj Borrow(Ref(Mut { allow_two_phase_borrow: Yes })) -> &mut Pt
+  ExprPath@61:7 `c`: Cell<Pt>
+      adj Borrow(Ref(Mut { allow_two_phase_borrow: No })) -> &mut Cell<Pt>
+  ExprMethodCall@62:5 `c.inc()`: () res=AssocFn(Pt::inc)
+  ExprPath@62:5 `c`: Cell<Pt>
+      adj Deref(Overloaded(Mut)) -> Pt
+      adj Borrow(Ref(Mut { allow_two_phase_borrow: Yes })) -> &mut Pt
+  ExprBlock@60:42 `{ (*c).inc(); c.inc(); }`: ()
+  sig Item@60:1 `pub fn deref_method_mut(mut c: Cell<P...`: fn(Cell<Pt>)
+== index_through_deref
+typeck index_through_deref
+  Param@64:28 `mut c`: Cell<Vec3>
+  PatBinding@64:28 `mut c`: Cell<Vec3> mode="mut"
+  Block@64:54 `{ c[0] = 1; c[1] }`: u32
+  ExprAssign@65:5 `c[0] = 1`: ()
+  ExprIndex@65:5 `c[0]`: u32 args=[Vec3, usize] res=AssocFn(IndexMut::index_mut)
+  ExprPath@65:5 `c`: Cell<Vec3>
+      adj Deref(Overloaded(Mut)) -> Vec3
+      adj Borrow(Ref(Mut { allow_two_phase_borrow: No })) -> &mut Vec3
+  ExprLit@65:7 `0`: usize
+  ExprLit@65:12 `1`: u32
+  ExprIndex@66:5 `c[1]`: u32 args=[Vec3, usize] res=AssocFn(Index::index)
+  ExprPath@66:5 `c`: Cell<Vec3>
+      adj Deref(Overloaded(Not)) -> Vec3
+      adj Borrow(Ref(Not)) -> &Vec3
+  ExprLit@66:7 `1`: usize
+  ExprBlock@64:54 `{ c[0] = 1; c[1] }`: u32
+  sig Item@64:1 `pub fn index_through_deref(mut c: Cel...`: fn(Cell<Vec3>) -> u32
+== field_assign_through_deref
+typeck field_assign_through_deref
+  Param@68:35 `mut c`: Cell<Pt>
+  PatBinding@68:35 `mut c`: Cell<Pt> mode="mut"
+  Block@68:52 `{ c.x = 2; }`: ()
+  ExprAssign@69:5 `c.x = 2`: ()
+  ExprFieldAccess@69:5 `c.x`: u32 field=0
+  ExprPath@69:5 `c`: Cell<Pt>
+      adj Deref(Overloaded(Mut)) -> Pt
+  ExprLit@69:11 `2`: u32
+  ExprBlock@68:52 `{ c.x = 2; }`: ()
+  sig Item@68:1 `pub fn field_assign_through_deref(mut...`: fn(Cell<Pt>)
+== builtin_slice_index
+typeck builtin_slice_index
+  Param@71:28 `s`: &mut [u32]
+  PatBinding@71:28 `s`: &mut [u32] mode=""
+  Param@71:43 `i`: usize
+  PatBinding@71:43 `i`: usize mode=""
+  Block@71:60 `{ s[i] = 1; s[0] }`: u32
+  ExprAssign@72:5 `s[i] = 1`: ()
+  ExprIndex@72:5 `s[i]`: u32
+  ExprPath@72:5 `s`: &mut [u32]
+      adj Deref(Builtin) -> [u32]
+  ExprPath@72:7 `i`: usize
+  ExprLit@72:12 `1`: u32
+  ExprIndex@73:5 `s[0]`: u32
+  ExprPath@73:5 `s`: &mut [u32]
+      adj Deref(Builtin) -> [u32]
+  ExprLit@73:7 `0`: usize
+  ExprBlock@71:60 `{ s[i] = 1; s[0] }`: u32
+  sig Item@71:1 `pub fn builtin_slice_index(s: &mut [u...`: fn(&mut [u32], usize) -> u32
+== builtin_array_index
+typeck builtin_array_index
+  Param@75:28 `mut a`: [u32; 4]
+  PatBinding@75:28 `mut a`: [u32; 4] mode="mut"
+  Block@75:52 `{ a[3] = 2; a[0] }`: u32
+  ExprAssign@76:5 `a[3] = 2`: ()
+  ExprIndex@76:5 `a[3]`: u32
+  ExprPath@76:5 `a`: [u32; 4]
+  ExprLit@76:7 `3`: usize
+  ExprLit@76:12 `2`: u32
+  ExprIndex@77:5 `a[0]`: u32
+  ExprPath@77:5 `a`: [u32; 4]
+  ExprLit@77:7 `0`: usize
+  ExprBlock@75:52 `{ a[3] = 2; a[0] }`: u32
+  sig Item@75:1 `pub fn builtin_array_index(mut a: [u3...`: fn([u32; 4]) -> u32
+== builtin_array_index::{constant}@75:41
+typeck builtin_array_index::{constant#0}
+  AnonConst@75:41 `4`: usize
+  ExprLit@75:41 `4`: usize
+== <T as Borrow2<T>>::borrow2
+typeck <T as Borrow2<T>>::borrow2
+  Param@90:16 `&self`: &T
+  PatBinding@90:16 `&self`: &T mode=""
+  Block@90:29 `{ self }`: &T
+  ExprPath@91:9 `self`: &T
+  ExprBlock@90:29 `{ self }`: &T
+  sig ImplItem@90:5 `fn borrow2(&self) -> &T { self }`: fn(&T) -> &T
+== <Map<K> as Index<&'aQ>>::index
+typeck <Map<K> as Index<&Q>>::index
+  Param@97:14 `&self`: &Map<K>
+  PatBinding@97:14 `&self`: &Map<K> mode=""
+  Param@97:21 `_q`: &Q
+  PatBinding@97:21 `_q`: &Q mode=""
+  Block@97:37 `{ &5 }`: &u32
+  ExprAddrOf@98:9 `&5`: &u32
+      adj Deref(Builtin) -> u32
+      adj Borrow(Ref(Not)) -> &u32
+  ExprLit@98:10 `5`: u32
+  ExprBlock@97:37 `{ &5 }`: &u32
+  sig ImplItem@97:5 `fn index(&self, _q: &Q) -> &u32 { &5 }`: fn(&Map<K>, &Q) -> &u32
+== index_by_double_ref
+typeck index_by_double_ref
+  Param@102:31 `m`: &Map<K>
+  PatBinding@102:31 `m`: &Map<K> mode=""
+  Param@102:43 `key`: &&K
+  PatBinding@102:43 `key`: &&K mode=""
+  Block@102:60 `{ m[key] }`: u32
+  ExprIndex@103:5 `m[key]`: u32 args=[Map<K>, &K] res=AssocFn(Index::index)
+  ExprPath@103:5 `m`: &Map<K>
+      adj Deref(Builtin) -> Map<K>
+      adj Borrow(Ref(Not)) -> &Map<K>
+  ExprPath@103:7 `key`: &&K
+      adj Deref(Builtin) -> &K
+      adj Deref(Builtin) -> K
+      adj Borrow(Ref(Not)) -> &K
+  ExprBlock@102:60 `{ m[key] }`: u32
+  sig Item@102:1 `pub fn index_by_double_ref<K>(m: &Map...`: fn(&Map<K>, &&K) -> u32
+== compound_on_index_mut
+typeck compound_on_index_mut
+  Param@109:30 `v`: &mut Vec3
+  PatBinding@109:30 `v`: &mut Vec3 mode=""
+  Param@109:44 `i`: usize
+  PatBinding@109:44 `i`: usize mode=""
+  Block@109:61 `{ v[i] += 10; v[i] }`: u32
+  ExprAssignOp@110:5 `v[i] += 10`: ()
+  ExprIndex@110:5 `v[i]`: u32 args=[Vec3, usize] res=AssocFn(IndexMut::index_mut)
+  ExprPath@110:5 `v`: &mut Vec3
+      adj Deref(Builtin) -> Vec3
+      adj Borrow(Ref(Mut { allow_two_phase_borrow: No })) -> &mut Vec3
+  ExprPath@110:7 `i`: usize
+  ExprLit@110:13 `10`: u32
+  ExprIndex@111:5 `v[i]`: u32 args=[Vec3, usize] res=AssocFn(Index::index)
+  ExprPath@111:5 `v`: &mut Vec3
+      adj Deref(Builtin) -> Vec3
+      adj Borrow(Ref(Not)) -> &Vec3
+  ExprPath@111:7 `i`: usize
+  ExprBlock@109:61 `{ v[i] += 10; v[i] }`: u32
+  sig Item@109:1 `pub fn compound_on_index_mut(v: &mut ...`: fn(&mut Vec3, usize) -> u32

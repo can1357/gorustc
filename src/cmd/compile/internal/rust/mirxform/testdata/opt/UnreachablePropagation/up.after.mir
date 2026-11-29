@@ -1,0 +1,78 @@
+// MIR for `up` after UnreachablePropagation
+
+fn up(_1: u8, _2: Option<Void>) -> i32 {
+    debug x => _1;
+    debug v => const Option::<Void>::None;
+    let mut _0: i32;
+    let mut _3: isize;
+    let _4: Void;
+    let mut _5: !;
+    let mut _6: isize;
+    let _7: Void;
+    let mut _8: !;
+    let mut _9: bool;
+    let mut _10: bool;
+    scope 1 {
+        debug n => const ZeroSized: Void;
+    }
+    scope 2 {
+        debug n => const ZeroSized: Void;
+    }
+
+    bb0: {
+        switchInt(copy _1) -> [0: bb4, 1: bb3, 2: bb2, otherwise: bb1];
+    }
+
+    bb1: {
+        _0 = const 4_i32;
+        goto -> bb10;
+    }
+
+    bb2: {
+        _6 = discriminant(_2);
+        _9 = Eq(copy _6, const 0_isize);
+        assume(move _9);
+        goto -> bb8;
+    }
+
+    bb3: {
+        _3 = discriminant(_2);
+        _10 = Eq(copy _3, const 0_isize);
+        assume(move _10);
+        goto -> bb6;
+    }
+
+    bb4: {
+        _0 = f1() -> [return: bb10, unwind continue];
+    }
+
+    bb5: {
+        unreachable;
+    }
+
+    bb6: {
+        _0 = f2() -> [return: bb10, unwind continue];
+    }
+
+    bb7: {
+        nop;
+        _4 = const ZeroSized: Void;
+        nop;
+        unreachable;
+    }
+
+    bb8: {
+        _0 = f3() -> [return: bb10, unwind continue];
+    }
+
+    bb9: {
+        nop;
+        _7 = const ZeroSized: Void;
+        nop;
+        unreachable;
+    }
+
+    bb10: {
+        return;
+    }
+}

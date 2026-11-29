@@ -1,0 +1,23 @@
+// MIR for `gen_drop` after SimplifyCfg-final
+
+fn gen_drop(_1: T) -> i32 {
+    debug t => _1;
+    let mut _0: i32;
+    let _2: (i32, i32);
+    let _3: ();
+    let mut _4: T;
+    scope 1 {
+        debug x => _2;
+    }
+
+    bb0: {
+        _2 = (const 1_i32, const 2_i32);
+        _4 = move _1;
+        _3 = std::mem::drop::<T>(move _4) -> [return: bb1, unwind continue];
+    }
+
+    bb1: {
+        _0 = copy (_2.0: i32);
+        return;
+    }
+}

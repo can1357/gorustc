@@ -1,0 +1,119 @@
+// MIR for `tuple_partial` after ElaborateDrops
+
+fn tuple_partial(_1: bool) -> () {
+    debug c => _1;
+    let mut _0: ();
+    let _2: (S, S, u8);
+    let mut _3: S;
+    let mut _4: S;
+    let mut _5: bool;
+    let mut _7: bool;
+    scope 1 {
+        debug t => _2;
+        let _6: S;
+        scope 2 {
+            debug _x => _6;
+        }
+    }
+
+    bb0: {
+        _7 = const false;
+        StorageLive(_2);
+        StorageLive(_3);
+        _3 = S(const 1_i32);
+        StorageLive(_4);
+        _4 = S(const 2_i32);
+        _7 = const true;
+        _2 = (move _3, move _4, const 3_u8);
+        goto -> bb1;
+    }
+
+    bb1: {
+        StorageDead(_4);
+        goto -> bb2;
+    }
+
+    bb2: {
+        StorageDead(_3);
+        StorageLive(_5);
+        _5 = copy _1;
+        switchInt(move _5) -> [0: bb5, otherwise: bb3];
+    }
+
+    bb3: {
+        StorageLive(_6);
+        _7 = const false;
+        _6 = move (_2.1: S);
+        _0 = const ();
+        drop(_6) -> [return: bb4, unwind: bb8];
+    }
+
+    bb4: {
+        StorageDead(_6);
+        goto -> bb6;
+    }
+
+    bb5: {
+        _0 = const ();
+        goto -> bb6;
+    }
+
+    bb6: {
+        StorageDead(_5);
+        goto -> bb18;
+    }
+
+    bb7: {
+        _7 = const false;
+        StorageDead(_2);
+        return;
+    }
+
+    bb8 (cleanup): {
+        goto -> bb19;
+    }
+
+    bb9 (cleanup): {
+        goto -> bb10;
+    }
+
+    bb10 (cleanup): {
+        resume;
+    }
+
+    bb11 (cleanup): {
+        goto -> bb13;
+    }
+
+    bb12 (cleanup): {
+        drop((_2.1: S)) -> [return: bb10, unwind terminate(cleanup)];
+    }
+
+    bb13 (cleanup): {
+        switchInt(copy _7) -> [0: bb10, otherwise: bb12];
+    }
+
+    bb14 (cleanup): {
+        drop((_2.0: S)) -> [return: bb11, unwind terminate(cleanup)];
+    }
+
+    bb15: {
+        goto -> bb17;
+    }
+
+    bb16: {
+        drop((_2.1: S)) -> [return: bb7, unwind: bb10];
+    }
+
+    bb17: {
+        switchInt(copy _7) -> [0: bb7, otherwise: bb16];
+    }
+
+    bb18: {
+        drop((_2.0: S)) -> [return: bb15, unwind: bb11];
+    }
+
+    bb19 (cleanup): {
+        drop((_2.0: S)) -> [return: bb10, unwind terminate(cleanup)];
+    }
+}

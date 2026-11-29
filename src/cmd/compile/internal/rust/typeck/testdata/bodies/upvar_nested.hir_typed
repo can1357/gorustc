@@ -1,0 +1,108 @@
+// ---- end of prelude ----
+// Nested closures (captures propagate through the outer closure) and
+// closures passed to generic functions.
+struct S {
+    a: i32,
+    b: Tag,
+}
+
+struct Tag {
+    id: u32,
+}
+
+fn take<T>(_t: T) ({ } as ())
+
+fn call_fn<F>(f: F) -> i32 where F: Fn() ->
+    i32 ({ ((f as F)() as i32) } as i32)
+
+fn call_mut<F>(mut f: F) where F: FnMut() ->
+    () ({ ((f as F)() as ()); } as ())
+
+fn call_once<F>(f: F) where F: FnOnce() -> () ({ ((f as F)() as ()); } as ())
+
+fn nested_read(s: S)
+    ->
+        i32 ({
+    let outer =
+        (||
+            ({
+                let inner =
+                    (|| ((s as S).a as i32) as {closure@t.rs:2597:21: 2597:23});
+                ((inner as {closure@t.rs:2597:21: 2597:23})() as i32)
+            } as i32) as {closure@t.rs:2596:17: 2596:19});
+    ((outer as {closure@t.rs:2596:17: 2596:19})() as i32)
+} as i32)
+
+fn nested_mut(mut n:
+        i32) ({
+    let mut outer =
+        (||
+            ({
+                let mut inner =
+                    (|| ((n as i32) += (1 as i32) as ()) as
+                        {closure@t.rs:2605:25: 2605:27});
+                ((inner as {closure@t.rs:2605:25: 2605:27})() as ());
+            } as ()) as {closure@t.rs:2604:21: 2604:23});
+    ((outer as {closure@t.rs:2604:21: 2604:23})() as ());
+} as ())
+
+fn nested_local_not_captured(k: i32)
+    ->
+        i32 ({
+    let outer =
+        (||
+            ({
+                let local = (3 as i32);
+                let inner =
+                    (|| ((local as i32) + (k as i32) as i32) as
+                        {closure@t.rs:2614:21: 2614:23});
+                ((inner as {closure@t.rs:2614:21: 2614:23})() as i32)
+            } as i32) as {closure@t.rs:2612:17: 2612:19});
+    ((outer as {closure@t.rs:2612:17: 2612:19})() as i32)
+} as i32)
+
+fn nested_move_inner(s:
+        S) ({
+    let outer =
+        (||
+            ({
+                let inner =
+                    (move ||
+                        ((take as fn(Tag) {take::<Tag>})(((s as S).b as Tag)) as ())
+                        as {closure@t.rs:2622:21: 2622:28});
+                ((inner as {closure@t.rs:2622:21: 2622:28})() as ());
+            } as ()) as {closure@t.rs:2621:17: 2621:19});
+    ((outer as {closure@t.rs:2621:17: 2621:19})() as ());
+} as ())
+
+fn generic_fn(s: S)
+    ->
+        i32 ({
+    ((call_fn as
+            fn({closure@t.rs:2629:13: 2629:15}) -> i32 {call_fn::<{closure@t.rs:2629:13: 2629:15}>})((||
+            ((s as S).a as i32) as {closure@t.rs:2629:13: 2629:15})) as i32)
+} as i32)
+
+fn generic_fnmut(mut s:
+        S) ({
+    ((call_mut as
+            fn({closure@t.rs:2633:14: 2633:16}) {call_mut::<{closure@t.rs:2633:14: 2633:16}>})((||
+            (((s as S).a as i32) += (1 as i32) as ()) as
+            {closure@t.rs:2633:14: 2633:16})) as ());
+} as ())
+
+fn generic_fnonce(s:
+        S) ({
+    ((call_once as
+            fn({closure@t.rs:2637:15: 2637:17}) {call_once::<{closure@t.rs:2637:15: 2637:17}>})((||
+            ((take as fn(Tag) {take::<Tag>})(((s as S).b as Tag)) as ()) as
+            {closure@t.rs:2637:15: 2637:17})) as ());
+} as ())
+
+fn generic_fnonce_by_ref(s:
+        S) ({
+    ((call_once as
+            fn({closure@t.rs:2641:15: 2641:17}) {call_once::<{closure@t.rs:2641:15: 2641:17}>})((||
+            ({ let _r = (&((s as S).a as i32) as &i32); } as ()) as
+            {closure@t.rs:2641:15: 2641:17})) as ());
+} as ())

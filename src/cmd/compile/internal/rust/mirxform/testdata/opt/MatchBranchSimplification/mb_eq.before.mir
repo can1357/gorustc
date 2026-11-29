@@ -1,0 +1,24 @@
+// MIR for `mb_eq` before MatchBranchSimplification
+
+fn mb_eq(_1: u8) -> bool {
+    debug x => _1;
+    let mut _0: bool;
+
+    bb0: {
+        switchInt(copy _1) -> [42: bb2, otherwise: bb1];
+    }
+
+    bb1: {
+        _0 = const false;
+        goto -> bb3;
+    }
+
+    bb2: {
+        _0 = const true;
+        goto -> bb3;
+    }
+
+    bb3: {
+        return;
+    }
+}

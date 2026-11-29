@@ -1,0 +1,11 @@
+// MIR for `box_field` before Derefer
+
+fn box_field(_1: &mut W) -> i32 {
+    debug w => _1;
+    let mut _0: i32;
+
+    bb0: {
+        _0 = copy ((*((*_1).0: std::boxed::Box<(i32, S)>)).0: i32);
+        return;
+    }
+}

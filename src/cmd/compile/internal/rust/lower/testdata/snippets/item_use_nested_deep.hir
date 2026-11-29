@@ -1,0 +1,16 @@
+extern crate std;
+#[attr = PreludeImport]
+use std::prelude::rust_2024::*;
+mod m {
+    mod a {
+        mod b {
+            fn c() { }
+            fn d() { }
+        }
+        fn e() { }
+    }
+}
+use m::{a::{b::{c,d,},e,},a::b::c as cc,};
+use m::a::{self as aa,b,};
+use ::std::mem;
+use std::{};

@@ -1,0 +1,38 @@
+extern crate std;
+#[attr = PreludeImport]
+use std::prelude::rust_2024::*;
+fn parse(s: &'_ str) -> Result<i32, ()> { Err(()) }
+fn f(s: &'_ str)
+    ->
+        Result<i32,
+        ()> {
+    let a =
+        match branch(parse(s)) {
+            Break {  0: residual } => return from_residual(residual),
+            Continue {  0: val } => val,
+        };
+    let b =
+        match branch(parse(s)) {
+                Break {  0: residual } => return from_residual(residual),
+                Continue {  0: val } => val,
+            } +
+            match branch(parse(s)) {
+                Break {  0: residual } => return from_residual(residual),
+                Continue {  0: val } => val,
+            };
+    Ok(a + b)
+}
+fn g(x: Option<i32>)
+    ->
+        Option<i32> {
+    let y =
+        match branch(x) {
+            Break {  0: residual } => return from_residual(residual),
+            Continue {  0: val } => val,
+        };
+    Some(y +
+            match branch(x) {
+                Break {  0: residual } => return from_residual(residual),
+                Continue {  0: val } => val,
+            })
+}

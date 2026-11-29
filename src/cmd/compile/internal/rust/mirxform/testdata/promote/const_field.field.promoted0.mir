@@ -1,0 +1,12 @@
+// MIR for `field::promoted[0]` before ImpossibleClauses
+
+const field::promoted[0]: &P = {
+    let mut _0: &P;
+    let mut _1: P;
+
+    bb0: {
+        _1 = const C;
+        _0 = &_1;
+        return;
+    }
+}

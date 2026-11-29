@@ -1,0 +1,13 @@
+#![feature(prelude_import)]
+extern crate std;
+#[prelude_import]
+use std::prelude::rust_2021::*;
+fn f() {
+    struct L(u8);
+    #[automatically_derived]
+    impl ::core::clone::Clone for L {
+        #[inline]
+        fn clone(&self) -> Self { L(::core::clone::Clone::clone(&self.0)) }
+    }
+    let _x = L(1).clone();
+}

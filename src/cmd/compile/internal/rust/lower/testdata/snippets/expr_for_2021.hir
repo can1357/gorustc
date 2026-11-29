@@ -1,0 +1,36 @@
+extern crate std;
+#[attr = PreludeImport]
+use std::prelude::rust_2021::*;
+// edition: 2021
+fn f(v: &'_ [i32])
+    ->
+        i32 {
+    let mut s = 0;
+    {
+        let _t =
+            match into_iter(Range { start: 0, end: 10 }) {
+                mut iter =>
+                    loop {
+                        match next(&mut iter) {
+                            None {} => break,
+                            Some {  0: i } => { s += i; }
+                        }
+                    },
+            };
+        _t
+    };
+    {
+        let _t =
+            match into_iter(v) {
+                mut iter =>
+                    loop {
+                        match next(&mut iter) {
+                            None {} => break,
+                            Some {  0: x } => { s += *x; }
+                        }
+                    },
+            };
+        _t
+    };
+    s
+}

@@ -1,0 +1,29 @@
+fn closure_mut() -> i32 {
+debug n => _1;
+let _2: ();
+let mut _0: i32;
+let mut _1: i32;
+let mut _3: {closure};
+let mut _4: &mut i32;
+bb0: {
+StorageLive(_1);
+_1 = const 0_i32;
+StorageLive(_2);
+StorageLive(_3);
+StorageLive(_4);
+_4 = &mut _1;
+_3 = {closure} { n: move _4 };
+StorageDead(_4);
+_2 = call_mut::<{closure}>(move _3) -> [return: bb1, unwind: bb2];
+}
+bb1: {
+StorageDead(_3);
+StorageDead(_2);
+_0 = copy _1;
+StorageDead(_1);
+return;
+}
+bb2 (cleanup): {
+resume;
+}
+}

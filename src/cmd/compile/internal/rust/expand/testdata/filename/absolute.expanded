@@ -1,0 +1,39 @@
+#![feature(prelude_import)]
+extern crate std;
+#[prelude_import]
+use std::prelude::rust_2021::*;
+pub const ROOT: &str =
+    "@DIR@/proj/src/lib.rs";
+pub mod a {
+    pub const A: &str =
+        "@DIR@/proj/src/a.rs";
+    pub mod b {
+        pub const B: &str =
+            "@DIR@/proj/src/a/b.rs";
+    }
+}
+pub mod d {
+    pub const D: &str =
+        "@DIR@/proj/src/d/mod.rs";
+    pub mod e {
+        pub const E: &str =
+            "@DIR@/proj/src/d/e.rs";
+    }
+}
+#[path = "../extra/p.rs"]
+pub mod p {
+    pub const P: &str =
+        "@DIR@/proj/src/../extra/p.rs";
+    pub mod q {
+        pub const Q: &str =
+            "@DIR@/proj/src/../extra/q.rs";
+    }
+}
+pub const I: &str =
+    "@DIR@/proj/src/inc/i.rs";
+pub mod m {
+    pub mod n {
+        pub const N: &str =
+            "@DIR@/proj/src/m/n.rs";
+    }
+}

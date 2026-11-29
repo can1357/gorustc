@@ -1,0 +1,56 @@
+fn drop_replace() -> () {
+debug a => _1;
+let _3: ();
+let mut _0: ();
+let mut _1: D;
+let mut _2: D;
+let mut _4: D;
+bb0: {
+StorageLive(_1);
+_1 = mk() -> [return: bb1, unwind: bb11];
+}
+bb1: {
+StorageLive(_2);
+_2 = mk() -> [return: bb2, unwind: bb10];
+}
+bb2: {
+drop(_1) -> [return: bb3, unwind: bb4];
+}
+bb3: {
+_1 = move _2;
+drop(_2) -> [return: bb5, unwind: bb10];
+}
+bb4 (cleanup): {
+_1 = move _2;
+goto -> bb9;
+}
+bb5: {
+StorageDead(_2);
+StorageLive(_3);
+StorageLive(_4);
+_4 = move _1;
+_3 = use_d(move _4) -> [return: bb6, unwind: bb8];
+}
+bb6: {
+StorageDead(_4);
+StorageDead(_3);
+_0 = const ();
+drop(_1) -> [return: bb7, unwind: bb11];
+}
+bb7: {
+StorageDead(_1);
+return;
+}
+bb8 (cleanup): {
+drop(_4) -> [return: bb10, unwind terminate(cleanup)];
+}
+bb9 (cleanup): {
+drop(_2) -> [return: bb10, unwind terminate(cleanup)];
+}
+bb10 (cleanup): {
+drop(_1) -> [return: bb11, unwind terminate(cleanup)];
+}
+bb11 (cleanup): {
+resume;
+}
+}

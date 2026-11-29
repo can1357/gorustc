@@ -1,0 +1,17 @@
+#![feature(prelude_import)]
+extern crate std;
+#[prelude_import]
+use std::prelude::rust_2024::*;
+fn f(x: i32) -> String {
+    let inner =
+        ::alloc::__export::must_use({
+                ::alloc::fmt::format(format_args!("{0}",
+                        ::alloc::__export::must_use({
+                                ::alloc::fmt::format(format_args!("{0}", x))
+                            })))
+            });
+    let s = String::from("a");
+    ::alloc::__export::must_use({
+            ::alloc::fmt::format(format_args!("{1}{2}{0}", x + 1, s, inner))
+        })
+}

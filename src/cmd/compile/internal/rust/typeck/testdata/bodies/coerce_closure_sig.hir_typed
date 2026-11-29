@@ -1,0 +1,86 @@
+// ---- end of prelude ----
+// Closure signature deduction: from `impl Fn` arguments, `F: FnMut`
+// bounds, expected fn pointers, `dyn Fn` objects, and closure return-type
+// inference from the body.
+fn call_impl<impl Fn(u8, u16) -> u32>(f: impl Fn(u8, u16) -> u32) -> u32 where
+    impl Fn(u8, u16) -> u32: Fn(u8, u16) ->
+    u32 ({ ((f as impl Fn(u8, u16) -> u32)((1 as u8), (2 as u16)) as u32) } as
+    u32)
+fn call_mut<F>(mut f: F) where F: for FnMut(&'_ mut i32) ->
+    () ({
+    let mut v = (0 as i32);
+    ((f as F)((&mut (v as i32) as &mut i32)) as ());
+} as ())
+fn call_once<F>(f: F) -> i64 where F: FnOnce(i64) ->
+    i64 ({ ((f as F)((4 as i64)) as i64) } as i64)
+fn call_dyn(f: &'_ dyn Fn(bool) -> bool)
+    ->
+        bool ({ ((f as &dyn Fn(bool) -> bool)((true as bool)) as bool) } as
+    bool)
+
+fn from_impl_fn()
+    ->
+        u32 ({
+    ((call_impl as
+            fn({closure@t.rs:2591:15: 2591:21}) -> u32 {call_impl::<{closure@t.rs:2591:15: 2591:21}>})((|a,
+            b| (((a as u8) as u32 as u32) + ((b as u16) as u32 as u32) as u32)
+            as {closure@t.rs:2591:15: 2591:21})) as u32)
+} as u32)
+
+fn from_fnmut_bound() ({
+    let mut n = (0 as i32);
+    ((call_mut as
+            fn({closure@t.rs:2596:14: 2596:17}) {call_mut::<{closure@t.rs:2596:14: 2596:17}>})((|x|
+            ({
+                ((*(x as &mut i32) as i32) += (1 as i32) as ());
+                ((n as i32) += (1 as i32) as ());
+            } as ()) as {closure@t.rs:2596:14: 2596:17})) as ());
+} as ())
+
+fn from_where_clause()
+    ->
+        i64 ({
+    ((call_once as
+            fn({closure@t.rs:2603:15: 2603:23}) -> i64 {call_once::<{closure@t.rs:2603:15: 2603:23}>})((move
+            |x| ((x as i64) * (2 as i64) as i64) as
+            {closure@t.rs:2603:15: 2603:23})) as i64)
+} as i64)
+
+fn from_fn_ptr()
+    ->
+        u8 ({
+    let f: fn(u8) -> u8 = (|v| (v as u8) as {closure@t.rs:2607:27: 2607:30});
+    ((f as fn(u8) -> u8)((1 as u8)) as u8)
+} as u8)
+
+fn from_dyn()
+    ->
+        bool ({
+    ((call_dyn as
+            for<'a> fn(&'a (dyn Fn(bool) -> bool + 'a)) -> bool {call_dyn})((&((|b|
+                (!(b as bool) as bool) as {closure@t.rs:2612:15: 2612:18})) as
+            &{closure@t.rs:2612:15: 2612:18})) as bool)
+} as bool)
+
+fn return_inference()
+    ->
+        i32 ({
+    let f =
+        (|a: i32|
+            ({
+                (if ((a as i32) > (0 as i32) as bool) {
+                    (return (a as i32) as !);
+                } as ())
+                (0 as i32)
+            } as i32) as {closure@t.rs:2616:13: 2616:21});
+    ((f as {closure@t.rs:2616:13: 2616:21})((5 as i32)) as i32)
+} as i32)
+
+fn return_annot()
+    ->
+        u16 ({
+    let g =
+        (|x: u16| -> u16 ({ ((x as u16) + (1 as u16) as u16) } as u16) as
+            {closure@t.rs:2626:13: 2626:28});
+    ((g as {closure@t.rs:2626:13: 2626:28})((1 as u16)) as u16)
+} as u16)

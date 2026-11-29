@@ -1,0 +1,21 @@
+// MIR for `res::{closure#0}` before StateTransform
+
+fn res::{closure#0}(_1: {async fn body of res()}, _2: std::future::ResumeTy) -> Result<u32, E>
+yields ()
+ {
+    debug _task_context => _2;
+    let mut _0: std::result::Result<u32, E>;
+
+    bb0: {
+        _0 = Result::<u32, E>::Ok(const 1_u32);
+        drop(_1) -> [return: bb1, unwind: bb2];
+    }
+
+    bb1: {
+        return;
+    }
+
+    bb2 (cleanup): {
+        resume;
+    }
+}

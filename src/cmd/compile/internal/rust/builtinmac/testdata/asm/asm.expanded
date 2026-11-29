@@ -1,0 +1,99 @@
+#![feature(prelude_import)]
+extern crate std;
+#[prelude_import]
+use std::prelude::rust_2021::*;
+use std::arch::{asm, global_asm, naked_asm};
+
+static mut COUNTER: u64 = 0;
+extern "C" fn callee() {}
+
+pub unsafe fn basic(x: u64, p: *mut u64) -> u64 {
+    let mut y: u64;
+    let mut z: u64 = 3;
+    let w: u64;
+    asm!("nop");
+    asm!("nop", options(nomem, nostack));
+    asm!("mov {0}, {1}", out(reg) y, in(reg) x);
+    asm!("mov {0}, {1}", out(reg) y, in(reg) x);
+    asm!("add {0}, {0}", inout(reg) z);
+    asm!("add {0}, {1}", inout(reg) z, in(reg) x);
+    asm!("add {0}, {1}", inlateout(reg) z, in(reg) x);
+    asm!("mov {0}, {1}", lateout(reg) y, in(reg) x);
+    asm!("xchg {0}, {1}", inout(reg) x => y, inout(reg) z => _);
+    asm!("xchg {0}, {1}", inlateout(reg) x => z, in(reg) 1u64);
+    asm!("mov eax, {0:e}", in(reg) x, out("eax") _);
+    asm!("mov {0:r}, {0:x}", inout(reg) z);
+    asm!("cpuid",
+        inout("eax")
+        0u32
+        =>
+        _,
+        out("ebx")
+        _,
+        out("ecx")
+        _,
+        out("edx")
+        _);
+    asm!("mov {0}, {1}", out(reg) y, const 42);
+    asm!("lea {0}, [rip + {1}]", out(reg) y, sym COUNTER);
+    asm!("call {0}", sym callee, clobber_abi("C"));
+    asm!("call {0}",
+        sym
+        self::callee,
+        clobber_abi("C"),
+        clobber_abi("system"));
+    asm!("nop", clobber_abi("C"), options(preserves_flags));
+    asm!("mov {0}, [{1}]",
+        out(reg)
+        w,
+        in(reg)
+        p,
+        options(pure, readonly, nostack));
+    asm!("mov {0}, 1", out(reg) y, options(pure, nomem));
+    asm!("ud2", options(noreturn));
+    asm!("mov %rax, {0}", in(reg) x, options(att_syntax));
+    asm!("{{}} {{{{ }}}} ", options(raw));
+    asm!("\nnop\n{0}", in(reg) x);
+    asm!("mov {1}, {0}\nshl {1}, 1\nshl {0}, 2\nadd {0}, {1}",
+        inout(reg)
+        z,
+        out(reg)
+        _);
+    asm!("nop\n\tnop\n  nop {0}", in(reg) x);
+    asm!("mov {0}, {1}", out(reg) y, in(reg) x);
+    asm!("/* \"quoted\" */ nop {0}", in(reg) x);
+    asm!("jmp {0}", label { COUNTER += 1; });
+    asm!("test {0}, {0}\njz {1}",
+        in(reg)
+        x,
+        label { return 0; },
+        options(nostack));
+    asm!("mov {0}, {1}", out(reg) y, in(reg) x);
+    asm!("push {0}", in(reg) x, options(may_unwind));
+    asm!("nop", in("rdi") x, in("rsi") z);
+    asm!("mov {0}, {1}", out(reg) y, in(reg) x, in("r8") z);
+    asm!("mov {0:e}, {1}", in(reg) x, in(reg_abcd) z);
+    asm!("movq {0}, {1}", out(xmm_reg) _, in(reg) x);
+    asm!("nop {0}", in(reg) &mut y as *mut u64);
+    asm!("nop {0}", in(reg) if x > 1 { x } else { z });
+    asm!("nop {0}", const 1 + 2 * 3);
+    asm!("nop {0}", in(reg) z);
+    asm!("nop", options(nomem));
+    y + w
+}
+
+global_asm! ("nop");
+global_asm! (".globl foo\nfoo:\nret");
+global_asm! ("mov eax, {0}", const 5);
+global_asm! ("call {0}", sym callee);
+global_asm! ("movl %eax, %ebx", options(att_syntax));
+global_asm! ("{{}} raw", options(att_syntax, raw));
+global_asm! ("\n    .pushsection .text\n    nop\n    .popsection\n");
+
+#[unsafe(naked)]
+pub extern "C" fn naked() -> u64 { naked_asm!("mov rax, {0}\nret", const 7) }
+
+#[unsafe(naked)]
+pub extern "C" fn naked2() {
+    naked_asm!("call {0}\nret", sym callee, options(att_syntax))
+}

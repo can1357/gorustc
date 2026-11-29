@@ -1,0 +1,35 @@
+// ---- end of prelude ----
+// Const blocks, const/static bodies and repeat expressions.
+const C1: u32 = ((1 as u32) + (2 as u32) as u32);
+const C2: (i8, f32) = (((1 as i8), (2.0 as f32)) as (i8, f32));
+static S1: [u16; (3 as usize)] =
+    ([(1 as u16), (2 as u16), (3 as u16)] as [u16; 3]);
+const N: usize = (4 as usize);
+
+struct Cp(u8);
+impl Clone for Cp {
+    fn clone(&self) -> Cp ({ (*(self as &Cp) as Cp) } as Cp)
+}
+impl Copy for Cp { }
+
+fn const_blocks()
+    ->
+        u64 ({
+    let a = (const ({ (5 as i32) } as i32) as i32);
+    let b: u64 = (const ({ ((1 as u64) + (1 as u64) as u64) } as u64) as u64);
+    let c =
+        (const ({ ((N as usize) * (2 as usize) as usize) } as usize) as
+            usize);
+    (b as u64)
+} as u64)
+
+fn repeats(x:
+        Cp) ({
+    let a = ([(0 as i32); (8 as usize)] as [i32; 8]);
+    let b = ([(x as Cp); (4 as usize)] as [Cp; 4]);
+    let c = ([(1u8 as u8); (3 as usize)] as [u8; 3]);
+    let d: [i16; (3 as usize)] = ([(7 as i16); (3 as usize)] as [i16; 3]);
+    let e =
+        ([(Option::None::<u8> as Option<u8>); (2 as usize)] as
+            [Option<u8>; 2]);
+} as ())

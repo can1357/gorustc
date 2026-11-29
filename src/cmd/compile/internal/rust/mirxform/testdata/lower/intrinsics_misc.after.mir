@@ -1,0 +1,45 @@
+// MIR for `misc` after LowerIntrinsics
+
+fn misc(_1: bool, _2: Vec<u8>) -> () {
+    debug b => _1;
+    debug v => _2;
+    let mut _0: ();
+    let _3: ();
+    let mut _4: bool;
+    let _5: ();
+    let mut _6: std::vec::Vec<u8>;
+    let mut _7: bool;
+
+    bb0: {
+        _7 = const false;
+        _7 = const true;
+        StorageLive(_3);
+        StorageLive(_4);
+        _4 = copy _1;
+        assume(move _4);
+        _3 = const ();
+        goto -> bb1;
+    }
+
+    bb1: {
+        StorageDead(_4);
+        StorageDead(_3);
+        StorageLive(_5);
+        StorageLive(_6);
+        _7 = const false;
+        _6 = move _2;
+        _5 = const ();
+        goto -> bb2;
+    }
+
+    bb2: {
+        StorageDead(_6);
+        StorageDead(_5);
+        _0 = const ();
+        goto -> bb3;
+    }
+
+    bb3: {
+        return;
+    }
+}

@@ -1,0 +1,5 @@
+extern crate std;
+#[attr = PreludeImport]
+use std::prelude::rust_2024::*;
+const fn add<const N: usize>(x: usize) -> usize { x + N }
+const R: usize = add::<3>(1);

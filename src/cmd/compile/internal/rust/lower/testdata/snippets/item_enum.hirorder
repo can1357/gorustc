@@ -1,0 +1,9 @@
+	
+::A	Variant Ctor Variant Ctor Variant Ctor
+::B	Variant Ctor AnonConst Expr Variant Ctor AnonConst Expr Variant Ctor
+::C	Variant Ctor AnonConst Expr Expr Expr Variant Ctor AnonConst Expr Expr Ty PathSegment
+::D	GenericParam Variant Ctor Ty PathSegment FieldDef Variant Ctor Variant Ty PathSegment FieldDef Ty PathSegment FieldDef
+::E	WherePredicate Ty PathSegment PathSegment TraitRef Variant Ctor
+::Empty	
+::std	
+::{use#0}	PathSegment PathSegment PathSegment

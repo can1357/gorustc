@@ -1,0 +1,171 @@
+#![feature(prelude_import)]
+extern crate std;
+#[prelude_import]
+use std::prelude::rust_2021::*;
+struct Unit;
+#[automatically_derived]
+impl ::core::marker::Copy for Unit { }
+
+pub struct Tuple(i32, pub String);
+#[automatically_derived]
+impl ::core::marker::Copy for Tuple { }
+
+#[allow(dead_code)]
+struct Named {
+    a: u8,
+    pub(crate) b: Vec<u32>,
+}
+#[automatically_derived]
+#[allow(dead_code)]
+impl ::core::marker::Copy for Named { }
+
+struct Generic<'a, T: Copy + 'a, U> where U: Default {
+    x: &'a T,
+    y: U,
+}
+#[automatically_derived]
+impl<'a, T: ::core::marker::Copy + Copy + 'a, U: ::core::marker::Copy>
+    ::core::marker::Copy for Generic<'a, T, U> where U: Default {
+}
+
+struct Lifetimes<'a, 'b: 'a> {
+    a: &'a str,
+    b: &'b [u8],
+}
+#[automatically_derived]
+impl<'a, 'b: 'a> ::core::marker::Copy for Lifetimes<'a, 'b> { }
+
+struct Consts<T, const N : usize = 3> {
+    arr: [T; N],
+}
+#[automatically_derived]
+impl<T: ::core::marker::Copy, const N : usize> ::core::marker::Copy for
+    Consts<T, N> {
+}
+
+#[repr(packed)]
+struct Packed {
+    a: u8,
+    b: u32,
+}
+#[automatically_derived]
+impl ::core::marker::Copy for Packed { }
+
+#[repr(C, packed(2))]
+struct PackedGeneric<T: Copy> {
+    a: T,
+    b: u16,
+}
+#[automatically_derived]
+impl<T: ::core::marker::Copy + Copy> ::core::marker::Copy for PackedGeneric<T>
+    {
+}
+
+struct Projections<T: Iterator, U> {
+    a: Vec<T>,
+    b: <T as Iterator>::Item,
+    c: T::Item,
+    d: fn(U) -> U,
+    e: for<'x> fn(&'x T::Item),
+    f: Option<Box<dyn Fn(T) -> U>>,
+}
+#[automatically_derived]
+impl<T: ::core::marker::Copy + Iterator, U: ::core::marker::Copy>
+    ::core::marker::Copy for Projections<T, U> where
+    T::Item: ::core::marker::Copy, for<'x> T::Item: ::core::marker::Copy {
+}
+
+struct Raw {
+    r#type: u8,
+    r#fn: (),
+}
+#[automatically_derived]
+impl ::core::marker::Copy for Raw { }
+
+struct Scalars(bool, String, char, &'static u8, *const f64, ());
+#[automatically_derived]
+impl ::core::marker::Copy for Scalars { }
+
+enum Empty {}
+#[automatically_derived]
+impl ::core::marker::Copy for Empty { }
+
+enum Fieldless { A, B, C, }
+#[automatically_derived]
+impl ::core::marker::Copy for Fieldless { }
+
+enum Single { Only(u8), }
+#[automatically_derived]
+impl ::core::marker::Copy for Single { }
+
+enum SingleUnit { Alone, }
+#[automatically_derived]
+impl ::core::marker::Copy for SingleUnit { }
+
+enum Mixed<T> {
+    A,
+    B(T, u8),
+    C {
+        x: T,
+        y: Box<T>,
+    },
+    D,
+}
+#[automatically_derived]
+impl<T: ::core::marker::Copy> ::core::marker::Copy for Mixed<T> { }
+
+#[repr(u8)]
+enum Discr { A = 1, B = 5, C, }
+#[automatically_derived]
+impl ::core::marker::Copy for Discr { }
+
+enum Shapes { T(), S {}, U, }
+#[automatically_derived]
+impl ::core::marker::Copy for Shapes { }
+
+enum Dataful {
+    A(u8),
+    B,
+    C,
+    D(u16),
+    E {
+        e: u32,
+    },
+}
+#[automatically_derived]
+impl ::core::marker::Copy for Dataful { }
+
+enum r#enum { r#struct, r#match(u8), }
+#[automatically_derived]
+impl ::core::marker::Copy for r#enum { }
+
+#[repr(packed)]
+enum PackedEnum { A, }
+
+fn body() {
+    struct Local<T>(T);
+    #[automatically_derived]
+    impl<T: ::core::marker::Copy> ::core::marker::Copy for Local<T> { }
+    enum LocalEnum {
+        X {
+            a: u8,
+        },
+        Y,
+    }
+    #[automatically_derived]
+    impl ::core::marker::Copy for LocalEnum { }
+}
+
+union Un {
+    a: u32,
+    b: f32,
+}
+#[automatically_derived]
+impl ::core::marker::Copy for Un { }
+
+union GenUn<T: Copy> {
+    a: T,
+    b: u8,
+}
+#[automatically_derived]
+impl<T: ::core::marker::Copy + Copy> ::core::marker::Copy for GenUn<T> { }

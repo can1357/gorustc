@@ -1,0 +1,48 @@
+== 6:17
+> expanding `dm_simple! { 2 }`
+> to `2 + 1`
+== 13:17
+> expanding `dm_multi! {  }`
+> to `0`
+== 14:17
+> expanding `dm_multi! { 1, 2, 3 }`
+> to `1 + dm_multi! (2, 3)`
+> expanding `dm_multi! { 2, 3 }`
+> to `2 + dm_multi! (3)`
+> expanding `dm_multi! { 3 }`
+> to `3`
+== 19:1
+> expanding `dm_items! { da, db }`
+> to `pub fn da () {}pub fn db () {}`
+== 24:1
+> expanding `dm_pub! { u8 }`
+> to `type Pub = u8;`
+== 27:1
+> expanding `dm_braces! { let a = 1; }`
+> to `fn body() { let a = 1; }`
+== 33:1
+> expanding `dm_trailing_comma! { b }`
+> to `const B : () = ();`
+== 36:20
+> expanding `dm_crate! {  }`
+> to `$crate :: path :: to :: item`
+== 41:1
+> expanding `dm_defines_rules! { from_decl }`
+> to `macro_rules! from_decl { () => { struct Defined; }; }`
+== 42:1
+> expanding `from_decl! {  }`
+> to `struct Defined;`
+== 47:1
+> expanding `dm_nested_decl! { twice }`
+> to `macro twice ($v : expr) { $v * 2 }`
+== 48:17
+> expanding `twice! { 21 }`
+> to `21 * 2`
+== 51:1
+> expanding `dm_paren_seq! { K1 = 1; K2 = 2; }`
+> to `const K1 : i32 = 1; const K2 : i32 = 2;`
+== 54:17
+> expanding `rules_calls_decl! { 10 }`
+> to `dm_simple! (10)`
+> expanding `dm_simple! { 10 }`
+> to `10 + 1`

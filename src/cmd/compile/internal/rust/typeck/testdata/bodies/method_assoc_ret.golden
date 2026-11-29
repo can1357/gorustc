@@ -1,0 +1,58 @@
+== <u64 as MinInt>::mul2
+typeck <u64 as MinInt>::mul2
+  Param@10:13 `self`: u64
+  PatBinding@10:13 `self`: u64 mode=""
+  Param@10:19 `o`: u64
+  PatBinding@10:19 `o`: u64 mode=""
+  Block@10:34 `{ self * o }`: u64
+  ExprBinary@11:9 `self * o`: u64
+  ExprPath@11:9 `self`: u64
+  ExprPath@11:16 `o`: u64
+  ExprBlock@10:34 `{ self * o }`: u64
+  sig ImplItem@10:5 `fn mul2(self, o: u64) -> u64 { self *...`: fn(u64, u64) -> u64
+== <u32 as MinInt>::mul2
+typeck <u32 as MinInt>::mul2
+  Param@16:13 `self`: u32
+  PatBinding@16:13 `self`: u32 mode=""
+  Param@16:19 `o`: u32
+  PatBinding@16:19 `o`: u32 mode=""
+  Block@16:34 `{ self * o }`: u32
+  ExprBinary@17:9 `self * o`: u32
+  ExprPath@17:9 `self`: u32
+  ExprPath@17:16 `o`: u32
+  ExprBlock@16:34 `{ self * o }`: u32
+  sig ImplItem@16:5 `fn mul2(self, o: u32) -> u32 { self *...`: fn(u32, u32) -> u32
+== <u64 as DInt>::lo
+typeck <u64 as DInt>::lo
+  Param@34:11 `self`: u64
+  PatBinding@34:11 `self`: u64 mode=""
+  Block@34:24 `{ self as u32 }`: u32
+  ExprCast@35:9 `self as u32`: u32
+  ExprPath@35:9 `self`: u64
+  Ty@35:17 `u32`: u32
+  ExprBlock@34:24 `{ self as u32 }`: u32
+  sig ImplItem@34:5 `fn lo(self) -> u32 { self as u32 }`: fn(u64) -> u32
+== <u32 as HInt>::widen
+typeck <u32 as HInt>::widen
+  Param@41:14 `self`: u32
+  PatBinding@41:14 `self`: u32 mode=""
+  Block@41:31 `{ self as u64 }`: u64
+  ExprCast@42:9 `self as u64`: u64
+  ExprPath@42:9 `self`: u32
+  Ty@42:17 `u64`: u64
+  ExprBlock@41:31 `{ self as u64 }`: u64
+  sig ImplItem@41:5 `fn widen(self) -> Self::D { self as u...`: fn(u32) -> u64
+== <u32 as HInt>::widen_mul
+typeck <u32 as HInt>::widen_mul
+  Param@44:18 `self`: u32
+  PatBinding@44:18 `self`: u32 mode=""
+  Param@44:24 `rhs`: u32
+  PatBinding@44:24 `rhs`: u32 mode=""
+  Block@44:46 `{ self.widen().mul2(rhs.widen()) }`: u64
+  ExprMethodCall@45:9 `self.widen().mul2(rhs.widen())`: u64 args=[u64] res=AssocFn(MinInt::mul2)
+  ExprMethodCall@45:9 `self.widen()`: u64 args=[u32] res=AssocFn(HInt::widen)
+  ExprPath@45:9 `self`: u32
+  ExprMethodCall@45:27 `rhs.widen()`: u64 args=[u32] res=AssocFn(HInt::widen)
+  ExprPath@45:27 `rhs`: u32
+  ExprBlock@44:46 `{ self.widen().mul2(rhs.widen()) }`: u64
+  sig ImplItem@44:5 `fn widen_mul(self, rhs: Self) -> Self...`: fn(u32, u32) -> u64

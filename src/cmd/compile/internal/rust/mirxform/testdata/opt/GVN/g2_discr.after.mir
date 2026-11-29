@@ -1,0 +1,21 @@
+// MIR for `g2_discr` after GVN
+
+fn g2_discr() -> isize {
+    let mut _0: isize;
+    let _1: core::option::Option<u8>;
+    scope 1 {
+        debug o => _1;
+    }
+
+    bb0: {
+        StorageLive(_1);
+        _1 = const Option::<u8>::Some(3_u8);
+        _0 = const 1_isize;
+        StorageDead(_1);
+        return;
+    }
+}
+
+alloc1 (size: 2, align: 1) {
+    01 03                                           │ ..
+}

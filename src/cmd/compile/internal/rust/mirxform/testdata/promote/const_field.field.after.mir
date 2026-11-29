@@ -1,0 +1,17 @@
+// MIR for `field` after PromoteTemps
+
+fn field() -> &i32 {
+    let mut _0: &i32;
+    let _1: &i32;
+    let _2: P;
+    let mut _3: &P;
+
+    bb0: {
+        StorageLive(_1);
+        _3 = const field::promoted[0];
+        _1 = &((*_3).1: i32);
+        _0 = &(*_1);
+        StorageDead(_1);
+        return;
+    }
+}

@@ -1,0 +1,11 @@
+	
+::S	Ctor
+::Tr	
+::Tr::boxed	Param Pat Block Expr Expr PathSegment Ty Ty OpaqueTy PathSegment TraitRef Ty
+::Tr::get	PathSegment Ty Ty OpaqueTy Ty PathSegment AssocItemConstraint PathSegment TraitRef Ty
+::Tr::items	PathSegment Ty Ty OpaqueTy PathSegment Ty PathSegment AssocItemConstraint TraitRef Ty
+::std	
+::{impl#0}	PathSegment TraitRef Ty PathSegment
+::{impl#0}::get	Param Pat Pat PathSegment Expr LetStmt Stmt PathSegment Ty Pat Param Block Expr Expr Expr Block Expr Expr PathSegment Ty Ty OpaqueTy Ty PathSegment AssocItemConstraint PathSegment TraitRef Ty
+::{impl#0}::items	Param Pat Block Expr Expr PathSegment PathSegment PathSegment Expr PathSegment Ty Ty OpaqueTy PathSegment Ty PathSegment AssocItemConstraint TraitRef Ty
+::{use#0}	PathSegment PathSegment PathSegment

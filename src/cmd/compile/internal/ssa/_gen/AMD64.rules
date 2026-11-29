@@ -385,6 +385,7 @@
 (ClosureCall ...) => (CALLclosure ...)
 (InterCall ...) => (CALLinter ...)
 (TailCall ...) => (CALLtail ...)
+(TailInterCall ...) => (CALLtailinter ...)
 
 // Lowering conditional moves
 // If the condition is a SETxx, we can just run a CMOV from the comparison that was
@@ -519,6 +520,20 @@
 
 // Atomic compare and swap.
 (AtomicCompareAndSwap32 ptr old new_ mem) => (CMPXCHGLlock ptr old new_ mem)
+
+// Atomics for non-Go frontends.
+(AtomicLoad16 ptr mem) => (MOVWatomicload ptr mem)
+(AtomicStore16 ptr val mem) => (Select1 (XCHGW <types.NewTuple(typ.UInt16,types.TypeMem)> val ptr mem))
+(AtomicExchange16 ptr val mem) => (XCHGW val ptr mem)
+(AtomicCompareAndSwapOld8 ptr old new_ mem) => (CMPXCHGBlockold ptr old new_ mem)
+(AtomicCompareAndSwapOld16 ptr old new_ mem) => (CMPXCHGWlockold ptr old new_ mem)
+(AtomicCompareAndSwapOld32 ptr old new_ mem) => (CMPXCHGLlockold ptr old new_ mem)
+(AtomicCompareAndSwapOld64 ptr old new_ mem) => (CMPXCHGQlockold ptr old new_ mem)
+(MemFence [true] mem) => (MFENCE mem)
+(MemFence [false] mem) => (LoweredCompilerBarrier mem)
+(SpinHint ...) => (PAUSE ...)
+(Trap ...) => (UD2 ...)
+(LandingPad ...) => (LoweredLandingPad ...)
 (AtomicCompareAndSwap64 ptr old new_ mem) => (CMPXCHGQlock ptr old new_ mem)
 
 // Atomic memory logical operations (old style).

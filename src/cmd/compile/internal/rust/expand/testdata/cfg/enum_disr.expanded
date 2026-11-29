@@ -1,0 +1,4 @@
+#![feature(no_core, stmt_expr_attributes, cfg_version,
+custom_inner_attributes, cfg_target_compact, where_clause_attrs)]
+#![no_core]
+enum E { A = 1, C = 3, }

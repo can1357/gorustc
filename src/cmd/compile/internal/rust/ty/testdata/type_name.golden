@@ -1,0 +1,93 @@
+bool
+char
+i8
+i16
+i32
+i64
+i128
+isize
+u8
+u16
+u32
+u64
+u128
+usize
+f32
+f64
+str
+()
+(i32,)
+(i32, u8)
+!
+&str
+&mut [u8]
+[u8; 3]
+[[u16; 2]; 0]
+*const u8
+*mut dyn core::fmt::Debug
+alloc::vec::Vec<i32>
+core::option::Option<&str>
+core::result::Result<alloc::vec::Vec<u8>, alloc::string::String>
+std::collections::hash::map::HashMap<alloc::string::String, alloc::vec::Vec<u8>>
+alloc::boxed::Box<dyn core::ops::function::Fn(i32) -> i32>
+alloc::boxed::Box<dyn core::ops::function::FnMut()>
+alloc::boxed::Box<dyn core::ops::function::FnOnce(u8, u16) + core::marker::Send>
+dyn core::iter::traits::iterator::Iterator<Item = u8>
+dyn core::fmt::Debug + core::marker::Send + core::marker::Sync
+dyn core::marker::Send + core::marker::Sync
+dyn core::any::Any + core::marker::Send + core::marker::Sync
+dyn tn::Tr<u8, Out = i32>
+dyn tn::Sup
+dyn tn::Sup + core::marker::Send
+fn()
+fn(u8) -> u8
+unsafe extern "C" fn(i32, ...) -> i32
+extern "C" fn()
+unsafe fn() -> !
+extern "system" fn(u8)
+fn(&'_ u8) -> &'_ u8
+fn(&'_ str)
+&dyn core::ops::function::Fn(&'_ u8)
+tn::Wrapper<u8>
+tn::Wrapper<u8, u32>
+tn::Wrapper<tn::Wrapper<i8>>
+tn::Arr<3>
+tn::Arr<usize::MAX>
+tn::Ch<'a'>
+tn::Ch<'\n'>
+tn::Ch<'\''>
+tn::B<true>
+tn::I<-5>
+tn::I<i8::MIN>
+tn::I<i8::MAX>
+tn::S<"hi\"x">
+tn::WP<tn::P { a: 1, b: true }>
+tn::WE<tn::E::A>
+tn::WE<tn::E::B(3)>
+tn::WE<tn::E::C { x: 4 }>
+alloc::rcs::rc::Rc<core::cell::RefCell<alloc::vec::Vec<u8>>>
+core::pin::Pin<alloc::boxed::Box<dyn core::future::future::Future<Output = ()> + core::marker::Send>>
+pattern_type!(u32 is 1..)
+pattern_type!(i8 is -3..=4)
+core::num::nonzero::NonZero<u32>
+core::option::Option<core::ptr::non_null::NonNull<u8>>
+core::marker::PhantomData<fn() -> u8>
+&&mut &u8
+alloc::boxed::Box<[u8]>
+alloc::boxed::Box<str>
+[&str; 2]
+(fn(), [u8; 1])
+tn::St::f::Inner
+<tn::St as tn::T2>::g::Inner2
+tn::m::h::Deep<u8>
+tn::m::<impl tn::St>::k::I3
+tn::foo
+tn::gener<u8>
+core::mem::drop<alloc::vec::Vec<u8>>
+alloc::vec::Vec<u8>::new
+<u8 as core::clone::Clone>::clone
+<tn::St as tn::T2>::g
+tn::St::f
+tn::main::{{closure}}
+tn::main::Local
+core::option::Option<u8>::Some::{{constructor}}

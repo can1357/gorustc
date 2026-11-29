@@ -1,0 +1,7 @@
+#![feature(prelude_import)]
+extern crate std;
+#[prelude_import]
+use std::prelude::rust_2024::*;
+static NAMES: &[&str] = &["a", "b"];
+static mut COUNTER: u32 = 0;
+fn bump() -> u32 { unsafe { COUNTER += 1; COUNTER } }

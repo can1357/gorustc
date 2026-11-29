@@ -1,0 +1,49 @@
+// ---- end of prelude ----
+//@ edition: 2021
+// Match ergonomics on edition 2021: `mut` resets the default binding mode,
+// explicit `ref` under an inherited reference, and `&`/`&mut` patterns
+// matching under a default `ref` binding mode (they reset it and eat the
+// underlying reference).
+fn mut_resets(o: &'_ Option<u32>)
+    ->
+        u32 ({
+    (match (o as &Option<u32>) {
+        Some(mut x) => { ((x as u32) += (1 as u32) as ()); (x as u32) }
+        None => (0 as u32),
+    } as u32)
+} as u32)
+
+fn ref_under_inherited(o: &'_ Option<u32>)
+    ->
+        u32 ({
+    (match (o as &Option<u32>) {
+        Some(ref x) => (*(x as &u32) as u32),
+        None => (0 as u32),
+    } as u32)
+} as u32)
+
+fn and_under_inherited(o: &'_ Option<&'_ u32>)
+    ->
+        u32 ({
+    (match (o as &Option<&u32>) {
+        Some(&x) => (x as u32),
+        None => (0 as u32),
+    } as u32)
+} as u32)
+
+fn and_mut_under_inherited(o: &'_ mut Option<&'_ mut u32>)
+    ->
+        u32 ({
+    (match (o as &mut Option<&mut u32>) {
+        Some(&mut x) => (x as u32),
+        None => (0 as u32),
+    } as u32)
+} as u32)
+
+fn tuple_mut_reset(t: &'_ (u32, u32))
+    ->
+        u32 ({
+    let (mut a, b) = (t as &(u32, u32));
+    ((a as u32) += (*(b as &u32) as u32) as ());
+    (a as u32)
+} as u32)

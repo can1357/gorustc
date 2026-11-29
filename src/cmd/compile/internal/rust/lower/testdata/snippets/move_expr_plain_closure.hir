@@ -1,0 +1,211 @@
+#![attr = LintCheck([LintCheck {lint_name: LintName { tool: None, name: "incomplete_features" },
+kind: Allow},
+LintCheck {lint_name: LintName { tool: None, name: "unused_mut" },
+kind: Deny}])]
+#![attr = Feature([move_expr#0])]
+extern crate std;
+#[attr = PreludeImport]
+use std::prelude::rust_2024::*;
+
+use std::cell::Cell;
+
+fn main() {
+    let created = Cell::new(0);
+    let c =
+        {
+            let mut __move_expr_0 =
+                { created.set(created.get() + 1); created.get() };
+            || { let n = __move_expr_0; n }
+        };
+
+
+
+
+
+
+
+
+    {
+        match (&created.get(), &1) {
+            (left_val, right_val) => {
+                if !(*left_val == *right_val) {
+                    let kind = ::core::panicking::AssertKind::Eq;
+                    ::core::panicking::assert_failed(kind, &*left_val,
+                        &*right_val, ::core::option::Option::None);
+                }
+            }
+        }
+    };
+    {
+        match (&c(), &1) {
+            (left_val, right_val) => {
+                if !(*left_val == *right_val) {
+                    let kind = ::core::panicking::AssertKind::Eq;
+                    ::core::panicking::assert_failed(kind, &*left_val,
+                        &*right_val, ::core::option::Option::None);
+                }
+            }
+        }
+    };
+    {
+        match (&c(), &1) {
+            (left_val, right_val) => {
+                if !(*left_val == *right_val) {
+                    let kind = ::core::panicking::AssertKind::Eq;
+                    ::core::panicking::assert_failed(kind, &*left_val,
+                        &*right_val, ::core::option::Option::None);
+                }
+            }
+        }
+    };
+    {
+        match (&created.get(), &1) {
+            (left_val, right_val) => {
+                if !(*left_val == *right_val) {
+                    let kind = ::core::panicking::AssertKind::Eq;
+                    ::core::panicking::assert_failed(kind, &*left_val,
+                        &*right_val, ::core::option::Option::None);
+                }
+            }
+        }
+    };
+    let s = String::from("hello");
+    let c =
+        {
+            let mut __move_expr_0 = s;
+            ||
+                {
+                    let t = __move_expr_0;
+                    {
+                        ::std::io::_print({
+                                super let args = (&t.len(),);
+                                super let args = [format_argument::new_display(args.0)];
+                                unsafe { format_arguments::new(b"\xc0\x01\n\x00", &args) }
+                            });
+                    };
+                }
+        };
+    c();
+    let a = String::from("hello");
+    let b = String::from("world");
+    let c =
+        {
+            let mut __move_expr_0 = a;
+            let mut __move_expr_1 = b;
+            ||
+                {
+                    let x = __move_expr_0;
+                    let y = __move_expr_1;
+                    {
+                        ::std::io::_print({
+                                super let args = (&x, &y);
+                                super let args =
+                                    [format_argument::new_display(args.0),
+                                            format_argument::new_display(args.1)];
+                                unsafe {
+                                    format_arguments::new(b"\xc0\x01 \xc0\x01\n\x00", &args)
+                                }
+                            });
+                    };
+                }
+        };
+    c();
+    let data =
+        ::alloc::boxed::box_assume_init_into_vec_unsafe(::alloc::intrinsics::write_box_via_move(::alloc::boxed::Box::new_uninit(),
+                [1]));
+    let mut f =
+        {
+            let mut __move_expr_0 = data;
+            || { let data = &mut __move_expr_0; data.push(2); data.len() }
+        };
+    {
+        match (&f(), &2) {
+            (left_val, right_val) => {
+                if !(*left_val == *right_val) {
+                    let kind = ::core::panicking::AssertKind::Eq;
+                    ::core::panicking::assert_failed(kind, &*left_val,
+                        &*right_val, ::core::option::Option::None);
+                }
+            }
+        }
+    };
+    {
+        match (&f(), &3) {
+            (left_val, right_val) => {
+                if !(*left_val == *right_val) {
+                    let kind = ::core::panicking::AssertKind::Eq;
+                    ::core::panicking::assert_failed(kind, &*left_val,
+                        &*right_val, ::core::option::Option::None);
+                }
+            }
+        }
+    };
+    let mut f =
+        {
+            let mut __move_expr_0 = Vec<usize>::new();
+            || { let data = &mut __move_expr_0; data.push(1); data.len() }
+        };
+    {
+        match (&f(), &1) {
+            (left_val, right_val) => {
+                if !(*left_val == *right_val) {
+                    let kind = ::core::panicking::AssertKind::Eq;
+                    ::core::panicking::assert_failed(kind, &*left_val,
+                        &*right_val, ::core::option::Option::None);
+                }
+            }
+        }
+    };
+    {
+        match (&f(), &2) {
+            (left_val, right_val) => {
+                if !(*left_val == *right_val) {
+                    let kind = ::core::panicking::AssertKind::Eq;
+                    ::core::panicking::assert_failed(kind, &*left_val,
+                        &*right_val, ::core::option::Option::None);
+                }
+            }
+        }
+    };
+    let mut f = { let mut __move_expr_0 = 0; || __move_expr_0 += 1 };
+    f();
+    let mut f =
+        {
+            let mut __move_expr_0 = String::new();
+            || __move_expr_0 = String::from("updated")
+        };
+    f();
+    f();
+    let data = String::from("raw");
+    let mut f =
+        {
+            let mut __move_expr_0 = data;
+            || { let _ = &raw mut __move_expr_0; }
+        };
+    f();
+    f();
+    let data = String::from("hello");
+    let f = { let mut __move_expr_0 = data; || (&__move_expr_0).len() };
+    {
+        match (&f(), &5) {
+            (left_val, right_val) => {
+                if !(*left_val == *right_val) {
+                    let kind = ::core::panicking::AssertKind::Eq;
+                    ::core::panicking::assert_failed(kind, &*left_val,
+                        &*right_val, ::core::option::Option::None);
+                }
+            }
+        }
+    };
+    {
+        match (&f(), &5) {
+            (left_val, right_val) => {
+                if !(*left_val == *right_val) {
+                    let kind = ::core::panicking::AssertKind::Eq;
+                    ::core::panicking::assert_failed(kind, &*left_val,
+                        &*right_val, ::core::option::Option::None);
+                }
+            }
+        }
+    };
+}

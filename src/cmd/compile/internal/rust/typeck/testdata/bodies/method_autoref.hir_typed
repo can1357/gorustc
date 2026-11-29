@@ -1,0 +1,39 @@
+// ---- end of prelude ----
+// Method calls with autoref/autoderef: inherent and trait methods.
+struct Counter {
+    n: u32,
+}
+
+impl Counter {
+    fn new()
+        -> Counter ({ (Counter { n: (0 as u32) } as Counter) } as Counter)
+    fn get(&self) -> u32 ({ ((self as &Counter).n as u32) } as u32)
+    fn bump(&mut self) ({
+        (((self as &mut Counter).n as u32) += (1 as u32) as ());
+    } as ())
+}
+
+trait Describe {
+    fn describe(&self)
+    -> u32;
+}
+
+impl Describe for Counter {
+    fn describe(&self)
+        ->
+            u32 ({ (((self as &Counter).get() as u32) + (100 as u32) as u32) }
+        as u32)
+}
+
+fn use_methods()
+    ->
+        u32 ({
+    let mut c =
+        ((Counter::new as fn() -> Counter {Counter::new})() as Counter);
+    ((c as Counter).bump() as ());
+    let r = (&(c as Counter) as &Counter);
+    let x = ((r as &Counter).get() as u32);
+    let y = ((c as Counter).describe() as u32);
+    let z = ((5i32 as i32).clone() as i32);
+    ((x as u32) + (y as u32) as u32)
+} as u32)

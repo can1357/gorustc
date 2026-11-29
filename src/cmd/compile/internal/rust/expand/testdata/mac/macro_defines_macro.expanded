@@ -1,0 +1,7 @@
+#![feature(prelude_import)]
+extern crate std;
+#[prelude_import]
+use std::prelude::rust_2021::*;
+macro_rules! def { ($n:ident) => { macro_rules! $n { () => { 7 } } } }
+macro_rules! seven { () => { 7 } }
+fn f() -> u8 { 7 }

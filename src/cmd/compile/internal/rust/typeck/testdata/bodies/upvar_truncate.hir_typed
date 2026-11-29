@@ -1,0 +1,125 @@
+// ---- end of prelude ----
+// Capture truncation: raw pointer derefs, unions, repr(packed) fields,
+// Drop types, shared-reference derefs, `&mut` derefs and move closures
+// capturing references.
+struct Pt {
+    x: i32,
+    y: i32,
+}
+
+#[attr = Repr {reprs: [ReprPacked(Align(1 bytes))]}]
+struct Packed {
+    a: u8,
+    b: u32,
+}
+
+struct HasDrop {
+    inner: Pt,
+    tag: Tag,
+}
+
+struct Tag {
+    id: u32,
+}
+
+impl Drop for HasDrop {
+    fn drop(&mut self) ({ } as ())
+}
+
+union U {
+    i: u32,
+    f: f32,
+}
+
+fn take<T>(_t: T) ({ } as ())
+
+fn raw_ptr_deref(p: *const Pt)
+    ->
+        i32 ({
+    let c =
+        (|| (unsafe { (((*(p as *const Pt) as Pt)).x as i32) } as i32) as
+            {closure@t.rs:2605:13: 2605:15});
+    ((c as {closure@t.rs:2605:13: 2605:15})() as i32)
+} as i32)
+
+fn union_field(u: U)
+    ->
+        u32 ({
+    let c =
+        (|| (unsafe { ((u as U).i as u32) } as u32) as
+            {closure@t.rs:2610:13: 2610:15});
+    ((c as {closure@t.rs:2610:13: 2610:15})() as u32)
+} as u32)
+
+fn packed_field_ref(p:
+        Packed) ({
+    let c =
+        (|| ({ let _r = (&((p as Packed).a as u8) as &u8); } as ()) as
+            {closure@t.rs:2615:13: 2615:15});
+    ((c as {closure@t.rs:2615:13: 2615:15})() as ());
+} as ())
+
+fn packed_field_assign(mut p:
+        Packed) ({
+    let mut c =
+        (|| (((p as Packed).b as u32) = (7 as u32) as ()) as
+            {closure@t.rs:2622:17: 2622:19});
+    ((c as {closure@t.rs:2622:17: 2622:19})() as ());
+} as ())
+
+fn packed_field_copy(p: Packed)
+    ->
+        u32 ({
+    let c = (|| ((p as Packed).b as u32) as {closure@t.rs:2627:13: 2627:15});
+    ((c as {closure@t.rs:2627:13: 2627:15})() as u32)
+} as u32)
+
+fn drop_type_move_field(h:
+        HasDrop) ({
+    let c =
+        (move || ({ let _t = (&((h as HasDrop).tag as Tag) as &Tag); } as ())
+            as {closure@t.rs:2632:13: 2632:20});
+    ((c as {closure@t.rs:2632:13: 2632:20})() as ());
+} as ())
+
+fn drop_type_ref_field(h: HasDrop)
+    ->
+        i32 ({
+    let c =
+        (|| (((h as HasDrop).inner as Pt).x as i32) as
+            {closure@t.rs:2639:13: 2639:15});
+    ((c as {closure@t.rs:2639:13: 2639:15})() as i32)
+} as i32)
+
+fn shared_ref_deref(r: &'_ Pt)
+    ->
+        i32 ({
+    let c =
+        (|| (((r as &Pt).x as i32) + ((r as &Pt).y as i32) as i32) as
+            {closure@t.rs:2644:13: 2644:15});
+    ((c as {closure@t.rs:2644:13: 2644:15})() as i32)
+} as i32)
+
+fn mut_ref_field_write(r:
+        &'_ mut Pt) ({
+    let mut c =
+        (|| (((r as &mut Pt).x as i32) = (1 as i32) as ()) as
+            {closure@t.rs:2649:17: 2649:19});
+    ((c as {closure@t.rs:2649:17: 2649:19})() as ());
+} as ())
+
+fn move_through_ref(r: &'_ Pt)
+    ->
+        i32 ({
+    let c =
+        (move || ((r as &Pt).y as i32) as {closure@t.rs:2654:13: 2654:20});
+    ((c as {closure@t.rs:2654:13: 2654:20})() as i32)
+} as i32)
+
+fn move_through_mut_ref(r:
+        &'_ mut Pt) ({
+    let mut c =
+        (move || (((r as &mut Pt).x as i32) += (1 as i32) as ()) as
+            {closure@t.rs:2659:17: 2659:24});
+    ((c as {closure@t.rs:2659:17: 2659:24})() as ());
+} as ())

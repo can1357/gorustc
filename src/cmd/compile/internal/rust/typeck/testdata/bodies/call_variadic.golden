@@ -1,0 +1,19 @@
+== variadic
+typeck variadic
+  Param@6:17 `p`: *const u8
+  PatBinding@6:17 `p`: *const u8 mode=""
+  Param@6:31 `x`: i32
+  PatBinding@6:31 `x`: i32 mode=""
+  Param@6:39 `y`: f64
+  PatBinding@6:39 `y`: f64 mode=""
+  Block@6:54 `{ unsafe { vprint(p, x, y, 5u64) } }`: i32
+  ExprBlock@7:5 `unsafe { vprint(p, x, y, 5u64) }`: i32
+  Block@7:5 `unsafe { vprint(p, x, y, 5u64) }`: i32
+  ExprCall@7:14 `vprint(p, x, y, 5u64)`: i32
+  ExprPath@7:14 `vprint`: unsafe extern "C" fn(*const u8, ...) -> i32 {vprint}
+  ExprPath@7:21 `p`: *const u8
+  ExprPath@7:24 `x`: i32
+  ExprPath@7:27 `y`: f64
+  ExprLit@7:30 `5u64`: u64
+  ExprBlock@6:54 `{ unsafe { vprint(p, x, y, 5u64) } }`: i32
+  sig Item@6:1 `pub fn variadic(p: *const u8, x: i32,...`: fn(*const u8, i32, f64) -> i32

@@ -1,0 +1,1 @@
+pub fn a_function_with_many_parameters<TypeParameterOne: Clone + Default, TypeParameterTwo: Copy>(parameter_one: TypeParameterOne, parameter_two: TypeParameterTwo, parameter_three: Vec<TypeParameterOne>) -> Option<(TypeParameterOne, TypeParameterTwo)> where TypeParameterOne: Send + Sync, TypeParameterTwo: Send { None }

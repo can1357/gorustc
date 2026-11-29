@@ -1,0 +1,67 @@
+// MIR for `branches` after TailCopyToMove
+
+fn branches(_1: bool, _2: [u64; 4]) -> [u64; 4] {
+    debug c => _1;
+    debug a => _2;
+    let mut _0: [u64; 4];
+    let _3: [u64; 4];
+    let _4: [u64; 4];
+    let _5: ();
+    let _6: &[u64; 4];
+    let _7: [u64; 4];
+    let _8: ();
+    let _9: &[u64; 4];
+    scope 1 {
+        debug r => _3;
+    }
+    scope 2 {
+        debug t => _4;
+    }
+    scope 3 {
+        debug u => _7;
+    }
+
+    bb0: {
+        StorageLive(_3);
+        switchInt(copy _1) -> [0: bb4, otherwise: bb1];
+    }
+
+    bb1: {
+        StorageLive(_4);
+        _4 = opaque::<[u64; 4]>(move _2) -> [return: bb2, unwind continue];
+    }
+
+    bb2: {
+        StorageLive(_6);
+        _6 = &_4;
+        _5 = observe::<[u64; 4]>(move _6) -> [return: bb3, unwind continue];
+    }
+
+    bb3: {
+        StorageDead(_6);
+        _3 = move _4;
+        StorageDead(_4);
+        goto -> bb6;
+    }
+
+    bb4: {
+        StorageLive(_7);
+        _7 = [const 7_u64; 4];
+        StorageLive(_9);
+        _9 = &_7;
+        _8 = observe::<[u64; 4]>(move _9) -> [return: bb5, unwind continue];
+    }
+
+    bb5: {
+        StorageDead(_9);
+        _3 = move _7;
+        StorageDead(_7);
+        goto -> bb6;
+    }
+
+    bb6: {
+        _0 = move _3;
+        StorageDead(_3);
+        return;
+    }
+}

@@ -1,0 +1,207 @@
+== <[u32] as SliceExt>::first_or
+typeck <[u32] as SliceExt>::first_or
+  Param@8:17 `&self`: &[u32]
+  PatBinding@8:17 `&self`: &[u32] mode=""
+  Param@8:24 `d`: u32
+  PatBinding@8:24 `d`: u32 mode=""
+  Block@8:39 `{ d }`: u32
+  ExprPath@9:9 `d`: u32
+  ExprBlock@8:39 `{ d }`: u32
+  sig ImplItem@8:5 `fn first_or(&self, d: u32) -> u32 { d }`: fn(&[u32], u32) -> u32
+== <[u32] as SliceExt>::set_first
+typeck <[u32] as SliceExt>::set_first
+  Param@11:18 `&mut self`: &mut [u32]
+  PatBinding@11:18 `&mut self`: &mut [u32] mode=""
+  Param@11:29 `v`: u32
+  PatBinding@11:29 `v`: u32 mode=""
+  Block@11:37 `{ self[0] = v; }`: ()
+  ExprAssign@12:9 `self[0] = v`: ()
+  ExprIndex@12:9 `self[0]`: u32
+  ExprPath@12:9 `self`: &mut [u32]
+      adj Deref(Builtin) -> [u32]
+  ExprLit@12:14 `0`: usize
+  ExprPath@12:19 `v`: u32
+  ExprBlock@11:37 `{ self[0] = v; }`: ()
+  sig ImplItem@11:5 `fn set_first(&mut self, v: u32) { sel...`: fn(&mut [u32], u32)
+== <u32 as Conv<u64>>::conv
+typeck <u32 as Conv<u64>>::conv
+  Param@19:13 `&self`: &u32
+  PatBinding@19:13 `&self`: &u32 mode=""
+  Block@19:27 `{ 0 }`: u64
+  ExprLit@20:9 `0`: u64
+  ExprBlock@19:27 `{ 0 }`: u64
+  sig ImplItem@19:5 `fn conv(&self) -> u64 { 0 }`: fn(&u32) -> u64
+== <u32 as Conv<u8>>::conv
+typeck <u32 as Conv<u8>>::conv
+  Param@24:13 `&self`: &u32
+  PatBinding@24:13 `&self`: &u32 mode=""
+  Block@24:26 `{ 0 }`: u8
+  ExprLit@25:9 `0`: u8
+  ExprBlock@24:26 `{ 0 }`: u8
+  sig ImplItem@24:5 `fn conv(&self) -> u8 { 0 }`: fn(&u32) -> u8
+== W::cast
+typeck W::cast
+  Param@32:20 `&self`: &W
+  PatBinding@32:20 `&self`: &W mode=""
+  Param@32:27 `t`: T
+  PatBinding@32:27 `t`: T mode=""
+  Block@32:38 `{ t }`: T
+  ExprPath@33:9 `t`: T
+  ExprBlock@32:38 `{ t }`: T
+  sig ImplItem@32:5 `pub fn cast<T>(&self, t: T) -> T { t }`: fn(&W, T) -> T
+== W::pick
+typeck W::pick
+  Param@35:23 `&self`: &W
+  PatBinding@35:23 `&self`: &W mode=""
+  Param@35:30 `a`: A
+  PatBinding@35:30 `a`: A mode=""
+  Param@35:36 `b`: B
+  PatBinding@35:36 `b`: B mode=""
+  Block@35:47 `{ b }`: B
+  ExprPath@36:9 `b`: B
+  ExprBlock@35:47 `{ b }`: B
+  sig ImplItem@35:5 `pub fn pick<A, B>(&self, a: A, b: B) ...`: fn(&W, A, B) -> B
+== W::make
+typeck W::make
+  Param@38:31 `&self`: &W
+  PatBinding@38:31 `&self`: &W mode=""
+  Param@38:38 `t`: T
+  PatBinding@38:38 `t`: T mode=""
+  Block@38:51 `{ t.conv() }`: u64
+  ExprMethodCall@39:9 `t.conv()`: u64 args=[T, u64] res=AssocFn(Conv::conv)
+  ExprPath@39:9 `t`: T
+      adj Borrow(Ref(Not)) -> &T
+  ExprBlock@38:51 `{ t.conv() }`: u64
+  sig ImplItem@38:5 `pub fn make<T: Conv<u64>>(&self, t: T...`: fn(&W, T) -> u64
+== <*constu8 as ConstPtr>::addr
+typeck <*const u8 as ConstPtr>::addr
+  Param@46:13 `self`: *const u8
+  PatBinding@46:13 `self`: *const u8 mode=""
+  Block@46:26 `{ 0 }`: u32
+  ExprLit@47:9 `0`: u32
+  ExprBlock@46:26 `{ 0 }`: u32
+  sig ImplItem@46:5 `fn addr(self) -> u32 { 0 }`: fn(*const u8) -> u32
+== array_shared
+typeck array_shared
+  Param@51:21 `a`: [u32; 3]
+  PatBinding@51:21 `a`: [u32; 3] mode=""
+  Block@51:41 `{ a.first_or(1) }`: u32
+  ExprMethodCall@52:5 `a.first_or(1)`: u32 args=[[u32]] res=AssocFn(SliceExt::first_or)
+  ExprPath@52:5 `a`: [u32; 3]
+      adj Borrow(Ref(Not)) -> &[u32; 3]
+      adj Pointer(Unsize) -> &[u32]
+  ExprLit@52:16 `1`: u32
+  ExprBlock@51:41 `{ a.first_or(1) }`: u32
+  sig Item@51:1 `pub fn array_shared(a: [u32; 3]) -> u...`: fn([u32; 3]) -> u32
+== array_shared::{constant}@51:30
+typeck array_shared::{constant#0}
+  AnonConst@51:30 `3`: usize
+  ExprLit@51:30 `3`: usize
+== array_mut
+typeck array_mut
+  Param@54:18 `mut a`: [u32; 2]
+  PatBinding@54:18 `mut a`: [u32; 2] mode="mut"
+  Block@54:35 `{ a.set_first(5) }`: ()
+  ExprMethodCall@55:5 `a.set_first(5)`: () args=[[u32]] res=AssocFn(SliceExt::set_first)
+  ExprPath@55:5 `a`: [u32; 2]
+      adj Borrow(Ref(Mut { allow_two_phase_borrow: Yes })) -> &mut [u32; 2]
+      adj Pointer(Unsize) -> &mut [u32]
+  ExprLit@55:17 `5`: u32
+  ExprBlock@54:35 `{ a.set_first(5) }`: ()
+  sig Item@54:1 `pub fn array_mut(mut a: [u32; 2]) { a...`: fn([u32; 2])
+== array_mut::{constant}@54:31
+typeck array_mut::{constant#0}
+  AnonConst@54:31 `2`: usize
+  ExprLit@54:31 `2`: usize
+== array_through_ref
+typeck array_through_ref
+  Param@57:26 `a`: &[u32; 4]
+  PatBinding@57:26 `a`: &[u32; 4] mode=""
+  Block@57:47 `{ a.first_or(2) }`: u32
+  ExprMethodCall@58:5 `a.first_or(2)`: u32 args=[[u32]] res=AssocFn(SliceExt::first_or)
+  ExprPath@58:5 `a`: &[u32; 4]
+      adj Deref(Builtin) -> [u32; 4]
+      adj Borrow(Ref(Not)) -> &[u32; 4]
+      adj Pointer(Unsize) -> &[u32]
+  ExprLit@58:16 `2`: u32
+  ExprBlock@57:47 `{ a.first_or(2) }`: u32
+  sig Item@57:1 `pub fn array_through_ref(a: &[u32; 4]...`: fn(&[u32; 4]) -> u32
+== array_through_ref::{constant}@57:36
+typeck array_through_ref::{constant#0}
+  AnonConst@57:36 `4`: usize
+  ExprLit@57:36 `4`: usize
+== turbofish_one
+typeck turbofish_one
+  Param@60:22 `w`: &W
+  PatBinding@60:22 `w`: &W mode=""
+  Block@60:35 `{ w.cast::<u8>(3) }`: u8
+  ExprMethodCall@61:5 `w.cast::<u8>(3)`: u8 args=[u8] res=AssocFn(W::cast)
+  Ty@61:14 `u8`: u8
+  ExprPath@61:5 `w`: &W
+      adj Deref(Builtin) -> W
+      adj Borrow(Ref(Not)) -> &W
+  ExprLit@61:18 `3`: u8
+  ExprBlock@60:35 `{ w.cast::<u8>(3) }`: u8
+  sig Item@60:1 `pub fn turbofish_one(w: &W) -> u8 { w...`: fn(&W) -> u8
+== turbofish_infer_hole
+typeck turbofish_infer_hole
+  Param@63:29 `w`: &W
+  PatBinding@63:29 `w`: &W mode=""
+  Block@63:43 `{ w.pick::<bool, _>(true, 7u16) }`: u16
+  ExprMethodCall@64:5 `w.pick::<bool, _>(true, 7u16)`: u16 args=[bool, u16] res=AssocFn(W::pick)
+  Ty@64:14 `bool`: bool
+  InferArg@64:20 `_`: u16
+  ExprPath@64:5 `w`: &W
+      adj Deref(Builtin) -> W
+      adj Borrow(Ref(Not)) -> &W
+  ExprLit@64:23 `true`: bool
+  ExprLit@64:29 `7u16`: u16
+  ExprBlock@63:43 `{ w.pick::<bool, _>(true, 7u16) }`: u16
+  sig Item@63:1 `pub fn turbofish_infer_hole(w: &W) ->...`: fn(&W) -> u16
+== inferred_generic
+typeck inferred_generic
+  Param@66:25 `w`: W
+  PatBinding@66:25 `w`: W mode=""
+  Block@66:38 `{ w.cast(1) }`: i64
+  ExprMethodCall@67:5 `w.cast(1)`: i64 args=[i64] res=AssocFn(W::cast)
+  ExprPath@67:5 `w`: W
+      adj Borrow(Ref(Not)) -> &W
+  ExprLit@67:12 `1`: i64
+  ExprBlock@66:38 `{ w.cast(1) }`: i64
+  sig Item@66:1 `pub fn inferred_generic(w: W) -> i64 ...`: fn(W) -> i64
+== trait_param_selected_by_annotation
+typeck trait_param_selected_by_annotation
+  Param@69:43 `x`: u32
+  PatBinding@69:43 `x`: u32 mode=""
+  Block@69:58 `{ let y: u64 = x.conv(); y }`: u64
+  Ty@70:12 `u64`: u64
+  ExprMethodCall@70:18 `x.conv()`: u64 args=[u32, u64] res=AssocFn(Conv::conv)
+  ExprPath@70:18 `x`: u32
+      adj Borrow(Ref(Not)) -> &u32
+  LetStmt@70:5 `let y: u64 = x.conv();`: u64
+  PatBinding@70:9 `y`: u64 mode=""
+  ExprPath@71:5 `y`: u64
+  ExprBlock@69:58 `{ let y: u64 = x.conv(); y }`: u64
+  sig Item@69:1 `pub fn trait_param_selected_by_annota...`: fn(u32) -> u64
+== bounded_method_generic
+typeck bounded_method_generic
+  Param@73:31 `w`: &W
+  PatBinding@73:31 `w`: &W mode=""
+  Block@73:45 `{ w.make(1u32) }`: u64
+  ExprMethodCall@74:5 `w.make(1u32)`: u64 args=[u32] res=AssocFn(W::make)
+  ExprPath@74:5 `w`: &W
+      adj Deref(Builtin) -> W
+      adj Borrow(Ref(Not)) -> &W
+  ExprLit@74:12 `1u32`: u32
+  ExprBlock@73:45 `{ w.make(1u32) }`: u64
+  sig Item@73:1 `pub fn bounded_method_generic(w: &W) ...`: fn(&W) -> u64
+== mut_ptr_to_const
+typeck mut_ptr_to_const
+  Param@76:25 `p`: *mut u8
+  PatBinding@76:25 `p`: *mut u8 mode=""
+  Block@76:44 `{ p.addr() }`: u32
+  ExprMethodCall@77:5 `p.addr()`: u32 args=[*const u8] res=AssocFn(ConstPtr::addr)
+  ExprPath@77:5 `p`: *mut u8
+      adj Pointer(MutToConstPointer) -> *const u8
+  ExprBlock@76:44 `{ p.addr() }`: u32
+  sig Item@76:1 `pub fn mut_ptr_to_const(p: *mut u8) -...`: fn(*mut u8) -> u32

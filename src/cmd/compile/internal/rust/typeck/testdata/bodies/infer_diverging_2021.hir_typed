@@ -1,0 +1,43 @@
+// ---- end of prelude ----
+//@ edition: 2021
+// Edition 2021 copy of infer_diverging: diverging (never type) fallback: `return`/`loop {}` as values, empty
+// matches, `-> !` calls in if branches.
+enum Void { }
+
+fn never() -> ! ({ (loop { } as !) } as !)
+
+fn let_return() ({ let x = (return as !); } as !)
+
+fn empty_match(v: Void) -> i32 ({ (match (v as Void) { } as !) } as i32)
+
+fn never_in_branch(c: bool)
+    ->
+        u8 ({
+    let x =
+        (if (c as bool) {
+            (3 as u8)
+        } else { ((never as fn() -> ! {never})() as !) } as u8);
+    (x as u8)
+} as u8)
+
+fn never_branch_unconstrained(c:
+        bool) ({
+    let x =
+        (if (c as bool) {
+            ((never as fn() -> ! {never})() as !)
+        } else { ((never as fn() -> ! {never})() as !) } as !);
+} as !)
+
+fn loop_value() -> u32 ({ let a = (loop { } as !); } as !)
+
+fn never_arg(c:
+        bool) ({
+    let v =
+        (match (c as bool) {
+            true => (return as !),
+            false => ((never as fn() -> ! {never})() as !),
+        } as !);
+} as !)
+
+fn block_tail_return()
+    -> i64 ({ let y = ({ (return (5 as i64) as !) } as !); } as !)

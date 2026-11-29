@@ -36,18 +36,34 @@ import (
 	"cmd/internal/obj"
 	"cmd/internal/src"
 	"internal/abi"
+	"sync"
 )
 
-var sharedProgArray = new([10000]obj.Prog) // *T instead of T to work around issue 19839
+// sharedProgArray is allocated on first use: it is 2 MB, and processes
+// that link this package do not necessarily compile anything.
+var (
+	sharedProgArray     *[10000]obj.Prog // *T instead of T to work around issue 19839
+	sharedProgArrayOnce sync.Once
+)
 
 // NewProgs returns a new Progs for fn.
 // worker indicates which of the backend workers will use the Progs.
 func NewProgs(fn *ir.Func, worker int) *Progs {
-	pp := new(Progs)
+	var cache []obj.Prog
 	if base.Ctxt.CanReuseProgs() {
+		sharedProgArrayOnce.Do(func() { sharedProgArray = new([10000]obj.Prog) })
 		sz := len(sharedProgArray) / base.Flag.LowerC
-		pp.Cache = sharedProgArray[sz*worker : sz*(worker+1)]
+		cache = sharedProgArray[sz*worker : sz*(worker+1)]
 	}
+	return NewProgsCache(fn, cache)
+}
+
+// NewProgsCache is NewProgs for a caller that manages Prog caches itself:
+// Progs are taken from cache (which must be zeroed, and is zeroed again by
+// Free) until it is exhausted, then allocated.
+func NewProgsCache(fn *ir.Func, cache []obj.Prog) *Progs {
+	pp := new(Progs)
+	pp.Cache = cache
 	pp.CurFunc = fn
 
 	// prime the pump
@@ -114,10 +130,9 @@ func (pp *Progs) Flush() {
 
 // Free clears pp and any associated resources.
 func (pp *Progs) Free() {
-	if base.Ctxt.CanReuseProgs() {
-		// Clear progs to enable GC and avoid abuse.
-		clear(pp.Cache[:pp.CacheIndex])
-	}
+	// Clear progs to enable GC and avoid abuse. (Without Prog reuse
+	// there is no cache.)
+	clear(pp.Cache[:pp.CacheIndex])
 	// Clear pp to avoid abuse.
 	*pp = Progs{}
 }

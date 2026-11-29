@@ -1,0 +1,49 @@
+fn match_move_drop(_1: DOpt) -> i32 {
+debug d => _3;
+debug o => _1;
+let _3: D;
+let mut _0: i32;
+let mut _2: isize;
+bb0: {
+_2 = discriminant(_1);
+switchInt(move _2) -> [0: bb4, 1: bb2, otherwise: bb1];
+}
+bb1: {
+unreachable;
+}
+bb2: {
+goto -> bb6;
+}
+bb3: {
+goto -> bb1;
+}
+bb4: {
+_0 = const 0_i32;
+goto -> bb8;
+}
+bb5: {
+goto -> bb1;
+}
+bb6: {
+StorageLive(_3);
+_3 = move ((_1 as Some).0: D);
+_0 = copy (_3.0: i32);
+drop(_3) -> [return: bb7, unwind: bb10];
+}
+bb7: {
+StorageDead(_3);
+goto -> bb8;
+}
+bb8: {
+drop(_1) -> [return: bb9, unwind: bb11];
+}
+bb9: {
+return;
+}
+bb10 (cleanup): {
+drop(_1) -> [return: bb11, unwind terminate(cleanup)];
+}
+bb11 (cleanup): {
+resume;
+}
+}

@@ -1,0 +1,16 @@
+#![feature(prelude_import)]
+// edition:2021
+#![feature(alloc_error_handler)]
+#![no_std]
+extern crate core;
+#[prelude_import]
+use core::prelude::rust_2021::*;
+extern crate alloc;
+fn oom(_layout: core::alloc::Layout) -> ! { loop {} }
+const _: () =
+    {
+        #[rustc_std_internal_symbol]
+        unsafe fn __rust_alloc_error_handler(size: usize, align: usize) -> ! {
+            oom(::core::alloc::Layout::from_size_align_unchecked(size, align))
+        }
+    };

@@ -1,0 +1,122 @@
+#![feature(prelude_import)]
+extern crate std;
+#[prelude_import]
+use std::prelude::rust_2024::*;
+// edition:2024
+struct S {
+    r#gen: u8,
+    r#async: u16,
+}
+#[automatically_derived]
+#[doc(hidden)]
+unsafe impl ::core::clone::TrivialClone for S { }
+#[automatically_derived]
+impl ::core::clone::Clone for S {
+    #[inline]
+    fn clone(&self) -> Self {
+        let _: ::core::clone::AssertParamIsClone<u8>;
+        let _: ::core::clone::AssertParamIsClone<u16>;
+        *self
+    }
+}
+#[automatically_derived]
+impl ::core::marker::Copy for S { }
+#[automatically_derived]
+impl ::core::fmt::Debug for S {
+    #[inline]
+    fn fmt(&self, f: &mut ::core::fmt::Formatter) -> ::core::fmt::Result {
+        ::core::fmt::Formatter::debug_struct_field2_finish(f, "S gen async",
+            &self.r#gen, &&self.r#async)
+    }
+}
+#[automatically_derived]
+impl ::core::marker::StructuralPartialEq for S { }
+#[automatically_derived]
+impl ::core::cmp::PartialEq for S {
+    #[inline]
+    fn eq(&self, other: &Self) -> bool {
+        self.r#gen == other.r#gen && self.r#async == other.r#async
+    }
+}
+#[automatically_derived]
+impl ::core::cmp::Eq for S {
+    #[inline]
+    #[doc(hidden)]
+    #[coverage(off)]
+    fn assert_fields_are_eq(&self) {
+        let _: ::core::cmp::AssertParamIsEq<u8>;
+        let _: ::core::cmp::AssertParamIsEq<u16>;
+    }
+}
+#[automatically_derived]
+impl ::core::cmp::PartialOrd for S {
+    #[inline]
+    fn partial_cmp(&self, other: &Self)
+        -> ::core::option::Option<::core::cmp::Ordering> {
+        ::core::option::Option::Some(::core::cmp::Ord::cmp(self, other))
+    }
+}
+#[automatically_derived]
+impl ::core::cmp::Ord for S {
+    #[inline]
+    fn cmp(&self, other: &Self) -> ::core::cmp::Ordering {
+        match ::core::cmp::Ord::cmp(&self.r#gen, &other.r#gen) {
+            ::core::cmp::Ordering::Equal =>
+                ::core::cmp::Ord::cmp(&self.r#async, &other.r#async),
+            cmp => cmp,
+        }
+    }
+}
+#[automatically_derived]
+impl ::core::hash::Hash for S {
+    #[inline]
+    fn hash<__H: ::core::hash::Hasher>(&self, state: &mut __H) {
+        ::core::hash::Hash::hash(&self.r#gen, state);
+        ::core::hash::Hash::hash(&self.r#async, state)
+    }
+}
+#[automatically_derived]
+impl ::core::default::Default for S {
+    #[inline]
+    fn default() -> Self {
+        S {
+            r#gen: ::core::default::Default::default(),
+            r#async: ::core::default::Default::default(),
+        }
+    }
+}
+
+enum E {
+
+    #[default]
+    r#gen,
+    r#try(u8),
+}
+#[automatically_derived]
+impl ::core::fmt::Debug for E {
+    #[inline]
+    fn fmt(&self, f: &mut ::core::fmt::Formatter) -> ::core::fmt::Result {
+        match self {
+            Self::r#gen => ::core::fmt::Formatter::write_str(f, "gen"),
+            Self::r#try(__self_0) =>
+                ::core::fmt::Formatter::debug_struct_field1_finish(f, "try",
+                    &__self_0),
+        }
+    }
+}
+#[automatically_derived]
+impl ::core::clone::Clone for E {
+    #[inline]
+    fn clone(&self) -> Self {
+        match self {
+            Self::r#gen => E::r#gen,
+            Self::r#try(__self_0) =>
+                E::r#try(::core::clone::Clone::clone(__self_0)),
+        }
+    }
+}
+#[automatically_derived]
+impl ::core::default::Default for E {
+    #[inline]
+    fn default() -> Self { Self::r#gen }
+}

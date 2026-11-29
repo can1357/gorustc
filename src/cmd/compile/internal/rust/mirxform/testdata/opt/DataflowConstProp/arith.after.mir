@@ -1,0 +1,80 @@
+// MIR for `arith` after DataflowConstProp
+
+fn arith() -> u32 {
+    let mut _0: u32;
+    let _1: u32;
+    let mut _3: u32;
+    let mut _4: u32;
+    let mut _5: (u32, bool);
+    let mut _6: (u32, bool);
+    let mut _8: u32;
+    let mut _9: u32;
+    let mut _10: u32;
+    let mut _11: (u32, bool);
+    scope 1 {
+        debug a => _1;
+        let _2: u32;
+        scope 2 {
+            debug b => _2;
+            let _7: u32;
+            scope 3 {
+                debug c => _7;
+            }
+        }
+    }
+
+    bb0: {
+        StorageLive(_1);
+        _1 = const 3_u32;
+        StorageLive(_2);
+        StorageLive(_3);
+        StorageLive(_4);
+        _4 = const 3_u32;
+        _5 = const (21_u32, false);
+        assert(!const false, "attempt to compute `{} * {}`, which would overflow", const 3_u32, const 7_u32) -> [success: bb1, unwind continue];
+    }
+
+    bb1: {
+        _3 = const 21_u32;
+        StorageDead(_4);
+        _6 = const (22_u32, false);
+        assert(!const false, "attempt to compute `{} + {}`, which would overflow", const 21_u32, const 1_u32) -> [success: bb2, unwind continue];
+    }
+
+    bb2: {
+        _2 = const 22_u32;
+        StorageDead(_3);
+        StorageLive(_7);
+        StorageLive(_8);
+        _8 = const 22_u32;
+        _7 = opaque::<u32>(const 22_u32) -> [return: bb3, unwind continue];
+    }
+
+    bb3: {
+        StorageDead(_8);
+        StorageLive(_9);
+        _9 = const 22_u32;
+        StorageLive(_10);
+        _10 = copy _7;
+        _11 = AddWithOverflow(const 22_u32, copy _10);
+        assert(!move (_11.1: bool), "attempt to compute `{} + {}`, which would overflow", const 22_u32, move _10) -> [success: bb4, unwind continue];
+    }
+
+    bb4: {
+        _0 = move (_11.0: u32);
+        StorageDead(_10);
+        StorageDead(_9);
+        StorageDead(_7);
+        StorageDead(_2);
+        StorageDead(_1);
+        return;
+    }
+}
+
+alloc102 (size: 8, align: 4) {
+    16 00 00 00 00 __ __ __                         │ .....░░░
+}
+
+alloc101 (size: 8, align: 4) {
+    15 00 00 00 00 __ __ __                         │ .....░░░
+}

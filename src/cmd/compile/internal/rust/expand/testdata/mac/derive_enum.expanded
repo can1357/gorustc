@@ -1,0 +1,55 @@
+#![feature(prelude_import)]
+extern crate std;
+#[prelude_import]
+use std::prelude::rust_2021::*;
+enum E {
+    A,
+    B(u8),
+    C {
+        x: u16,
+    },
+}
+#[automatically_derived]
+impl ::core::clone::Clone for E {
+    #[inline]
+    fn clone(&self) -> Self {
+        match self {
+            Self::A => E::A,
+            Self::B(__self_0) => E::B(::core::clone::Clone::clone(__self_0)),
+            Self::C { x: __self_0 } =>
+                E::C { x: ::core::clone::Clone::clone(__self_0) },
+        }
+    }
+}
+#[automatically_derived]
+impl ::core::fmt::Debug for E {
+    #[inline]
+    fn fmt(&self, f: &mut ::core::fmt::Formatter) -> ::core::fmt::Result {
+        match self {
+            Self::A => ::core::fmt::Formatter::write_str(f, "A"),
+            Self::B(__self_0) =>
+                ::core::fmt::Formatter::debug_struct_field1_finish(f, "B",
+                    &__self_0),
+            Self::C { x: __self_0 } =>
+                ::core::fmt::Formatter::debug_struct_field1_finish(f, "C x",
+                    &__self_0),
+        }
+    }
+}
+#[automatically_derived]
+impl ::core::marker::StructuralPartialEq for E { }
+#[automatically_derived]
+impl ::core::cmp::PartialEq for E {
+    #[inline]
+    fn eq(&self, other: &Self) -> bool {
+        ::core::intrinsics::discriminant_value(self) ==
+                ::core::intrinsics::discriminant_value(other) &&
+            match (self, other) {
+                (Self::B(__self_0), Self::B(__arg1_0)) =>
+                    __self_0 == __arg1_0,
+                (Self::C { x: __self_0 }, Self::C { x: __arg1_0 }) =>
+                    __self_0 == __arg1_0,
+                _ => true,
+            }
+    }
+}

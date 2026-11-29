@@ -1,0 +1,41 @@
+#![attr = Feature([no_core#0, lang_items#0, intrinsics#0])]
+#![attr = NoCore]
+#![attr = NoMain]
+#![attr = LintCheck([LintCheck {lint_name: LintName { tool: None, name: "internal_features" },
+kind: Allow}])]
+//@ exit: 23
+#[attr = Lang(PointeeSized)]
+trait PointeeSized { }
+#[attr = Lang(MetaSized)]
+trait MetaSized: PointeeSized { }
+#[attr = Lang(Sized)]
+trait Sized: MetaSized { }
+#[attr = Lang(Copy)]
+trait Copy { }
+impl Copy for isize { }
+impl <T> Copy for *const T where T: PointeeSized { }
+impl <T> Copy for *mut T where T: PointeeSized { }
+#[attr = RustcIntrinsic]
+unsafe fn arith_offset<T>(p: *const T, n: isize) -> *const T loop { }
+#[attr = Link([LinkEntry {kind: Unspecified, name: "c"}])]
+extern "C" {
+    unsafe fn malloc(n: usize) -> *mut u8;
+    unsafe fn free(p: *mut u8);
+    unsafe fn printf(f: *const i8, ...) -> i32;
+    unsafe fn exit(code: i32) -> !;
+}
+#[attr = NoMangle]
+extern "C" fn main()
+    ->
+        i32 {
+    unsafe {
+        let mem = malloc(8);
+        let p = mem as *mut i32;
+        *p = 101;
+        *(arith_offset(p as *const i32, 1) as *mut i32) = 202;
+        printf("heap %d %d\n\u{0}" as *const str as *const i8, *p,
+            *arith_offset(p as *const i32, 1));
+        free(mem);
+        exit(23)
+    }
+}

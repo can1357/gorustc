@@ -1,0 +1,21 @@
+extern crate std;
+#[attr = PreludeImport]
+use std::prelude::rust_2024::*;
+struct S {
+    #[attr = LintCheck([LintCheck {lint_name: LintName { tool: None, name: "dead_code" },
+    kind: Allow}])]
+    a: i32,
+}
+enum E {
+    #[attr = LintCheck([LintCheck {lint_name: LintName { tool: None, name: "dead_code" },
+    kind: Allow}])]
+    V,
+}
+fn f(x: i32)
+    ->
+        i32 {
+    let y = 1;
+    #[attr = LintCheck([LintCheck {lint_name: LintName { tool: None, name: "unused_parens" },
+    kind: Allow}])]
+    x
+}

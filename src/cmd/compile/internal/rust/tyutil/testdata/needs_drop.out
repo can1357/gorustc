@@ -1,0 +1,72 @@
+u8 false
+bool false
+char false
+f64 false
+() false
+(u8, u32) false
+&String false
+&mut String false
+*const String false
+*mut HasDrop false
+String true
+Vec<u8> true
+Vec<String> true
+Box<u8> true
+Box<dyn Tr> true
+Box<[u8]> true
+Option<u8> false
+Option<String> true
+Option<Box<u8>> true
+Option<&String> false
+Option<Option<String>> true
+Option<Never> false
+Result<u8, u8> false
+Result<u8, String> true
+[u8; 4] false
+[String; 0] false
+[String; 3] true
+[HasDrop; 0] false
+[Gen<u8>; 2] false
+&[String] false
+(u8, String) true
+(u8, HasDrop, u8) true
+(Never, String) true
+ManuallyDrop<String> false
+MaybeUninit<String> false
+PhantomData<String> false
+Cell<u8> false
+Cell<String> true
+UnsafeCell<String> true
+UnsafeCell<u8> false
+Rc<u8> true
+Arc<u8> true
+Pin<Box<u8>> true
+Pin<&mut String> false
+Empty false
+Plain false
+WithString true
+HasDrop true
+Gen<u8> false
+Gen<String> true
+Gen<HasDrop> true
+Gen<Box<u8>> true
+Gen<[HasDrop; 0]> false
+Gen<PhantomData<HasDrop>> false
+GenDrop<u8> true
+Phantom<String> false
+U false
+E1 false
+E2 true
+Never false
+Nested true
+Rec true
+CopyS false
+Arr0 false
+Tail<u8> false
+Tail<String> true
+fn(String) false
+fn() -> String false
+Pair<u8, CopyS> false
+Pair<u8, Vec<u8>> true
+Either<u8, Empty> false
+Either<u8, Rc<u8>> true

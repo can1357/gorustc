@@ -1,0 +1,8 @@
+#![feature(prelude_import)]
+#![feature(gen_blocks, async_iterator)]
+extern crate std;
+#[prelude_import]
+use std::prelude::rust_2024::*;
+fn f() -> impl std::async_iter::AsyncIterator<Item = i32> {
+    async gen { yield 1; }
+}

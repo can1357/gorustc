@@ -1,0 +1,117 @@
+#![attr = Feature([no_core#0, lang_items#0])]
+#![attr = NoCore]
+#![attr = NoMain]
+#![attr = LintCheck([LintCheck {lint_name: LintName { tool: None, name: "internal_features" },
+kind: Allow}])]
+//@ exit: 37
+#[attr = Lang(PointeeSized)]
+trait PointeeSized { }
+#[attr = Lang(MetaSized)]
+trait MetaSized: PointeeSized { }
+#[attr = Lang(Sized)]
+trait Sized: MetaSized { }
+#[attr = Lang(Copy)]
+trait Copy { }
+impl Copy for i32 { }
+#[attr = Lang(PanicLocation)]
+struct PanicLocation {
+    file: &'static str,
+    line: u32,
+    column: u32,
+}
+macro_rules! op {
+    ($lang:literal,$tr:ident,$fn:ident,$sym:tt) =>
+    {
+        #[lang=$lang] trait
+        $tr<R=Self>{type Output;fn $fn(self,r:R)->Self::Output;} impl $tr for
+        i32{type Output=i32;fn $fn(self,r:i32)->i32{self $sym r}}
+    };
+}
+#[attr = Lang(Add)]
+trait Add<R = Self> {
+    type
+    Output;
+    fn add(self, r: R)
+    -> Self::Output;
+}
+impl Add for i32 {
+    type
+    Output
+    =
+    i32;
+    fn add(self, r: i32) -> i32 { self + r }
+}
+#[attr = Lang(Sub)]
+trait Sub<R = Self> {
+    type
+    Output;
+    fn sub(self, r: R)
+    -> Self::Output;
+}
+impl Sub for i32 {
+    type
+    Output
+    =
+    i32;
+    fn sub(self, r: i32) -> i32 { self - r }
+}
+#[attr = Lang(Mul)]
+trait Mul<R = Self> {
+    type
+    Output;
+    fn mul(self, r: R)
+    -> Self::Output;
+}
+impl Mul for i32 {
+    type
+    Output
+    =
+    i32;
+    fn mul(self, r: i32) -> i32 { self * r }
+}
+#[attr = Lang(Div)]
+trait Div<R = Self> {
+    type
+    Output;
+    fn div(self, r: R)
+    -> Self::Output;
+}
+impl Div for i32 {
+    type
+    Output
+    =
+    i32;
+    fn div(self, r: i32) -> i32 { self / r }
+}
+#[attr = Lang(Rem)]
+trait Rem<R = Self> {
+    type
+    Output;
+    fn rem(self, r: R)
+    -> Self::Output;
+}
+impl Rem for i32 {
+    type
+    Output
+    =
+    i32;
+    fn rem(self, r: i32) -> i32 { self % r }
+}
+#[attr = Lang(PanicAddOverflow)]
+fn pa() -> ! { loop { } }
+#[attr = Lang(PanicSubOverflow)]
+fn ps() -> ! { loop { } }
+#[attr = Lang(PanicMulOverflow)]
+fn pm() -> ! { loop { } }
+#[attr = Lang(PanicDivOverflow)]
+fn pd() -> ! { loop { } }
+#[attr = Lang(PanicRemOverflow)]
+fn pr() -> ! { loop { } }
+#[attr = Lang(PanicDivZero)]
+fn pz() -> ! { loop { } }
+#[attr = Lang(PanicRemZero)]
+fn rz() -> ! { loop { } }
+#[attr = Link([LinkEntry {kind: Unspecified, name: "c"}])]
+extern "C" { }
+#[attr = NoMangle]
+extern "C" fn main() -> i32 { (6 * 8 + 5) / 1 - 11 % 7 - 12 }

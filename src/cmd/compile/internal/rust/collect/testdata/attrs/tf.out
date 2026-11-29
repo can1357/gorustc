@@ -1,0 +1,5 @@
+opt_outer optsize
+opt_outer::{closure#0} optsize
+tf_outer avx2
+tf_outer::{closure#0} avx2
+tf_outer::{closure#1} alwaysinline

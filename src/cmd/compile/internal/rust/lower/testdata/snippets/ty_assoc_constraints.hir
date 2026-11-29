@@ -1,0 +1,10 @@
+extern crate std;
+#[attr = PreludeImport]
+use std::prelude::rust_2024::*;
+fn f<I>(i: I) where I: Iterator<Item = u8> { }
+fn g<I>(i: I) where I: Iterator<Item : Copy + Default> { }
+fn h<impl IntoIterator<Item = i32, IntoIter : Clone>>(i:
+        impl IntoIterator<Item = i32, IntoIter : Clone>) where
+    impl IntoIterator<Item = i32, IntoIter : Clone>: IntoIterator<Item = i32,
+    IntoIter : Clone> { }
+fn k(i: Box<dyn Iterator<Item = (i32, String)>>) { }

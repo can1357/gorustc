@@ -1,0 +1,22 @@
+#![attr = Feature([no_core#0, lang_items#0])]
+#![attr = NoCore]
+#![attr = NoMain]
+#![attr = LintCheck([LintCheck {lint_name: LintName { tool: None, name: "internal_features" },
+kind: Allow}])]
+#[attr = Lang(PointeeSized)]
+trait PointeeSized { }
+#[attr = Lang(MetaSized)]
+trait MetaSized: PointeeSized { }
+#[attr = Lang(Sized)]
+trait Sized: MetaSized { }
+#[attr = Link([LinkEntry {kind: Unspecified, name: "c"}])]
+extern "C" {
+    unsafe fn puts(s: *const i8) -> i32;
+}
+#[attr = NoMangle]
+extern "C" fn main()
+    ->
+        i32 {
+    unsafe { puts("no_core says hello\u{0}" as *const str as *const i8); }
+    0
+}

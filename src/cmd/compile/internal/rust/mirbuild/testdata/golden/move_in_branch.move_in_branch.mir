@@ -1,0 +1,54 @@
+fn move_in_branch(_1: bool) -> () {
+debug a => _2;
+debug c => _1;
+let _2: D;
+let _4: ();
+let mut _0: ();
+let mut _3: bool;
+let mut _5: D;
+bb0: {
+StorageLive(_2);
+_2 = mk() -> [return: bb1, unwind: bb10];
+}
+bb1: {
+StorageLive(_3);
+_3 = copy _1;
+switchInt(move _3) -> [0: bb3, otherwise: bb2];
+}
+bb2: {
+StorageLive(_4);
+StorageLive(_5);
+_5 = move _2;
+_4 = use_d(move _5) -> [return: bb4, unwind: bb8];
+}
+bb3: {
+goto -> bb5;
+}
+bb4: {
+StorageDead(_5);
+StorageDead(_4);
+_0 = const ();
+goto -> bb6;
+}
+bb5: {
+_0 = const ();
+goto -> bb6;
+}
+bb6: {
+StorageDead(_3);
+drop(_2) -> [return: bb7, unwind: bb10];
+}
+bb7: {
+StorageDead(_2);
+return;
+}
+bb8 (cleanup): {
+drop(_5) -> [return: bb9, unwind terminate(cleanup)];
+}
+bb9 (cleanup): {
+drop(_2) -> [return: bb10, unwind terminate(cleanup)];
+}
+bb10 (cleanup): {
+resume;
+}
+}

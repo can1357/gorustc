@@ -1,0 +1,156 @@
+== <Wrap<T> as Deref>::deref
+typeck <Wrap<T> as Deref>::deref
+  Param@8:14 `&self`: &Wrap<T>
+  PatBinding@8:14 `&self`: &Wrap<T> mode=""
+  Block@8:27 `{ &self.inner }`: &T
+  ExprAddrOf@9:9 `&self.inner`: &T
+      adj Deref(Builtin) -> T
+      adj Borrow(Ref(Not)) -> &T
+  ExprFieldAccess@9:10 `self.inner`: T field=0
+  ExprPath@9:10 `self`: &Wrap<T>
+      adj Deref(Builtin) -> Wrap<T>
+  ExprBlock@8:27 `{ &self.inner }`: &T
+  sig ImplItem@8:5 `fn deref(&self) -> &T { &self.inner }`: fn(&Wrap<T>) -> &T
+== take_ref
+typeck take_ref
+  Param@13:17 `x`: &i32
+  PatBinding@13:17 `x`: &i32 mode=""
+  Block@13:33 `{ *x }`: i32
+  ExprUnary@14:5 `*x`: i32
+  ExprPath@14:6 `x`: &i32
+  ExprBlock@13:33 `{ *x }`: i32
+  sig Item@13:1 `pub fn take_ref(x: &i32) -> i32 { *x }`: fn(&i32) -> i32
+== take_mut
+typeck take_mut
+  Param@16:17 `x`: &mut i32
+  PatBinding@16:17 `x`: &mut i32 mode=""
+  Block@16:30 `{ *x = 1; }`: ()
+  ExprAssign@17:5 `*x = 1`: ()
+  ExprUnary@17:5 `*x`: i32
+  ExprPath@17:6 `x`: &mut i32
+  ExprLit@17:10 `1`: i32
+  ExprBlock@16:30 `{ *x = 1; }`: ()
+  sig Item@16:1 `pub fn take_mut(x: &mut i32) { *x = 1; }`: fn(&mut i32)
+== reborrow_mut_to_shared
+typeck reborrow_mut_to_shared
+  Param@20:31 `x`: &mut i32
+  PatBinding@20:31 `x`: &mut i32 mode=""
+  Block@20:51 `{ take_ref(x) }`: i32
+  ExprCall@21:5 `take_ref(x)`: i32
+  ExprPath@21:5 `take_ref`: fn(&i32) -> i32 {take_ref}
+  ExprPath@21:14 `x`: &mut i32
+      adj Deref(Builtin) -> i32
+      adj Borrow(Ref(Not)) -> &i32
+  ExprBlock@20:51 `{ take_ref(x) }`: i32
+  sig Item@20:1 `pub fn reborrow_mut_to_shared(x: &mut...`: fn(&mut i32) -> i32
+== reborrow_mut_arg
+typeck reborrow_mut_arg
+  Param@24:25 `x`: &mut i32
+  PatBinding@24:25 `x`: &mut i32 mode=""
+  Block@24:38 `{ take_mut(x); take_mut(x); }`: ()
+  ExprCall@25:5 `take_mut(x)`: ()
+  ExprPath@25:5 `take_mut`: fn(&mut i32) {take_mut}
+  ExprPath@25:14 `x`: &mut i32
+      adj Deref(Builtin) -> i32
+      adj Borrow(Ref(Mut { allow_two_phase_borrow: Yes })) -> &mut i32
+  ExprCall@26:5 `take_mut(x)`: ()
+  ExprPath@26:5 `take_mut`: fn(&mut i32) {take_mut}
+  ExprPath@26:14 `x`: &mut i32
+      adj Deref(Builtin) -> i32
+      adj Borrow(Ref(Mut { allow_two_phase_borrow: Yes })) -> &mut i32
+  ExprBlock@24:38 `{ take_mut(x); take_mut(x); }`: ()
+  sig Item@24:1 `pub fn reborrow_mut_arg(x: &mut i32) ...`: fn(&mut i32)
+== deref_coercion
+typeck deref_coercion
+  Param@29:23 `w`: &Wrap<i32>
+  PatBinding@29:23 `w`: &Wrap<i32> mode=""
+  Block@29:45 `{ take_ref(w) }`: i32
+  ExprCall@30:5 `take_ref(w)`: i32
+  ExprPath@30:5 `take_ref`: fn(&i32) -> i32 {take_ref}
+  ExprPath@30:14 `w`: &Wrap<i32>
+      adj Deref(Builtin) -> Wrap<i32>
+      adj Deref(Overloaded(Not)) -> i32
+      adj Borrow(Ref(Not)) -> &i32
+  ExprBlock@29:45 `{ take_ref(w) }`: i32
+  sig Item@29:1 `pub fn deref_coercion(w: &Wrap<i32>) ...`: fn(&Wrap<i32>) -> i32
+== double_ref
+typeck double_ref
+  Param@33:19 `x`: &&i32
+  PatBinding@33:19 `x`: &&i32 mode=""
+  Block@33:36 `{ take_ref(x) }`: i32
+  ExprCall@34:5 `take_ref(x)`: i32
+  ExprPath@34:5 `take_ref`: fn(&i32) -> i32 {take_ref}
+  ExprPath@34:14 `x`: &&i32
+      adj Deref(Builtin) -> &i32
+      adj Deref(Builtin) -> i32
+      adj Borrow(Ref(Not)) -> &i32
+  ExprBlock@33:36 `{ take_ref(x) }`: i32
+  sig Item@33:1 `pub fn double_ref(x: &&i32) -> i32 { ...`: fn(&&i32) -> i32
+== ref_to_raw
+typeck ref_to_raw
+  Param@37:19 `x`: &i32
+  PatBinding@37:19 `x`: &i32 mode=""
+  Param@37:28 `y`: &mut i32
+  PatBinding@37:28 `y`: &mut i32 mode=""
+  Block@37:41 `{ let a: *const i32 = x; let b: *mut ...`: ()
+  Ty@38:19 `i32`: i32
+  Ty@38:12 `*const i32`: *const i32
+  ExprPath@38:25 `x`: &i32
+      adj Deref(Builtin) -> i32
+      adj Borrow(RawPtr(Not)) -> *const i32
+  LetStmt@38:5 `let a: *const i32 = x;`: *const i32
+  PatBinding@38:9 `a`: *const i32 mode=""
+  Ty@39:17 `i32`: i32
+  Ty@39:12 `*mut i32`: *mut i32
+  ExprPath@39:23 `y`: &mut i32
+      adj Deref(Builtin) -> i32
+      adj Borrow(RawPtr(Mut)) -> *mut i32
+  LetStmt@39:5 `let b: *mut i32 = y;`: *mut i32
+  PatBinding@39:9 `b`: *mut i32 mode=""
+  Ty@40:19 `i32`: i32
+  Ty@40:12 `*const i32`: *const i32
+  ExprPath@40:25 `y`: &mut i32
+      adj Deref(Builtin) -> i32
+      adj Borrow(RawPtr(Not)) -> *const i32
+  LetStmt@40:5 `let c: *const i32 = y;`: *const i32
+  PatBinding@40:9 `c`: *const i32 mode=""
+  ExprBlock@37:41 `{ let a: *const i32 = x; let b: *mut ...`: ()
+  sig Item@37:1 `pub fn ref_to_raw(x: &i32, y: &mut i3...`: fn(&i32, &mut i32)
+== mut_ptr_to_const
+typeck mut_ptr_to_const
+  Param@43:25 `p`: *mut u8
+  PatBinding@43:25 `p`: *mut u8 mode=""
+  Block@43:50 `{ p }`: *const u8
+  ExprPath@44:5 `p`: *mut u8
+      adj Pointer(MutToConstPointer) -> *const u8
+  ExprBlock@43:50 `{ p }`: *const u8
+  sig Item@43:1 `pub fn mut_ptr_to_const(p: *mut u8) -...`: fn(*mut u8) -> *const u8
+== never_to_any
+typeck never_to_any
+  Param@47:21 `b`: bool
+  PatBinding@47:21 `b`: bool mode=""
+  Block@47:37 `{ let x: i32 = if b { 1 } else { loop...`: i32
+  Ty@48:12 `i32`: i32
+  ExprIf@48:18 `if b { 1 } else { loop {} }`: i32
+  ExprPath@48:21 `b`: bool
+  Block@48:23 `{ 1 }`: i32
+  ExprLit@48:25 `1`: i32
+  ExprBlock@48:23 `{ 1 }`: i32
+  ExprBlock@48:34 `{ loop {} }`: i32
+  Block@48:34 `{ loop {} }`: i32
+  ExprLoop@48:36 `loop {}`: !
+      adj NeverToAny -> i32
+  Block@48:41 `{}`: ()
+  LetStmt@48:5 `let x: i32 = if b { 1 } else { loop {...`: i32
+  PatBinding@48:9 `x`: i32 mode=""
+  ExprPath@49:5 `x`: i32
+  ExprBlock@47:37 `{ let x: i32 = if b { 1 } else { loop...`: i32
+  sig Item@47:1 `pub fn never_to_any(b: bool) -> i32 {...`: fn(bool) -> i32
+== never_return
+typeck never_return
+  Block@52:30 `{ return 5; }`: !
+  ExprRet@53:5 `return 5`: !
+  ExprLit@53:12 `5`: u64
+  ExprBlock@52:30 `{ return 5; }`: !
+      adj NeverToAny -> u64
+  sig Item@52:1 `pub fn never_return() -> u64 { return...`: fn() -> u64

@@ -1,0 +1,40 @@
+// MIR for `sa` after SimplifyConstCondition-after-const-prop
+
+fn sa() -> u8 {
+    let mut _0: u8;
+    let _1: u8;
+    scope 1 {
+        debug a => _1;
+        let _2: u8;
+        scope 2 {
+            debug b => const 7_u8;
+            let _3: u8;
+            scope 3 {
+                debug c => const 107_u8;
+                scope 4 (inlined core::num::<impl u8>::wrapping_add) {
+                }
+            }
+        }
+    }
+
+    bb0: {
+        StorageLive(_1);
+        _1 = g(const 5_u8) -> [return: bb1, unwind continue];
+    }
+
+    bb1: {
+        StorageLive(_2);
+        nop;
+        StorageLive(_3);
+        goto -> bb2;
+    }
+
+    bb2: {
+        nop;
+        _0 = Add(copy _1, const 107_u8);
+        StorageDead(_3);
+        StorageDead(_2);
+        StorageDead(_1);
+        return;
+    }
+}

@@ -1,0 +1,52 @@
+// MIR for `boxed` before ElaborateDrops
+
+fn boxed(_1: Box<S>, _2: bool) -> () {
+    debug b => _1;
+    debug c => _2;
+    let mut _0: ();
+    let mut _3: bool;
+    let _4: S;
+    scope 1 {
+        debug _x => _4;
+    }
+
+    bb0: {
+        StorageLive(_3);
+        _3 = copy _2;
+        switchInt(move _3) -> [0: bb3, otherwise: bb1];
+    }
+
+    bb1: {
+        StorageLive(_4);
+        _4 = move (*_1);
+        _0 = const ();
+        drop(_4) -> [return: bb2, unwind: bb6];
+    }
+
+    bb2: {
+        StorageDead(_4);
+        goto -> bb4;
+    }
+
+    bb3: {
+        _0 = const ();
+        goto -> bb4;
+    }
+
+    bb4: {
+        StorageDead(_3);
+        drop(_1) -> [return: bb5, unwind continue];
+    }
+
+    bb5: {
+        return;
+    }
+
+    bb6 (cleanup): {
+        drop(_1) -> [return: bb7, unwind terminate(cleanup)];
+    }
+
+    bb7 (cleanup): {
+        resume;
+    }
+}

@@ -1,0 +1,13 @@
+extern crate std;
+#[attr = PreludeImport]
+use std::prelude::rust_2024::*;
+const fn a() -> i32 { 1 }
+unsafe fn b() { }
+extern "C" fn c(x: i32) -> i32 { x }
+extern "system" fn d() { }
+const unsafe fn e() { }
+async unsafe fn g()
+    -> /*impl Trait*/ |mut _task_context: ResumeTy| { { let _t = { }; _t } }
+unsafe extern "C" fn h() { }
+fn i() { }
+fn j() { }

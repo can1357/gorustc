@@ -1,0 +1,26 @@
+fn {closure#0}(_1: {closure}) -> () {
+debug d => (_1.0: D);
+let mut _0: ();
+let mut _2: D;
+bb0: {
+StorageLive(_2);
+_2 = move (_1.0: D);
+_0 = use_d(move _2) -> [return: bb1, unwind: bb3];
+}
+bb1: {
+StorageDead(_2);
+drop(_1) -> [return: bb2, unwind: bb5];
+}
+bb2: {
+return;
+}
+bb3 (cleanup): {
+drop(_2) -> [return: bb4, unwind terminate(cleanup)];
+}
+bb4 (cleanup): {
+drop(_1) -> [return: bb5, unwind terminate(cleanup)];
+}
+bb5 (cleanup): {
+resume;
+}
+}

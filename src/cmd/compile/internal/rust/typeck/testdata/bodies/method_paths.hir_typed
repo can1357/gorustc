@@ -1,0 +1,87 @@
+// ---- end of prelude ----
+// Type-relative and qualified paths: `Type::f`, `<T as Tr>::f`, `Tr::f(x)`,
+// `T::f` on params, associated consts (inherent, trait, generic).
+struct P {
+    x: u32,
+}
+impl P {
+    const
+    ORIGIN:
+    P
+    =
+    (P { x: (0 as u32) } as P);
+    const
+    SIZE:
+    u32
+    =
+    (4 as u32);
+    fn new(x: u32) -> P ({ (P { (x as u32) } as P) } as P)
+    fn get(&self) -> u32 ({ ((self as &P).x as u32) } as u32)
+}
+trait Shape {
+    const
+    SIDES:
+    u32;
+    const
+    NAME_LEN:
+    u32
+    =
+    (3 as u32);
+    fn area(&self)
+    -> u32;
+    fn unit()
+    -> Self;
+}
+impl Shape for P {
+    const
+    SIDES:
+    u32
+    =
+    (4 as u32);
+    fn area(&self) -> u32 ({ ((self as &P).x as u32) } as u32)
+    fn unit() -> P ({ (P { x: (1 as u32) } as P) } as P)
+}
+enum E { A(u32), B, }
+
+fn type_assoc_fn()
+    ->
+        u32 ({
+    (((P::new as fn(u32) -> P {P::new})((3 as u32)) as P).get() as u32)
+} as u32)
+fn inherent_method_as_path(p: &'_ P)
+    ->
+        u32 ({
+    ((P::get as for<'a> fn(&'a P) -> u32 {P::get})((p as &P)) as u32)
+} as u32)
+fn trait_method_qualified(p: &'_ P)
+    ->
+        u32 ({
+    ((<P as Shape>::area as
+            for<'a> fn(&'a P) -> u32 {<P as Shape>::area})((p as &P)) as u32)
+} as u32)
+fn trait_method_by_trait(p: &'_ P)
+    ->
+        u32 ({
+    ((Shape::area as for<'a> fn(&'a P) -> u32 {<P as Shape>::area})((p as &P))
+        as u32)
+} as u32)
+fn trait_static_via_type()
+    -> P ({ ((P::unit as fn() -> P {<P as Shape>::unit})() as P) } as P)
+fn trait_static_inferred()
+    -> P ({ ((Shape::unit as fn() -> P {<P as Shape>::unit})() as P) } as P)
+fn generic_static<T>() -> T where
+    T: Shape ({ ((T::unit as fn() -> T {<T as Shape>::unit})() as T) } as T)
+fn inherent_consts()
+    ->
+        u32 ({ (((P::ORIGIN as P).x as u32) + (P::SIZE as u32) as u32) } as
+    u32)
+fn trait_consts()
+    ->
+        u32 ({ ((P::SIDES as u32) + (<P as Shape>::NAME_LEN as u32) as u32) }
+    as u32)
+fn generic_consts<T>() -> u32 where
+    T: Shape ({ ((T::SIDES as u32) + (<T as Shape>::NAME_LEN as u32) as u32) }
+    as u32)
+fn variant_ctor()
+    -> E ({ ((E::A as fn(u32) -> E {E::A})((1 as u32)) as E) } as E)
+fn self_alias_path() -> u32 ({ (P::SIZE as u32) } as u32)

@@ -1,0 +1,41 @@
+fn tail_temp() -> i32 {
+debug a => _1;
+let _1: D;
+let mut _0: i32;
+let mut _2: i32;
+let mut _3: D;
+bb0: {
+StorageLive(_1);
+_1 = mk() -> [return: bb1, unwind: bb8];
+}
+bb1: {
+StorageLive(_2);
+StorageLive(_3);
+_3 = mk() -> [return: bb2, unwind: bb7];
+}
+bb2: {
+_2 = copy (_3.0: i32);
+_0 = id(move _2) -> [return: bb3, unwind: bb6];
+}
+bb3: {
+drop(_3) -> [return: bb4, unwind: bb7];
+}
+bb4: {
+StorageDead(_3);
+StorageDead(_2);
+drop(_1) -> [return: bb5, unwind: bb8];
+}
+bb5: {
+StorageDead(_1);
+return;
+}
+bb6 (cleanup): {
+drop(_3) -> [return: bb7, unwind terminate(cleanup)];
+}
+bb7 (cleanup): {
+drop(_1) -> [return: bb8, unwind terminate(cleanup)];
+}
+bb8 (cleanup): {
+resume;
+}
+}

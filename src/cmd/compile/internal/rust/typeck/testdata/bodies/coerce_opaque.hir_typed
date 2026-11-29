@@ -1,0 +1,51 @@
+// ---- end of prelude ----
+// Opaque return types: `-> impl Trait` bodies (including closures) and
+// their use by callers.
+trait Speak {
+    fn speak(&self)
+    -> u8;
+}
+struct Dog;
+impl Speak for Dog {
+    fn speak(&self) -> u8 ({ (1 as u8) } as u8)
+}
+
+fn make_dog() -> /*impl Trait*/ ({ (Dog as Dog) } as Dog)
+
+fn use_dog()
+    ->
+        u8 ({
+    let d = ((make_dog as fn() -> impl Speak {make_dog})() as impl Speak);
+    ((d as impl Speak).speak() as u8)
+} as u8)
+
+fn make_adder(k: i32)
+    ->
+        /*impl Trait*/ ({
+    (move |x| ((x as i32) + (k as i32) as i32) as
+        {closure@t.rs:2592:5: 2592:13})
+} as {closure@t.rs:2592:5: 2592:13})
+
+fn use_adder()
+    ->
+        i32 ({
+    let f =
+        ((make_adder as
+                fn(i32) -> impl Fn(i32) -> i32 {make_adder})((3 as i32)) as
+            impl Fn(i32) -> i32);
+    ((f as impl Fn(i32) -> i32)((4 as i32)) as i32)
+} as i32)
+
+fn make_counter()
+    ->
+        /*impl Trait*/ ({
+    let mut c = (0 as u32);
+    (move || ({ ((c as u32) += (1 as u32) as ()); (c as u32) } as u32) as
+        {closure@t.rs:2602:5: 2602:12})
+} as {closure@t.rs:2602:5: 2602:12})
+
+fn opaque_branches(b: bool)
+    ->
+        /*impl Trait*/ ({
+    (if (b as bool) { (Dog as Dog) } else { (Dog as Dog) } as Dog)
+} as Dog)

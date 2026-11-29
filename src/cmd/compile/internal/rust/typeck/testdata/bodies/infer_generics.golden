@@ -1,0 +1,118 @@
+== id
+typeck id
+  Param@5:10 `x`: T
+  PatBinding@5:10 `x`: T mode=""
+  Block@5:21 `{ x }`: T
+  ExprPath@5:23 `x`: T
+  ExprBlock@5:21 `{ x }`: T
+  sig Item@5:1 `fn id<T>(x: T) -> T { x }`: fn(T) -> T
+== pair
+typeck pair
+  Param@6:15 `a`: A
+  PatBinding@6:15 `a`: A mode=""
+  Param@6:21 `b`: B
+  PatBinding@6:21 `b`: B mode=""
+  Block@6:37 `{ (a, b) }`: (A, B)
+  ExprTup@6:39 `(a, b)`: (A, B)
+  ExprPath@6:40 `a`: A
+  ExprPath@6:43 `b`: B
+  ExprBlock@6:37 `{ (a, b) }`: (A, B)
+  sig Item@6:1 `fn pair<A, B>(a: A, b: B) -> (A, B) {...`: fn(A, B) -> (A, B)
+== wrap
+typeck wrap
+  Param@7:12 `x`: T
+  PatBinding@7:12 `x`: T mode=""
+  Block@7:26 `{ W(x) }`: W<T>
+  ExprCall@7:28 `W(x)`: W<T>
+  ExprPath@7:28 `W`: fn(T) -> W<T> {W::<T>} args=[T]
+  ExprPath@7:30 `x`: T
+  ExprBlock@7:26 `{ W(x) }`: W<T>
+  sig Item@7:1 `fn wrap<T>(x: T) -> W<T> { W(x) }`: fn(T) -> W<T>
+== none
+typeck none
+  Block@8:27 `{ Option::None }`: Option<T>
+  ExprPath@8:29 `Option::None`: Option<T> args=[T]
+  ExprBlock@8:27 `{ Option::None }`: Option<T>
+  sig Item@8:1 `fn none<T>() -> Option<T> { Option::N...`: fn() -> Option<T>
+== from_return_expectation
+typeck from_return_expectation
+  Block@10:49 `{ none() }`: Option<u16>
+  ExprCall@11:5 `none()`: Option<u16>
+  ExprPath@11:5 `none`: fn() -> Option<u16> {none::<u16>} args=[u16]
+  ExprBlock@10:49 `{ none() }`: Option<u16>
+  sig Item@10:1 `pub fn from_return_expectation() -> O...`: fn() -> Option<u16>
+== turbofish
+typeck turbofish
+  Block@14:20 `{ let a = id::<u8>(3); let b = pair::...`: ()
+  ExprCall@15:13 `id::<u8>(3)`: u8
+  ExprPath@15:13 `id::<u8>`: fn(u8) -> u8 {id::<u8>} args=[u8]
+  Ty@15:18 `u8`: u8
+  ExprLit@15:22 `3`: u8
+  LetStmt@15:5 `let a = id::<u8>(3);`: u8
+  PatBinding@15:9 `a`: u8 mode=""
+  ExprCall@16:13 `pair::<i64, _>(1, 2.0)`: (i64, f64)
+  ExprPath@16:13 `pair::<i64, _>`: fn(i64, f64) -> (i64, f64) {pair::<i64, f64>} args=[i64, f64]
+  Ty@16:20 `i64`: i64
+  InferArg@16:25 `_`: f64
+  ExprLit@16:28 `1`: i64
+  ExprLit@16:31 `2.0`: f64
+  LetStmt@16:5 `let b = pair::<i64, _>(1, 2.0);`: (i64, f64)
+  PatBinding@16:9 `b`: (i64, f64) mode=""
+  ExprCall@17:13 `none::<bool>()`: Option<bool>
+  ExprPath@17:13 `none::<bool>`: fn() -> Option<bool> {none::<bool>} args=[bool]
+  Ty@17:20 `bool`: bool
+  LetStmt@17:5 `let c = none::<bool>();`: Option<bool>
+  PatBinding@17:9 `c`: Option<bool> mode=""
+  ExprBlock@14:20 `{ let a = id::<u8>(3); let b = pair::...`: ()
+  sig Item@14:1 `pub fn turbofish() { let a = id::<u8>...`: fn()
+== default_param_not_used
+typeck default_param_not_used
+  Block@20:33 `{ let w = wrap(5); let v: W = W(7); l...`: ()
+  ExprCall@21:13 `wrap(5)`: W
+  ExprPath@21:13 `wrap`: fn(i32) -> W {wrap::<i32>} args=[i32]
+  ExprLit@21:18 `5`: i32
+  LetStmt@21:5 `let w = wrap(5);`: W
+  PatBinding@21:9 `w`: W mode=""
+  Ty@22:12 `W`: W
+  ExprCall@22:16 `W(7)`: W
+  ExprPath@22:16 `W`: fn(i32) -> W {W} args=[i32]
+  ExprLit@22:18 `7`: i32
+  LetStmt@22:5 `let v: W = W(7);`: W
+  PatBinding@22:9 `v`: W mode=""
+  Ty@23:12 `W<u8>`: W<u8>
+  Ty@23:14 `u8`: u8
+  ExprCall@23:20 `wrap(1)`: W<u8>
+  ExprPath@23:20 `wrap`: fn(u8) -> W<u8> {wrap::<u8>} args=[u8]
+  ExprLit@23:25 `1`: u8
+  LetStmt@23:5 `let u: W<u8> = wrap(1);`: W<u8>
+  PatBinding@23:9 `u`: W<u8> mode=""
+  ExprBlock@20:33 `{ let w = wrap(5); let v: W = W(7); l...`: ()
+  sig Item@20:1 `pub fn default_param_not_used() { let...`: fn()
+== let_annotation_drives
+typeck let_annotation_drives
+  Block@26:32 `{ let o: Option<i8> = Option::Some(1)...`: ()
+  Ty@27:12 `Option<i8>`: Option<i8>
+  Ty@27:19 `i8`: i8
+  ExprCall@27:25 `Option::Some(1)`: Option<i8>
+  ExprPath@27:25 `Option::Some`: fn(i8) -> Option<i8> {Option::<i8>::Some} args=[i8]
+  ExprLit@27:38 `1`: i8
+  LetStmt@27:5 `let o: Option<i8> = Option::Some(1);`: Option<i8>
+  PatBinding@27:9 `o`: Option<i8> mode=""
+  Ty@28:13 `u32`: u32
+  Ty@28:18 `f32`: f32
+  Ty@28:12 `(u32, f32)`: (u32, f32)
+  ExprCall@28:25 `pair(1, 2.0)`: (u32, f32)
+  ExprPath@28:25 `pair`: fn(u32, f32) -> (u32, f32) {pair::<u32, f32>} args=[u32, f32]
+  ExprLit@28:30 `1`: u32
+  ExprLit@28:33 `2.0`: f32
+  LetStmt@28:5 `let p: (u32, f32) = pair(1, 2.0);`: (u32, f32)
+  PatBinding@28:9 `p`: (u32, f32) mode=""
+  ExprCall@29:13 `id(id(4u64))`: u64
+  ExprPath@29:13 `id`: fn(u64) -> u64 {id::<u64>} args=[u64]
+  ExprCall@29:16 `id(4u64)`: u64
+  ExprPath@29:16 `id`: fn(u64) -> u64 {id::<u64>} args=[u64]
+  ExprLit@29:19 `4u64`: u64
+  LetStmt@29:5 `let q = id(id(4u64));`: u64
+  PatBinding@29:9 `q`: u64 mode=""
+  ExprBlock@26:32 `{ let o: Option<i8> = Option::Some(1)...`: ()
+  sig Item@26:1 `pub fn let_annotation_drives() { let ...`: fn()

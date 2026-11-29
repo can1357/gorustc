@@ -1,0 +1,10 @@
+#![feature(prelude_import)]
+extern crate std;
+#[prelude_import]
+use std::prelude::rust_2021::*;
+macro_rules! ii { () => { fn a(&self) {} const C: u8 = 1; } }
+struct S;
+impl S {
+    fn a(&self) {}
+    const C: u8 = 1;
+}

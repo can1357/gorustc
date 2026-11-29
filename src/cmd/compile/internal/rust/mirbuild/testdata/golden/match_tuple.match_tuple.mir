@@ -1,0 +1,46 @@
+fn match_tuple(_1: (bool, bool)) -> i32 {
+debug t => _1;
+let mut _0: i32;
+bb0: {
+switchInt(copy (_1.0: bool)) -> [0: bb8, otherwise: bb2];
+}
+bb1: {
+unreachable;
+}
+bb2: {
+switchInt(copy (_1.1: bool)) -> [0: bb6, otherwise: bb4];
+}
+bb3: {
+goto -> bb1;
+}
+bb4: {
+goto -> bb11;
+}
+bb5: {
+goto -> bb3;
+}
+bb6: {
+goto -> bb10;
+}
+bb7: {
+goto -> bb3;
+}
+bb8: {
+_0 = const 3_i32;
+goto -> bb12;
+}
+bb9: {
+goto -> bb1;
+}
+bb10: {
+_0 = const 2_i32;
+goto -> bb12;
+}
+bb11: {
+_0 = const 1_i32;
+goto -> bb12;
+}
+bb12: {
+return;
+}
+}

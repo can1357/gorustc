@@ -1,0 +1,11 @@
+	
+::a	
+::a::b	
+::a::b::g	Block Expr Expr PathSegment PathSegment Stmt Expr
+::a::c	
+::a::c::S	Ctor
+::a::f	Block Expr
+::empty	
+::h	Block Expr Expr PathSegment PathSegment Stmt Stmt Expr PathSegment PathSegment PathSegment LetStmt Pat Expr
+::std	
+::{use#0}	PathSegment PathSegment PathSegment

@@ -1,0 +1,8 @@
+#![attr = Feature([extern_types#0])]
+extern crate std;
+#[attr = PreludeImport]
+use std::prelude::rust_2024::*;
+extern "C" {
+    type Opaque;
+}
+fn f(p: *const Opaque) { }

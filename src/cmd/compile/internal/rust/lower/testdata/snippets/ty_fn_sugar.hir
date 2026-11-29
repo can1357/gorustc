@@ -1,0 +1,7 @@
+extern crate std;
+#[attr = PreludeImport]
+use std::prelude::rust_2024::*;
+fn f(a: Box<dyn Fn(u8) -> u8>, b: &'_ dyn FnMut() -> (),
+    c: Box<dyn FnOnce(i32, i32) -> (i32, i32)>) { }
+fn g<F>(f: F) where F: for Fn(&'_ str) -> usize { }
+fn h<F, R>(f: F) -> R where F: FnOnce() -> R { f() }

@@ -1,0 +1,37 @@
+fn match_ergonomics(_1: &Opt) -> i32 {
+debug n => _3;
+debug o => _1;
+let _3: &i32;
+let mut _0: i32;
+let mut _2: isize;
+bb0: {
+_2 = discriminant((*_1));
+switchInt(move _2) -> [0: bb4, 1: bb2, otherwise: bb1];
+}
+bb1: {
+unreachable;
+}
+bb2: {
+goto -> bb6;
+}
+bb3: {
+goto -> bb1;
+}
+bb4: {
+_0 = const 0_i32;
+goto -> bb7;
+}
+bb5: {
+goto -> bb1;
+}
+bb6: {
+StorageLive(_3);
+_3 = &(((*_1) as Some).0: i32);
+_0 = copy (*_3);
+StorageDead(_3);
+goto -> bb7;
+}
+bb7: {
+return;
+}
+}

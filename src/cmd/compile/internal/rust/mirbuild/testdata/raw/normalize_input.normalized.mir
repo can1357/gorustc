@@ -1,0 +1,163 @@
+fn normalize_input(_1: Opt, _2: i32) -> i32 {
+debug n => _2;
+debug o => _1;
+debug s => _3;
+debug v => _13;
+debug x => _16;
+debug x => _17;
+let _11: ();
+let _13: i32;
+let _16: i32;
+let _17: &i32;
+let _4: ();
+let mut _0: i32;
+let mut _10: !;
+let mut _12: !;
+let mut _14: &Opt;
+let mut _15: isize;
+let mut _18: bool;
+let mut _19: i32;
+let mut _20: i32;
+let mut _21: i32;
+let mut _22: i32;
+let mut _3: i32;
+let mut _5: ();
+let mut _6: bool;
+let mut _7: i32;
+let mut _8: i32;
+let mut _9: (i32, bool);
+bb0: {
+StorageLive(_3);
+_3 = const 0_i32;
+StorageLive(_4);
+goto -> bb1;
+}
+bb1: {
+goto -> bb2;
+}
+bb2: {
+StorageLive(_6);
+StorageLive(_7);
+_7 = copy _3;
+StorageLive(_8);
+_8 = copy _2;
+_6 = Lt(move _7, move _8);
+switchInt(move _6) -> [0: bb4, otherwise: bb3];
+}
+bb3: {
+StorageDead(_8);
+StorageDead(_7);
+_9 = AddWithOverflow(copy _3, const 1_i32);
+assert(!move (_9.1: bool), "attempt to compute `{} + {}`, which would overflow", copy _3, const 1_i32) -> [success: bb5, unwind: bb25];
+}
+bb4: {
+goto -> bb6;
+}
+bb5: {
+_3 = move (_9.0: i32);
+_5 = const ();
+goto -> bb10;
+}
+bb6: {
+StorageDead(_8);
+StorageDead(_7);
+StorageLive(_11);
+_4 = const ();
+goto -> bb11;
+}
+bb7: {
+unreachable;
+}
+bb8: {
+StorageDead(_11);
+unreachable;
+}
+bb9: {
+goto -> bb10;
+}
+bb10: {
+StorageDead(_6);
+goto -> bb1;
+}
+bb11: {
+StorageDead(_11);
+StorageDead(_6);
+StorageDead(_4);
+StorageLive(_13);
+_15 = discriminant(_1);
+switchInt(move _15) -> [0: bb16, 1: bb13, otherwise: bb12];
+}
+bb12: {
+unreachable;
+}
+bb13: {
+goto -> bb19;
+}
+bb14: {
+goto -> bb18;
+}
+bb15: {
+goto -> bb12;
+}
+bb16: {
+_13 = const 0_i32;
+goto -> bb24;
+}
+bb17: {
+goto -> bb12;
+}
+bb18: {
+_13 = const 1_i32;
+goto -> bb24;
+}
+bb19: {
+StorageLive(_17);
+_17 = &((_1 as Some).0: i32);
+StorageLive(_18);
+StorageLive(_19);
+_19 = copy (*_17);
+StorageLive(_20);
+_20 = copy _3;
+_18 = Gt(move _19, move _20);
+switchInt(move _18) -> [0: bb22, otherwise: bb21];
+}
+bb20: {
+goto -> bb14;
+}
+bb21: {
+StorageDead(_20);
+StorageDead(_19);
+StorageDead(_18);
+StorageLive(_16);
+_16 = copy ((_1 as Some).0: i32);
+_13 = copy _16;
+StorageDead(_16);
+StorageDead(_17);
+goto -> bb24;
+}
+bb22: {
+goto -> bb23;
+}
+bb23: {
+StorageDead(_20);
+StorageDead(_19);
+StorageDead(_18);
+StorageDead(_17);
+goto -> bb20;
+}
+bb24: {
+StorageLive(_21);
+_21 = copy _13;
+StorageLive(_22);
+_22 = copy _3;
+_0 = BitXor(move _21, move _22);
+StorageDead(_22);
+StorageDead(_21);
+StorageDead(_13);
+StorageDead(_3);
+return;
+}
+bb25 (cleanup): {
+resume;
+}
+}

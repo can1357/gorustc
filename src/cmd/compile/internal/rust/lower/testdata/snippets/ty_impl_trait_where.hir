@@ -1,0 +1,5 @@
+extern crate std;
+#[attr = PreludeImport]
+use std::prelude::rust_2024::*;
+fn f<T, impl AsRef<[T]>>(x: impl AsRef<[T]>) -> usize where T: Copy,
+    impl AsRef<[T]>: AsRef<[T]> { x.as_ref().len() }

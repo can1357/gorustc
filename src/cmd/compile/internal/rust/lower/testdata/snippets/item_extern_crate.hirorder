@@ -1,0 +1,7 @@
+	
+::core	
+::f	Block Expr Expr PathSegment Ty PathSegment Expr Ty PathSegment Ty PathSegment
+::other_std	
+::std	
+::{use#0}	PathSegment PathSegment PathSegment
+::{use#1}	PathSegment PathSegment PathSegment

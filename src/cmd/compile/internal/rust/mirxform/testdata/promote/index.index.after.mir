@@ -1,0 +1,33 @@
+// MIR for `index` after PromoteTemps
+// gorustc: the array temp _2 is promoted out (its assignment and storage markers removed): this MIR has no FakeRead(ForIndex, _2), which makes rustc keep it.
+
+fn index() -> &i32 {
+    let mut _0: &i32;
+    let _1: &i32;
+    let _2: [i32; 3];
+    let _3: usize;
+    let mut _4: bool;
+    let mut _5: &[i32; 3];
+
+    bb0: {
+        StorageLive(_1);
+        StorageLive(_3);
+        _3 = const 1_usize;
+        FakeRead(ForIndex, _2);
+        _4 = Lt(copy _3, const 3_usize);
+        assert(move _4, "index out of bounds: the length is {} but the index is {}", const 3_usize, copy _3) -> [success: bb1, unwind: bb2];
+    }
+
+    bb1: {
+        _5 = const index::promoted[0];
+        _1 = &(*_5)[_3];
+        _0 = &(*_1);
+        StorageDead(_3);
+        StorageDead(_1);
+        return;
+    }
+
+    bb2 (cleanup): {
+        resume;
+    }
+}

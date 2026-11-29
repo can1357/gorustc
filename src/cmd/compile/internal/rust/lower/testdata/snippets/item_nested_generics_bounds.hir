@@ -1,0 +1,14 @@
+extern crate std;
+#[attr = PreludeImport]
+use std::prelude::rust_2024::*;
+trait Graph {
+    type
+    Node: Clone +
+    Eq;
+    type
+    Edge;
+    fn edges(&self, n: &'_ Self::Node)
+    -> Vec<Self::Edge>;
+}
+fn walk<G>(g: &'_ G, start: G::Node) -> usize where G: Graph,
+    G::Edge: Copy { g.edges(&start).len() }

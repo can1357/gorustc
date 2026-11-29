@@ -1,0 +1,23 @@
+fn closure_by_move(_1: P2) -> i32 {
+debug p => _1;
+let mut _0: i32;
+let mut _2: {closure};
+bb0: {
+StorageLive(_2);
+_2 = {closure} { p__a: copy (_1.0: i32) };
+_0 = call0::<{closure}>(move _2) -> [return: bb1, unwind: bb3];
+}
+bb1: {
+StorageDead(_2);
+drop(_1) -> [return: bb2, unwind: bb4];
+}
+bb2: {
+return;
+}
+bb3 (cleanup): {
+drop(_1) -> [return: bb4, unwind terminate(cleanup)];
+}
+bb4 (cleanup): {
+resume;
+}
+}

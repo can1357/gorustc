@@ -1,0 +1,99 @@
+// MIR for `forever::{closure#0}` 0 coroutine_drop
+
+fn forever::{closure#0}(_1: &mut {async fn body of forever()}) -> () {
+    debug _task_context => _2;
+    let mut _0: ();
+    let mut _2: std::future::ResumeTy;
+    let mut _3: !;
+    let mut _4: ();
+    let _5: ();
+    let mut _6: {async fn body of noop()};
+    let mut _7: {async fn body of noop()};
+    let mut _8: {async fn body of noop()};
+    let _9: ();
+    let mut _10: std::task::Poll<()>;
+    let mut _11: std::pin::Pin<&mut {async fn body of noop()}>;
+    let mut _12: &mut {async fn body of noop()};
+    let mut _13: &mut {async fn body of noop()};
+    let mut _14: &mut std::task::Context<'_>;
+    let mut _15: &mut std::task::Context<'_>;
+    let mut _16: std::future::ResumeTy;
+    let mut _17: isize;
+    let mut _19: !;
+    let mut _20: std::future::ResumeTy;
+    let mut _21: ();
+    let mut _22: u32;
+    let mut _23: u32;
+    scope 1 {
+        debug __awaitee => (((*_1) as variant#3).0: {async fn body of noop()});
+        let _18: ();
+        scope 2 {
+            debug result => _18;
+        }
+    }
+
+    bb0: {
+        _23 = discriminant((*_1));
+        _0 = const ();
+        switchInt(move _23) -> [0: bb9, 3: bb10, otherwise: bb11];
+    }
+
+    bb1: {
+        StorageDead(_21);
+        StorageDead(_20);
+        drop((((*_1) as variant#3).0: {async fn body of noop()})) -> [return: bb2, unwind: bb6];
+    }
+
+    bb2: {
+        nop;
+        goto -> bb3;
+    }
+
+    bb3: {
+        StorageDead(_6);
+        StorageDead(_5);
+        StorageDead(_3);
+        goto -> bb4;
+    }
+
+    bb4: {
+        return;
+    }
+
+    bb5 (cleanup): {
+        resume;
+    }
+
+    bb6 (cleanup): {
+        nop;
+        goto -> bb7;
+    }
+
+    bb7 (cleanup): {
+        StorageDead(_6);
+        StorageDead(_5);
+        StorageDead(_3);
+        goto -> bb5;
+    }
+
+    bb8: {
+        return;
+    }
+
+    bb9: {
+        goto -> bb8;
+    }
+
+    bb10: {
+        StorageLive(_3);
+        StorageLive(_5);
+        StorageLive(_6);
+        StorageLive(_20);
+        StorageLive(_21);
+        goto -> bb1;
+    }
+
+    bb11: {
+        return;
+    }
+}

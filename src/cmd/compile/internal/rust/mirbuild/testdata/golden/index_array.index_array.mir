@@ -1,0 +1,21 @@
+fn index_array(_1: [i32; 4], _2: usize) -> i32 {
+debug a => _1;
+debug i => _2;
+let _3: usize;
+let mut _0: i32;
+let mut _4: bool;
+bb0: {
+StorageLive(_3);
+_3 = copy _2;
+_4 = Lt(copy _3, const 4_usize);
+assert(move _4, "index out of bounds: the length is {} but the index is {}", const 4_usize, copy _3) -> [success: bb1, unwind: bb2];
+}
+bb1: {
+_0 = copy _1[_3];
+StorageDead(_3);
+return;
+}
+bb2 (cleanup): {
+resume;
+}
+}

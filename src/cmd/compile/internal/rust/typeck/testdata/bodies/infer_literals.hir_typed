@@ -1,0 +1,78 @@
+// ---- end of prelude ----
+// Integer/float literal defaulting: i32/f64 fallback, unification through
+// later uses, suffixes, negation, casts, expectations from fields and args,
+// and the `f32: From<{float}>` fallback to f32.
+struct P {
+    a: u16,
+    b: f32,
+}
+
+fn take_u64(x: u64) -> u64 ({ (x as u64) } as u64)
+
+fn default_int_float() ({
+    let a = (1 as i32);
+    let b = (2.0 as f64);
+    let c = (((a as i32), (b as f64)) as (i32, f64));
+} as ())
+
+fn unified_by_later_use() ({
+    let a = (1 as u8);
+    let b = (3 as u64);
+    let c: u8 = (a as u8);
+    let d = ((b as u64) + (1 as u64) as u64);
+    let e = ((take_u64 as fn(u64) -> u64 {take_u64})((d as u64)) as u64);
+} as ())
+
+fn suffixes_and_neg() ({
+    let a = (1i64 as i64);
+    let b = (-(5 as i32) as i32);
+    let c = (-(2.5f32 as f32) as f32);
+    let d = (7usize as usize);
+    let e = (-(a as i64) as i64);
+} as ())
+
+fn literal_casts() ({
+    let a = ((1 as u8) as u8 as u8);
+    let b = ((200 as u8) as u8 as u8);
+    let c = ((2.5 as f64) as i32 as i32);
+    let d = ((-(1 as i64) as i64) as i64 as i64);
+} as ())
+
+fn expected_from_fields_and_args()
+    ->
+        P ({
+    let x = ((take_u64 as fn(u64) -> u64 {take_u64})((5 as u64)) as u64);
+    (P { a: (1 as u16), b: (2.0 as f32) } as P)
+} as P)
+
+#[attr = Lang(From)]
+trait From<T>: Sized {
+    fn from(value: T)
+    -> Self;
+}
+
+fn into_f32<T>(x: T) -> f32 where
+    f32: From<T> ({
+    ((From::from as fn(T) -> f32 {<f32 as From<T>>::from})((x as T)) as f32)
+} as f32)
+
+impl From<f32> for f32 {
+    fn from(v: f32) -> f32 ({ (v as f32) } as f32)
+}
+impl From<f64> for f32 {
+    fn from(v: f64) -> f32 ({ ((v as f64) as f32 as f32) } as f32)
+}
+
+fn float_into_f32()
+    ->
+        f32 ({
+    ((into_f32 as fn(f32) -> f32 {into_f32::<f32>})((1.0 as f32)) as f32)
+} as f32)
+
+fn int_var_in_array_index()
+    ->
+        i32 ({
+    let arr = ([(1 as i32), (2 as i32), (3 as i32)] as [i32; 3]);
+    let i = (1 as usize);
+    ((arr as [i32; 3])[(i as usize)] as i32)
+} as i32)

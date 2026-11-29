@@ -1,0 +1,202 @@
+== call_impl
+typeck call_impl
+  Param@4:18 `f`: impl Fn(u8, u16) -> u32
+  PatBinding@4:18 `f`: impl Fn(u8, u16) -> u32 mode=""
+  Block@4:53 `{ f(1, 2) }`: u32
+  ExprCall@5:5 `f(1, 2)`: u32 args=[impl Fn(u8, u16) -> u32, (u8, u16)] res=AssocFn(Fn::call)
+  ExprPath@5:5 `f`: impl Fn(u8, u16) -> u32
+      adj Borrow(Ref(Not)) -> &impl Fn(u8, u16) -> u32
+  ExprLit@5:7 `1`: u8
+  ExprLit@5:10 `2`: u16
+  ExprBlock@4:53 `{ f(1, 2) }`: u32
+  sig Item@4:1 `pub fn call_impl(f: impl Fn(u8, u16) ...`: fn(impl Fn(u8, u16) -> u32) -> u32
+== call_mut
+typeck call_mut
+  Param@7:37 `mut f`: F
+  PatBinding@7:37 `mut f`: F mode="mut"
+  Block@7:47 `{ let mut v = 0; f(&mut v); }`: ()
+  ExprLit@8:17 `0`: i32
+  LetStmt@8:5 `let mut v = 0;`: i32
+  PatBinding@8:9 `mut v`: i32 mode="mut"
+  ExprCall@9:5 `f(&mut v)`: () args=[F, (&mut i32,)] res=AssocFn(FnMut::call_mut)
+  ExprPath@9:5 `f`: F
+      adj Borrow(Ref(Mut { allow_two_phase_borrow: No })) -> &mut F
+  ExprAddrOf@9:7 `&mut v`: &mut i32
+      adj Deref(Builtin) -> i32
+      adj Borrow(Ref(Mut { allow_two_phase_borrow: Yes })) -> &mut i32
+  ExprPath@9:12 `v`: i32
+  ExprBlock@7:47 `{ let mut v = 0; f(&mut v); }`: ()
+  sig Item@7:1 `pub fn call_mut<F: FnMut(&mut i32)>(m...`: fn(F)
+== call_once
+typeck call_once
+  Param@11:21 `f`: F
+  PatBinding@11:21 `f`: F mode=""
+  Block@14:1 `{ f(4) }`: i64
+  ExprCall@15:5 `f(4)`: i64 args=[F, (i64,)] res=AssocFn(FnOnce::call_once)
+  ExprPath@15:5 `f`: F
+  ExprLit@15:7 `4`: i64
+  ExprBlock@14:1 `{ f(4) }`: i64
+  sig Item@11:1 `pub fn call_once<F>(f: F) -> i64 wher...`: fn(F) -> i64
+== call_dyn
+typeck call_dyn
+  Param@17:17 `f`: &dyn Fn(bool) -> bool
+  PatBinding@17:17 `f`: &dyn Fn(bool) -> bool mode=""
+  Block@17:51 `{ f(true) }`: bool
+  ExprCall@18:5 `f(true)`: bool args=[dyn Fn(bool) -> bool, (bool,)] res=AssocFn(Fn::call)
+  ExprPath@18:5 `f`: &dyn Fn(bool) -> bool
+      adj Deref(Builtin) -> dyn Fn(bool) -> bool
+      adj Borrow(Ref(Not)) -> &dyn Fn(bool) -> bool
+  ExprLit@18:7 `true`: bool
+  ExprBlock@17:51 `{ f(true) }`: bool
+  sig Item@17:1 `pub fn call_dyn(f: &dyn Fn(bool) -> b...`: fn(&dyn Fn(bool) -> bool) -> bool
+== from_impl_fn
+typeck from_impl_fn
+  Block@21:30 `{ call_impl(|a, b| (a as u32) + (b as...`: u32
+  ExprCall@22:5 `call_impl(|a, b| (a as u32) + (b as u...`: u32
+  ExprPath@22:5 `call_impl`: fn({closure@t.rs:22:15: 22:21}) -> u32 {call_impl::<{closure@t.rs:22:15: 22:21}>} args=[{closure@t.rs:22:15: 22:21}]
+  Closure@22:15 `|a, b| (a as u32) + (b as u32)`: {closure@t.rs:22:15: 22:21}
+  Param@22:16 `a`: u8
+  PatBinding@22:16 `a`: u8 mode=""
+  Param@22:19 `b`: u16
+  PatBinding@22:19 `b`: u16 mode=""
+  ExprBinary@22:22 `(a as u32) + (b as u32)`: u32
+  ExprCast@22:22 `(a as u32)`: u32
+  ExprPath@22:23 `a`: u8
+  Ty@22:28 `u32`: u32
+  ExprCast@22:35 `(b as u32)`: u32
+  ExprPath@22:36 `b`: u16
+  Ty@22:41 `u32`: u32
+  Ty@22:16 `a`: u8
+  Ty@22:19 `b`: u16
+  ExprBlock@21:30 `{ call_impl(|a, b| (a as u32) + (b as...`: u32
+  sig Item@21:1 `pub fn from_impl_fn() -> u32 { call_i...`: fn() -> u32
+  sig Closure@22:15 `|a, b| (a as u32) + (b as u32)`: extern "rust-call" fn(u8, u16) -> u32
+== from_fnmut_bound
+typeck from_fnmut_bound
+  Block@25:27 `{ let mut n = 0; call_mut(|x| { *x +=...`: ()
+  ExprLit@26:17 `0`: i32
+  LetStmt@26:5 `let mut n = 0;`: i32
+  PatBinding@26:9 `mut n`: i32 mode="mut"
+  ExprCall@27:5 `call_mut(|x| { *x += 1; n += 1; })`: ()
+  ExprPath@27:5 `call_mut`: fn({closure@t.rs:27:14: 27:17}) {call_mut::<{closure@t.rs:27:14: 27:17}>} args=[{closure@t.rs:27:14: 27:17}]
+  Closure@27:14 `|x| { *x += 1; n += 1; }`: {closure@t.rs:27:14: 27:17}
+  Param@27:15 `x`: &mut i32
+  PatBinding@27:15 `x`: &mut i32 mode=""
+  ExprBlock@27:18 `{ *x += 1; n += 1; }`: ()
+  Block@27:18 `{ *x += 1; n += 1; }`: ()
+  ExprAssignOp@28:9 `*x += 1`: ()
+  ExprUnary@28:9 `*x`: i32
+  ExprPath@28:10 `x`: &mut i32
+  ExprLit@28:15 `1`: i32
+  ExprAssignOp@29:9 `n += 1`: ()
+  ExprPath@29:9 `n`: i32
+  ExprLit@29:14 `1`: i32
+  Ty@27:15 `x`: &mut i32
+  ExprBlock@25:27 `{ let mut n = 0; call_mut(|x| { *x +=...`: ()
+  sig Item@25:1 `pub fn from_fnmut_bound() { let mut n...`: fn()
+  sig Closure@27:14 `|x| { *x += 1; n += 1; }`: extern "rust-call" fn(&mut i32)
+  captures from_fnmut_bound::{closure#0}:
+    n ByRef(Mutable) mut=true ty=i32
+== from_where_clause
+typeck from_where_clause
+  Block@33:35 `{ call_once(move |x| x * 2) }`: i64
+  ExprCall@34:5 `call_once(move |x| x * 2)`: i64
+  ExprPath@34:5 `call_once`: fn({closure@t.rs:34:15: 34:23}) -> i64 {call_once::<{closure@t.rs:34:15: 34:23}>} args=[{closure@t.rs:34:15: 34:23}]
+  Closure@34:15 `move |x| x * 2`: {closure@t.rs:34:15: 34:23}
+  Param@34:21 `x`: i64
+  PatBinding@34:21 `x`: i64 mode=""
+  ExprBinary@34:24 `x * 2`: i64
+  ExprPath@34:24 `x`: i64
+  ExprLit@34:28 `2`: i64
+  Ty@34:21 `x`: i64
+  ExprBlock@33:35 `{ call_once(move |x| x * 2) }`: i64
+  sig Item@33:1 `pub fn from_where_clause() -> i64 { c...`: fn() -> i64
+  sig Closure@34:15 `move |x| x * 2`: extern "rust-call" fn(i64) -> i64
+== from_fn_ptr
+typeck from_fn_ptr
+  Block@37:28 `{ let f: fn(u8) -> u8 = |v| v; f(1) }`: u8
+  Ty@38:12 `fn(u8) -> u8`: fn(u8) -> u8
+  Ty@38:15 `u8`: u8
+  Ty@38:22 `u8`: u8
+  Closure@38:27 `|v| v`: {closure@t.rs:38:27: 38:30}
+      adj Pointer(ClosureFnPointer(Safe)) -> fn(u8) -> u8
+  Param@38:28 `v`: u8
+  PatBinding@38:28 `v`: u8 mode=""
+  ExprPath@38:31 `v`: u8
+  Ty@38:28 `v`: u8
+  LetStmt@38:5 `let f: fn(u8) -> u8 = |v| v;`: fn(u8) -> u8
+  PatBinding@38:9 `f`: fn(u8) -> u8 mode=""
+  ExprCall@39:5 `f(1)`: u8
+  ExprPath@39:5 `f`: fn(u8) -> u8
+  ExprLit@39:7 `1`: u8
+  ExprBlock@37:28 `{ let f: fn(u8) -> u8 = |v| v; f(1) }`: u8
+  sig Item@37:1 `pub fn from_fn_ptr() -> u8 { let f: f...`: fn() -> u8
+  sig Closure@38:27 `|v| v`: extern "rust-call" fn(u8) -> u8
+== from_dyn
+typeck from_dyn
+  Block@42:27 `{ call_dyn(&|b| !b) }`: bool
+  ExprCall@43:5 `call_dyn(&|b| !b)`: bool
+  ExprPath@43:5 `call_dyn`: fn(&dyn Fn(bool) -> bool) -> bool {call_dyn}
+  ExprAddrOf@43:14 `&|b| !b`: &{closure@t.rs:43:15: 43:18}
+      adj Deref(Builtin) -> {closure@t.rs:43:15: 43:18}
+      adj Borrow(Ref(Not)) -> &{closure@t.rs:43:15: 43:18}
+      adj Pointer(Unsize) -> &dyn Fn(bool) -> bool
+  Closure@43:15 `|b| !b`: {closure@t.rs:43:15: 43:18}
+  Param@43:16 `b`: bool
+  PatBinding@43:16 `b`: bool mode=""
+  ExprUnary@43:19 `!b`: bool
+  ExprPath@43:20 `b`: bool
+  Ty@43:16 `b`: bool
+  ExprBlock@42:27 `{ call_dyn(&|b| !b) }`: bool
+  sig Item@42:1 `pub fn from_dyn() -> bool { call_dyn(...`: fn() -> bool
+  sig Closure@43:15 `|b| !b`: extern "rust-call" fn(bool) -> bool
+== return_inference
+typeck return_inference
+  Block@46:34 `{ let f = |a: i32| { if a > 0 { retur...`: i32
+  Closure@47:13 `|a: i32| { if a > 0 { return a; } 0 }`: {closure@t.rs:47:13: 47:21}
+  Param@47:14 `a`: i32
+  PatBinding@47:14 `a`: i32 mode=""
+  ExprBlock@47:22 `{ if a > 0 { return a; } 0 }`: i32
+  Block@47:22 `{ if a > 0 { return a; } 0 }`: i32
+  ExprIf@48:9 `if a > 0 { return a; }`: ()
+  ExprBinary@48:12 `a > 0`: bool
+  ExprPath@48:12 `a`: i32
+  ExprLit@48:16 `0`: i32
+  Block@48:18 `{ return a; }`: !
+  ExprRet@49:13 `return a`: !
+  ExprPath@49:20 `a`: i32
+  ExprBlock@48:18 `{ return a; }`: !
+      adj NeverToAny -> ()
+  ExprLit@51:9 `0`: i32
+  Ty@47:17 `i32`: i32
+  LetStmt@47:5 `let f = |a: i32| { if a > 0 { return ...`: {closure@t.rs:47:13: 47:21}
+  PatBinding@47:9 `f`: {closure@t.rs:47:13: 47:21} mode=""
+  ExprCall@53:5 `f(5)`: i32 args=[{closure@t.rs:47:13: 47:21}, (i32,)] res=AssocFn(Fn::call)
+  ExprPath@53:5 `f`: {closure@t.rs:47:13: 47:21}
+      adj Borrow(Ref(Not)) -> &{closure@t.rs:47:13: 47:21}
+  ExprLit@53:7 `5`: i32
+  ExprBlock@46:34 `{ let f = |a: i32| { if a > 0 { retur...`: i32
+  sig Item@46:1 `pub fn return_inference() -> i32 { le...`: fn() -> i32
+  sig Closure@47:13 `|a: i32| { if a > 0 { return a; } 0 }`: extern "rust-call" fn(i32) -> i32
+== return_annot
+typeck return_annot
+  Block@56:30 `{ let g = |x: u16| -> u16 { x + 1 }; ...`: u16
+  Closure@57:13 `|x: u16| -> u16 { x + 1 }`: {closure@t.rs:57:13: 57:28}
+  Param@57:14 `x`: u16
+  PatBinding@57:14 `x`: u16 mode=""
+  ExprBlock@57:29 `{ x + 1 }`: u16
+  Block@57:29 `{ x + 1 }`: u16
+  ExprBinary@57:31 `x + 1`: u16
+  ExprPath@57:31 `x`: u16
+  ExprLit@57:35 `1`: u16
+  Ty@57:17 `u16`: u16
+  Ty@57:25 `u16`: u16
+  LetStmt@57:5 `let g = |x: u16| -> u16 { x + 1 };`: {closure@t.rs:57:13: 57:28}
+  PatBinding@57:9 `g`: {closure@t.rs:57:13: 57:28} mode=""
+  ExprCall@58:5 `g(1)`: u16 args=[{closure@t.rs:57:13: 57:28}, (u16,)] res=AssocFn(Fn::call)
+  ExprPath@58:5 `g`: {closure@t.rs:57:13: 57:28}
+      adj Borrow(Ref(Not)) -> &{closure@t.rs:57:13: 57:28}
+  ExprLit@58:7 `1`: u16
+  ExprBlock@56:30 `{ let g = |x: u16| -> u16 { x + 1 }; ...`: u16
+  sig Item@56:1 `pub fn return_annot() -> u16 { let g ...`: fn() -> u16
+  sig Closure@57:13 `|x: u16| -> u16 { x + 1 }`: extern "rust-call" fn(u16) -> u16

@@ -1,0 +1,32 @@
+// MIR for `is_raweq` after InstSimplify-before-inline
+
+fn is_raweq(_1: &[u8; 4], _2: &[u8; 4]) -> bool {
+    debug a => _1;
+    debug b => _2;
+    let mut _0: bool;
+    let mut _3: &[u8; 4];
+    let mut _4: &[u8; 4];
+    let mut _5: &[u8; 4];
+    let mut _6: u32;
+    let mut _7: &[u8; 4];
+    let mut _8: u32;
+
+    bb0: {
+        StorageLive(_3);
+        _3 = copy _1;
+        StorageLive(_4);
+        _4 = copy _2;
+        _5 = move _3;
+        _6 = copy (*_5) as u32 (Transmute);
+        _7 = move _4;
+        _8 = copy (*_7) as u32 (Transmute);
+        _0 = Eq(move _6, move _8);
+        goto -> bb1;
+    }
+
+    bb1: {
+        StorageDead(_4);
+        StorageDead(_3);
+        return;
+    }
+}

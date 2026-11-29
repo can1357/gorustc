@@ -1,0 +1,7 @@
+extern crate std;
+#[attr = PreludeImport]
+use std::prelude::rust_2024::*;
+fn f() {
+    let args = format_arguments::from_str_nonconst("1");
+    let _ = std::fmt::format(format_arguments::from_str_nonconst("x2y"));
+}

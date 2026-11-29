@@ -1,0 +1,41 @@
+// MIR for `std::clone::Clone::clone` before MentionedItems
+
+fn clone(_1: &(u8, String)) -> (u8, String) {
+    let mut _0: (u8, std::string::String);
+    let _2: &u8;
+    let _3: &std::string::String;
+
+    bb0: {
+        goto -> bb3;
+    }
+
+    bb1 (cleanup): {
+        resume;
+    }
+
+    bb2: {
+        return;
+    }
+
+    bb3: {
+        _2 = &((*_1).0: u8);
+        (_0.0: u8) = <u8 as Clone>::clone(move _2) -> [return: bb5, unwind: bb1];
+    }
+
+    bb4 (cleanup): {
+        drop((_0.0: u8)) -> [return: bb1, unwind terminate(cleanup)];
+    }
+
+    bb5: {
+        _3 = &((*_1).1: std::string::String);
+        (_0.1: std::string::String) = <String as Clone>::clone(move _3) -> [return: bb7, unwind: bb4];
+    }
+
+    bb6 (cleanup): {
+        drop((_0.1: std::string::String)) -> [return: bb4, unwind terminate(cleanup)];
+    }
+
+    bb7: {
+        goto -> bb2;
+    }
+}

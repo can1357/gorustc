@@ -1,0 +1,184 @@
+#![feature(prelude_import)]
+// edition:2021
+#![feature(core_intrinsics, generic_assert)]
+extern crate std;
+#[prelude_import]
+use std::prelude::rust_2021::*;
+
+struct S {
+    a: i32,
+    b: i32,
+}
+
+fn f(x: i32) -> i32 { x }
+
+pub fn kinds() {
+    let a = 1i32;
+    let b = [1, 2];
+    let s = S { a: 1, b: 2 };
+    {
+        #[allow(unused_imports)]
+        use ::core::asserting::{TryCaptureGeneric, TryCapturePrintable};
+        let mut __capture0 = ::core::asserting::Capture::new();
+        let __local_bind0 = &a;
+        if ::core::intrinsics::unlikely(!(*__local_bind0 == 1)) {
+            (&::core::asserting::Wrapper(__local_bind0)).try_capture(&mut __capture0);
+            {
+                ::core::panicking::panic_fmt(format_args!("Assertion failed: a == 1\nWith captures:\n  a = {0:?}\n",
+                        __capture0));
+            }
+        }
+    };
+    {
+        #[allow(unused_imports)]
+        use ::core::asserting::{TryCaptureGeneric, TryCapturePrintable};
+        let mut __capture0 = ::core::asserting::Capture::new();
+        let __local_bind0 = &a;
+        if ::core::intrinsics::unlikely(!(*{
+                                            (&::core::asserting::Wrapper(__local_bind0)).try_capture(&mut __capture0);
+                                            __local_bind0
+                                        } + a == 2 && !(a < 0) || -a > 0)) {
+            {
+                ::core::panicking::panic_fmt(format_args!("Assertion failed: a + a == 2 && !(a < 0) || -a > 0\nWith captures:\n  a = {0:?}\n",
+                        __capture0));
+            }
+        }
+    };
+    {
+        #[allow(unused_imports)]
+        use ::core::asserting::{TryCaptureGeneric, TryCapturePrintable};
+        let mut __capture0 = ::core::asserting::Capture::new();
+        let __local_bind0 = &a;
+        if ::core::intrinsics::unlikely(!(f(*__local_bind0) == f(a))) {
+            (&::core::asserting::Wrapper(__local_bind0)).try_capture(&mut __capture0);
+            {
+                ::core::panicking::panic_fmt(format_args!("Assertion failed: f(a) == f(a)\nWith captures:\n  a = {0:?}\n",
+                        __capture0));
+            }
+        }
+    };
+    {
+        #[allow(unused_imports)]
+        use ::core::asserting::{TryCaptureGeneric, TryCapturePrintable};
+        let mut __capture0 = ::core::asserting::Capture::new();
+        let mut __capture1 = ::core::asserting::Capture::new();
+        let __local_bind0 = &b;
+        let __local_bind1 = &a;
+        if ::core::intrinsics::unlikely(!((*__local_bind0)[*__local_bind1 as
+                                usize] == 2)) {
+            (&::core::asserting::Wrapper(__local_bind0)).try_capture(&mut __capture0);
+            (&::core::asserting::Wrapper(__local_bind1)).try_capture(&mut __capture1);
+            {
+                ::core::panicking::panic_fmt(format_args!("Assertion failed: b[a as usize] == 2\nWith captures:\n  b = {0:?}\n  a = {1:?}\n",
+                        __capture0, __capture1));
+            }
+        }
+    };
+    {
+        #[allow(unused_imports)]
+        use ::core::asserting::{TryCaptureGeneric, TryCapturePrintable};
+        let mut __capture0 = ::core::asserting::Capture::new();
+        let __local_bind0 = &a;
+        if ::core::intrinsics::unlikely(!((*__local_bind0, a) == (1, 1))) {
+            (&::core::asserting::Wrapper(__local_bind0)).try_capture(&mut __capture0);
+            {
+                ::core::panicking::panic_fmt(format_args!("Assertion failed: (a, a) == (1, 1)\nWith captures:\n  a = {0:?}\n",
+                        __capture0));
+            }
+        }
+    };
+    {
+        #[allow(unused_imports)]
+        use ::core::asserting::{TryCaptureGeneric, TryCapturePrintable};
+        let mut __capture0 = ::core::asserting::Capture::new();
+        let __local_bind0 = &a;
+        if ::core::intrinsics::unlikely(!([*__local_bind0; 2] == [1, 1])) {
+            (&::core::asserting::Wrapper(__local_bind0)).try_capture(&mut __capture0);
+            {
+                ::core::panicking::panic_fmt(format_args!("Assertion failed: [a; 2] == [1, 1]\nWith captures:\n  a = {0:?}\n",
+                        __capture0));
+            }
+        }
+    };
+    {
+        #[allow(unused_imports)]
+        use ::core::asserting::{TryCaptureGeneric, TryCapturePrintable};
+        if ::core::intrinsics::unlikely(!(S { a, ..s }.b == 2)) {
+            {
+                ::core::panicking::panic_fmt(format_args!("Assertion failed: S {{ a, ..s }}.b == 2"));
+            }
+        }
+    };
+    {
+        #[allow(unused_imports)]
+        use ::core::asserting::{TryCaptureGeneric, TryCapturePrintable};
+        if ::core::intrinsics::unlikely(!(&mut a.clone() == &1)) {
+            {
+                ::core::panicking::panic_fmt(format_args!("Assertion failed: &mut a.clone() == &1"));
+            }
+        }
+    };
+    {
+        #[allow(unused_imports)]
+        use ::core::asserting::{TryCaptureGeneric, TryCapturePrintable};
+        let mut __capture0 = ::core::asserting::Capture::new();
+        let __local_bind0 = &a;
+        if ::core::intrinsics::unlikely(!if *__local_bind0 == 1 {
+                        true
+                    } else { false }) {
+            (&::core::asserting::Wrapper(__local_bind0)).try_capture(&mut __capture0);
+            {
+                ::core::panicking::panic_fmt(format_args!("Assertion failed: if a == 1 {{ true }} else {{ false }}\nWith captures:\n  a = {0:?}\n",
+                        __capture0));
+            }
+        }
+    };
+    {
+        #[allow(unused_imports)]
+        use ::core::asserting::{TryCaptureGeneric, TryCapturePrintable};
+        let mut __capture0 = ::core::asserting::Capture::new();
+        let __local_bind0 = &a;
+        if ::core::intrinsics::unlikely(!match *{
+                                (&::core::asserting::Wrapper(__local_bind0)).try_capture(&mut __capture0);
+                                __local_bind0
+                            } {
+                        1 => true,
+                        _ => false,
+                    }) {
+            {
+                ::core::panicking::panic_fmt(format_args!("Assertion failed: match a {{ 1 => true, _ => false, }}\nWith captures:\n  a = {0:?}\n",
+                        __capture0));
+            }
+        }
+    };
+    {
+        #[allow(unused_imports)]
+        use ::core::asserting::{TryCaptureGeneric, TryCapturePrintable};
+        if ::core::intrinsics::unlikely(!((0..a).len() == 1)) {
+            {
+                ::core::panicking::panic_fmt(format_args!("Assertion failed: (0..a).len() == 1"));
+            }
+        }
+    };
+    {
+        #[allow(unused_imports)]
+        use ::core::asserting::{TryCaptureGeneric, TryCapturePrintable};
+        if ::core::intrinsics::unlikely(!("{\"x\"}\n" != "\t'é'")) {
+            {
+                ::core::panicking::panic_fmt(format_args!("Assertion failed: \"{{\\\"x\\\"}}\\n\" != \"\\t\'é\'\""));
+            }
+        }
+    };
+    if !(a == 1) {
+        { ::core::panicking::panic_fmt(format_args!("custom {0}", a)); }
+    };
+    {
+        #[allow(unused_imports)]
+        use ::core::asserting::{TryCaptureGeneric, TryCapturePrintable};
+        if ::core::intrinsics::unlikely(!true) {
+            {
+                ::core::panicking::panic_fmt(format_args!("Assertion failed: true"));
+            }
+        }
+    };
+}

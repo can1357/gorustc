@@ -1,0 +1,33 @@
+// MIR for `tail_copy` after MoveElimination
+
+fn tail_copy(_1: [u64; 4]) -> [u64; 4] {
+    debug x => _1;
+    let mut _0: [u64; 4];
+    let _2: [u64; 4];
+    let _3: ();
+    let _4: &[u64; 4];
+    scope 1 {
+        debug y => _2;
+    }
+
+    bb0: {
+        nop;
+        StorageLive(_2);
+        _2 = copy _1;
+        nop;
+        StorageLive(_4);
+        _4 = &_2;
+        StorageLive(_3);
+        _3 = observe::<[u64; 4]>(move _4) -> [return: bb1, unwind continue];
+    }
+
+    bb1: {
+        StorageDead(_3);
+        StorageDead(_4);
+        nop;
+        _0 = move _1;
+        nop;
+        StorageDead(_2);
+        return;
+    }
+}

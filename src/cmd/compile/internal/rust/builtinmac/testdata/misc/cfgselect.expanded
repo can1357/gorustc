@@ -1,0 +1,13 @@
+#![feature(prelude_import)]
+extern crate std;
+#[prelude_import]
+use std::prelude::rust_2024::*;
+// edition:2024
+pub fn os() -> &'static str { "unix" }
+pub const U: u8 = 1;
+
+pub struct B;
+
+pub fn g() -> u32 { let x = 3 + 4; let y = x + 1; x }
+
+pub fn h() -> i32 { 64 }

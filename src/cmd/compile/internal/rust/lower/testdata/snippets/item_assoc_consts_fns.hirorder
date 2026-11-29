@@ -1,0 +1,15 @@
+	
+::S	Ctor
+::T	
+::T::X	Ty PathSegment
+::T::Y	Ty PathSegment Expr
+::T::x	Block Expr Expr PathSegment Ty PathSegment Expr PathSegment Ty PathSegment Expr Ty PathSegment
+::std	
+::{impl#0}	Ty PathSegment
+::{impl#0}::A	Ty PathSegment Expr
+::{impl#0}::B	Ty PathSegment Ty Expr
+::{impl#0}::assoc	Block Expr Expr PathSegment Ty PathSegment Expr PathSegment Ty PathSegment Expr Ty PathSegment
+::{impl#0}::new	Block Expr PathSegment Expr Ty PathSegment
+::{impl#1}	PathSegment TraitRef Ty PathSegment
+::{impl#1}::X	Ty PathSegment Expr
+::{use#0}	PathSegment PathSegment PathSegment

@@ -1,0 +1,62 @@
+// ---- end of prelude ----
+// Unit/tuple/struct literal inference, typed lets with coercions, and
+// labeled breaks carrying values.
+struct S {
+    x: i64,
+    y: (u8, bool),
+}
+struct T2(u32, f64);
+struct U;
+
+fn literals() ({
+    let a = (U as U);
+    let b = ((T2 as fn(u32, f64) -> T2 {T2})((1 as u32), (2.0 as f64)) as T2);
+    let c =
+        (S { x: (1 as i64), y: (((2 as u8), (true as bool)) as (u8, bool)) }
+            as S);
+    let d =
+        (((() as ()), (((1 as i32),) as (i32,)),
+            ([((b as T2).0 as u32); (2 as usize)] as [u32; 2])) as
+            ((), (i32,), [u32; 2]));
+} as ())
+
+fn typed_lets(r:
+        &'_ mut [u8; (3 as
+            usize)]) ({
+    let a: &[u8] = (r as &mut [u8; 3]);
+    let b: &[u8; (3 as usize)] = (r as &mut [u8; 3]);
+    let c: *const [u8; (3 as usize)] = (r as &mut [u8; 3]);
+    let d: Option<&u8> = (Option::None as Option<&u8>);
+} as ())
+
+fn labeled_breaks(c: bool)
+    ->
+        u16 ({
+    let v =
+        ('outer: loop {
+            (loop {
+                (if (c as bool) { (break 'outer (1 as u16) as !); } as ())
+                (break 'outer (2 as u16) as !);
+            } as !)
+        } as u16);
+    let w =
+        ('blk:
+            {
+            (if (c as bool) { (break 'blk (10 as u16) as !); } as ())
+            (20 as u16)
+        } as u16);
+    ((v as u16) + (w as u16) as u16)
+} as u16)
+
+fn while_and_loop_break()
+    ->
+        i32 ({
+    let mut i = (0 as i32);
+    (loop {
+        (if ((i as i32) < (10 as i32) as bool) {
+            ((i as i32) += (1 as i32) as ());
+        } else { (break as !); } as ())
+    } as ())
+    let x = (loop { (break (i as i32) as !); } as i32);
+    (x as i32)
+} as i32)

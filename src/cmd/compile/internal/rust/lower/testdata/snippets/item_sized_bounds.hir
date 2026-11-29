@@ -1,0 +1,12 @@
+extern crate std;
+#[attr = PreludeImport]
+use std::prelude::rust_2024::*;
+struct B<T> where T: ?Sized {
+    t: Box<T>,
+}
+fn f<T>(t: &'_ T) where T: ?Sized + Send { }
+trait Tr {
+    fn g<U>(u: &'_ U)
+    where
+    U: ?Sized;
+}

@@ -1,0 +1,18 @@
+extern crate std;
+#[attr = PreludeImport]
+use std::prelude::rust_2024::*;
+trait Tr {
+    fn items(&self)
+    -> /*impl Trait*/;
+    async fn get(&self)
+    -> /*impl Trait*/;
+    fn boxed(&self) -> /*impl Trait*/ { 1 }
+}
+struct S;
+impl Tr for S {
+    fn items(&self) -> /*impl Trait*/ { std::iter::empty() }
+    async fn get(&self)
+        ->
+            /*impl Trait*/ |mut _task_context: ResumeTy|
+        { let self = self; { let _t = { 1 }; _t } }
+}

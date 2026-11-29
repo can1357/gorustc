@@ -1,0 +1,7 @@
+extern crate std;
+#[attr = PreludeImport]
+use std::prelude::rust_2024::*;
+async fn f(x: &'_ i32, s: &'_ str)
+    ->
+        /*impl Trait*/ |mut _task_context: ResumeTy|
+    { let x = x; let s = s; { let _t = { s.len() + *x as usize }; _t } }

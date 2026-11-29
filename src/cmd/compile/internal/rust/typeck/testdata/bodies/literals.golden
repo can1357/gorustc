@@ -1,0 +1,78 @@
+== literals
+typeck literals
+  Block@2:19 `{ let a = 1; let b: u8 = 2; let c = a...`: ()
+  ExprLit@3:13 `1`: i32
+  LetStmt@3:5 `let a = 1;`: i32
+  PatBinding@3:9 `a`: i32 mode=""
+  Ty@4:12 `u8`: u8
+  ExprLit@4:17 `2`: u8
+  LetStmt@4:5 `let b: u8 = 2;`: u8
+  PatBinding@4:9 `b`: u8 mode=""
+  ExprBinary@5:13 `a + 3`: i32
+  ExprPath@5:13 `a`: i32
+  ExprLit@5:17 `3`: i32
+  LetStmt@5:5 `let c = a + 3;`: i32
+  PatBinding@5:9 `c`: i32 mode=""
+  ExprLit@6:13 `2.5`: f64
+  LetStmt@6:5 `let d = 2.5;`: f64
+  PatBinding@6:9 `d`: f64 mode=""
+  Ty@7:12 `f32`: f32
+  ExprLit@7:18 `1.0`: f32
+  LetStmt@7:5 `let e: f32 = 1.0;`: f32
+  PatBinding@7:9 `e`: f32 mode=""
+  ExprLit@8:13 `true`: bool
+  LetStmt@8:5 `let f = true;`: bool
+  PatBinding@8:9 `f`: bool mode=""
+  ExprTup@9:13 `()`: ()
+  LetStmt@9:5 `let g = ();`: ()
+  PatBinding@9:9 `g`: () mode=""
+  ExprTup@10:13 `(1u16, 'x', b)`: (u16, char, u8)
+  ExprLit@10:14 `1u16`: u16
+  ExprLit@10:20 `'x'`: char
+  ExprPath@10:25 `b`: u8
+  LetStmt@10:5 `let h = (1u16, 'x', b);`: (u16, char, u8)
+  PatBinding@10:9 `h`: (u16, char, u8) mode=""
+  ExprArray@11:13 `[1, 2, 3]`: [i32; 3]
+  ExprLit@11:14 `1`: i32
+  ExprLit@11:17 `2`: i32
+  ExprLit@11:20 `3`: i32
+  LetStmt@11:5 `let i = [1, 2, 3];`: [i32; 3]
+  PatBinding@11:9 `i`: [i32; 3] mode=""
+  ExprBinary@12:13 `i[0] + c`: i32
+  ExprIndex@12:13 `i[0]`: i32
+  ExprPath@12:13 `i`: [i32; 3]
+  ExprLit@12:15 `0`: usize
+  ExprPath@12:20 `c`: i32
+  LetStmt@12:5 `let j = i[0] + c;`: i32
+  PatBinding@12:9 `j`: i32 mode=""
+  ExprUnary@13:13 `-d`: f64
+  ExprPath@13:14 `d`: f64
+  LetStmt@13:5 `let k = -d;`: f64
+  PatBinding@13:9 `k`: f64 mode=""
+  ExprUnary@14:13 `!f`: bool
+  ExprPath@14:14 `f`: bool
+  LetStmt@14:5 `let l = !f;`: bool
+  PatBinding@14:9 `l`: bool mode=""
+  ExprBlock@2:19 `{ let a = 1; let b: u8 = 2; let c = a...`: ()
+  sig Item@2:1 `pub fn literals() { let a = 1; let b:...`: fn()
+== ANSWER
+typeck ANSWER
+  Item@17:1 `pub const ANSWER: i64 = 40 + 2;`: i64
+  ExprBinary@17:25 `40 + 2`: i64
+  ExprLit@17:25 `40`: i64
+  ExprLit@17:30 `2`: i64
+== GREETING
+typeck GREETING
+  Item@19:1 `pub static GREETING: &str = "hello";`: &str
+  ExprLit@19:29 `"hello"`: &str
+== returns_i32
+typeck returns_i32
+  Block@21:29 `{ let x = 7; x * 6 }`: i32
+  ExprLit@22:13 `7`: i32
+  LetStmt@22:5 `let x = 7;`: i32
+  PatBinding@22:9 `x`: i32 mode=""
+  ExprBinary@23:5 `x * 6`: i32
+  ExprPath@23:5 `x`: i32
+  ExprLit@23:9 `6`: i32
+  ExprBlock@21:29 `{ let x = 7; x * 6 }`: i32
+  sig Item@21:1 `pub fn returns_i32() -> i32 { let x =...`: fn() -> i32

@@ -1,0 +1,34 @@
+extern crate std;
+#[attr = PreludeImport]
+use std::prelude::rust_2024::*;
+trait Tr {
+    type
+    A;
+    type
+    B: Tr;
+    const
+    C:
+    usize;
+}
+impl Tr for u8 {
+    type
+    A
+    =
+    i32;
+    type
+    B
+    =
+    u8;
+    const
+    C:
+    usize
+    =
+    1;
+}
+fn f<T>(a: <T as Tr>::A, b: T::A, c: <T::B as Tr>::A,
+    d: <<T as Tr>::B as Tr>::B) where T: Tr { }
+fn g<T>(x: T::Item, y: Option<<T as Iterator>::Item>) where T: Iterator { }
+struct S<T> where T: Tr {
+    a: T::A,
+    b: [u8; <u8 as Tr>::C],
+}

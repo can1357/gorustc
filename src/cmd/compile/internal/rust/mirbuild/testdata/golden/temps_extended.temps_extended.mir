@@ -1,0 +1,24 @@
+fn temps_extended() -> i32 {
+debug r => _1;
+let _1: &D;
+let _2: D;
+let mut _0: i32;
+bb0: {
+StorageLive(_1);
+StorageLive(_2);
+_2 = mk() -> [return: bb1, unwind: bb3];
+}
+bb1: {
+_1 = &_2;
+_0 = copy ((*_1).0: i32);
+drop(_2) -> [return: bb2, unwind: bb3];
+}
+bb2: {
+StorageDead(_2);
+StorageDead(_1);
+return;
+}
+bb3 (cleanup): {
+resume;
+}
+}

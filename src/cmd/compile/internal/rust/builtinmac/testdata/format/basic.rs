@@ -1,0 +1,32 @@
+pub fn basic(a: i32, b: f64, s: &str) {
+    let _ = format_args!("");
+    let _ = format_args!("hello");
+    let _ = format_args!("{}", a);
+    let _ = format_args!("{} {}", a, b);
+    let _ = format_args!("{0} {0} {1}", a, b);
+    let _ = format_args!("{1} {0}", a, b);
+    let _ = format_args!("{} {1} {}", a, b);
+    let _ = format_args!("{a}", a = 1);
+    let _ = format_args!("{x} {y} {x}", x = a, y = b);
+    let _ = format_args!("{} {x}", a, x = b);
+    let _ = format_args!("{0} {x} {1}", a, b, x = s,);
+    let _ = format_args!("{:?}", a);
+    let _ = format_args!("{:#?}", a);
+    let _ = format_args!("{:x} {:X} {:o} {:b} {:e} {:E} {:p}", a, a, a, a, b, b, s);
+    let _ = format_args!("{:#x} {:#010b} {:+} {:-}", a, a, a, a);
+    let _ = format_args!("{:+e}", b);
+    let _ = format_args!("{:>8.3}", b);
+    let _ = format_args!("{:<8} {:^8} {:>8}", a, a, a);
+    let _ = format_args!("{:*^20}", s);
+    let _ = format_args!("{:-<5}|{:0>5}", a, a);
+    let _ = format_args!("{:08.2}", b);
+    let _ = format_args!("{:x?} {:X?} {:#x?}", a, a, a);
+    let _ = format_args!("{:.3}", b);
+    let _ = format_args!("{:10}", s);
+    let _ = format_args!("{:é>4}", a);
+    let _ = format_args!("{ }", a);
+    let _ = format_args!("{0:}", a);
+    let _ = format_args!("a{}b{}c", a, b);
+    let _ = format_args!("{}", { a + 1 });
+    let _ = format_args!("{} {}", a.max(3), s.len(),);
+}

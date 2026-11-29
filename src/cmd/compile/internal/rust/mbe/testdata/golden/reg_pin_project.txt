@@ -1,0 +1,744 @@
+== 1286:1
+> expanding `pin_project! { struct Struct<T, U> { #[pin] pinned: T, unpinned: U, } }`
+> to `$crate :: __pin_project_internal!
+| { [] [] [] [] [] struct Struct<T, U> { #[pin] pinned: T, unpinned: U, } }`
+> expanding `__pin_project_internal! { [] [] [] [] [] struct Struct<T, U> { #[pin] pinned: T, unpinned: U, } }`
+> to `$crate :: __pin_project_parse_generics!
+| { [] [] [] [] [] [ struct Struct ] <T, U> { #[pin] pinned: T, unpinned: U, } }`
+> expanding `__pin_project_parse_generics! { [] [] [] [] [] [ struct Struct ] <T, U> { #[pin] pinned: T, unpinned: U, } }`
+> to `$crate :: __pin_project_expand!
+| {
+|     [] [] [] [] [] [ struct Struct] [< T, U >] [T, U] [T, U] []
+|     { #[pin] pinned: T, unpinned: U, }
+| }`
+> expanding `__pin_project_expand! { [] [] [] [] [] [ struct Struct] [< T, U >] [T, U] [T, U] []
+| { #[pin] pinned: T, unpinned: U, } }`
+> to `$crate :: __pin_project_reconstruct!
+| {
+|     [ struct Struct] [< T, U >] [T, U] [T, U] []
+|     { #[pin] pinned: T, unpinned: U, }
+| } $crate :: __pin_project_make_proj_ty!
+| {
+|     [] [ struct Struct] [__pin_project_make_proj_field_mut] [T, U] [T, U] []
+|     { #[pin] pinned: T, unpinned: U, }
+| } $crate :: __pin_project_make_proj_ty!
+| {
+|     [] [ struct Struct] [__pin_project_make_proj_field_ref] [T, U] [T, U] []
+|     { #[pin] pinned: T, unpinned: U, }
+| } $crate :: __pin_project_make_proj_replace_ty!
+| {
+|     [] [ struct] [__pin_project_make_proj_field_replace] [T, U] [T, U] []
+|     { #[pin] pinned: T, unpinned: U, }
+| } $crate :: __pin_project_constant!
+| {
+|     [ struct Struct] [] [] [] [] [] [< T, U >] [T, U] [T, U] []
+|     { #[pin] pinned: T, unpinned: U, }
+| }`
+> expanding `__pin_project_reconstruct! { [ struct Struct] [< T, U >] [T, U] [T, U] []
+| { #[pin] pinned: T, unpinned: U, } }`
+> to ` struct Struct < T, U > {  pinned : T,  unpinned : U }`
+> expanding `__pin_project_make_proj_ty! { [] [ struct Struct] [__pin_project_make_proj_field_mut] [T, U] [T, U] []
+| { #[pin] pinned: T, unpinned: U, } }`
+> to ``
+> expanding `__pin_project_make_proj_ty! { [] [ struct Struct] [__pin_project_make_proj_field_ref] [T, U] [T, U] []
+| { #[pin] pinned: T, unpinned: U, } }`
+> to ``
+> expanding `__pin_project_make_proj_replace_ty! { [] [ struct] [__pin_project_make_proj_field_replace] [T, U] [T, U] []
+| { #[pin] pinned: T, unpinned: U, } }`
+> to ``
+> expanding `__pin_project_constant! { [ struct Struct] [] [] [] [] [] [< T, U >] [T, U] [T, U] []
+| { #[pin] pinned: T, unpinned: U, } }`
+> to `#[allow(explicit_outlives_requirements, single_use_lifetimes, clippy ::
+| unknown_clippy_lints, clippy :: absolute_paths, clippy :: min_ident_chars,
+| clippy :: redundant_pub_crate, clippy :: single_char_lifetime_names, clippy ::
+| used_underscore_binding)] const _ : () =
+| {
+|     $crate :: __pin_project_make_proj_ty!
+|     {
+|         [Projection] [ struct Struct] [__pin_project_make_proj_field_mut]
+|         [T, U] [T, U] [] { #[pin]  pinned : T,  unpinned : U }
+|     } $crate :: __pin_project_make_proj_ty!
+|     {
+|         [ProjectionRef] [ struct Struct] [__pin_project_make_proj_field_ref]
+|         [T, U] [T, U] [] { #[pin]  pinned : T,  unpinned : U }
+|     } impl < T, U > Struct < T, U >
+|     {
+|         $crate :: __pin_project_struct_make_proj_method!
+|         {
+|             [Projection] [] [project get_unchecked_mut mut] [T, U]
+|             { #[pin]  pinned,  unpinned }
+|         } $crate :: __pin_project_struct_make_proj_method!
+|         {
+|             [ProjectionRef] [] [project_ref get_ref] [T, U]
+|             { #[pin]  pinned,  unpinned }
+|         } $crate :: __pin_project_struct_make_proj_replace_method!
+|         { [] [] [ProjectionReplace] [T, U] { #[pin]  pinned,  unpinned } }
+|     } $crate :: __pin_project_make_unpin_impl!
+|     {
+|         [] [ Struct] [T, U] [T, U] [] pinned : $crate ::
+|         __pin_project_make_unpin_bound! (#[pin] T), unpinned : $crate ::
+|         __pin_project_make_unpin_bound! (U)
+|     } $crate :: __pin_project_make_drop_impl! { [Struct] [T, U] [T, U] [] }
+|     #[forbid(unaligned_references, safe_packed_borrows)] fn
+|     __assert_not_repr_packed < T, U > (this : & Struct < T, U >)
+|     { let _ = & this.pinned; let _ = & this.unpinned; }
+| };`
+> expanding `__pin_project_make_proj_ty! { [Projection] [ struct Struct] [__pin_project_make_proj_field_mut] [T, U]
+| [T, U] [] { #[pin]  pinned : T,  unpinned : U } }`
+> to `$crate :: __pin_project_make_proj_ty_body!
+| {
+|     [Projection] [ struct Struct] [T, U] [T, U] []
+|     [ pinned : $crate :: __pin_project_make_proj_field_mut ! (#[pin] T), 
+|     unpinned : $crate :: __pin_project_make_proj_field_mut ! (U)]
+| }`
+> expanding `__pin_project_make_proj_ty_body! { [Projection] [ struct Struct] [T, U] [T, U] []
+| [ pinned : $crate :: __pin_project_make_proj_field_mut ! (#[pin] T),  unpinned
+| : $crate :: __pin_project_make_proj_field_mut ! (U)] }`
+> to `#[doc(hidden)]
+| #[allow(dead_code, single_use_lifetimes, clippy :: unknown_clippy_lints,
+| clippy :: absolute_paths, clippy :: min_ident_chars, clippy :: mut_mut, clippy
+| :: redundant_pub_crate, clippy :: ref_option_ref, clippy ::
+| single_char_lifetime_names, clippy :: type_repetition_in_bounds)]  struct
+| Projection < '__pin, T, U > where Struct < T, U > : '__pin
+| {
+|      pinned : $crate :: __pin_project_make_proj_field_mut ! (#[pin] T), 
+|     unpinned : $crate :: __pin_project_make_proj_field_mut ! (U)
+| }`
+> expanding `__pin_project_make_proj_field_mut! { #[pin] T }`
+> to `$crate :: __private :: Pin < & '__pin mut (T)>`
+> expanding `__pin_project_make_proj_field_mut! { U }`
+> to `& '__pin mut (U)`
+> expanding `__pin_project_make_proj_ty! { [ProjectionRef] [ struct Struct] [__pin_project_make_proj_field_ref] [T, U]
+| [T, U] [] { #[pin]  pinned : T,  unpinned : U } }`
+> to `$crate :: __pin_project_make_proj_ty_body!
+| {
+|     [ProjectionRef] [ struct Struct] [T, U] [T, U] []
+|     [ pinned : $crate :: __pin_project_make_proj_field_ref ! (#[pin] T), 
+|     unpinned : $crate :: __pin_project_make_proj_field_ref ! (U)]
+| }`
+> expanding `__pin_project_make_proj_ty_body! { [ProjectionRef] [ struct Struct] [T, U] [T, U] []
+| [ pinned : $crate :: __pin_project_make_proj_field_ref ! (#[pin] T),  unpinned
+| : $crate :: __pin_project_make_proj_field_ref ! (U)] }`
+> to `#[doc(hidden)]
+| #[allow(dead_code, single_use_lifetimes, clippy :: unknown_clippy_lints,
+| clippy :: absolute_paths, clippy :: min_ident_chars, clippy :: mut_mut, clippy
+| :: redundant_pub_crate, clippy :: ref_option_ref, clippy ::
+| single_char_lifetime_names, clippy :: type_repetition_in_bounds)]  struct
+| ProjectionRef < '__pin, T, U > where Struct < T, U > : '__pin
+| {
+|      pinned : $crate :: __pin_project_make_proj_field_ref ! (#[pin] T), 
+|     unpinned : $crate :: __pin_project_make_proj_field_ref ! (U)
+| }`
+> expanding `__pin_project_make_proj_field_ref! { #[pin] T }`
+> to `$crate :: __private :: Pin < & '__pin (T)>`
+> expanding `__pin_project_make_proj_field_ref! { U }`
+> to `& '__pin (U)`
+> expanding `__pin_project_struct_make_proj_method! { [Projection] [] [project get_unchecked_mut mut] [T, U]
+| { #[pin]  pinned,  unpinned } }`
+> to `#[doc(hidden)] #[inline]  fn project < '__pin >
+| (self : $crate :: __private :: Pin < & '__pin mut Self > ,) -> Projection <
+| '__pin, T, U >
+| {
+|     unsafe
+|     {
+|         let Self { pinned, unpinned } = self.get_unchecked_mut (); Projection
+|         {
+|             pinned : $crate :: __pin_project_make_unsafe_field_proj!
+|             (#[pin] pinned), unpinned : $crate ::
+|             __pin_project_make_unsafe_field_proj! (unpinned)
+|         }
+|     }
+| }`
+> expanding `__pin_project_make_unsafe_field_proj! { #[pin] pinned }`
+> to `$crate :: __private :: Pin :: new_unchecked(pinned)`
+> expanding `__pin_project_make_unsafe_field_proj! { unpinned }`
+> to `unpinned`
+> expanding `__pin_project_struct_make_proj_method! { [ProjectionRef] [] [project_ref get_ref] [T, U] { #[pin]  pinned,  unpinned } }`
+> to `#[doc(hidden)] #[inline]  fn project_ref < '__pin >
+| (self : $crate :: __private :: Pin < & '__pin Self > ,) -> ProjectionRef <
+| '__pin, T, U >
+| {
+|     unsafe
+|     {
+|         let Self { pinned, unpinned } = self.get_ref (); ProjectionRef
+|         {
+|             pinned : $crate :: __pin_project_make_unsafe_field_proj!
+|             (#[pin] pinned), unpinned : $crate ::
+|             __pin_project_make_unsafe_field_proj! (unpinned)
+|         }
+|     }
+| }`
+> expanding `__pin_project_make_unsafe_field_proj! { #[pin] pinned }`
+> to `$crate :: __private :: Pin :: new_unchecked(pinned)`
+> expanding `__pin_project_make_unsafe_field_proj! { unpinned }`
+> to `unpinned`
+> expanding `__pin_project_struct_make_proj_replace_method! { [] [] [ProjectionReplace] [T, U] { #[pin]  pinned,  unpinned } }`
+> to ``
+> expanding `__pin_project_make_unpin_impl! { [] [ Struct] [T, U] [T, U] [] pinned : $crate ::
+| __pin_project_make_unpin_bound! (#[pin] T), unpinned : $crate ::
+| __pin_project_make_unpin_bound! (U) }`
+> to `#[allow(non_snake_case)]  struct __Origin < '__pin, T, U >
+| {
+|     __dummy_lifetime : $crate :: __private :: PhantomData < & '__pin ()> ,
+|     pinned : $crate :: __pin_project_make_unpin_bound! (#[pin] T), unpinned :
+|     $crate :: __pin_project_make_unpin_bound! (U)
+| } impl < '__pin, T, U > $crate :: __private :: Unpin for Struct < T, U > where
+| $crate :: __private :: PinnedFieldsOf < __Origin < '__pin, T, U >> : $crate ::
+| __private :: Unpin {}`
+> expanding `__pin_project_make_unpin_bound! { #[pin] T }`
+> to `T`
+> expanding `__pin_project_make_unpin_bound! { U }`
+> to `$crate :: __private :: AlwaysUnpin < U >`
+> expanding `__pin_project_make_drop_impl! { [Struct] [T, U] [T, U] [] }`
+> to `trait MustNotImplDrop {} #[allow(clippy :: drop_bounds, drop_bounds)] impl < T
+| : ? $crate :: __private :: Sized + $crate :: __private :: Drop >
+| MustNotImplDrop for T {} impl < T, U > MustNotImplDrop for Struct < T, U > {}`
+== 1294:1
+> expanding `pin_project! { #[project = EnumProj] #[project_ref = EnumProjRef] #[project(!Unpin)] enum
+| Enum<T, U> { Pinned { #[pin] pinned: T }, Unpinned { unpinned: U }, } }`
+> to `$crate :: __pin_project_internal!
+| {
+|     [] [] [] [] [] #[project = EnumProj] #[project_ref = EnumProjRef]
+|     #[project(!Unpin)] enum Enum<T, U>
+|     { Pinned { #[pin] pinned: T }, Unpinned { unpinned: U }, }
+| }`
+> expanding `__pin_project_internal! { [] [] [] [] [] #[project = EnumProj] #[project_ref = EnumProjRef]
+| #[project(!Unpin)] enum Enum<T, U>
+| { Pinned { #[pin] pinned: T }, Unpinned { unpinned: U }, } }`
+> to `$crate :: __pin_project_internal!
+| {
+|     [EnumProj] [] [] [] [] #[project_ref = EnumProjRef] #[project(!Unpin)]
+|     enum Enum<T, U> { Pinned { #[pin] pinned: T }, Unpinned { unpinned: U }, }
+| }`
+> expanding `__pin_project_internal! { [EnumProj] [] [] [] [] #[project_ref = EnumProjRef] #[project(!Unpin)] enum
+| Enum<T, U> { Pinned { #[pin] pinned: T }, Unpinned { unpinned: U }, } }`
+> to `$crate :: __pin_project_internal!
+| {
+|     [EnumProj] [EnumProjRef] [] [] [] #[project(!Unpin)] enum Enum<T, U>
+|     { Pinned { #[pin] pinned: T }, Unpinned { unpinned: U }, }
+| }`
+> expanding `__pin_project_internal! { [EnumProj] [EnumProjRef] [] [] [] #[project(!Unpin)] enum Enum<T, U>
+| { Pinned { #[pin] pinned: T }, Unpinned { unpinned: U }, } }`
+> to `$crate :: __pin_project_internal!
+| {
+|     [EnumProj] [EnumProjRef] [] [! Unpin] [] enum Enum<T, U>
+|     { Pinned { #[pin] pinned: T }, Unpinned { unpinned: U }, }
+| }`
+> expanding `__pin_project_internal! { [EnumProj] [EnumProjRef] [] [! Unpin] [] enum Enum<T, U>
+| { Pinned { #[pin] pinned: T }, Unpinned { unpinned: U }, } }`
+> to `$crate :: __pin_project_parse_generics!
+| {
+|     [EnumProj] [EnumProjRef] [] [Unpin] [] [ enum Enum ] <T, U>
+|     { Pinned { #[pin] pinned: T }, Unpinned { unpinned: U }, }
+| }`
+> expanding `__pin_project_parse_generics! { [EnumProj] [EnumProjRef] [] [Unpin] [] [ enum Enum ] <T, U>
+| { Pinned { #[pin] pinned: T }, Unpinned { unpinned: U }, } }`
+> to `$crate :: __pin_project_expand!
+| {
+|     [EnumProj] [EnumProjRef] [] [Unpin] [] [ enum Enum] [< T, U >] [T, U]
+|     [T, U] [] { Pinned { #[pin] pinned: T }, Unpinned { unpinned: U }, }
+| }`
+> expanding `__pin_project_expand! { [EnumProj] [EnumProjRef] [] [Unpin] [] [ enum Enum] [< T, U >] [T, U] [T, U]
+| [] { Pinned { #[pin] pinned: T }, Unpinned { unpinned: U }, } }`
+> to `$crate :: __pin_project_reconstruct!
+| {
+|     [ enum Enum] [< T, U >] [T, U] [T, U] []
+|     { Pinned { #[pin] pinned: T }, Unpinned { unpinned: U }, }
+| } $crate :: __pin_project_make_proj_ty!
+| {
+|     [EnumProj] [ enum Enum] [__pin_project_make_proj_field_mut] [T, U] [T, U]
+|     [] { Pinned { #[pin] pinned: T }, Unpinned { unpinned: U }, }
+| } $crate :: __pin_project_make_proj_ty!
+| {
+|     [EnumProjRef] [ enum Enum] [__pin_project_make_proj_field_ref] [T, U]
+|     [T, U] [] { Pinned { #[pin] pinned: T }, Unpinned { unpinned: U }, }
+| } $crate :: __pin_project_make_proj_replace_ty!
+| {
+|     [] [ enum] [__pin_project_make_proj_field_replace] [T, U] [T, U] []
+|     { Pinned { #[pin] pinned: T }, Unpinned { unpinned: U }, }
+| } $crate :: __pin_project_constant!
+| {
+|     [ enum Enum] [EnumProj] [EnumProjRef] [] [Unpin] [] [< T, U >] [T, U]
+|     [T, U] [] { Pinned { #[pin] pinned: T }, Unpinned { unpinned: U }, }
+| }`
+> expanding `__pin_project_reconstruct! { [ enum Enum] [< T, U >] [T, U] [T, U] []
+| { Pinned { #[pin] pinned: T }, Unpinned { unpinned: U }, } }`
+> to ` enum Enum < T, U > { Pinned { pinned : T }, Unpinned { unpinned : U } }`
+> expanding `__pin_project_make_proj_ty! { [EnumProj] [ enum Enum] [__pin_project_make_proj_field_mut] [T, U] [T, U] []
+| { Pinned { #[pin] pinned: T }, Unpinned { unpinned: U }, } }`
+> to `$crate :: __pin_project_make_proj_ty_body!
+| {
+|     [EnumProj] [ enum Enum] [T, U] [T, U] []
+|     [Pinned
+|     { pinned : $crate :: __pin_project_make_proj_field_mut ! (#[pin] T) },
+|     Unpinned { unpinned : $crate :: __pin_project_make_proj_field_mut ! (U) }]
+| }`
+> expanding `__pin_project_make_proj_ty_body! { [EnumProj] [ enum Enum] [T, U] [T, U] []
+| [Pinned { pinned : $crate :: __pin_project_make_proj_field_mut ! (#[pin] T) },
+| Unpinned { unpinned : $crate :: __pin_project_make_proj_field_mut ! (U) }] }`
+> to `#[doc(hidden)]
+| #[allow(dead_code, single_use_lifetimes, clippy :: unknown_clippy_lints,
+| clippy :: absolute_paths, clippy :: min_ident_chars, clippy :: mut_mut, clippy
+| :: redundant_pub_crate, clippy :: ref_option_ref, clippy ::
+| single_char_lifetime_names, clippy :: type_repetition_in_bounds)]  enum
+| EnumProj < '__pin, T, U > where Enum < T, U > : '__pin
+| {
+|     Pinned
+|     { pinned : $crate :: __pin_project_make_proj_field_mut ! (#[pin] T) },
+|     Unpinned { unpinned : $crate :: __pin_project_make_proj_field_mut ! (U) }
+| }`
+> expanding `__pin_project_make_proj_field_mut! { #[pin] T }`
+> to `$crate :: __private :: Pin < & '__pin mut (T)>`
+> expanding `__pin_project_make_proj_field_mut! { U }`
+> to `& '__pin mut (U)`
+> expanding `__pin_project_make_proj_ty! { [EnumProjRef] [ enum Enum] [__pin_project_make_proj_field_ref] [T, U] [T, U]
+| [] { Pinned { #[pin] pinned: T }, Unpinned { unpinned: U }, } }`
+> to `$crate :: __pin_project_make_proj_ty_body!
+| {
+|     [EnumProjRef] [ enum Enum] [T, U] [T, U] []
+|     [Pinned
+|     { pinned : $crate :: __pin_project_make_proj_field_ref ! (#[pin] T) },
+|     Unpinned { unpinned : $crate :: __pin_project_make_proj_field_ref ! (U) }]
+| }`
+> expanding `__pin_project_make_proj_ty_body! { [EnumProjRef] [ enum Enum] [T, U] [T, U] []
+| [Pinned { pinned : $crate :: __pin_project_make_proj_field_ref ! (#[pin] T) },
+| Unpinned { unpinned : $crate :: __pin_project_make_proj_field_ref ! (U) }] }`
+> to `#[doc(hidden)]
+| #[allow(dead_code, single_use_lifetimes, clippy :: unknown_clippy_lints,
+| clippy :: absolute_paths, clippy :: min_ident_chars, clippy :: mut_mut, clippy
+| :: redundant_pub_crate, clippy :: ref_option_ref, clippy ::
+| single_char_lifetime_names, clippy :: type_repetition_in_bounds)]  enum
+| EnumProjRef < '__pin, T, U > where Enum < T, U > : '__pin
+| {
+|     Pinned
+|     { pinned : $crate :: __pin_project_make_proj_field_ref ! (#[pin] T) },
+|     Unpinned { unpinned : $crate :: __pin_project_make_proj_field_ref ! (U) }
+| }`
+> expanding `__pin_project_make_proj_field_ref! { #[pin] T }`
+> to `$crate :: __private :: Pin < & '__pin (T)>`
+> expanding `__pin_project_make_proj_field_ref! { U }`
+> to `& '__pin (U)`
+> expanding `__pin_project_make_proj_replace_ty! { [] [ enum] [__pin_project_make_proj_field_replace] [T, U] [T, U] []
+| { Pinned { #[pin] pinned: T }, Unpinned { unpinned: U }, } }`
+> to ``
+> expanding `__pin_project_constant! { [ enum Enum] [EnumProj] [EnumProjRef] [] [Unpin] [] [< T, U >] [T, U] [T, U]
+| [] { Pinned { #[pin] pinned: T }, Unpinned { unpinned: U }, } }`
+> to `#[allow(single_use_lifetimes, clippy :: unknown_clippy_lints, clippy ::
+| absolute_paths, clippy :: min_ident_chars, clippy ::
+| single_char_lifetime_names, clippy :: used_underscore_binding)] const _ : () =
+| {
+|     impl < T, U > Enum < T, U >
+|     {
+|         $crate :: __pin_project_enum_make_proj_method!
+|         {
+|             [EnumProj] [] [project get_unchecked_mut mut] [T, U]
+|             { Pinned { #[pin] pinned }, Unpinned { unpinned } }
+|         } $crate :: __pin_project_enum_make_proj_method!
+|         {
+|             [EnumProjRef] [] [project_ref get_ref] [T, U]
+|             { Pinned { #[pin] pinned }, Unpinned { unpinned } }
+|         } $crate :: __pin_project_enum_make_proj_replace_method!
+|         { [] [] [T, U] { Pinned { #[pin] pinned }, Unpinned { unpinned } } }
+|     } $crate :: __pin_project_make_unpin_impl!
+|     {
+|         [Unpin] [ Enum] [T, U] [T, U] [] Pinned :
+|         ($crate :: __pin_project_make_unpin_bound! (#[pin] T)), Unpinned :
+|         ($crate :: __pin_project_make_unpin_bound! (U))
+|     } $crate :: __pin_project_make_drop_impl! { [Enum] [T, U] [T, U] [] }
+| };`
+> expanding `__pin_project_enum_make_proj_method! { [EnumProj] [] [project get_unchecked_mut mut] [T, U]
+| { Pinned { #[pin] pinned }, Unpinned { unpinned } } }`
+> to `#[doc(hidden)] #[inline]  fn project < '__pin >
+| (self : $crate :: __private :: Pin < & '__pin mut Self > ,) -> EnumProj <
+| '__pin, T, U >
+| {
+|     unsafe
+|     {
+|         match self.get_unchecked_mut ()
+|         {
+|             Self :: Pinned { pinned }=>
+|             {
+|                 EnumProj :: Pinned
+|                 {
+|                     pinned : $crate :: __pin_project_make_unsafe_field_proj!
+|                     (#[pin] pinned)
+|                 }
+|             }, Self :: Unpinned { unpinned }=>
+|             {
+|                 EnumProj :: Unpinned
+|                 {
+|                     unpinned : $crate :: __pin_project_make_unsafe_field_proj!
+|                     (unpinned)
+|                 }
+|             }
+|         }
+|     }
+| }`
+> expanding `__pin_project_make_unsafe_field_proj! { #[pin] pinned }`
+> to `$crate :: __private :: Pin :: new_unchecked(pinned)`
+> expanding `__pin_project_make_unsafe_field_proj! { unpinned }`
+> to `unpinned`
+> expanding `__pin_project_enum_make_proj_method! { [EnumProjRef] [] [project_ref get_ref] [T, U]
+| { Pinned { #[pin] pinned }, Unpinned { unpinned } } }`
+> to `#[doc(hidden)] #[inline]  fn project_ref < '__pin >
+| (self : $crate :: __private :: Pin < & '__pin Self > ,) -> EnumProjRef <
+| '__pin, T, U >
+| {
+|     unsafe
+|     {
+|         match self.get_ref ()
+|         {
+|             Self :: Pinned { pinned }=>
+|             {
+|                 EnumProjRef :: Pinned
+|                 {
+|                     pinned : $crate :: __pin_project_make_unsafe_field_proj!
+|                     (#[pin] pinned)
+|                 }
+|             }, Self :: Unpinned { unpinned }=>
+|             {
+|                 EnumProjRef :: Unpinned
+|                 {
+|                     unpinned : $crate :: __pin_project_make_unsafe_field_proj!
+|                     (unpinned)
+|                 }
+|             }
+|         }
+|     }
+| }`
+> expanding `__pin_project_make_unsafe_field_proj! { #[pin] pinned }`
+> to `$crate :: __private :: Pin :: new_unchecked(pinned)`
+> expanding `__pin_project_make_unsafe_field_proj! { unpinned }`
+> to `unpinned`
+> expanding `__pin_project_enum_make_proj_replace_method! { [] [] [T, U] { Pinned { #[pin] pinned }, Unpinned { unpinned } } }`
+> to ``
+> expanding `__pin_project_make_unpin_impl! { [Unpin] [ Enum] [T, U] [T, U] [] Pinned :
+| ($crate :: __pin_project_make_unpin_bound! (#[pin] T)), Unpinned :
+| ($crate :: __pin_project_make_unpin_bound! (U)) }`
+> to `#[doc(hidden)] impl < '__pin, T, U > $crate :: __private :: Unpin for Enum <
+| T, U > where
+| ($crate :: __private :: PhantomData < & '__pin ()> , $crate :: __private ::
+| PhantomPinned,): $crate :: __private :: Unpin {}`
+> expanding `__pin_project_make_drop_impl! { [Enum] [T, U] [T, U] [] }`
+> to `trait MustNotImplDrop {} #[allow(clippy :: drop_bounds, drop_bounds)] impl < T
+| : ? $crate :: __private :: Sized + $crate :: __private :: Drop >
+| MustNotImplDrop for T {} impl < T, U > MustNotImplDrop for Enum < T, U > {}`
+== 1304:1
+> expanding `pin_project! { #[project_replace = ReplaceProj] pub struct WithDrop<'a, T: Clone> where T:
+| Send { #[pin] field: &'a T, other: u8, } impl<'a, T: Clone> PinnedDrop for
+| WithDrop<'a, T> where T: Send { fn drop(this: Pin<&mut Self>) {} } }`
+> to `$crate :: __pin_project_internal!
+| {
+|     [] [] [] [] [] #[project_replace = ReplaceProj] pub struct WithDrop<'a, T:
+|     Clone> where T: Send { #[pin] field: &'a T, other: u8, } impl<'a, T:
+|     Clone> PinnedDrop for WithDrop<'a, T> where T: Send
+|     { fn drop(this: Pin<&mut Self>) {} }
+| }`
+> expanding `__pin_project_internal! { [] [] [] [] [] #[project_replace = ReplaceProj] pub struct WithDrop<'a, T:
+| Clone> where T: Send { #[pin] field: &'a T, other: u8, } impl<'a, T: Clone>
+| PinnedDrop for WithDrop<'a, T> where T: Send
+| { fn drop(this: Pin<&mut Self>) {} } }`
+> to `$crate :: __pin_project_internal!
+| {
+|     [] [] [ReplaceProj] [] [] pub struct WithDrop<'a, T: Clone> where T: Send
+|     { #[pin] field: &'a T, other: u8, } impl<'a, T: Clone> PinnedDrop for
+|     WithDrop<'a, T> where T: Send { fn drop(this: Pin<&mut Self>) {} }
+| }`
+> expanding `__pin_project_internal! { [] [] [ReplaceProj] [] [] pub struct WithDrop<'a, T: Clone> where T: Send
+| { #[pin] field: &'a T, other: u8, } impl<'a, T: Clone> PinnedDrop for
+| WithDrop<'a, T> where T: Send { fn drop(this: Pin<&mut Self>) {} } }`
+> to `$crate :: __pin_project_parse_generics!
+| {
+|     [] [] [ReplaceProj] [] [] [pub struct WithDrop pub(crate)] <'a, T: Clone>
+|     where T: Send { #[pin] field: &'a T, other: u8, } impl<'a, T: Clone>
+|     PinnedDrop for WithDrop<'a, T> where T: Send
+|     { fn drop(this: Pin<&mut Self>) {} }
+| }`
+> expanding `__pin_project_parse_generics! { [] [] [ReplaceProj] [] [] [pub struct WithDrop pub(crate)] <'a, T: Clone>
+| where T: Send { #[pin] field: &'a T, other: u8, } impl<'a, T: Clone>
+| PinnedDrop for WithDrop<'a, T> where T: Send
+| { fn drop(this: Pin<&mut Self>) {} } }`
+> to `$crate :: __pin_project_expand!
+| {
+|     [] [] [ReplaceProj] [] [pub(crate)] [pub struct WithDrop]
+|     [< 'a, T : Clone >] ['a, T : Clone] ['a, T] [where T : Send]
+|     { #[pin] field: &'a T, other: u8, } impl <'a, T: Clone> PinnedDrop for
+|     WithDrop<'a, T> where T: Send { fn drop(this: Pin<&mut Self>) {} }
+| }`
+> expanding `__pin_project_expand! { [] [] [ReplaceProj] [] [pub(crate)] [pub struct WithDrop] [< 'a, T : Clone >]
+| ['a, T : Clone] ['a, T] [where T : Send] { #[pin] field: &'a T, other: u8, }
+| impl <'a, T: Clone> PinnedDrop for WithDrop<'a, T> where T: Send
+| { fn drop(this: Pin<&mut Self>) {} } }`
+> to `$crate :: __pin_project_reconstruct!
+| {
+|     [pub struct WithDrop] [< 'a, T : Clone >] ['a, T : Clone] ['a, T]
+|     [where T : Send] { #[pin] field: &'a T, other: u8, }
+| } $crate :: __pin_project_make_proj_ty!
+| {
+|     [] [pub(crate) struct WithDrop] [__pin_project_make_proj_field_mut]
+|     ['a, T : Clone] ['a, T] [where T : Send]
+|     { #[pin] field: &'a T, other: u8, }
+| } $crate :: __pin_project_make_proj_ty!
+| {
+|     [] [pub(crate) struct WithDrop] [__pin_project_make_proj_field_ref]
+|     ['a, T : Clone] ['a, T] [where T : Send]
+|     { #[pin] field: &'a T, other: u8, }
+| } $crate :: __pin_project_make_proj_replace_ty!
+| {
+|     [ReplaceProj] [pub(crate) struct] [__pin_project_make_proj_field_replace]
+|     ['a, T : Clone] ['a, T] [where T : Send]
+|     { #[pin] field: &'a T, other: u8, }
+| } $crate :: __pin_project_constant!
+| {
+|     [pub struct WithDrop] [] [] [ReplaceProj] [] [pub(crate)]
+|     [< 'a, T : Clone >] ['a, T : Clone] ['a, T] [where T : Send]
+|     { #[pin] field: &'a T, other: u8, } impl <'a, T: Clone> PinnedDrop for
+|     WithDrop<'a, T> where T: Send { fn drop(this: Pin<&mut Self>) {} }
+| }`
+> expanding `__pin_project_reconstruct! { [pub struct WithDrop] [< 'a, T : Clone >] ['a, T : Clone] ['a, T]
+| [where T : Send] { #[pin] field: &'a T, other: u8, } }`
+> to `pub struct WithDrop < 'a, T : Clone > where T : Send
+| {  field : &'a T,  other : u8 }`
+> expanding `__pin_project_make_proj_ty! { [] [pub(crate) struct WithDrop] [__pin_project_make_proj_field_mut]
+| ['a, T : Clone] ['a, T] [where T : Send] { #[pin] field: &'a T, other: u8, } }`
+> to ``
+> expanding `__pin_project_make_proj_ty! { [] [pub(crate) struct WithDrop] [__pin_project_make_proj_field_ref]
+| ['a, T : Clone] ['a, T] [where T : Send] { #[pin] field: &'a T, other: u8, } }`
+> to ``
+> expanding `__pin_project_make_proj_replace_ty! { [ReplaceProj] [pub(crate) struct] [__pin_project_make_proj_field_replace]
+| ['a, T : Clone] ['a, T] [where T : Send] { #[pin] field: &'a T, other: u8, } }`
+> to `$crate :: __pin_project_make_proj_replace_ty_body!
+| {
+|     [ReplaceProj] [pub(crate) struct] ['a, T : Clone] ['a, T] [where T : Send]
+|     [ field : $crate :: __pin_project_make_proj_field_replace !
+|     (#[pin] &'a T),  other : $crate :: __pin_project_make_proj_field_replace !
+|     (u8)]
+| }`
+> expanding `__pin_project_make_proj_replace_ty_body! { [ReplaceProj] [pub(crate) struct] ['a, T : Clone] ['a, T] [where T : Send]
+| [ field : $crate :: __pin_project_make_proj_field_replace ! (#[pin] &'a T), 
+| other : $crate :: __pin_project_make_proj_field_replace ! (u8)] }`
+> to `#[doc(hidden)]
+| #[allow(dead_code, single_use_lifetimes, clippy :: unknown_clippy_lints,
+| clippy :: absolute_paths, clippy :: min_ident_chars, clippy :: mut_mut, clippy
+| :: redundant_pub_crate, clippy :: single_char_lifetime_names, clippy ::
+| type_repetition_in_bounds)] pub(crate) struct ReplaceProj < 'a, T : Clone >
+| where T : Send
+| {
+|      field : $crate :: __pin_project_make_proj_field_replace ! (#[pin] &'a T),
+|      other : $crate :: __pin_project_make_proj_field_replace ! (u8)
+| }`
+> expanding `__pin_project_make_proj_field_replace! { #[pin] &'a T }`
+> to `$crate :: __private :: PhantomData < &'a T >`
+> expanding `__pin_project_make_proj_field_replace! { u8 }`
+> to `u8`
+> expanding `__pin_project_constant! { [pub struct WithDrop] [] [] [ReplaceProj] [] [pub(crate)] [< 'a, T : Clone >]
+| ['a, T : Clone] ['a, T] [where T : Send] { #[pin] field: &'a T, other: u8, }
+| impl <'a, T: Clone> PinnedDrop for WithDrop<'a, T> where T: Send
+| { fn drop(this: Pin<&mut Self>) {} } }`
+> to `#[allow(explicit_outlives_requirements, single_use_lifetimes, clippy ::
+| unknown_clippy_lints, clippy :: absolute_paths, clippy :: min_ident_chars,
+| clippy :: redundant_pub_crate, clippy :: single_char_lifetime_names, clippy ::
+| used_underscore_binding)] const _ : () =
+| {
+|     $crate :: __pin_project_make_proj_ty!
+|     {
+|         [Projection] [pub(crate) struct WithDrop]
+|         [__pin_project_make_proj_field_mut] ['a, T : Clone] ['a, T]
+|         [where T : Send] { #[pin]  field : &'a T,  other : u8 }
+|     } $crate :: __pin_project_make_proj_ty!
+|     {
+|         [ProjectionRef] [pub(crate) struct WithDrop]
+|         [__pin_project_make_proj_field_ref] ['a, T : Clone] ['a, T]
+|         [where T : Send] { #[pin]  field : &'a T,  other : u8 }
+|     } impl < 'a, T : Clone > WithDrop < 'a, T > where T : Send
+|     {
+|         $crate :: __pin_project_struct_make_proj_method!
+|         {
+|             [Projection] [pub(crate)] [project get_unchecked_mut mut] ['a, T]
+|             { #[pin]  field,  other }
+|         } $crate :: __pin_project_struct_make_proj_method!
+|         {
+|             [ProjectionRef] [pub(crate)] [project_ref get_ref] ['a, T]
+|             { #[pin]  field,  other }
+|         } $crate :: __pin_project_struct_make_proj_replace_method!
+|         {
+|             [ReplaceProj] [pub(crate)] [ProjectionReplace] ['a, T]
+|             { #[pin]  field,  other }
+|         }
+|     } $crate :: __pin_project_make_unpin_impl!
+|     {
+|         [] [pub WithDrop] ['a, T : Clone] ['a, T] [where T : Send] field :
+|         $crate :: __pin_project_make_unpin_bound! (#[pin] &'a T), other :
+|         $crate :: __pin_project_make_unpin_bound! (u8)
+|     } $crate :: __pin_project_make_drop_impl!
+|     {
+|         [WithDrop] ['a, T : Clone] ['a, T] [where T : Send] impl <'a, T:
+|         Clone> PinnedDrop for WithDrop<'a, T> where T: Send
+|         { fn drop(this: Pin<&mut Self>) {} }
+|     } #[forbid(unaligned_references, safe_packed_borrows)] fn
+|     __assert_not_repr_packed < 'a, T : Clone > (this : & WithDrop < 'a, T >)
+|     where T : Send { let _ = & this.field; let _ = & this.other; }
+| };`
+> expanding `__pin_project_make_proj_ty! { [Projection] [pub(crate) struct WithDrop] [__pin_project_make_proj_field_mut]
+| ['a, T : Clone] ['a, T] [where T : Send]
+| { #[pin]  field : &'a T,  other : u8 } }`
+> to `$crate :: __pin_project_make_proj_ty_body!
+| {
+|     [Projection] [pub(crate) struct WithDrop] ['a, T : Clone] ['a, T]
+|     [where T : Send]
+|     [ field : $crate :: __pin_project_make_proj_field_mut ! (#[pin] &'a T), 
+|     other : $crate :: __pin_project_make_proj_field_mut ! (u8)]
+| }`
+> expanding `__pin_project_make_proj_ty_body! { [Projection] [pub(crate) struct WithDrop] ['a, T : Clone] ['a, T]
+| [where T : Send]
+| [ field : $crate :: __pin_project_make_proj_field_mut ! (#[pin] &'a T),  other
+| : $crate :: __pin_project_make_proj_field_mut ! (u8)] }`
+> to `#[doc(hidden)]
+| #[allow(dead_code, single_use_lifetimes, clippy :: unknown_clippy_lints,
+| clippy :: absolute_paths, clippy :: min_ident_chars, clippy :: mut_mut, clippy
+| :: redundant_pub_crate, clippy :: ref_option_ref, clippy ::
+| single_char_lifetime_names, clippy :: type_repetition_in_bounds)] pub(crate)
+| struct Projection < '__pin, 'a, T : Clone > where WithDrop < 'a, T > : '__pin,
+| T : Send
+| {
+|      field : $crate :: __pin_project_make_proj_field_mut ! (#[pin] &'a T), 
+|     other : $crate :: __pin_project_make_proj_field_mut ! (u8)
+| }`
+> expanding `__pin_project_make_proj_field_mut! { #[pin] &'a T }`
+> to `$crate :: __private :: Pin < & '__pin mut (&'a T)>`
+> expanding `__pin_project_make_proj_field_mut! { u8 }`
+> to `& '__pin mut (u8)`
+> expanding `__pin_project_make_proj_ty! { [ProjectionRef] [pub(crate) struct WithDrop]
+| [__pin_project_make_proj_field_ref] ['a, T : Clone] ['a, T] [where T : Send]
+| { #[pin]  field : &'a T,  other : u8 } }`
+> to `$crate :: __pin_project_make_proj_ty_body!
+| {
+|     [ProjectionRef] [pub(crate) struct WithDrop] ['a, T : Clone] ['a, T]
+|     [where T : Send]
+|     [ field : $crate :: __pin_project_make_proj_field_ref ! (#[pin] &'a T), 
+|     other : $crate :: __pin_project_make_proj_field_ref ! (u8)]
+| }`
+> expanding `__pin_project_make_proj_ty_body! { [ProjectionRef] [pub(crate) struct WithDrop] ['a, T : Clone] ['a, T]
+| [where T : Send]
+| [ field : $crate :: __pin_project_make_proj_field_ref ! (#[pin] &'a T),  other
+| : $crate :: __pin_project_make_proj_field_ref ! (u8)] }`
+> to `#[doc(hidden)]
+| #[allow(dead_code, single_use_lifetimes, clippy :: unknown_clippy_lints,
+| clippy :: absolute_paths, clippy :: min_ident_chars, clippy :: mut_mut, clippy
+| :: redundant_pub_crate, clippy :: ref_option_ref, clippy ::
+| single_char_lifetime_names, clippy :: type_repetition_in_bounds)] pub(crate)
+| struct ProjectionRef < '__pin, 'a, T : Clone > where WithDrop < 'a, T > :
+| '__pin, T : Send
+| {
+|      field : $crate :: __pin_project_make_proj_field_ref ! (#[pin] &'a T), 
+|     other : $crate :: __pin_project_make_proj_field_ref ! (u8)
+| }`
+> expanding `__pin_project_make_proj_field_ref! { #[pin] &'a T }`
+> to `$crate :: __private :: Pin < & '__pin (&'a T)>`
+> expanding `__pin_project_make_proj_field_ref! { u8 }`
+> to `& '__pin (u8)`
+> expanding `__pin_project_struct_make_proj_method! { [Projection] [pub(crate)] [project get_unchecked_mut mut] ['a, T]
+| { #[pin]  field,  other } }`
+> to `#[doc(hidden)] #[inline] pub(crate) fn project < '__pin >
+| (self : $crate :: __private :: Pin < & '__pin mut Self > ,) -> Projection <
+| '__pin, 'a, T >
+| {
+|     unsafe
+|     {
+|         let Self { field, other } = self.get_unchecked_mut (); Projection
+|         {
+|             field : $crate :: __pin_project_make_unsafe_field_proj!
+|             (#[pin] field), other : $crate ::
+|             __pin_project_make_unsafe_field_proj! (other)
+|         }
+|     }
+| }`
+> expanding `__pin_project_make_unsafe_field_proj! { #[pin] field }`
+> to `$crate :: __private :: Pin :: new_unchecked(field)`
+> expanding `__pin_project_make_unsafe_field_proj! { other }`
+> to `other`
+> expanding `__pin_project_struct_make_proj_method! { [ProjectionRef] [pub(crate)] [project_ref get_ref] ['a, T]
+| { #[pin]  field,  other } }`
+> to `#[doc(hidden)] #[inline] pub(crate) fn project_ref < '__pin >
+| (self : $crate :: __private :: Pin < & '__pin Self > ,) -> ProjectionRef <
+| '__pin, 'a, T >
+| {
+|     unsafe
+|     {
+|         let Self { field, other } = self.get_ref (); ProjectionRef
+|         {
+|             field : $crate :: __pin_project_make_unsafe_field_proj!
+|             (#[pin] field), other : $crate ::
+|             __pin_project_make_unsafe_field_proj! (other)
+|         }
+|     }
+| }`
+> expanding `__pin_project_make_unsafe_field_proj! { #[pin] field }`
+> to `$crate :: __private :: Pin :: new_unchecked(field)`
+> expanding `__pin_project_make_unsafe_field_proj! { other }`
+> to `other`
+> expanding `__pin_project_struct_make_proj_replace_method! { [ReplaceProj] [pub(crate)] [ProjectionReplace] ['a, T]
+| { #[pin]  field,  other } }`
+> to `#[doc(hidden)] #[inline] pub(crate) fn
+| project_replace(self : $crate :: __private :: Pin < & mut Self > , replacement
+| : Self,) -> ReplaceProj < 'a, T >
+| {
+|     unsafe
+|     {
+|         let __self_ptr : * mut Self = self.get_unchecked_mut(); let __guard =
+|         $crate :: __private :: UnsafeOverwriteGuard ::
+|         new(__self_ptr, replacement); let Self { field, other } = & mut *
+|         __self_ptr; $crate :: __pin_project_make_proj_replace_block!
+|         { [ReplaceProj] { #[pin] field, other } }
+|     }
+| }`
+> expanding `__pin_project_make_proj_replace_block! { [ReplaceProj] { #[pin] field, other } }`
+> to `let result = ReplaceProj
+| {
+|     field : $crate :: __pin_project_make_replace_field_proj! (#[pin] field),
+|     other : $crate :: __pin_project_make_replace_field_proj! (other)
+| };
+| {
+|     ($crate :: __pin_project_make_unsafe_drop_in_place_guard! (#[pin] field),
+|     $crate :: __pin_project_make_unsafe_drop_in_place_guard! (other),);
+| } result`
+> expanding `__pin_project_make_replace_field_proj! { #[pin] field }`
+> to `$crate :: __private :: PhantomData`
+> expanding `__pin_project_make_replace_field_proj! { other }`
+> to `$crate :: __private :: ptr :: read(other)`
+> expanding `__pin_project_make_unsafe_drop_in_place_guard! { #[pin] field }`
+> to `$crate :: __private :: UnsafeDropInPlaceGuard :: new(field)`
+> expanding `__pin_project_make_unsafe_drop_in_place_guard! { other }`
+> to `()`
+> expanding `__pin_project_make_unpin_impl! { [] [pub WithDrop] ['a, T : Clone] ['a, T] [where T : Send] field : $crate ::
+| __pin_project_make_unpin_bound! (#[pin] &'a T), other : $crate ::
+| __pin_project_make_unpin_bound! (u8) }`
+> to `#[allow(non_snake_case)] pub struct __Origin < '__pin, 'a, T : Clone > where T
+| : Send
+| {
+|     __dummy_lifetime : $crate :: __private :: PhantomData < & '__pin ()> ,
+|     field : $crate :: __pin_project_make_unpin_bound! (#[pin] &'a T), other :
+|     $crate :: __pin_project_make_unpin_bound! (u8)
+| } impl < '__pin, 'a, T : Clone > $crate :: __private :: Unpin for WithDrop <
+| 'a, T > where $crate :: __private :: PinnedFieldsOf < __Origin < '__pin, 'a, T
+| >> : $crate :: __private :: Unpin, T : Send {}`
+> expanding `__pin_project_make_unpin_bound! { #[pin] &'a T }`
+> to `&'a T`
+> expanding `__pin_project_make_unpin_bound! { u8 }`
+> to `$crate :: __private :: AlwaysUnpin < u8 >`
+> expanding `__pin_project_make_drop_impl! { [WithDrop] ['a, T : Clone] ['a, T] [where T : Send] impl <'a, T: Clone>
+| PinnedDrop for WithDrop<'a, T> where T: Send
+| { fn drop(this: Pin<&mut Self>) {} } }`
+> to `impl < 'a, T : Clone > $crate :: __private :: Drop for WithDrop<'a, T> where T
+| : Send
+| {
+|     fn drop(& mut self)
+|     {
+|         fn __drop_inner < 'a, T : Clone >
+|         (this : $crate :: __private :: Pin < & mut WithDrop<'a, T> > ,) where
+|         T : Send { fn __drop_inner() {} } let pinned_self : $crate ::
+|         __private :: Pin < & mut Self > = unsafe
+|         { $crate :: __private :: Pin :: new_unchecked(self) };
+|         __drop_inner(pinned_self);
+|     }
+| }`

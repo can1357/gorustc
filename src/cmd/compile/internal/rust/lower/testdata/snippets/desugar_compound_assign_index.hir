@@ -1,0 +1,4 @@
+extern crate std;
+#[attr = PreludeImport]
+use std::prelude::rust_2024::*;
+fn f(v: &'_ mut Vec<i32>, i: usize) { v[i] += 1; v[i + 1] *= v[i]; }

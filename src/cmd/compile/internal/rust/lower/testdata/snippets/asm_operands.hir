@@ -1,0 +1,175 @@
+extern crate std;
+#[attr = PreludeImport]
+use std::prelude::rust_2024::*;
+use std::arch::asm;
+static S: i32 = 0;
+extern "C" fn callee() { }
+fn f(mut a: u64, b: u64)
+    ->
+        u64 {
+    let c: u64;
+    unsafe {
+        asm!("mov {2}, {0}\nadd {2}, {1}",
+            inout(reg)
+            a,
+            in(reg)
+            b,
+            lateout(reg)
+            c,
+            options(pure, nomem, nostack));
+        asm!("mov eax, {0}", const 5, out("ax") _);
+        asm!("call {0}",
+            sym_fn
+            callee,
+            lateout("ax")
+            _,
+            lateout("cx")
+            _,
+            lateout("dx")
+            _,
+            lateout("si")
+            _,
+            lateout("di")
+            _,
+            lateout("r8")
+            _,
+            lateout("r9")
+            _,
+            lateout("r10")
+            _,
+            lateout("r11")
+            _,
+            lateout("xmm0")
+            _,
+            lateout("xmm1")
+            _,
+            lateout("xmm2")
+            _,
+            lateout("xmm3")
+            _,
+            lateout("xmm4")
+            _,
+            lateout("xmm5")
+            _,
+            lateout("xmm6")
+            _,
+            lateout("xmm7")
+            _,
+            lateout("xmm8")
+            _,
+            lateout("xmm9")
+            _,
+            lateout("xmm10")
+            _,
+            lateout("xmm11")
+            _,
+            lateout("xmm12")
+            _,
+            lateout("xmm13")
+            _,
+            lateout("xmm14")
+            _,
+            lateout("xmm15")
+            _,
+            lateout("zmm16")
+            _,
+            lateout("zmm17")
+            _,
+            lateout("zmm18")
+            _,
+            lateout("zmm19")
+            _,
+            lateout("zmm20")
+            _,
+            lateout("zmm21")
+            _,
+            lateout("zmm22")
+            _,
+            lateout("zmm23")
+            _,
+            lateout("zmm24")
+            _,
+            lateout("zmm25")
+            _,
+            lateout("zmm26")
+            _,
+            lateout("zmm27")
+            _,
+            lateout("zmm28")
+            _,
+            lateout("zmm29")
+            _,
+            lateout("zmm30")
+            _,
+            lateout("zmm31")
+            _,
+            lateout("k0")
+            _,
+            lateout("k1")
+            _,
+            lateout("k2")
+            _,
+            lateout("k3")
+            _,
+            lateout("k4")
+            _,
+            lateout("k5")
+            _,
+            lateout("k6")
+            _,
+            lateout("k7")
+            _,
+            lateout("mm0")
+            _,
+            lateout("mm1")
+            _,
+            lateout("mm2")
+            _,
+            lateout("mm3")
+            _,
+            lateout("mm4")
+            _,
+            lateout("mm5")
+            _,
+            lateout("mm6")
+            _,
+            lateout("mm7")
+            _,
+            lateout("st(0)")
+            _,
+            lateout("st(1)")
+            _,
+            lateout("st(2)")
+            _,
+            lateout("st(3)")
+            _,
+            lateout("st(4)")
+            _,
+            lateout("st(5)")
+            _,
+            lateout("st(6)")
+            _,
+            lateout("st(7)")
+            _,
+            lateout("tmm0")
+            _,
+            lateout("tmm1")
+            _,
+            lateout("tmm2")
+            _,
+            lateout("tmm3")
+            _,
+            lateout("tmm4")
+            _,
+            lateout("tmm5")
+            _,
+            lateout("tmm6")
+            _,
+            lateout("tmm7")
+            _);
+        asm!("lea {0}, [rip + {1}]", out(reg) _, sym_static S);
+        asm!("{0:e}", in(reg) a, options(att_syntax));
+        asm!("", in("cx") a, options(preserves_flags, noreturn));
+    }
+    a + c
+}

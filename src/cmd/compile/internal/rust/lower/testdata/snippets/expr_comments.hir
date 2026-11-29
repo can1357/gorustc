@@ -1,0 +1,16 @@
+extern crate std;
+#[attr = PreludeImport]
+use std::prelude::rust_2024::*;
+// leading comment
+fn f(x: i32)
+    ->
+        i32 {
+    // inside
+    let y = x; // trailing
+    /* block */
+    let z = /* inline */ y + 1;
+    z // tail
+}
+/// documented
+fn g() { }
+/* final */

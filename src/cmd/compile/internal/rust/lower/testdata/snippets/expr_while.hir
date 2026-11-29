@@ -1,0 +1,22 @@
+extern crate std;
+#[attr = PreludeImport]
+use std::prelude::rust_2024::*;
+fn f(mut n: i32)
+    ->
+        i32 {
+    let mut acc = 0;
+    loop { if n > 0 { acc += n; n -= 1; } else { break; } }
+    'outer: loop {
+        if acc > 100 {
+            loop {
+                if n < 10 {
+                    if n == 5 { break 'outer; }
+                    n += 1;
+                    continue;
+                } else { break; }
+            }
+            continue 'outer;
+        } else { break; }
+    }
+    acc
+}

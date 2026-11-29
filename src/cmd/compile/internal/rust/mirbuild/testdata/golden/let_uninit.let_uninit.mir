@@ -1,0 +1,35 @@
+fn let_uninit(_1: bool) -> i32 {
+debug c => _1;
+debug x => _2;
+let _2: i32;
+let _3: ();
+let mut _0: i32;
+let mut _4: bool;
+bb0: {
+StorageLive(_2);
+StorageLive(_3);
+StorageLive(_4);
+_4 = copy _1;
+switchInt(move _4) -> [0: bb2, otherwise: bb1];
+}
+bb1: {
+_2 = const 1_i32;
+_3 = const ();
+goto -> bb4;
+}
+bb2: {
+goto -> bb3;
+}
+bb3: {
+_2 = const 2_i32;
+_3 = const ();
+goto -> bb4;
+}
+bb4: {
+StorageDead(_4);
+StorageDead(_3);
+_0 = copy _2;
+StorageDead(_2);
+return;
+}
+}

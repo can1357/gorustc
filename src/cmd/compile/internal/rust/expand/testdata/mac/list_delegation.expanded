@@ -1,0 +1,15 @@
+#![feature(prelude_import)]
+#![feature(fn_delegation)]
+#![allow(incomplete_features)]
+extern crate std;
+#[prelude_import]
+use std::prelude::rust_2021::*;
+mod m {
+    pub fn a() {}
+    pub fn b() {}
+}
+reuse m::a;
+reuse m::b;
+fn f() {
+    reuse m::a;
+}

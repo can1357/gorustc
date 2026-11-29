@@ -1,0 +1,12 @@
+fn repeat(_1: u8) -> [u8; 8] {
+debug a => _1;
+let mut _0: [u8; 8];
+let mut _2: u8;
+bb0: {
+StorageLive(_2);
+_2 = copy _1;
+_0 = [move _2; 8];
+StorageDead(_2);
+return;
+}
+}

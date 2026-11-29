@@ -1,0 +1,6 @@
+	
+::MetaSized	PathSegment TraitRef
+::PointeeSized	
+::Sized	PathSegment TraitRef
+::main	Block Expr Expr Ty PathSegment
+::{extern#0}	

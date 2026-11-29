@@ -1,0 +1,130 @@
+extern crate std;
+#[attr = PreludeImport]
+use std::prelude::rust_2024::*;
+struct P {
+    x: i32,
+    y: i32,
+}
+#[attr = AutomaticallyDerived]
+#[attr = Doc(DocAttribute {aliases: [], cfg: [], auto_cfg: [],
+auto_cfg_change: [], test_attrs: []})]
+unsafe impl ::core::clone::TrivialClone for P { }
+#[attr = AutomaticallyDerived]
+impl ::core::clone::Clone for P {
+    #[attr = Inline(Hint)]
+    fn clone(&self)
+        -> Self { let _: ::core::clone::AssertParamIsClone<i32>; *self }
+}
+#[attr = AutomaticallyDerived]
+impl ::core::marker::Copy for P { }
+#[attr = AutomaticallyDerived]
+impl ::core::fmt::Debug for P {
+    #[attr = Inline(Hint)]
+    fn fmt(&self, f: &'_ mut ::core::fmt::Formatter<'_>)
+        ->
+            ::core::fmt::Result {
+        ::core::fmt::Formatter::debug_struct_field2_finish(f, "P x y",
+            &self.x, &&self.y)
+    }
+}
+#[attr = AutomaticallyDerived]
+impl ::core::marker::StructuralPartialEq for P { }
+#[attr = AutomaticallyDerived]
+impl ::core::cmp::PartialEq for P {
+    #[attr = Inline(Hint)]
+    fn eq(&self, other: &'_ Self)
+        -> bool { self.x == other.x && self.y == other.y }
+}
+#[attr = AutomaticallyDerived]
+impl ::core::cmp::Eq for P {
+    #[attr = Inline(Hint)]
+    #[attr = Doc(DocAttribute {aliases: [],
+    cfg: [],
+    auto_cfg: [],
+    auto_cfg_change: [],
+    test_attrs: []})]
+    #[attr = Coverage(Off)]
+    fn assert_fields_are_eq(&self) {
+        let _: ::core::cmp::AssertParamIsEq<i32>;
+    }
+}
+#[attr = AutomaticallyDerived]
+impl ::core::hash::Hash for P {
+    #[attr = Inline(Hint)]
+    fn hash<__H>(&self, state: &'_ mut __H) where
+        __H: ::core::hash::Hasher {
+        ::core::hash::Hash::hash(&self.x, state);
+        ::core::hash::Hash::hash(&self.y, state)
+    }
+}
+#[attr = AutomaticallyDerived]
+impl ::core::cmp::PartialOrd for P {
+    #[attr = Inline(Hint)]
+    fn partial_cmp(&self, other: &'_ Self)
+        ->
+            ::core::option::Option<::core::cmp::Ordering> {
+        ::core::option::Option::Some(::core::cmp::Ord::cmp(self, other))
+    }
+}
+#[attr = AutomaticallyDerived]
+impl ::core::cmp::Ord for P {
+    #[attr = Inline(Hint)]
+    fn cmp(&self, other: &'_ Self)
+        ->
+            ::core::cmp::Ordering {
+        match ::core::cmp::Ord::cmp(&self.x, &other.x) {
+            ::core::cmp::Ordering::Equal =>
+                ::core::cmp::Ord::cmp(&self.y, &other.y),
+            cmp => cmp,
+        }
+    }
+}
+#[attr = AutomaticallyDerived]
+impl ::core::default::Default for P {
+    #[attr = Inline(Hint)]
+    fn default()
+        ->
+            Self {
+        P {
+            x: ::core::default::Default::default(),
+            y: ::core::default::Default::default() }
+    }
+}
+enum E {
+    A,
+    B(i32),
+    C {
+            s: String,
+        },
+}
+#[attr = AutomaticallyDerived]
+impl ::core::fmt::Debug for E {
+    #[attr = Inline(Hint)]
+    fn fmt(&self, f: &'_ mut ::core::fmt::Formatter<'_>)
+        ->
+            ::core::fmt::Result {
+        match self {
+            Self::A => ::core::fmt::Formatter::write_str(f, "A"),
+            Self::B(__self_0) =>
+                ::core::fmt::Formatter::debug_struct_field1_finish(f, "B",
+                    &__self_0),
+            Self::C {  s: __self_0 } =>
+                ::core::fmt::Formatter::debug_struct_field1_finish(f, "C s",
+                    &__self_0),
+        }
+    }
+}
+#[attr = AutomaticallyDerived]
+impl ::core::clone::Clone for E {
+    #[attr = Inline(Hint)]
+    fn clone(&self)
+        ->
+            Self {
+        match self {
+            Self::A => E::A,
+            Self::B(__self_0) => E::B(::core::clone::Clone::clone(__self_0)),
+            Self::C {  s: __self_0 } =>
+                E::C { s: ::core::clone::Clone::clone(__self_0) },
+        }
+    }
+}

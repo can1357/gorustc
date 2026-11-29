@@ -1,0 +1,4 @@
+extern crate std;
+#[attr = PreludeImport]
+use std::prelude::rust_2024::*;
+fn f(x: u32) -> u32 { match x { 0..10 => 1, 10...99 => 2, 100... => 3, } }

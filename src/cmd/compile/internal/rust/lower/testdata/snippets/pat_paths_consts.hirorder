@@ -1,0 +1,7 @@
+	
+::Color	Variant Ctor Variant Ctor Variant Ctor
+::LIMIT	Ty PathSegment Expr
+::Unit	Ctor
+::f	Param Pat Param Pat Param Pat Block Stmt Expr PathSegment LetStmt Pat PathSegment PatExpr Stmt Expr Expr PathSegment Pat PathSegment PatExpr Arm Expr PatExpr PathSegment Ty PathSegment Pat Arm Expr Pat Arm Expr LetStmt Pat Stmt Expr Expr PathSegment PatExpr PathSegment PathSegment Pat Arm Expr Pat PatExpr PathSegment PathSegment Pat PatExpr PathSegment PathSegment Pat Arm Expr LetStmt Pat Expr Expr PathSegment Expr PathSegment Expr Ty PathSegment Ty PathSegment Ty PathSegment Ty PathSegment
+::std	
+::{use#0}	PathSegment PathSegment PathSegment

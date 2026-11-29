@@ -1,0 +1,14 @@
+extern crate std;
+#[attr = PreludeImport]
+use std::prelude::rust_2024::*;
+trait Visitor {
+    type
+    Out;
+    fn visit<T>(&mut self, t: &'_ T)
+    -> Self::Out
+    where
+    T: Clone,
+    Self: Sized;
+    fn done(self) -> Self::Out where
+        Self: Sized { ::core::panicking::panic_default_msg() }
+}

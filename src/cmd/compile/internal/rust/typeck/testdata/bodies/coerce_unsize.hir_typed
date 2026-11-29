@@ -1,0 +1,57 @@
+// ---- end of prelude ----
+// Unsizing coercions: arrays to slices and sized types to trait objects,
+// through `&`, `&mut`, `*const` and a user smart pointer implementing
+// CoerceUnsized.
+trait Shape {
+    fn area(&self)
+    -> u32;
+}
+struct Sq(u32);
+impl Shape for Sq {
+    fn area(&self) -> u32 ({ ((self as &Sq).0 as u32) } as u32)
+}
+
+struct MyPtr<T> where T: ?Sized {
+    p: *const T,
+}
+impl <T, U> CoerceUnsized<MyPtr<U>> for MyPtr<T> where T: ?Sized + Unsize<U>,
+    U: ?Sized {
+}
+
+fn len_of(s: &'_ [u8]) -> usize ({ (0 as usize) } as usize)
+
+fn array_to_slice()
+    ->
+        usize ({
+    let a = ([(1u8 as u8), (2 as u8), (3 as u8)] as [u8; 3]);
+    ((len_of as
+            for<'a> fn(&'a [u8]) -> usize {len_of})((&(a as [u8; 3]) as
+            &[u8; 3])) as usize)
+} as usize)
+
+fn array_to_slice_mut(a: &'_ mut [i32; (4 as usize)])
+    -> &'_ mut [i32] ({ (a as &mut [i32; 4]) } as &mut [i32])
+
+fn array_to_slice_ptr(a: *const [u16; (2 as usize)])
+    -> *const [u16] ({ (a as *const [u16; 2]) } as *const [u16])
+
+fn to_dyn(s: &'_ Sq)
+    ->
+        u32 ({
+    let d: &dyn Shape = (s as &Sq);
+    ((d as &dyn Shape).area() as u32)
+} as u32)
+
+fn to_dyn_let_annot()
+    ->
+        u32 ({
+    let s = ((Sq as fn(u32) -> Sq {Sq})((3 as u32)) as Sq);
+    let d: &dyn Shape = (&(s as Sq) as &Sq);
+    ((d as &dyn Shape).area() as u32)
+} as u32)
+
+fn custom_ptr(p: MyPtr<Sq>)
+    -> MyPtr<dyn Shape> ({ (p as MyPtr<Sq>) } as MyPtr<dyn Shape>)
+
+fn custom_ptr_slice(p: MyPtr<[u8; (8 as usize)]>)
+    -> MyPtr<[u8]> ({ (p as MyPtr<[u8; 8]>) } as MyPtr<[u8]>)

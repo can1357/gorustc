@@ -1,0 +1,35 @@
+// MIR for `array_move` before ElaborateDrops
+
+fn array_move(_1: [S; 3]) -> () {
+    debug a => _1;
+    let mut _0: ();
+    let _2: S;
+    scope 1 {
+        debug x => _2;
+    }
+
+    bb0: {
+        PlaceMention(_1);
+        StorageLive(_2);
+        _2 = move _1[0 of 3];
+        _0 = const ();
+        drop(_2) -> [return: bb1, unwind: bb3];
+    }
+
+    bb1: {
+        StorageDead(_2);
+        drop(_1) -> [return: bb2, unwind continue];
+    }
+
+    bb2: {
+        return;
+    }
+
+    bb3 (cleanup): {
+        drop(_1) -> [return: bb4, unwind terminate(cleanup)];
+    }
+
+    bb4 (cleanup): {
+        resume;
+    }
+}

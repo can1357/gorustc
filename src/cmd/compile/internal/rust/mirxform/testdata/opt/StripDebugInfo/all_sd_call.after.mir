@@ -1,0 +1,26 @@
+// MIR for `sd_call` after StripDebugInfo
+
+fn sd_call(_1: u32) -> u32 {
+    debug x => _1;
+    let mut _0: u32;
+    let _2: u32;
+    scope 1 {
+        let _3: u32;
+        scope 2 {
+        }
+    }
+
+    bb0: {
+        StorageLive(_2);
+        _2 = opaque::<u32>(copy _1) -> [return: bb1, unwind unreachable];
+    }
+
+    bb1: {
+        StorageLive(_3);
+        _3 = Add(copy _2, const 1_u32);
+        _0 = copy _3;
+        StorageDead(_3);
+        StorageDead(_2);
+        return;
+    }
+}

@@ -1,0 +1,70 @@
+// ---- end of prelude ----
+// Function-pointer coercions: reifying fn items, non-capturing closures to
+// fn pointers, safe to unsafe fn pointers.
+fn add1(x: i32) -> i32 ({ ((x as i32) + (1 as i32) as i32) } as i32)
+fn generic_id<T>(x: T) -> T ({ (x as T) } as T)
+unsafe fn danger(x: i32) -> i32 ({ (x as i32) } as i32)
+
+fn reify()
+    ->
+        i32 ({
+    let f: fn(i32) -> i32 = (add1 as fn(i32) -> i32 {add1});
+    ((f as fn(i32) -> i32)((1 as i32)) as i32)
+} as i32)
+
+fn reify_generic()
+    ->
+        u8 ({
+    let f: fn(u8) -> u8 = (generic_id as fn(u8) -> u8 {generic_id::<u8>});
+    ((f as fn(u8) -> u8)((2 as u8)) as u8)
+} as u8)
+
+fn reify_unsafe_target()
+    ->
+        unsafe fn(i32)
+            ->
+                i32 ({ (add1 as fn(i32) -> i32 {add1}) } as
+    unsafe fn(i32) -> i32)
+
+fn unsafe_item(p: unsafe fn(i32) -> i32)
+    ->
+        unsafe fn(i32)
+            ->
+                i32 ({
+    let q: unsafe fn(i32) -> i32 = (danger as unsafe fn(i32) -> i32 {danger});
+    (p as unsafe fn(i32) -> i32)
+} as unsafe fn(i32) -> i32)
+
+fn closure_to_fn()
+    ->
+        i32 ({
+    let f: fn(i32) -> i32 =
+        (|x| ((x as i32) * (2 as i32) as i32) as
+            {closure@t.rs:2602:29: 2602:32});
+    ((f as fn(i32) -> i32)((3 as i32)) as i32)
+} as i32)
+
+fn closure_to_unsafe_fn()
+    ->
+        unsafe fn()
+            ->
+                u8 ({ (|| (7 as u8) as {closure@t.rs:2607:5: 2607:7}) } as
+    unsafe fn() -> u8)
+
+fn fnptr_to_unsafe(f: fn(i32) -> i32)
+    ->
+        unsafe fn(i32)
+            -> i32 ({ (f as fn(i32) -> i32) } as unsafe fn(i32) -> i32)
+
+fn pass_fn(f: fn(i32) -> i32)
+    -> i32 ({ ((f as fn(i32) -> i32)((0 as i32)) as i32) } as i32)
+fn pass_item()
+    ->
+        i32 ({
+    (((pass_fn as
+                fn(fn(i32) -> i32) -> i32 {pass_fn})((add1 as
+                fn(i32) -> i32 {add1})) as i32) +
+        ((pass_fn as
+                fn(fn(i32) -> i32) -> i32 {pass_fn})((|y| (y as i32) as
+                {closure@t.rs:2618:29: 2618:32})) as i32) as i32)
+} as i32)

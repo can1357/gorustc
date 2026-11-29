@@ -1,0 +1,8 @@
+#![feature(prelude_import)]
+#![feature(pattern_types, pattern_type_macro)]
+extern crate std;
+#[prelude_import]
+use std::prelude::rust_2024::*;
+use std::pat::pattern_type;
+type Percent = u32 is const 0..=const 100;
+type NonZ = i8 is const 1..;

@@ -1,0 +1,11 @@
+	
+::W	PathSegment TraitRef WherePredicate PathSegment Ty GenericParam Ctor Ty PathSegment FieldDef Ty PathSegment Ty PathSegment FieldDef
+::std	
+::{impl#0}	PathSegment PathSegment PathSegment PathSegment TraitRef PathSegment TraitRef WherePredicate PathSegment Ty GenericParam PathSegment PathSegment PathSegment PathSegment TraitRef Ty PathSegment Ty PathSegment
+::{impl#0}::fmt	Param Pat Param Pat Block Expr Expr PathSegment PathSegment PathSegment PathSegment Ty PathSegment Expr PathSegment Expr Expr Expr Expr PathSegment Expr Expr Expr Expr PathSegment Expr PathSegment Ty Ty Ty PathSegment PathSegment PathSegment PathSegment Ty Ty PathSegment PathSegment PathSegment PathSegment
+::{impl#1}	PathSegment PathSegment PathSegment PathSegment TraitRef PathSegment TraitRef WherePredicate PathSegment Ty GenericParam PathSegment PathSegment PathSegment PathSegment TraitRef Ty PathSegment Ty PathSegment
+::{impl#1}::clone	Param Pat Block Expr Expr PathSegment Expr Expr PathSegment PathSegment PathSegment PathSegment PathSegment Expr Expr Expr PathSegment Expr Expr PathSegment PathSegment PathSegment PathSegment PathSegment Expr Expr Expr PathSegment Expr PathSegment Ty Ty Ty PathSegment
+::{impl#2}	PathSegment PathSegment PathSegment PathSegment TraitRef PathSegment TraitRef WherePredicate PathSegment Ty GenericParam PathSegment PathSegment PathSegment PathSegment TraitRef Ty PathSegment Ty PathSegment
+::{impl#3}	PathSegment PathSegment PathSegment PathSegment TraitRef PathSegment TraitRef WherePredicate PathSegment Ty GenericParam PathSegment PathSegment PathSegment PathSegment TraitRef Ty PathSegment Ty PathSegment
+::{impl#3}::eq	Param Pat Param Pat Block Expr Expr Expr Expr PathSegment Expr Expr PathSegment Expr Expr Expr PathSegment Expr Expr PathSegment Expr PathSegment Ty Ty Ty PathSegment Ty Ty PathSegment
+::{use#0}	PathSegment PathSegment PathSegment

@@ -1,0 +1,90 @@
+== take
+typeck take
+  Param@12:16 `_t`: T
+  PatBinding@12:16 `_t`: T mode=""
+  Block@12:23 `{}`: ()
+  ExprBlock@12:23 `{}`: ()
+  sig Item@12:1 `pub fn take<T>(_t: T) {}`: fn(T)
+== whole_var_read
+typeck whole_var_read
+  Param@14:23 `p`: P
+  PatBinding@14:23 `p`: P mode=""
+  Block@14:36 `{ let c = || p.x + 1; c() }`: i32
+  Closure@15:13 `|| p.x + 1`: {closure@t.rs:15:13: 15:15}
+  ExprBinary@15:16 `p.x + 1`: i32
+  ExprFieldAccess@15:16 `p.x`: i32 field=0
+  ExprPath@15:16 `p`: P
+  ExprLit@15:22 `1`: i32
+  LetStmt@15:5 `let c = || p.x + 1;`: {closure@t.rs:15:13: 15:15}
+  PatBinding@15:9 `c`: {closure@t.rs:15:13: 15:15} mode=""
+  ExprCall@16:5 `c()`: i32 args=[{closure@t.rs:15:13: 15:15}, ()] res=AssocFn(Fn::call)
+  ExprPath@16:5 `c`: {closure@t.rs:15:13: 15:15}
+      adj Borrow(Ref(Not)) -> &{closure@t.rs:15:13: 15:15}
+  ExprBlock@14:36 `{ let c = || p.x + 1; c() }`: i32
+  sig Item@14:1 `pub fn whole_var_read(p: P) -> i32 { ...`: fn(P) -> i32
+  sig Closure@15:13 `|| p.x + 1`: extern "rust-call" fn() -> i32
+  captures whole_var_read::{closure#0}:
+    p ByRef(Immutable) mut=false ty=P
+== whole_var_mut
+typeck whole_var_mut
+  Param@19:22 `mut p`: P
+  PatBinding@19:22 `mut p`: P mode="mut"
+  Block@19:32 `{ let mut c = || p.y = 2; c(); }`: ()
+  Closure@20:17 `|| p.y = 2`: {closure@t.rs:20:17: 20:19}
+  ExprAssign@20:20 `p.y = 2`: ()
+  ExprFieldAccess@20:20 `p.y`: i32 field=1
+  ExprPath@20:20 `p`: P
+  ExprLit@20:26 `2`: i32
+  LetStmt@20:5 `let mut c = || p.y = 2;`: {closure@t.rs:20:17: 20:19}
+  PatBinding@20:9 `mut c`: {closure@t.rs:20:17: 20:19} mode="mut"
+  ExprCall@21:5 `c()`: () args=[{closure@t.rs:20:17: 20:19}, ()] res=AssocFn(FnMut::call_mut)
+  ExprPath@21:5 `c`: {closure@t.rs:20:17: 20:19}
+      adj Borrow(Ref(Mut { allow_two_phase_borrow: No })) -> &mut {closure@t.rs:20:17: 20:19}
+  ExprBlock@19:32 `{ let mut c = || p.y = 2; c(); }`: ()
+  sig Item@19:1 `pub fn whole_var_mut(mut p: P) { let ...`: fn(P)
+  sig Closure@20:17 `|| p.y = 2`: extern "rust-call" fn()
+  captures whole_var_mut::{closure#0}:
+    p ByRef(Mutable) mut=true ty=P
+== whole_var_move
+typeck whole_var_move
+  Param@24:23 `p`: P
+  PatBinding@24:23 `p`: P mode=""
+  Param@24:29 `n`: NC
+  PatBinding@24:29 `n`: NC mode=""
+  Block@24:36 `{ let c = move || p.x + n.v; c(); }`: ()
+  Closure@25:13 `move || p.x + n.v`: {closure@t.rs:25:13: 25:20}
+  ExprBinary@25:21 `p.x + n.v`: i32
+  ExprFieldAccess@25:21 `p.x`: i32 field=0
+  ExprPath@25:21 `p`: P
+  ExprFieldAccess@25:27 `n.v`: i32 field=0
+  ExprPath@25:27 `n`: NC
+  LetStmt@25:5 `let c = move || p.x + n.v;`: {closure@t.rs:25:13: 25:20}
+  PatBinding@25:9 `c`: {closure@t.rs:25:13: 25:20} mode=""
+  ExprCall@26:5 `c()`: i32 args=[{closure@t.rs:25:13: 25:20}, ()] res=AssocFn(Fn::call)
+  ExprPath@26:5 `c`: {closure@t.rs:25:13: 25:20}
+      adj Borrow(Ref(Not)) -> &{closure@t.rs:25:13: 25:20}
+  ExprBlock@24:36 `{ let c = move || p.x + n.v; c(); }`: ()
+  sig Item@24:1 `pub fn whole_var_move(p: P, n: NC) { ...`: fn(P, NC)
+  sig Closure@25:13 `move || p.x + n.v`: extern "rust-call" fn() -> i32
+  captures whole_var_move::{closure#0}:
+    p ByValue mut=false ty=P
+    n ByValue mut=false ty=NC
+== whole_var_consume_field
+typeck whole_var_consume_field
+  Param@29:32 `p`: (NC, i32)
+  PatBinding@29:32 `p`: (NC, i32) mode=""
+  Block@29:46 `{ let c = || take(p.0); c(); }`: ()
+  Closure@30:13 `|| take(p.0)`: {closure@t.rs:30:13: 30:15}
+  ExprCall@30:16 `take(p.0)`: ()
+  ExprPath@30:16 `take`: fn(NC) {take::<NC>} args=[NC]
+  ExprFieldAccess@30:21 `p.0`: NC field=0
+  ExprPath@30:21 `p`: (NC, i32)
+  LetStmt@30:5 `let c = || take(p.0);`: {closure@t.rs:30:13: 30:15}
+  PatBinding@30:9 `c`: {closure@t.rs:30:13: 30:15} mode=""
+  ExprCall@31:5 `c()`: () args=[{closure@t.rs:30:13: 30:15}, ()] res=AssocFn(FnOnce::call_once)
+  ExprPath@31:5 `c`: {closure@t.rs:30:13: 30:15}
+  ExprBlock@29:46 `{ let c = || take(p.0); c(); }`: ()
+  sig Item@29:1 `pub fn whole_var_consume_field(p: (NC...`: fn((NC, i32))
+  sig Closure@30:13 `|| take(p.0)`: extern "rust-call" fn()
+  captures whole_var_consume_field::{closure#0}:
+    p ByValue mut=false ty=(NC, i32)

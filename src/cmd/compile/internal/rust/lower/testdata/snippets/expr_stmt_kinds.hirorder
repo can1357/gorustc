@@ -1,0 +1,8 @@
+	
+::f	Block Stmt LetStmt Pat Expr Expr PathSegment Expr Stmt Stmt Ty PathSegment LetStmt Pat Expr Expr PathSegment Expr Stmt Stmt Stmt Stmt Expr Expr Expr Stmt Expr Block Expr Stmt Expr Expr Block Expr Expr Expr Block Expr Stmt Expr Expr Expr Expr PathSegment Expr PathSegment Expr Expr PathSegment Expr PathSegment Expr PathSegment Expr Ty PathSegment
+::f::Local	Ctor
+::f::inner	Block Expr Expr Ty PathSegment
+::f::{impl#0}	Ty PathSegment
+::f::{impl#0}::m	Param Pat Block Expr Expr PathSegment Ty Ty Ty PathSegment
+::std	
+::{use#0}	PathSegment PathSegment PathSegment

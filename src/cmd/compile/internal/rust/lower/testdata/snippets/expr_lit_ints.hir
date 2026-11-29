@@ -1,0 +1,13 @@
+extern crate std;
+#[attr = PreludeImport]
+use std::prelude::rust_2024::*;
+fn f() {
+    let a = 1;
+    let b = 1u8;
+    let c = 255u32;
+    let d = 511i64;
+    let e = 170usize;
+    let g = 1000000;
+    let h = 340282366920938463463374607431768211455u128;
+    let i = -128i8;
+}

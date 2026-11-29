@@ -1,0 +1,227 @@
+== take
+typeck take
+  Param@12:16 `_t`: T
+  PatBinding@12:16 `_t`: T mode=""
+  Block@12:23 `{}`: ()
+  ExprBlock@12:23 `{}`: ()
+  sig Item@12:1 `pub fn take<T>(_t: T) {}`: fn(T)
+== call_fn
+typeck call_fn
+  Param@14:32 `f`: F
+  PatBinding@14:32 `f`: F mode=""
+  Block@14:45 `{ f() }`: i32
+  ExprCall@15:5 `f()`: i32 args=[F, ()] res=AssocFn(Fn::call)
+  ExprPath@15:5 `f`: F
+      adj Borrow(Ref(Not)) -> &F
+  ExprBlock@14:45 `{ f() }`: i32
+  sig Item@14:1 `pub fn call_fn<F: Fn() -> i32>(f: F) ...`: fn(F) -> i32
+== call_mut
+typeck call_mut
+  Param@18:29 `mut f`: F
+  PatBinding@18:29 `mut f`: F mode="mut"
+  Block@18:39 `{ f(); }`: ()
+  ExprCall@19:5 `f()`: () args=[F, ()] res=AssocFn(FnMut::call_mut)
+  ExprPath@19:5 `f`: F
+      adj Borrow(Ref(Mut { allow_two_phase_borrow: No })) -> &mut F
+  ExprBlock@18:39 `{ f(); }`: ()
+  sig Item@18:1 `pub fn call_mut<F: FnMut()>(mut f: F)...`: fn(F)
+== call_once
+typeck call_once
+  Param@22:31 `f`: F
+  PatBinding@22:31 `f`: F mode=""
+  Block@22:37 `{ f(); }`: ()
+  ExprCall@23:5 `f()`: () args=[F, ()] res=AssocFn(FnOnce::call_once)
+  ExprPath@23:5 `f`: F
+  ExprBlock@22:37 `{ f(); }`: ()
+  sig Item@22:1 `pub fn call_once<F: FnOnce()>(f: F) {...`: fn(F)
+== nested_read
+typeck nested_read
+  Param@26:20 `s`: S
+  PatBinding@26:20 `s`: S mode=""
+  Block@26:33 `{ let outer = || { let inner = || s.a...`: i32
+  Closure@27:17 `|| { let inner = || s.a; inner() }`: {closure@t.rs:27:17: 27:19}
+  ExprBlock@27:20 `{ let inner = || s.a; inner() }`: i32
+  Block@27:20 `{ let inner = || s.a; inner() }`: i32
+  Closure@28:21 `|| s.a`: {closure@t.rs:28:21: 28:23}
+  ExprFieldAccess@28:24 `s.a`: i32 field=0
+  ExprPath@28:24 `s`: S
+  LetStmt@28:9 `let inner = || s.a;`: {closure@t.rs:28:21: 28:23}
+  PatBinding@28:13 `inner`: {closure@t.rs:28:21: 28:23} mode=""
+  ExprCall@29:9 `inner()`: i32 args=[{closure@t.rs:28:21: 28:23}, ()] res=AssocFn(Fn::call)
+  ExprPath@29:9 `inner`: {closure@t.rs:28:21: 28:23}
+      adj Borrow(Ref(Not)) -> &{closure@t.rs:28:21: 28:23}
+  LetStmt@27:5 `let outer = || { let inner = || s.a; ...`: {closure@t.rs:27:17: 27:19}
+  PatBinding@27:9 `outer`: {closure@t.rs:27:17: 27:19} mode=""
+  ExprCall@31:5 `outer()`: i32 args=[{closure@t.rs:27:17: 27:19}, ()] res=AssocFn(Fn::call)
+  ExprPath@31:5 `outer`: {closure@t.rs:27:17: 27:19}
+      adj Borrow(Ref(Not)) -> &{closure@t.rs:27:17: 27:19}
+  ExprBlock@26:33 `{ let outer = || { let inner = || s.a...`: i32
+  sig Item@26:1 `pub fn nested_read(s: S) -> i32 { let...`: fn(S) -> i32
+  sig Closure@27:17 `|| { let inner = || s.a; inner() }`: extern "rust-call" fn() -> i32
+  sig Closure@28:21 `|| s.a`: extern "rust-call" fn() -> i32
+  captures nested_read::{closure#0}:
+    s.a ByRef(Immutable) mut=false ty=i32
+  captures nested_read::{closure#0}::{closure#0}:
+    s.a ByRef(Immutable) mut=false ty=i32
+== nested_mut
+typeck nested_mut
+  Param@34:19 `mut n`: i32
+  PatBinding@34:19 `mut n`: i32 mode="mut"
+  Block@34:31 `{ let mut outer = || { let mut inner ...`: ()
+  Closure@35:21 `|| { let mut inner = || n += 1; inner...`: {closure@t.rs:35:21: 35:23}
+  ExprBlock@35:24 `{ let mut inner = || n += 1; inner(); }`: ()
+  Block@35:24 `{ let mut inner = || n += 1; inner(); }`: ()
+  Closure@36:25 `|| n += 1`: {closure@t.rs:36:25: 36:27}
+  ExprAssignOp@36:28 `n += 1`: ()
+  ExprPath@36:28 `n`: i32
+  ExprLit@36:33 `1`: i32
+  LetStmt@36:9 `let mut inner = || n += 1;`: {closure@t.rs:36:25: 36:27}
+  PatBinding@36:13 `mut inner`: {closure@t.rs:36:25: 36:27} mode="mut"
+  ExprCall@37:9 `inner()`: () args=[{closure@t.rs:36:25: 36:27}, ()] res=AssocFn(FnMut::call_mut)
+  ExprPath@37:9 `inner`: {closure@t.rs:36:25: 36:27}
+      adj Borrow(Ref(Mut { allow_two_phase_borrow: No })) -> &mut {closure@t.rs:36:25: 36:27}
+  LetStmt@35:5 `let mut outer = || { let mut inner = ...`: {closure@t.rs:35:21: 35:23}
+  PatBinding@35:9 `mut outer`: {closure@t.rs:35:21: 35:23} mode="mut"
+  ExprCall@39:5 `outer()`: () args=[{closure@t.rs:35:21: 35:23}, ()] res=AssocFn(FnMut::call_mut)
+  ExprPath@39:5 `outer`: {closure@t.rs:35:21: 35:23}
+      adj Borrow(Ref(Mut { allow_two_phase_borrow: No })) -> &mut {closure@t.rs:35:21: 35:23}
+  ExprBlock@34:31 `{ let mut outer = || { let mut inner ...`: ()
+  sig Item@34:1 `pub fn nested_mut(mut n: i32) { let m...`: fn(i32)
+  sig Closure@35:21 `|| { let mut inner = || n += 1; inner...`: extern "rust-call" fn()
+  sig Closure@36:25 `|| n += 1`: extern "rust-call" fn()
+  captures nested_mut::{closure#0}:
+    n ByRef(Mutable) mut=true ty=i32
+  captures nested_mut::{closure#0}::{closure#0}:
+    n ByRef(Mutable) mut=true ty=i32
+== nested_local_not_captured
+typeck nested_local_not_captured
+  Param@42:34 `k`: i32
+  PatBinding@42:34 `k`: i32 mode=""
+  Block@42:49 `{ let outer = || { let local = 3; let...`: i32
+  Closure@43:17 `|| { let local = 3; let inner = || lo...`: {closure@t.rs:43:17: 43:19}
+  ExprBlock@43:20 `{ let local = 3; let inner = || local...`: i32
+  Block@43:20 `{ let local = 3; let inner = || local...`: i32
+  ExprLit@44:21 `3`: i32
+  LetStmt@44:9 `let local = 3;`: i32
+  PatBinding@44:13 `local`: i32 mode=""
+  Closure@45:21 `|| local + k`: {closure@t.rs:45:21: 45:23}
+  ExprBinary@45:24 `local + k`: i32
+  ExprPath@45:24 `local`: i32
+  ExprPath@45:32 `k`: i32
+  LetStmt@45:9 `let inner = || local + k;`: {closure@t.rs:45:21: 45:23}
+  PatBinding@45:13 `inner`: {closure@t.rs:45:21: 45:23} mode=""
+  ExprCall@46:9 `inner()`: i32 args=[{closure@t.rs:45:21: 45:23}, ()] res=AssocFn(Fn::call)
+  ExprPath@46:9 `inner`: {closure@t.rs:45:21: 45:23}
+      adj Borrow(Ref(Not)) -> &{closure@t.rs:45:21: 45:23}
+  LetStmt@43:5 `let outer = || { let local = 3; let i...`: {closure@t.rs:43:17: 43:19}
+  PatBinding@43:9 `outer`: {closure@t.rs:43:17: 43:19} mode=""
+  ExprCall@48:5 `outer()`: i32 args=[{closure@t.rs:43:17: 43:19}, ()] res=AssocFn(Fn::call)
+  ExprPath@48:5 `outer`: {closure@t.rs:43:17: 43:19}
+      adj Borrow(Ref(Not)) -> &{closure@t.rs:43:17: 43:19}
+  ExprBlock@42:49 `{ let outer = || { let local = 3; let...`: i32
+  sig Item@42:1 `pub fn nested_local_not_captured(k: i...`: fn(i32) -> i32
+  sig Closure@43:17 `|| { let local = 3; let inner = || lo...`: extern "rust-call" fn() -> i32
+  sig Closure@45:21 `|| local + k`: extern "rust-call" fn() -> i32
+  captures nested_local_not_captured::{closure#0}:
+    k ByRef(Immutable) mut=false ty=i32
+  captures nested_local_not_captured::{closure#0}::{closure#0}:
+    local ByRef(Immutable) mut=false ty=i32
+    k ByRef(Immutable) mut=false ty=i32
+== nested_move_inner
+typeck nested_move_inner
+  Param@51:26 `s`: S
+  PatBinding@51:26 `s`: S mode=""
+  Block@51:32 `{ let outer = || { let inner = move |...`: ()
+  Closure@52:17 `|| { let inner = move || take(s.b); i...`: {closure@t.rs:52:17: 52:19}
+  ExprBlock@52:20 `{ let inner = move || take(s.b); inne...`: ()
+  Block@52:20 `{ let inner = move || take(s.b); inne...`: ()
+  Closure@53:21 `move || take(s.b)`: {closure@t.rs:53:21: 53:28}
+  ExprCall@53:29 `take(s.b)`: ()
+  ExprPath@53:29 `take`: fn(Tag) {take::<Tag>} args=[Tag]
+  ExprFieldAccess@53:34 `s.b`: Tag field=1
+  ExprPath@53:34 `s`: S
+  LetStmt@53:9 `let inner = move || take(s.b);`: {closure@t.rs:53:21: 53:28}
+  PatBinding@53:13 `inner`: {closure@t.rs:53:21: 53:28} mode=""
+  ExprCall@54:9 `inner()`: () args=[{closure@t.rs:53:21: 53:28}, ()] res=AssocFn(FnOnce::call_once)
+  ExprPath@54:9 `inner`: {closure@t.rs:53:21: 53:28}
+  LetStmt@52:5 `let outer = || { let inner = move || ...`: {closure@t.rs:52:17: 52:19}
+  PatBinding@52:9 `outer`: {closure@t.rs:52:17: 52:19} mode=""
+  ExprCall@56:5 `outer()`: () args=[{closure@t.rs:52:17: 52:19}, ()] res=AssocFn(FnOnce::call_once)
+  ExprPath@56:5 `outer`: {closure@t.rs:52:17: 52:19}
+  ExprBlock@51:32 `{ let outer = || { let inner = move |...`: ()
+  sig Item@51:1 `pub fn nested_move_inner(s: S) { let ...`: fn(S)
+  sig Closure@52:17 `|| { let inner = move || take(s.b); i...`: extern "rust-call" fn()
+  sig Closure@53:21 `move || take(s.b)`: extern "rust-call" fn()
+  captures nested_move_inner::{closure#0}:
+    s.b ByValue mut=false ty=Tag
+  captures nested_move_inner::{closure#0}::{closure#0}:
+    s.b ByValue mut=false ty=Tag
+== generic_fn
+typeck generic_fn
+  Param@59:19 `s`: S
+  PatBinding@59:19 `s`: S mode=""
+  Block@59:32 `{ call_fn(|| s.a) }`: i32
+  ExprCall@60:5 `call_fn(|| s.a)`: i32
+  ExprPath@60:5 `call_fn`: fn({closure@t.rs:60:13: 60:15}) -> i32 {call_fn::<{closure@t.rs:60:13: 60:15}>} args=[{closure@t.rs:60:13: 60:15}]
+  Closure@60:13 `|| s.a`: {closure@t.rs:60:13: 60:15}
+  ExprFieldAccess@60:16 `s.a`: i32 field=0
+  ExprPath@60:16 `s`: S
+  ExprBlock@59:32 `{ call_fn(|| s.a) }`: i32
+  sig Item@59:1 `pub fn generic_fn(s: S) -> i32 { call...`: fn(S) -> i32
+  sig Closure@60:13 `|| s.a`: extern "rust-call" fn() -> i32
+  captures generic_fn::{closure#0}:
+    s.a ByRef(Immutable) mut=false ty=i32
+== generic_fnmut
+typeck generic_fnmut
+  Param@63:22 `mut s`: S
+  PatBinding@63:22 `mut s`: S mode="mut"
+  Block@63:32 `{ call_mut(|| s.a += 1); }`: ()
+  ExprCall@64:5 `call_mut(|| s.a += 1)`: ()
+  ExprPath@64:5 `call_mut`: fn({closure@t.rs:64:14: 64:16}) {call_mut::<{closure@t.rs:64:14: 64:16}>} args=[{closure@t.rs:64:14: 64:16}]
+  Closure@64:14 `|| s.a += 1`: {closure@t.rs:64:14: 64:16}
+  ExprAssignOp@64:17 `s.a += 1`: ()
+  ExprFieldAccess@64:17 `s.a`: i32 field=0
+  ExprPath@64:17 `s`: S
+  ExprLit@64:24 `1`: i32
+  ExprBlock@63:32 `{ call_mut(|| s.a += 1); }`: ()
+  sig Item@63:1 `pub fn generic_fnmut(mut s: S) { call...`: fn(S)
+  sig Closure@64:14 `|| s.a += 1`: extern "rust-call" fn()
+  captures generic_fnmut::{closure#0}:
+    s.a ByRef(Mutable) mut=true ty=i32
+== generic_fnonce
+typeck generic_fnonce
+  Param@67:23 `s`: S
+  PatBinding@67:23 `s`: S mode=""
+  Block@67:29 `{ call_once(|| take(s.b)); }`: ()
+  ExprCall@68:5 `call_once(|| take(s.b))`: ()
+  ExprPath@68:5 `call_once`: fn({closure@t.rs:68:15: 68:17}) {call_once::<{closure@t.rs:68:15: 68:17}>} args=[{closure@t.rs:68:15: 68:17}]
+  Closure@68:15 `|| take(s.b)`: {closure@t.rs:68:15: 68:17}
+  ExprCall@68:18 `take(s.b)`: ()
+  ExprPath@68:18 `take`: fn(Tag) {take::<Tag>} args=[Tag]
+  ExprFieldAccess@68:23 `s.b`: Tag field=1
+  ExprPath@68:23 `s`: S
+  ExprBlock@67:29 `{ call_once(|| take(s.b)); }`: ()
+  sig Item@67:1 `pub fn generic_fnonce(s: S) { call_on...`: fn(S)
+  sig Closure@68:15 `|| take(s.b)`: extern "rust-call" fn()
+  captures generic_fnonce::{closure#0}:
+    s.b ByValue mut=false ty=Tag
+== generic_fnonce_by_ref
+typeck generic_fnonce_by_ref
+  Param@71:30 `s`: S
+  PatBinding@71:30 `s`: S mode=""
+  Block@71:36 `{ call_once(|| { let _r = &s.a; }); }`: ()
+  ExprCall@72:5 `call_once(|| { let _r = &s.a; })`: ()
+  ExprPath@72:5 `call_once`: fn({closure@t.rs:72:15: 72:17}) {call_once::<{closure@t.rs:72:15: 72:17}>} args=[{closure@t.rs:72:15: 72:17}]
+  Closure@72:15 `|| { let _r = &s.a; }`: {closure@t.rs:72:15: 72:17}
+  ExprBlock@72:18 `{ let _r = &s.a; }`: ()
+  Block@72:18 `{ let _r = &s.a; }`: ()
+  ExprAddrOf@73:18 `&s.a`: &i32
+  ExprFieldAccess@73:19 `s.a`: i32 field=0
+  ExprPath@73:19 `s`: S
+  LetStmt@73:9 `let _r = &s.a;`: &i32
+  PatBinding@73:13 `_r`: &i32 mode=""
+  ExprBlock@71:36 `{ call_once(|| { let _r = &s.a; }); }`: ()
+  sig Item@71:1 `pub fn generic_fnonce_by_ref(s: S) { ...`: fn(S)
+  sig Closure@72:15 `|| { let _r = &s.a; }`: extern "rust-call" fn()
+  captures generic_fnonce_by_ref::{closure#0}:
+    s.a ByRef(Immutable) mut=false ty=i32

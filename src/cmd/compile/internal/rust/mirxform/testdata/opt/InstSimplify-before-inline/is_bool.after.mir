@@ -1,0 +1,36 @@
+// MIR for `is_bool` after InstSimplify-before-inline
+
+fn is_bool(_1: bool, _2: bool) -> (bool, bool, bool) {
+    debug x => _1;
+    debug y => _2;
+    let mut _0: (bool, bool, bool);
+    let mut _3: bool;
+    let mut _4: bool;
+    let mut _5: bool;
+    let mut _6: bool;
+    let mut _7: bool;
+    let mut _8: bool;
+
+    bb0: {
+        StorageLive(_3);
+        StorageLive(_4);
+        _4 = copy _1;
+        _3 = move _4;
+        StorageDead(_4);
+        StorageLive(_5);
+        StorageLive(_6);
+        _6 = copy _2;
+        _5 = move _6;
+        StorageDead(_6);
+        StorageLive(_7);
+        StorageLive(_8);
+        _8 = copy _1;
+        _7 = Not(move _8);
+        StorageDead(_8);
+        _0 = (move _3, move _5, move _7);
+        StorageDead(_7);
+        StorageDead(_5);
+        StorageDead(_3);
+        return;
+    }
+}

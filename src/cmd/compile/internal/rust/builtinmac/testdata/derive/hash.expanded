@@ -1,0 +1,313 @@
+#![feature(prelude_import)]
+extern crate std;
+#[prelude_import]
+use std::prelude::rust_2021::*;
+struct Unit;
+#[automatically_derived]
+impl ::core::hash::Hash for Unit {
+    #[inline]
+    fn hash<__H: ::core::hash::Hasher>(&self, state: &mut __H) {}
+}
+
+pub struct Tuple(i32, pub String);
+#[automatically_derived]
+impl ::core::hash::Hash for Tuple {
+    #[inline]
+    fn hash<__H: ::core::hash::Hasher>(&self, state: &mut __H) {
+        ::core::hash::Hash::hash(&self.0, state);
+        ::core::hash::Hash::hash(&self.1, state)
+    }
+}
+
+#[allow(dead_code)]
+struct Named {
+    a: u8,
+    pub(crate) b: Vec<u32>,
+}
+#[automatically_derived]
+#[allow(dead_code)]
+impl ::core::hash::Hash for Named {
+    #[inline]
+    fn hash<__H: ::core::hash::Hasher>(&self, state: &mut __H) {
+        ::core::hash::Hash::hash(&self.a, state);
+        ::core::hash::Hash::hash(&self.b, state)
+    }
+}
+
+struct Generic<'a, T: Copy + 'a, U> where U: Default {
+    x: &'a T,
+    y: U,
+}
+#[automatically_derived]
+impl<'a, T: ::core::hash::Hash + Copy + 'a, U: ::core::hash::Hash>
+    ::core::hash::Hash for Generic<'a, T, U> where U: Default {
+    #[inline]
+    fn hash<__H: ::core::hash::Hasher>(&self, state: &mut __H) {
+        ::core::hash::Hash::hash(&self.x, state);
+        ::core::hash::Hash::hash(&self.y, state)
+    }
+}
+
+struct Lifetimes<'a, 'b: 'a> {
+    a: &'a str,
+    b: &'b [u8],
+}
+#[automatically_derived]
+impl<'a, 'b: 'a> ::core::hash::Hash for Lifetimes<'a, 'b> {
+    #[inline]
+    fn hash<__H: ::core::hash::Hasher>(&self, state: &mut __H) {
+        ::core::hash::Hash::hash(&self.a, state);
+        ::core::hash::Hash::hash(&self.b, state)
+    }
+}
+
+struct Consts<T, const N : usize = 3> {
+    arr: [T; N],
+}
+#[automatically_derived]
+impl<T: ::core::hash::Hash, const N : usize> ::core::hash::Hash for
+    Consts<T, N> {
+    #[inline]
+    fn hash<__H: ::core::hash::Hasher>(&self, state: &mut __H) {
+        ::core::hash::Hash::hash(&self.arr, state)
+    }
+}
+
+#[repr(packed)]
+struct Packed {
+    a: u8,
+    b: u32,
+}
+#[automatically_derived]
+impl ::core::hash::Hash for Packed {
+    #[inline]
+    fn hash<__H: ::core::hash::Hasher>(&self, state: &mut __H) {
+        ::core::hash::Hash::hash(&{ self.a }, state);
+        ::core::hash::Hash::hash(&{ self.b }, state)
+    }
+}
+
+#[repr(C, packed(2))]
+struct PackedGeneric<T: Copy> {
+    a: T,
+    b: u16,
+}
+#[automatically_derived]
+impl<T: ::core::hash::Hash + ::core::marker::Copy + Copy> ::core::hash::Hash
+    for PackedGeneric<T> {
+    #[inline]
+    fn hash<__H: ::core::hash::Hasher>(&self, state: &mut __H) {
+        ::core::hash::Hash::hash(&{ self.a }, state);
+        ::core::hash::Hash::hash(&{ self.b }, state)
+    }
+}
+
+struct Projections<T: Iterator, U> {
+    a: Vec<T>,
+    b: <T as Iterator>::Item,
+    c: T::Item,
+    d: fn(U) -> U,
+    e: for<'x> fn(&'x T::Item),
+    f: Option<Box<dyn Fn(T) -> U>>,
+}
+#[automatically_derived]
+impl<T: ::core::hash::Hash + Iterator, U: ::core::hash::Hash>
+    ::core::hash::Hash for Projections<T, U> where
+    T::Item: ::core::hash::Hash, for<'x> T::Item: ::core::hash::Hash {
+    #[inline]
+    fn hash<__H: ::core::hash::Hasher>(&self, state: &mut __H) {
+        ::core::hash::Hash::hash(&self.a, state);
+        ::core::hash::Hash::hash(&self.b, state);
+        ::core::hash::Hash::hash(&self.c, state);
+        ::core::hash::Hash::hash(&self.d, state);
+        ::core::hash::Hash::hash(&self.e, state);
+        ::core::hash::Hash::hash(&self.f, state)
+    }
+}
+
+struct Raw {
+    r#type: u8,
+    r#fn: (),
+}
+#[automatically_derived]
+impl ::core::hash::Hash for Raw {
+    #[inline]
+    fn hash<__H: ::core::hash::Hasher>(&self, state: &mut __H) {
+        ::core::hash::Hash::hash(&self.r#type, state);
+        ::core::hash::Hash::hash(&self.r#fn, state)
+    }
+}
+
+struct Scalars(bool, String, char, &'static u8, *const f64, ());
+#[automatically_derived]
+impl ::core::hash::Hash for Scalars {
+    #[inline]
+    fn hash<__H: ::core::hash::Hasher>(&self, state: &mut __H) {
+        ::core::hash::Hash::hash(&self.0, state);
+        ::core::hash::Hash::hash(&self.1, state);
+        ::core::hash::Hash::hash(&self.2, state);
+        ::core::hash::Hash::hash(&self.3, state);
+        ::core::hash::Hash::hash(&self.4, state);
+        ::core::hash::Hash::hash(&self.5, state)
+    }
+}
+
+enum Empty {}
+#[automatically_derived]
+impl ::core::hash::Hash for Empty {
+    #[inline]
+    fn hash<__H: ::core::hash::Hasher>(&self, state: &mut __H) {
+        match *self {}
+    }
+}
+
+enum Fieldless { A, B, C, }
+#[automatically_derived]
+impl ::core::hash::Hash for Fieldless {
+    #[inline]
+    fn hash<__H: ::core::hash::Hasher>(&self, state: &mut __H) {
+        ::core::hash::Hash::hash(&::core::intrinsics::discriminant_value(self),
+            state)
+    }
+}
+
+enum Single { Only(u8), }
+#[automatically_derived]
+impl ::core::hash::Hash for Single {
+    #[inline]
+    fn hash<__H: ::core::hash::Hasher>(&self, state: &mut __H) {
+        match self {
+            Self::Only(__self_0) => ::core::hash::Hash::hash(__self_0, state),
+        }
+    }
+}
+
+enum SingleUnit { Alone, }
+#[automatically_derived]
+impl ::core::hash::Hash for SingleUnit {
+    #[inline]
+    fn hash<__H: ::core::hash::Hasher>(&self, state: &mut __H) {}
+}
+
+enum Mixed<T> {
+    A,
+    B(T, u8),
+    C {
+        x: T,
+        y: Box<T>,
+    },
+    D,
+}
+#[automatically_derived]
+impl<T: ::core::hash::Hash> ::core::hash::Hash for Mixed<T> {
+    #[inline]
+    fn hash<__H: ::core::hash::Hasher>(&self, state: &mut __H) {
+        ::core::hash::Hash::hash(&::core::intrinsics::discriminant_value(self),
+            state);
+        match self {
+            Self::B(__self_0, __self_1) => {
+                ::core::hash::Hash::hash(__self_0, state);
+                ::core::hash::Hash::hash(__self_1, state)
+            }
+            Self::C { x: __self_0, y: __self_1 } => {
+                ::core::hash::Hash::hash(__self_0, state);
+                ::core::hash::Hash::hash(__self_1, state)
+            }
+            _ => {}
+        }
+    }
+}
+
+#[repr(u8)]
+enum Discr { A = 1, B = 5, C, }
+#[automatically_derived]
+impl ::core::hash::Hash for Discr {
+    #[inline]
+    fn hash<__H: ::core::hash::Hasher>(&self, state: &mut __H) {
+        ::core::hash::Hash::hash(&::core::intrinsics::discriminant_value(self),
+            state)
+    }
+}
+
+enum Shapes { T(), S {}, U, }
+#[automatically_derived]
+impl ::core::hash::Hash for Shapes {
+    #[inline]
+    fn hash<__H: ::core::hash::Hasher>(&self, state: &mut __H) {
+        ::core::hash::Hash::hash(&::core::intrinsics::discriminant_value(self),
+            state)
+    }
+}
+
+enum Dataful {
+    A(u8),
+    B,
+    C,
+    D(u16),
+    E {
+        e: u32,
+    },
+}
+#[automatically_derived]
+impl ::core::hash::Hash for Dataful {
+    #[inline]
+    fn hash<__H: ::core::hash::Hasher>(&self, state: &mut __H) {
+        ::core::hash::Hash::hash(&::core::intrinsics::discriminant_value(self),
+            state);
+        match self {
+            Self::A(__self_0) => ::core::hash::Hash::hash(__self_0, state),
+            Self::D(__self_0) => ::core::hash::Hash::hash(__self_0, state),
+            Self::E { e: __self_0 } =>
+                ::core::hash::Hash::hash(__self_0, state),
+            _ => {}
+        }
+    }
+}
+
+enum r#enum { r#struct, r#match(u8), }
+#[automatically_derived]
+impl ::core::hash::Hash for r#enum {
+    #[inline]
+    fn hash<__H: ::core::hash::Hasher>(&self, state: &mut __H) {
+        ::core::hash::Hash::hash(&::core::intrinsics::discriminant_value(self),
+            state);
+        match self {
+            Self::r#match(__self_0) =>
+                ::core::hash::Hash::hash(__self_0, state),
+            _ => {}
+        }
+    }
+}
+
+#[repr(packed)]
+enum PackedEnum { A, }
+
+fn body() {
+    struct Local<T>(T);
+    #[automatically_derived]
+    impl<T: ::core::hash::Hash> ::core::hash::Hash for Local<T> {
+        #[inline]
+        fn hash<__H: ::core::hash::Hasher>(&self, state: &mut __H) {
+            ::core::hash::Hash::hash(&self.0, state)
+        }
+    }
+    enum LocalEnum {
+        X {
+            a: u8,
+        },
+        Y,
+    }
+    #[automatically_derived]
+    impl ::core::hash::Hash for LocalEnum {
+        #[inline]
+        fn hash<__H: ::core::hash::Hasher>(&self, state: &mut __H) {
+            ::core::hash::Hash::hash(&::core::intrinsics::discriminant_value(self),
+                state);
+            match self {
+                Self::X { a: __self_0 } =>
+                    ::core::hash::Hash::hash(__self_0, state),
+                _ => {}
+            }
+        }
+    }
+}

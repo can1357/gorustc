@@ -1,0 +1,14 @@
+// MIR for `ce_void` before UnreachablePropagation
+
+fn ce_void(_1: ()) -> Void {
+    debug x => const ();
+    let mut _0: Void;
+    let mut _2: ();
+
+    bb0: {
+        nop;
+        _2 = const ();
+        _0 = const () as Void (Transmute);
+        unreachable;
+    }
+}

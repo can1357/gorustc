@@ -1,0 +1,11 @@
+#![feature(prelude_import)]
+#![feature(macro_attr)]
+extern crate std;
+#[prelude_import]
+use std::prelude::rust_2021::*;
+macro_rules! dup { attr() (fn $n:ident() {}) => { fn $n() {} fn other() {} } }
+struct S;
+impl S {
+    fn x() {}
+    fn other() {}
+}

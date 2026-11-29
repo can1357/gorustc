@@ -1,0 +1,12 @@
+fn struct_agg(_1: i32) -> S {
+debug a => _1;
+let mut _0: S;
+let mut _2: i32;
+bb0: {
+StorageLive(_2);
+_2 = copy _1;
+_0 = S { a: move _2, b: const true };
+StorageDead(_2);
+return;
+}
+}

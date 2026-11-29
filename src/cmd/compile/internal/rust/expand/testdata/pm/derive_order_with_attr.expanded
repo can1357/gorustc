@@ -1,0 +1,13 @@
+#![feature(prelude_import)]
+extern crate std;
+#[prelude_import]
+use std::prelude::rust_2021::*;
+extern crate pmtest;
+use pmtest::{ShowInput, record, replace, respan_attr, make, remember, recall};
+#[helper]
+struct T {
+    x: u8,
+}
+const SHOW_T: &str = "# [ helper ] struct T { x : u8 } ";
+const R5: &str =
+    "R5  | # [ derive ( ShowInput ) ] # [ helper ] struct T { x : u8 } ";

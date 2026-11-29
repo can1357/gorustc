@@ -1,0 +1,18 @@
+	
+::Al	Ctor Ty PathSegment FieldDef
+::E	Variant Ctor
+::NE	Ctor
+::P	Ctor Ty PathSegment FieldDef
+::S	Ty PathSegment FieldDef
+::T	Ctor Ty PathSegment FieldDef
+::a	Block Expr
+::b	Block Expr
+::c	Block Expr
+::d	Block Expr Expr Ty PathSegment
+::e	Block Expr Expr Ty PathSegment
+::g	Block Expr
+::h	Block Expr
+::i	Block Expr
+::j	Block Expr
+::std	
+::{use#0}	PathSegment PathSegment PathSegment

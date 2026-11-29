@@ -1,0 +1,9 @@
+extern crate std;
+#[attr = PreludeImport]
+use std::prelude::rust_2024::*;
+fn a_function_with_many_parameters<TypeParameterOne,
+    TypeParameterTwo>(parameter_one: TypeParameterOne,
+    parameter_two: TypeParameterTwo, parameter_three: Vec<TypeParameterOne>)
+    -> Option<(TypeParameterOne, TypeParameterTwo)> where
+    TypeParameterOne: Clone + Default, TypeParameterTwo: Copy,
+    TypeParameterOne: Send + Sync, TypeParameterTwo: Send { None }

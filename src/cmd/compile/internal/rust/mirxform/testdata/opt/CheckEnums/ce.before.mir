@@ -1,0 +1,15 @@
+// MIR for `ce` before CheckEnums
+
+fn ce(_1: u8) -> E {
+    debug x => _1;
+    let mut _0: E;
+    let mut _2: u8;
+
+    bb0: {
+        StorageLive(_2);
+        _2 = copy _1;
+        _0 = move _2 as E (Transmute);
+        StorageDead(_2);
+        return;
+    }
+}

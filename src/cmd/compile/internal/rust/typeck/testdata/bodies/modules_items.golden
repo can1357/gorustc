@@ -1,0 +1,137 @@
+== geo::DIM
+typeck geo::DIM
+  Item@5:5 `pub const DIM: usize = 2;`: usize
+  ExprLit@5:28 `2`: usize
+== geo::Point::{constant}@7:27
+typeck geo::Point::coords::{constant#0}
+  AnonConst@7:27 `2`: usize
+  ExprLit@7:27 `2`: usize
+== geo::ops::origin
+typeck geo::ops::origin
+  Block@12:34 `{ Point { coords: [0; 2], tag: super:...`: geo::Point
+  ExprStruct@13:13 `Point { coords: [0; 2], tag: super::D...`: geo::Point
+  ExprRepeat@13:29 `[0; 2]`: [i64; 2]
+  ExprLit@13:30 `0`: i64
+  ExprCast@13:42 `super::DIM as u8`: u8
+  ExprPath@13:42 `super::DIM`: usize
+  Ty@13:56 `u8`: u8
+  ExprBlock@12:34 `{ Point { coords: [0; 2], tag: super:...`: geo::Point
+  ExprField@13:21 `coords: [0; 2]`: field=0
+  ExprField@13:37 `tag: super::DIM as u8`: field=1
+  sig Item@12:9 `pub fn origin() -> Point { Point { co...`: fn() -> geo::Point
+== geo::ops::origin::{constant}@13:33
+typeck geo::ops::origin::{constant#0}
+  AnonConst@13:33 `2`: usize
+  ExprLit@13:33 `2`: usize
+== Level::Low::{constant}@26:11
+typeck Level::Low::{constant#0}
+  AnonConst@26:11 `1`: u8
+  ExprLit@26:11 `1`: u8
+== Level::High::{constant}@27:12
+typeck Level::High::{constant#0}
+  AnonConst@27:12 `2 + 3`: u8
+  ExprBinary@27:12 `2 + 3`: u8
+  ExprLit@27:12 `2`: u8
+  ExprLit@27:16 `3`: u8
+== LIMIT
+typeck LIMIT
+  Item@30:1 `pub static LIMIT: u32 = 10;`: u32
+  ExprLit@30:25 `10`: u32
+== build
+typeck build
+  Block@32:23 `{ fn helper(p: &P) -> i64 { p.coords[...`: i64
+  ExprCall@36:16 `origin()`: geo::Point
+  ExprPath@36:16 `origin`: fn() -> geo::Point {geo::ops::origin}
+  LetStmt@36:5 `let base = origin();`: geo::Point
+  PatBinding@36:9 `base`: geo::Point mode=""
+  ExprStruct@37:13 `P { tag: 7, ..base }`: geo::Point
+  ExprPath@37:27 `base`: geo::Point
+  ExprLit@37:22 `7`: u8
+  LetStmt@37:5 `let p = P { tag: 7, ..base };`: geo::Point
+  PatBinding@37:9 `p`: geo::Point mode=""
+  ExprCall@38:13 `Meters(1.5)`: Meters
+  ExprPath@38:13 `Meters`: fn(f64) -> Meters {Meters}
+  ExprLit@38:20 `1.5`: f64
+  LetStmt@38:5 `let m = Meters(1.5);`: Meters
+  PatBinding@38:9 `m`: Meters mode=""
+  ExprPath@39:14 `Marker`: Marker
+  LetStmt@39:5 `let _k = Marker;`: Marker
+  PatBinding@39:9 `_k`: Marker mode=""
+  Ty@40:21 `P`: geo::Point
+  Ty@40:14 `*const P`: *const geo::Point
+  ExprAddrOf@40:25 `&p`: &geo::Point
+      adj Deref(Builtin) -> geo::Point
+      adj Borrow(RawPtr(Not)) -> *const geo::Point
+  ExprPath@40:26 `p`: geo::Point
+  LetStmt@40:5 `let raw: *const P = &p;`: *const geo::Point
+  PatBinding@40:9 `raw`: *const geo::Point mode=""
+  ExprCast@41:15 `Level::High as u8`: u8
+  ExprPath@41:15 `Level::High`: Level
+  Ty@41:30 `u8`: u8
+  LetStmt@41:5 `let lvl = Level::High as u8;`: u8
+  PatBinding@41:9 `lvl`: u8 mode=""
+  Ty@42:15 `u8`: u8
+  Ty@42:14 `[u8; 3]`: [u8; 3]
+  ExprRepeat@42:24 `[lvl; 3]`: [u8; 3]
+  ExprPath@42:25 `lvl`: u8
+  LetStmt@42:5 `let arr: [u8; 3] = [lvl; 3];`: [u8; 3]
+  PatBinding@42:9 `arr`: [u8; 3] mode=""
+  ExprBinary@43:5 `helper(&p) + m.0 as i64 + arr.len_hin...`: i64
+  ExprBinary@43:5 `helper(&p) + m.0 as i64 + arr.len_hint()`: i64
+  ExprBinary@43:5 `helper(&p) + m.0 as i64`: i64
+  ExprCall@43:5 `helper(&p)`: i64
+  ExprPath@43:5 `helper`: fn(&geo::Point) -> i64 {build::helper}
+  ExprAddrOf@43:12 `&p`: &geo::Point
+      adj Deref(Builtin) -> geo::Point
+      adj Borrow(Ref(Not)) -> &geo::Point
+  ExprPath@43:13 `p`: geo::Point
+  ExprCast@43:18 `m.0 as i64`: i64
+  ExprFieldAccess@43:18 `m.0`: f64 field=0
+  ExprPath@43:18 `m`: Meters
+  Ty@43:25 `i64`: i64
+  ExprMethodCall@43:31 `arr.len_hint()`: i64 args=[[u8; 3]] res=AssocFn(LenHint::len_hint)
+  ExprPath@43:31 `arr`: [u8; 3]
+      adj Borrow(Ref(Not)) -> &[u8; 3]
+  ExprCast@43:48 `LIMIT as i64`: i64
+  ExprPath@43:48 `LIMIT`: u32
+  Ty@43:57 `i64`: i64
+  ExprBlock@32:23 `{ fn helper(p: &P) -> i64 { p.coords[...`: i64
+  ExprField@37:17 `tag: 7`: field=1
+  sig Item@32:1 `pub fn build() -> i64 { fn helper(p: ...`: fn() -> i64
+  fru ExprStruct@37:13 `P { tag: 7, ..base }`: [[i64; 2], u8]
+== build::helper
+typeck build::helper
+  Param@33:15 `p`: &geo::Point
+  PatBinding@33:15 `p`: &geo::Point mode=""
+  Block@33:29 `{ p.coords[0] + p.coords[1] }`: i64
+  ExprBinary@34:9 `p.coords[0] + p.coords[1]`: i64
+  ExprIndex@34:9 `p.coords[0]`: i64
+  ExprFieldAccess@34:9 `p.coords`: [i64; 2] field=0
+  ExprPath@34:9 `p`: &geo::Point
+      adj Deref(Builtin) -> geo::Point
+  ExprLit@34:18 `0`: usize
+  ExprIndex@34:23 `p.coords[1]`: i64
+  ExprFieldAccess@34:23 `p.coords`: [i64; 2] field=0
+  ExprPath@34:23 `p`: &geo::Point
+      adj Deref(Builtin) -> geo::Point
+  ExprLit@34:32 `1`: usize
+  ExprBlock@33:29 `{ p.coords[0] + p.coords[1] }`: i64
+  sig Item@33:5 `fn helper(p: &P) -> i64 { p.coords[0]...`: fn(&geo::Point) -> i64
+== build::{constant}@42:19
+typeck build::{constant#0}
+  AnonConst@42:19 `3`: usize
+  ExprLit@42:19 `3`: usize
+== build::{constant}@42:30
+typeck build::{constant#1}
+  AnonConst@42:30 `3`: usize
+  ExprLit@42:30 `3`: usize
+== <[u8;N] as LenHint>::len_hint
+typeck <[u8; N] as LenHint>::len_hint
+  Param@51:17 `&self`: &[u8; N]
+  PatBinding@51:17 `&self`: &[u8; N] mode=""
+  Block@51:31 `{ N as i64 }`: i64
+  ExprCast@52:9 `N as i64`: i64
+  ExprPath@52:9 `N`: usize args=[N]
+  Ty@52:14 `i64`: i64
+  ExprBlock@51:31 `{ N as i64 }`: i64
+  sig ImplItem@51:5 `fn len_hint(&self) -> i64 { N as i64 }`: fn(&[u8; N]) -> i64

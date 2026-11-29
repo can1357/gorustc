@@ -1,0 +1,383 @@
+// WARNING: This output format is intended for human consumers only
+// and is subject to change without notice. Knock yourself out.
+// HINT: See also -Z dump-mir for MIR at specific points during compilation.
+fn <impl at b.rs:3:1: 3:16>::drop(_1: &mut D) -> () {
+    debug self => _1;
+    let mut _0: ();
+    let mut _2: u32;
+
+    bb0: {
+        StorageLive(_2);
+        _2 = copy ((*_1).0: u32);
+        _0 = sink(move _2) -> [return: bb1, unwind unreachable];
+    }
+
+    bb1: {
+        StorageDead(_2);
+        return;
+    }
+}
+
+fn sink(_1: u32) -> () {
+    debug _x => _1;
+    let mut _0: ();
+
+    bb0: {
+        _0 = const ();
+        return;
+    }
+}
+
+fn with_drop(_1: D) -> u32 {
+    debug d => _1;
+    let mut _0: u32;
+    let _2: ();
+    scope 1 {
+        debug x => _0;
+    }
+
+    bb0: {
+        _0 = copy (_1.0: u32);
+        _2 = sink(copy _0) -> [return: bb1, unwind unreachable];
+    }
+
+    bb1: {
+        drop(_1) -> [return: bb2, unwind unreachable];
+    }
+
+    bb2: {
+        return;
+    }
+}
+
+fn drops(_1: D) -> u32 {
+    debug d => _1;
+    let mut _0: u32;
+    let mut _2: D;
+    scope 1 (inlined with_drop) {
+        let _3: ();
+        scope 2 {
+        }
+    }
+
+    bb0: {
+        StorageLive(_2);
+        _2 = move _1;
+        _0 = copy (_2.0: u32);
+        _3 = sink(copy _0) -> [return: bb2, unwind unreachable];
+    }
+
+    bb1: {
+        StorageDead(_2);
+        return;
+    }
+
+    bb2: {
+        drop(_2) -> [return: bb1, unwind unreachable];
+    }
+}
+
+fn f(_1: u32) -> u32 {
+    debug n => _1;
+    let mut _0: u32;
+    let mut _2: bool;
+    let mut _3: u32;
+
+    bb0: {
+        StorageLive(_2);
+        _2 = Gt(copy _1, const 0_u32);
+        switchInt(move _2) -> [0: bb3, otherwise: bb1];
+    }
+
+    bb1: {
+        StorageLive(_3);
+        _3 = Sub(copy _1, const 1_u32);
+        _0 = g(move _3) -> [return: bb2, unwind unreachable];
+    }
+
+    bb2: {
+        StorageDead(_3);
+        goto -> bb4;
+    }
+
+    bb3: {
+        _0 = const 0_u32;
+        goto -> bb4;
+    }
+
+    bb4: {
+        StorageDead(_2);
+        return;
+    }
+}
+
+fn g(_1: u32) -> u32 {
+    debug n => _1;
+    let mut _0: u32;
+
+    bb0: {
+        _0 = f(move _1) -> [return: bb1, unwind unreachable];
+    }
+
+    bb1: {
+        return;
+    }
+}
+
+fn tc_inner(_1: u32) -> u32 {
+    debug a => _1;
+    let mut _0: u32;
+
+    bb0: {
+        _0 = copy _1;
+        return;
+    }
+}
+
+fn tc(_1: u32) -> u32 {
+    debug a => _1;
+    let mut _0: u32;
+    let mut _2: u32;
+    scope 1 (inlined core::num::<impl u32>::wrapping_mul) {
+    }
+
+    bb0: {
+        StorageLive(_2);
+        _2 = tc_inner(move _1) -> [return: bb1, unwind unreachable];
+    }
+
+    bb1: {
+        _0 = Mul(copy _2, const 3_u32);
+        StorageDead(_2);
+        return;
+    }
+}
+
+fn track(_1: u32) -> u32 {
+    debug x => _1;
+    let mut _0: u32;
+    scope 1 (inlined #[track_caller] tc) {
+        let mut _2: u32;
+        scope 2 (inlined core::num::<impl u32>::wrapping_mul) {
+        }
+    }
+
+    bb0: {
+        StorageLive(_2);
+        _2 = tc_inner(move _1) -> [return: bb1, unwind unreachable];
+    }
+
+    bb1: {
+        _0 = Mul(copy _2, const 3_u32);
+        StorageDead(_2);
+        return;
+    }
+}
+
+fn call(_1: &F, _2: u32) -> u32 {
+    debug f => _1;
+    debug a => _2;
+    let mut _0: u32;
+    let mut _3: (u32,);
+
+    bb0: {
+        StorageLive(_3);
+        _3 = (copy _2,);
+        _0 = <F as Fn<(u32,)>>::call(move _1, move _3) -> [return: bb1, unwind unreachable];
+    }
+
+    bb1: {
+        StorageDead(_3);
+        return;
+    }
+}
+
+fn clo(_1: u32) -> u32 {
+    debug x => _1;
+    let mut _0: u32;
+    let mut _2: &u32;
+    scope 1 {
+        debug ((f: {closure@b.rs:26:37: 26:45}).0: &u32) => _2;
+        scope 2 (inlined call::<{closure@b.rs:26:37: 26:45}>) {
+            scope 3 (inlined clo::{closure#0}) {
+            }
+        }
+    }
+
+    bb0: {
+        // DBG: _2 = &_1;
+        _0 = BitXor(copy _1, const 3_u32);
+        return;
+    }
+}
+
+fn clo::{closure#0}(_1: &{closure@b.rs:26:37: 26:45}, _2: u32) -> u32 {
+    debug a => _2;
+    debug x => (*((*_1).0: &u32));
+    let mut _0: u32;
+    let mut _3: u32;
+    let mut _4: &u32;
+
+    bb0: {
+        StorageLive(_3);
+        _4 = no_retag copy ((*_1).0: &u32);
+        _3 = copy (*_4);
+        _0 = BitXor(copy _2, move _3);
+        StorageDead(_3);
+        return;
+    }
+}
+
+fn forced(_1: u32) -> u32 {
+    debug a => _1;
+    let mut _0: u32;
+    let _2: ();
+    let _3: ();
+    let _4: ();
+    let _5: ();
+    let _6: ();
+    let _7: ();
+    let _8: ();
+    let _9: ();
+
+    bb0: {
+        _2 = sink(copy _1) -> [return: bb1, unwind unreachable];
+    }
+
+    bb1: {
+        _3 = sink(copy _1) -> [return: bb2, unwind unreachable];
+    }
+
+    bb2: {
+        _4 = sink(copy _1) -> [return: bb3, unwind unreachable];
+    }
+
+    bb3: {
+        _5 = sink(copy _1) -> [return: bb4, unwind unreachable];
+    }
+
+    bb4: {
+        _6 = sink(copy _1) -> [return: bb5, unwind unreachable];
+    }
+
+    bb5: {
+        _7 = sink(copy _1) -> [return: bb6, unwind unreachable];
+    }
+
+    bb6: {
+        _8 = sink(copy _1) -> [return: bb7, unwind unreachable];
+    }
+
+    bb7: {
+        _9 = sink(copy _1) -> [return: bb8, unwind unreachable];
+    }
+
+    bb8: {
+        _0 = copy _1;
+        return;
+    }
+}
+
+fn force(_1: u32) -> u32 {
+    debug x => _1;
+    let mut _0: u32;
+    scope 1 (inlined forced) {
+        let _2: ();
+        let _3: ();
+        let _4: ();
+        let _5: ();
+        let _6: ();
+        let _7: ();
+        let _8: ();
+        let _9: ();
+    }
+
+    bb0: {
+        _2 = sink(copy _1) -> [return: bb1, unwind unreachable];
+    }
+
+    bb1: {
+        _3 = sink(copy _1) -> [return: bb2, unwind unreachable];
+    }
+
+    bb2: {
+        _4 = sink(copy _1) -> [return: bb3, unwind unreachable];
+    }
+
+    bb3: {
+        _5 = sink(copy _1) -> [return: bb4, unwind unreachable];
+    }
+
+    bb4: {
+        _6 = sink(copy _1) -> [return: bb5, unwind unreachable];
+    }
+
+    bb5: {
+        _7 = sink(copy _1) -> [return: bb6, unwind unreachable];
+    }
+
+    bb6: {
+        _8 = sink(copy _1) -> [return: bb7, unwind unreachable];
+    }
+
+    bb7: {
+        _9 = sink(copy _1) -> [return: bb8, unwind unreachable];
+    }
+
+    bb8: {
+        _0 = copy _1;
+        return;
+    }
+}
+
+fn prom() -> &[u32; 3] {
+    let mut _0: &[u32; 3];
+
+    bb0: {
+        _0 = const prom::promoted[0];
+        return;
+    }
+}
+
+const prom::promoted[0]: &[u32; 3] = {
+    let mut _0: &[u32; 3];
+    let mut _1: [u32; 3];
+
+    bb0: {
+        _1 = [const 1_u32, const 2_u32, const 3_u32];
+        _0 = &_1;
+        return;
+    }
+}
+
+const prom::{constant#0}: usize = const 3_usize;
+
+fn promoted() -> u32 {
+    let mut _0: u32;
+    scope 1 (inlined prom) {
+    }
+
+    bb0: {
+        _0 = const 2_u32;
+        return;
+    }
+}
+
+fn D(_1: u32) -> D {
+    let mut _0: D;
+
+    bb0: {
+        _0 = D(move _1);
+        return;
+    }
+}
+
+// MIR FOR CTFE
+fn D(_1: u32) -> D {
+    let mut _0: D;
+
+    bb0: {
+        _0 = D(move _1);
+        return;
+    }
+}

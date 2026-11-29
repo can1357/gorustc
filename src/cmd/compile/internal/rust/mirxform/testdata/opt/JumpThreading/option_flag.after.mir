@@ -1,0 +1,39 @@
+// MIR for `option_flag` after JumpThreading
+
+fn option_flag(_1: Option<u32>) -> u32 {
+    debug x => _1;
+    let mut _0: u32;
+    let _2: bool;
+    let mut _3: isize;
+    let mut _4: bool;
+    let mut _5: isize;
+    scope 1 {
+        debug flag => _2;
+    }
+
+    bb0: {
+        StorageLive(_2);
+        _3 = discriminant(_1);
+        StorageLive(_5);
+        _5 = no_retag move _3;
+        _2 = Ne(copy _5, const 0_isize);
+        StorageDead(_5);
+        StorageLive(_4);
+        _4 = copy _2;
+        switchInt(move _4) -> [0: bb2, otherwise: bb1];
+    }
+
+    bb1: {
+        _0 = opaque(const 3_u32) -> [return: bb3, unwind continue];
+    }
+
+    bb2: {
+        _0 = opaque(const 4_u32) -> [return: bb3, unwind continue];
+    }
+
+    bb3: {
+        StorageDead(_4);
+        StorageDead(_2);
+        return;
+    }
+}

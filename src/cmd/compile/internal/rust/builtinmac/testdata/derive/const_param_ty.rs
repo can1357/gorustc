@@ -1,0 +1,142 @@
+#![feature(adt_const_params)]
+use std::marker::ConstParamTy;
+
+#[derive(ConstParamTy)]
+struct Unit;
+
+#[derive(ConstParamTy)]
+pub struct Tuple(i32, pub String);
+
+#[derive(ConstParamTy)]
+#[allow(dead_code)]
+struct Named {
+    a: u8,
+    pub(crate) b: Vec<u32>,
+}
+
+#[derive(ConstParamTy)]
+struct Generic<'a, T: Copy + 'a, U>
+where
+    U: Default,
+{
+    x: &'a T,
+    y: U,
+}
+
+#[derive(ConstParamTy)]
+struct Lifetimes<'a, 'b: 'a> {
+    a: &'a str,
+    b: &'b [u8],
+}
+
+#[derive(ConstParamTy)]
+struct Consts<T, const N: usize = 3> {
+    arr: [T; N],
+}
+
+#[derive(ConstParamTy)]
+#[repr(packed)]
+struct Packed {
+    a: u8,
+    b: u32,
+}
+
+#[derive(ConstParamTy)]
+#[repr(C, packed(2))]
+struct PackedGeneric<T: Copy> {
+    a: T,
+    b: u16,
+}
+
+#[derive(ConstParamTy)]
+struct Projections<T: Iterator, U> {
+    a: Vec<T>,
+    b: <T as Iterator>::Item,
+    c: T::Item,
+    d: fn(U) -> U,
+    e: for<'x> fn(&'x T::Item),
+    f: Option<Box<dyn Fn(T) -> U>>,
+}
+
+#[derive(ConstParamTy)]
+struct r#Raw {
+    r#type: u8,
+    r#fn: (),
+}
+
+#[derive(ConstParamTy)]
+struct Scalars(bool, String, char, &'static u8, *const f64, ());
+
+#[derive(ConstParamTy)]
+enum Empty {}
+
+#[derive(ConstParamTy)]
+enum Fieldless {
+    A,
+    B,
+    C,
+}
+
+#[derive(ConstParamTy)]
+enum Single {
+    Only(u8),
+}
+
+#[derive(ConstParamTy)]
+enum SingleUnit {
+    Alone,
+}
+
+#[derive(ConstParamTy)]
+enum Mixed<T> {
+    A,
+    B(T, u8),
+    C { x: T, y: Box<T> },
+    D,
+}
+
+#[derive(ConstParamTy)]
+#[repr(u8)]
+enum Discr {
+    A = 1,
+    B = 5,
+    C,
+}
+
+#[derive(ConstParamTy)]
+enum Shapes {
+    T(),
+    S {},
+    U,
+}
+
+#[derive(ConstParamTy)]
+enum Dataful {
+    A(u8),
+    B,
+    C,
+    D(u16),
+    E { e: u32 },
+}
+
+#[derive(ConstParamTy)]
+enum r#enum {
+    r#struct,
+    r#match(u8),
+}
+
+#[derive(ConstParamTy)]
+#[repr(packed)]
+enum PackedEnum {
+    A,
+}
+
+fn body() {
+    #[derive(ConstParamTy)]
+    struct Local<T>(T);
+    #[derive(ConstParamTy)]
+    enum LocalEnum {
+        X { a: u8 },
+        Y,
+    }
+}

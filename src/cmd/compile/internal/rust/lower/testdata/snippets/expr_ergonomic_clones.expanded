@@ -1,0 +1,7 @@
+#![feature(prelude_import)]
+#![feature(ergonomic_clones)]
+extern crate std;
+#[prelude_import]
+use std::prelude::rust_2024::*;
+use std::rc::Rc;
+fn f(x: Rc<i32>) { let a = x.use; let c = use || { a }; }

@@ -1,0 +1,24 @@
+// MIR for `cmp` after LowerIntrinsics
+
+fn cmp(_1: u8, _2: u8) -> std::cmp::Ordering {
+    debug a => _1;
+    debug b => _2;
+    let mut _0: std::cmp::Ordering;
+    let mut _3: u8;
+    let mut _4: u8;
+
+    bb0: {
+        StorageLive(_3);
+        _3 = copy _1;
+        StorageLive(_4);
+        _4 = copy _2;
+        _0 = Cmp(move _3, move _4);
+        goto -> bb1;
+    }
+
+    bb1: {
+        StorageDead(_4);
+        StorageDead(_3);
+        return;
+    }
+}

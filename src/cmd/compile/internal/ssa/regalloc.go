@@ -973,10 +973,16 @@ func (s *regAllocState) regspec(v *Value) regInfo {
 	}
 	if op == OpArgIntReg {
 		reg := v.Block.Func.Config.intParamRegs[v.AuxInt8()]
+		if m := s.f.ABISelf.RegMap(); m != nil {
+			reg = m.IntParams[v.AuxInt8()]
+		}
 		return regInfo{outputs: []outputInfo{{regs: 1 << uint(reg)}}}
 	}
 	if op == OpArgFloatReg {
 		reg := v.Block.Func.Config.floatParamRegs[v.AuxInt8()]
+		if m := s.f.ABISelf.RegMap(); m != nil {
+			reg = m.FloatParams[v.AuxInt8()]
+		}
 		return regInfo{outputs: []outputInfo{{regs: 1 << uint(reg)}}}
 	}
 	if op.IsCall() {
@@ -2196,7 +2202,7 @@ func (s *regAllocState) regalloc(f *Func) {
 
 func (s *regAllocState) placeSpills() {
 	mustBeFirst := func(op Op) bool {
-		return op.isLoweredGetClosurePtr() || op == OpPhi || op == OpArgIntReg || op == OpArgFloatReg
+		return op.isLoweredGetClosurePtr() || op == OpPhi || op == OpArgIntReg || op == OpArgFloatReg || op == OpAMD64LoweredLandingPad
 	}
 
 	// Start maps block IDs to the list of spills

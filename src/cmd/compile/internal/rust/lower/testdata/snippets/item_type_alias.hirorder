@@ -1,0 +1,8 @@
+	
+::A	Ty PathSegment
+::B	GenericParam Ty PathSegment Ty PathSegment
+::C	PathSegment TraitRef WherePredicate PathSegment Ty GenericParam Ty PathSegment Ty PathSegment
+::D	Ty Ty PathSegment Ty PathSegment
+::E	WherePredicate Ty PathSegment PathSegment TraitRef GenericParam Ty PathSegment Ty PathSegment Ty
+::std	
+::{use#0}	PathSegment PathSegment PathSegment

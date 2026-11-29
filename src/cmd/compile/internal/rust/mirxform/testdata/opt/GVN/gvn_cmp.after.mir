@@ -1,0 +1,77 @@
+// MIR for `gvn_cmp` after GVN
+
+fn gvn_cmp(_1: u32) -> bool {
+    debug x => _1;
+    let mut _0: bool;
+    let _2: bool;
+    let mut _3: u32;
+    let mut _4: u32;
+    let mut _6: u32;
+    let mut _7: u32;
+    let mut _9: u32;
+    let mut _10: bool;
+    let mut _11: u32;
+    let mut _12: u32;
+    scope 1 {
+        debug a => _2;
+        let _5: u32;
+        scope 2 {
+            debug b => _5;
+            let _8: u32;
+            scope 3 {
+                debug c => _8;
+            }
+        }
+    }
+
+    bb0: {
+        StorageLive(_2);
+        StorageLive(_3);
+        _3 = copy _1;
+        StorageLive(_4);
+        _4 = copy _1;
+        _2 = const true;
+        StorageDead(_4);
+        StorageDead(_3);
+        StorageLive(_5);
+        StorageLive(_6);
+        _6 = copy _1;
+        StorageLive(_7);
+        _7 = copy _1;
+        _5 = const 0_u32;
+        StorageDead(_7);
+        StorageDead(_6);
+        StorageLive(_8);
+        StorageLive(_9);
+        _9 = copy _1;
+        _8 = const 0_u32;
+        StorageDead(_9);
+        StorageLive(_10);
+        _10 = const true;
+        switchInt(const true) -> [0: bb2, otherwise: bb1];
+    }
+
+    bb1: {
+        StorageLive(_11);
+        _11 = const 0_u32;
+        StorageLive(_12);
+        _12 = const 0_u32;
+        _0 = const true;
+        StorageDead(_12);
+        StorageDead(_11);
+        goto -> bb3;
+    }
+
+    bb2: {
+        _0 = const false;
+        goto -> bb3;
+    }
+
+    bb3: {
+        StorageDead(_10);
+        StorageDead(_8);
+        StorageDead(_5);
+        StorageDead(_2);
+        return;
+    }
+}

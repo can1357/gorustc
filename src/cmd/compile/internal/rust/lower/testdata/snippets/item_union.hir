@@ -1,0 +1,12 @@
+extern crate std;
+#[attr = PreludeImport]
+use std::prelude::rust_2024::*;
+union U {
+    a: u32,
+    b: f32,
+}
+#[attr = Repr {reprs: [ReprC]}]
+union V<T> where T: Copy {
+    t: T,
+    raw: [u8; 4],
+}

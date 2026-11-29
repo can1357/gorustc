@@ -1,0 +1,5 @@
+	
+::E	Variant Ctor Ty PathSegment FieldDef Ty PathSegment FieldDef Variant Ctor
+::f	Param Pat Block Stmt Expr PathSegment LetStmt Pat PathSegment PathSegment Pat Pat Block Expr Expr Expr Stmt Expr Expr PathSegment Expr PathSegment Expr Ty PathSegment Ty PathSegment
+::std	
+::{use#0}	PathSegment PathSegment PathSegment

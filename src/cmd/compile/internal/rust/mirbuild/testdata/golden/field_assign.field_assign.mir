@@ -1,0 +1,39 @@
+fn field_assign(_1: P2) -> i32 {
+debug p => _1;
+let mut _0: i32;
+let mut _2: D;
+bb0: {
+(_1.0: i32) = const 1_i32;
+StorageLive(_2);
+_2 = mk() -> [return: bb1, unwind: bb7];
+}
+bb1: {
+drop((_1.1: D)) -> [return: bb2, unwind: bb3];
+}
+bb2: {
+(_1.1: D) = move _2;
+drop(_2) -> [return: bb4, unwind: bb7];
+}
+bb3 (cleanup): {
+(_1.1: D) = move _2;
+goto -> bb6;
+}
+bb4: {
+StorageDead(_2);
+((_1.1: D).0: i32) = const 2_i32;
+_0 = copy (_1.0: i32);
+drop(_1) -> [return: bb5, unwind: bb8];
+}
+bb5: {
+return;
+}
+bb6 (cleanup): {
+drop(_2) -> [return: bb7, unwind terminate(cleanup)];
+}
+bb7 (cleanup): {
+drop(_1) -> [return: bb8, unwind terminate(cleanup)];
+}
+bb8 (cleanup): {
+resume;
+}
+}

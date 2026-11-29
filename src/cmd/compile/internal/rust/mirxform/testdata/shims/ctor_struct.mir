@@ -1,0 +1,10 @@
+// MIR for `T` after runtime-optimized
+
+fn T(_1: i32, _2: u8) -> T {
+    let mut _0: T;
+
+    bb0: {
+        _0 = T(move _1, move _2);
+        return;
+    }
+}

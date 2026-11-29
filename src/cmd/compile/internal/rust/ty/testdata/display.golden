@@ -1,0 +1,50 @@
+v01	Vec<i32>	std::vec::Vec<i32>
+v02	HashMap<String, Vec<u8>>	std::collections::HashMap<std::string::String, std::vec::Vec<u8>>
+v03	Option<&str>	std::option::Option<&str>
+v04	Result<u8, String>	std::result::Result<u8, std::string::String>
+v05	Box<std::ops::Range<u8>>	std::boxed::Box<dyn std::iter::Iterator<Item = u8>>
+v06	Box<{closure@display.rs:33:56: 33:59}>	std::boxed::Box<dyn std::ops::Fn(i32) -> i32 + std::marker::Send>
+v07	Rc<RefCell<u8>>	std::rc::Rc<std::cell::RefCell<u8>>
+v08	std::ops::Range<u8>	std::ops::Range<u8>
+v09	S<u16>	m::S<u16>
+v10	{closure@display.rs:37:15: 37:22}	{closure@display.rs:37:15: 37:22}
+v11	{async block@display.rs:38:15: 38:20}	{async block@display.rs:38:15: 38:20}
+v12	impl Iterator<Item = u8>	std::ops::Range<u8>
+v13	impl Fn(i32) -> i32	{closure@display.rs:20:38: 20:41}
+v14	impl (Fn()) + Send	{closure@display.rs:21:40: 21:42}
+v15	impl FnMut(u8) -> bool	{closure@display.rs:22:44: 22:47}
+v16	impl Debug + Send	u8
+v17	impl Future<Output = u8>	{async fn body of af()}
+v18	impl AsyncFn() -> u8	{async closure@display.rs:24:44: 24:52}
+v19	impl Future<Output = u8>	{async block@display.rs:25:44: 25:49}
+v20	Alias	u8
+v21	{async closure@display.rs:48:15: 48:28}	{async closure@display.rs:48:15: 48:28}
+v22	()	{coroutine@display.rs:49:28: 49:30}
+v23	fn(u8) -> u8 {foo}	fn(u8) -> u8
+v24	fn(u8) -> u8 {foo}	
+v25	fn(u8) {gener::<u8>}	
+v26	fn() -> Vec<u8> {Vec::<u8>::new}	
+v27	(i32, String)	(i32, std::string::String)
+v28	[Vec<u8>; 3]	[std::vec::Vec<u8>; 3]
+v29	Box<std::vec::IntoIter<String>>	std::boxed::Box<dyn std::iter::Iterator<Item = std::string::String> + std::marker::Send + std::marker::Sync>
+v30	&u8	&dyn std::fmt::Display
+v31	BTreeMap<u8, u8>	std::collections::BTreeMap<u8, u8>
+v32	PathBuf	std::path::PathBuf
+v33	Arc<std::sync::Mutex<u8>>	std::sync::Arc<std::sync::Mutex<u8>>
+v34	std::io::Error	std::io::Error
+v35	Result<(), std::fmt::Error>	std::result::Result<(), std::fmt::Error>
+v36	NonZero<u32>	std::num::NonZero<u32>
+v37	Cell<u8>	std::cell::Cell<u8>
+v38	Option<fn(u8)>	std::option::Option<fn(u8)>
+v39	E	E
+v40	impl Iterator<Item = u8>	impl std::iter::Iterator<Item = u8>
+v41	PhantomData<u8>	
+v42	Map<std::ops::Range<u8>, {closure@display.rs:68:28: 68:31}>	std::iter::Map<std::ops::Range<u8>, {closure@display.rs:68:28: 68:31}>
+v43	Pin<Box<{async block@display.rs:69:59: 69:64}>>	std::pin::Pin<std::boxed::Box<dyn std::future::Future<Output = ()>>>
+v44	fn(u8) -> E {E::B}	
+v45	fn(u8) -> S<u8> {S::<u8>}	
+v46	Option<Box<dyn Debug + Send>>	std::option::Option<std::boxed::Box<dyn std::fmt::Debug + std::marker::Send>>
+v47	()	{static coroutine@display.rs:73:28: 73:37}
+v48	&[u8]	*const [u8]
+v49	Chars<'_>	std::str::Chars<'_>
+v50	Cow<'_, str>	std::borrow::Cow<'_, str>

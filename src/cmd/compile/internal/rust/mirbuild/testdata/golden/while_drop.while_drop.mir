@@ -1,0 +1,88 @@
+fn while_drop(_1: i32) -> () {
+debug _d => _7;
+debug i => _2;
+debug n => _1;
+let _10: ();
+let _7: D;
+let mut _0: ();
+let mut _11: !;
+let mut _2: i32;
+let mut _3: ();
+let mut _4: bool;
+let mut _5: i32;
+let mut _6: i32;
+let mut _8: (i32, bool);
+let mut _9: !;
+bb0: {
+StorageLive(_2);
+_2 = const 0_i32;
+goto -> bb1;
+}
+bb1: {
+goto -> bb2;
+}
+bb2: {
+StorageLive(_4);
+StorageLive(_5);
+_5 = copy _2;
+StorageLive(_6);
+_6 = copy _1;
+_4 = Lt(move _5, move _6);
+switchInt(move _4) -> [0: bb4, otherwise: bb3];
+}
+bb3: {
+StorageDead(_6);
+StorageDead(_5);
+StorageLive(_7);
+_7 = mk() -> [return: bb5, unwind: bb15];
+}
+bb4: {
+goto -> bb8;
+}
+bb5: {
+_8 = AddWithOverflow(copy _2, const 1_i32);
+assert(!move (_8.1: bool), "attempt to compute `{} + {}`, which would overflow", copy _2, const 1_i32) -> [success: bb6, unwind: bb14];
+}
+bb6: {
+_2 = move (_8.0: i32);
+_3 = const ();
+drop(_7) -> [return: bb7, unwind: bb15];
+}
+bb7: {
+StorageDead(_7);
+goto -> bb12;
+}
+bb8: {
+StorageDead(_6);
+StorageDead(_5);
+StorageLive(_10);
+_0 = const ();
+goto -> bb13;
+}
+bb9: {
+unreachable;
+}
+bb10: {
+StorageDead(_10);
+unreachable;
+}
+bb11: {
+goto -> bb12;
+}
+bb12: {
+StorageDead(_4);
+goto -> bb1;
+}
+bb13: {
+StorageDead(_10);
+StorageDead(_4);
+StorageDead(_2);
+return;
+}
+bb14 (cleanup): {
+drop(_7) -> [return: bb15, unwind terminate(cleanup)];
+}
+bb15 (cleanup): {
+resume;
+}
+}

@@ -1,0 +1,80 @@
+// MIR for `f` before SimplifyCfg-promote-consts
+
+fn f(_1: bool) -> () {
+    debug c => _1;
+    let mut _0: ();
+    let _2: P;
+    let mut _3: S;
+    let mut _4: S;
+    let mut _5: bool;
+    scope 1 {
+        debug p => _2;
+        let _6: S;
+        scope 2 {
+            debug _x => _6;
+        }
+    }
+
+    bb0: {
+        StorageLive(_2);
+        StorageLive(_3);
+        _3 = S(const 1_i32);
+        StorageLive(_4);
+        _4 = S(const 2_i32);
+        _2 = P { a: move _3, b: move _4 };
+        drop(_4) -> [return: bb1, unwind: bb9];
+    }
+
+    bb1: {
+        StorageDead(_4);
+        drop(_3) -> [return: bb2, unwind: bb10];
+    }
+
+    bb2: {
+        StorageDead(_3);
+        FakeRead(ForLet(None), _2);
+        StorageLive(_5);
+        _5 = copy _1;
+        switchInt(move _5) -> [0: bb5, otherwise: bb3];
+    }
+
+    bb3: {
+        StorageLive(_6);
+        _6 = move (_2.0: S);
+        FakeRead(ForLet(None), _6);
+        _0 = const ();
+        drop(_6) -> [return: bb4, unwind: bb8];
+    }
+
+    bb4: {
+        StorageDead(_6);
+        goto -> bb6;
+    }
+
+    bb5: {
+        _0 = const ();
+        goto -> bb6;
+    }
+
+    bb6: {
+        StorageDead(_5);
+        drop(_2) -> [return: bb7, unwind: bb10];
+    }
+
+    bb7: {
+        StorageDead(_2);
+        return;
+    }
+
+    bb8 (cleanup): {
+        drop(_2) -> [return: bb10, unwind terminate(cleanup)];
+    }
+
+    bb9 (cleanup): {
+        drop(_3) -> [return: bb10, unwind terminate(cleanup)];
+    }
+
+    bb10 (cleanup): {
+        resume;
+    }
+}

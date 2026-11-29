@@ -1,0 +1,26 @@
+#![feature(prelude_import)]
+extern crate std;
+#[prelude_import]
+use std::prelude::rust_2021::*;
+struct S;
+impl S {
+    fn m() {
+        struct Inner {
+            v: u8,
+        }
+        #[automatically_derived]
+        impl ::core::clone::Clone for Inner {
+            #[inline]
+            fn clone(&self) -> Self {
+                Inner { v: ::core::clone::Clone::clone(&self.v) }
+            }
+        }
+        #[automatically_derived]
+        impl ::core::default::Default for Inner {
+            #[inline]
+            fn default() -> Self {
+                Inner { v: ::core::default::Default::default() }
+            }
+        }
+    }
+}

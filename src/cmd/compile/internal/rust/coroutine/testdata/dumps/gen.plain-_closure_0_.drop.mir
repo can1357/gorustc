@@ -1,0 +1,72 @@
+// MIR for `plain::{closure#0}` 0 coroutine_drop
+
+fn plain::{closure#0}(_1: &mut {coroutine@src/gen.rs:34:28: 34:36}) -> () {
+    debug a => _2;
+    let mut _0: ();
+    let _2: u32;
+    let _3: u32;
+    let mut _4: u32;
+    let mut _6: u32;
+    let mut _7: u32;
+    let mut _8: (u32, bool);
+    let mut _9: u32;
+    let mut _10: u32;
+    scope 1 {
+        debug b => _3;
+        let _5: u32;
+        scope 2 {
+            debug c => _5;
+        }
+    }
+
+    bb0: {
+        _10 = discriminant((*_1));
+        _0 = const ();
+        switchInt(move _10) -> [0: bb6, 3: bb7, 4: bb8, otherwise: bb9];
+    }
+
+    bb1: {
+        StorageDead(_6);
+        StorageDead(_5);
+        goto -> bb3;
+    }
+
+    bb2: {
+        StorageDead(_4);
+        goto -> bb3;
+    }
+
+    bb3: {
+        StorageDead(_3);
+        goto -> bb4;
+    }
+
+    bb4: {
+        return;
+    }
+
+    bb5: {
+        return;
+    }
+
+    bb6: {
+        goto -> bb5;
+    }
+
+    bb7: {
+        StorageLive(_3);
+        StorageLive(_4);
+        goto -> bb2;
+    }
+
+    bb8: {
+        StorageLive(_3);
+        StorageLive(_5);
+        StorageLive(_6);
+        goto -> bb1;
+    }
+
+    bb9: {
+        return;
+    }
+}

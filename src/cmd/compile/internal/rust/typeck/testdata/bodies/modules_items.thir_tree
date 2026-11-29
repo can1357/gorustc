@@ -1,0 +1,1670 @@
+DefId(0:1204 ~ t[964a]::geo::DIM):
+params: [
+]
+body:
+    Expr {
+        ty: usize
+        temp_scope_id: 3
+        span: t.rs:2540:28: 2540:29 (#0)
+        kind: 
+            Scope {
+                region_scope: Node(3)
+                hir_id: HirId(DefId(0:1204 ~ t[964a]::geo::DIM).3)
+                value:
+                    Expr {
+                        ty: usize
+                        temp_scope_id: 3
+                        span: t.rs:2540:28: 2540:29 (#0)
+                        kind: 
+                            Literal( lit: Spanned { node: Int(Pu128(2), Unsuffixed), span: t.rs:2540:28: 2540:29 (#0) }, neg: false)
+
+                    }
+            }
+    }
+
+
+DefId(0:1207 ~ t[964a]::geo::Point::coords::{constant#0}):
+params: [
+]
+body:
+    Expr {
+        ty: usize
+        temp_scope_id: 4
+        span: t.rs:2542:27: 2542:28 (#0)
+        kind: 
+            Scope {
+                region_scope: Node(4)
+                hir_id: HirId(DefId(0:1205 ~ t[964a]::geo::Point).4)
+                value:
+                    Expr {
+                        ty: usize
+                        temp_scope_id: 4
+                        span: t.rs:2542:27: 2542:28 (#0)
+                        kind: 
+                            Literal( lit: Spanned { node: Int(Pu128(2), Unsuffixed), span: t.rs:2542:27: 2542:28 (#0) }, neg: false)
+
+                    }
+            }
+    }
+
+
+DefId(0:1211 ~ t[964a]::geo::ops::origin):
+params: [
+]
+body:
+    Expr {
+        ty: geo::Point
+        temp_scope_id: 17
+        span: t.rs:2547:34: 2549:10 (#0)
+        kind: 
+            Scope {
+                region_scope: Node(17)
+                hir_id: HirId(DefId(0:1211 ~ t[964a]::geo::ops::origin).17)
+                value:
+                    Expr {
+                        ty: geo::Point
+                        temp_scope_id: 17
+                        span: t.rs:2547:34: 2549:10 (#0)
+                        kind: 
+                            Block {
+                                targeted_by_break: false
+                                span: t.rs:2547:34: 2549:10 (#0)
+                                region_scope: Node(1)
+                                safety_mode: Safe
+                                stmts: []
+                                expr:
+                                    Expr {
+                                        ty: geo::Point
+                                        temp_scope_id: 2
+                                        span: t.rs:2548:13: 2548:60 (#0)
+                                        kind: 
+                                            Scope {
+                                                region_scope: Node(2)
+                                                hir_id: HirId(DefId(0:1211 ~ t[964a]::geo::ops::origin).2)
+                                                value:
+                                                    Expr {
+                                                        ty: geo::Point
+                                                        temp_scope_id: 2
+                                                        span: t.rs:2548:13: 2548:60 (#0)
+                                                        kind: 
+                                                            Adt {
+                                                                adt_def:
+                                                                    AdtDef {
+                                                                        did: DefId(0:1205 ~ t[964a]::geo::Point)
+                                                                        variants: [VariantDef { def_id: DefId(0:1205 ~ t[964a]::geo::Point), ctor: None, name: "Point", discr: Relative(0), fields: [FieldDef { did: DefId(0:1206 ~ t[964a]::geo::Point::coords), name: "coords", vis: Public, mut_restriction: Unrestricted, safety: Safe, value: None }, FieldDef { did: DefId(0:1208 ~ t[964a]::geo::Point::tag), name: "tag", vis: Public, mut_restriction: Unrestricted, safety: Safe, value: None }], tainted: None, flags:  }]
+                                                                        flags: IS_STRUCT
+                                                                        repr: ReprOptions { int: None, align: None, pack: None, flags: , scalable: None, field_shuffle_seed: 9610882337129235219 }
+                                                                    }
+                                                                    variant_index: 0
+                                                                    args: []
+                                                                    user_ty: None
+                                                                    field 0:
+                                                                        Expr {
+                                                                            ty: [i64; 2_usize]
+                                                                            temp_scope_id: 5
+                                                                            span: t.rs:2548:29: 2548:35 (#0)
+                                                                            kind: 
+                                                                                Scope {
+                                                                                    region_scope: Node(5)
+                                                                                    hir_id: HirId(DefId(0:1211 ~ t[964a]::geo::ops::origin).5)
+                                                                                    value:
+                                                                                        Expr {
+                                                                                            ty: [i64; 2_usize]
+                                                                                            temp_scope_id: 5
+                                                                                            span: t.rs:2548:29: 2548:35 (#0)
+                                                                                            kind: 
+                                                                                                Repeat {
+                                                                                                    count: 2_usize
+                                                                                                    value:
+                                                                                                        Expr {
+                                                                                                            ty: i64
+                                                                                                            temp_scope_id: 6
+                                                                                                            span: t.rs:2548:30: 2548:31 (#0)
+                                                                                                            kind: 
+                                                                                                                Scope {
+                                                                                                                    region_scope: Node(6)
+                                                                                                                    hir_id: HirId(DefId(0:1211 ~ t[964a]::geo::ops::origin).6)
+                                                                                                                    value:
+                                                                                                                        Expr {
+                                                                                                                            ty: i64
+                                                                                                                            temp_scope_id: 6
+                                                                                                                            span: t.rs:2548:30: 2548:31 (#0)
+                                                                                                                            kind: 
+                                                                                                                                Literal( lit: Spanned { node: Int(Pu128(0), Unsuffixed), span: t.rs:2548:30: 2548:31 (#0) }, neg: false)
+
+                                                                                                                        }
+                                                                                                                }
+                                                                                                        }
+                                                                                                }
+                                                                                        }
+                                                                                }
+                                                                        }
+                                                                    field 1:
+                                                                        Expr {
+                                                                            ty: u8
+                                                                            temp_scope_id: 11
+                                                                            span: t.rs:2548:42: 2548:58 (#0)
+                                                                            kind: 
+                                                                                Scope {
+                                                                                    region_scope: Node(11)
+                                                                                    hir_id: HirId(DefId(0:1211 ~ t[964a]::geo::ops::origin).11)
+                                                                                    value:
+                                                                                        Expr {
+                                                                                            ty: u8
+                                                                                            temp_scope_id: 11
+                                                                                            span: t.rs:2548:42: 2548:58 (#0)
+                                                                                            kind: 
+                                                                                                Cast {
+                                                                                                    source:
+                                                                                                        Expr {
+                                                                                                            ty: usize
+                                                                                                            temp_scope_id: 12
+                                                                                                            span: t.rs:2548:42: 2548:52 (#0)
+                                                                                                            kind: 
+                                                                                                                Scope {
+                                                                                                                    region_scope: Node(12)
+                                                                                                                    hir_id: HirId(DefId(0:1211 ~ t[964a]::geo::ops::origin).12)
+                                                                                                                    value:
+                                                                                                                        Expr {
+                                                                                                                            ty: usize
+                                                                                                                            temp_scope_id: 12
+                                                                                                                            span: t.rs:2548:42: 2548:52 (#0)
+                                                                                                                            kind: 
+                                                                                                                                NamedConst {
+                                                                                                                                    def_id: DefId(0:1204 ~ t[964a]::geo::DIM)
+                                                                                                                                    user_ty: None
+                                                                                                                                    args: []
+                                                                                                                                }
+                                                                                                                        }
+                                                                                                                }
+                                                                                                        }
+                                                                                                }
+                                                                                        }
+                                                                                }
+                                                                        }
+                                                                    base: None
+                                                            }
+                                                    }
+                                            }
+                                    }
+                            }
+                    }
+            }
+    }
+
+
+DefId(0:1212 ~ t[964a]::geo::ops::origin::{constant#0}):
+params: [
+]
+body:
+    Expr {
+        ty: usize
+        temp_scope_id: 8
+        span: t.rs:2548:33: 2548:34 (#0)
+        kind: 
+            Scope {
+                region_scope: Node(8)
+                hir_id: HirId(DefId(0:1211 ~ t[964a]::geo::ops::origin).8)
+                value:
+                    Expr {
+                        ty: usize
+                        temp_scope_id: 8
+                        span: t.rs:2548:33: 2548:34 (#0)
+                        kind: 
+                            Literal( lit: Spanned { node: Int(Pu128(2), Unsuffixed), span: t.rs:2548:33: 2548:34 (#0) }, neg: false)
+
+                    }
+            }
+    }
+
+
+DefId(0:1223 ~ t[964a]::Level::Low::{constant#0}):
+params: [
+]
+body:
+    Expr {
+        ty: u8
+        temp_scope_id: 4
+        span: t.rs:2561:11: 2561:12 (#0)
+        kind: 
+            Scope {
+                region_scope: Node(4)
+                hir_id: HirId(DefId(0:1220 ~ t[964a]::Level).4)
+                value:
+                    Expr {
+                        ty: u8
+                        temp_scope_id: 4
+                        span: t.rs:2561:11: 2561:12 (#0)
+                        kind: 
+                            Literal( lit: Spanned { node: Int(Pu128(1), Unsuffixed), span: t.rs:2561:11: 2561:12 (#0) }, neg: false)
+
+                    }
+            }
+    }
+
+
+DefId(0:1226 ~ t[964a]::Level::High::{constant#0}):
+params: [
+]
+body:
+    Expr {
+        ty: u8
+        temp_scope_id: 8
+        span: t.rs:2562:12: 2562:17 (#0)
+        kind: 
+            Scope {
+                region_scope: Node(8)
+                hir_id: HirId(DefId(0:1220 ~ t[964a]::Level).8)
+                value:
+                    Expr {
+                        ty: u8
+                        temp_scope_id: 8
+                        span: t.rs:2562:12: 2562:17 (#0)
+                        kind: 
+                            Binary {
+                                op: Add
+                                lhs:
+                                    Expr {
+                                        ty: u8
+                                        temp_scope_id: 9
+                                        span: t.rs:2562:12: 2562:13 (#0)
+                                        kind: 
+                                            Scope {
+                                                region_scope: Node(9)
+                                                hir_id: HirId(DefId(0:1220 ~ t[964a]::Level).9)
+                                                value:
+                                                    Expr {
+                                                        ty: u8
+                                                        temp_scope_id: 9
+                                                        span: t.rs:2562:12: 2562:13 (#0)
+                                                        kind: 
+                                                            Literal( lit: Spanned { node: Int(Pu128(2), Unsuffixed), span: t.rs:2562:12: 2562:13 (#0) }, neg: false)
+
+                                                    }
+                                            }
+                                    }
+                                rhs:
+                                    Expr {
+                                        ty: u8
+                                        temp_scope_id: 10
+                                        span: t.rs:2562:16: 2562:17 (#0)
+                                        kind: 
+                                            Scope {
+                                                region_scope: Node(10)
+                                                hir_id: HirId(DefId(0:1220 ~ t[964a]::Level).10)
+                                                value:
+                                                    Expr {
+                                                        ty: u8
+                                                        temp_scope_id: 10
+                                                        span: t.rs:2562:16: 2562:17 (#0)
+                                                        kind: 
+                                                            Literal( lit: Spanned { node: Int(Pu128(3), Unsuffixed), span: t.rs:2562:16: 2562:17 (#0) }, neg: false)
+
+                                                    }
+                                            }
+                                    }
+                            }
+                    }
+            }
+    }
+
+
+DefId(0:1227 ~ t[964a]::LIMIT):
+params: [
+]
+body:
+    Expr {
+        ty: u32
+        temp_scope_id: 3
+        span: t.rs:2565:25: 2565:27 (#0)
+        kind: 
+            Scope {
+                region_scope: Node(3)
+                hir_id: HirId(DefId(0:1227 ~ t[964a]::LIMIT).3)
+                value:
+                    Expr {
+                        ty: u32
+                        temp_scope_id: 3
+                        span: t.rs:2565:25: 2565:27 (#0)
+                        kind: 
+                            Literal( lit: Spanned { node: Int(Pu128(10), Unsuffixed), span: t.rs:2565:25: 2565:27 (#0) }, neg: false)
+
+                    }
+            }
+    }
+
+
+DefId(0:1228 ~ t[964a]::build):
+params: [
+]
+body:
+    Expr {
+        ty: i64
+        temp_scope_id: 87
+        span: t.rs:2567:23: 2579:2 (#0)
+        kind: 
+            Scope {
+                region_scope: Node(87)
+                hir_id: HirId(DefId(0:1228 ~ t[964a]::build).87)
+                value:
+                    Expr {
+                        ty: i64
+                        temp_scope_id: 87
+                        span: t.rs:2567:23: 2579:2 (#0)
+                        kind: 
+                            Block {
+                                targeted_by_break: false
+                                span: t.rs:2567:23: 2579:2 (#0)
+                                region_scope: Node(1)
+                                safety_mode: Safe
+                                stmts: [
+                                    Stmt {
+                                        kind: Let {
+                                            remainder_scope: Remainder { block: 1, first_statement_index: 1}
+                                            init_scope: Node(3)
+                                            pattern: 
+                                                Pat {
+                                                    ty: geo::Point
+                                                    span: t.rs:2571:9: 2571:13 (#0)
+                                                    kind: PatKind {
+                                                        Binding {
+                                                            name: "base"
+                                                            mode: BindingMode(No, Not)
+                                                            var: LocalVarId(HirId(DefId(0:1228 ~ t[964a]::build).8))
+                                                            ty: geo::Point
+                                                            is_primary: true
+                                                            is_shorthand: false
+                                                            subpattern: None
+                                                        }
+                                                    }
+                                                }
+                                            ,
+                                            initializer: Some(
+                                                Expr {
+                                                    ty: geo::Point
+                                                    temp_scope_id: 4
+                                                    span: t.rs:2571:16: 2571:24 (#0)
+                                                    kind: 
+                                                        Scope {
+                                                            region_scope: Node(4)
+                                                            hir_id: HirId(DefId(0:1228 ~ t[964a]::build).4)
+                                                            value:
+                                                                Expr {
+                                                                    ty: geo::Point
+                                                                    temp_scope_id: 4
+                                                                    span: t.rs:2571:16: 2571:24 (#0)
+                                                                    kind: 
+                                                                        Call {
+                                                                            ty: FnDef(DefId(0:1211 ~ t[964a]::geo::ops::origin), Binder { value: [], bound_vars: [] })
+                                                                            from_hir_call: true
+                                                                            fn_span: t.rs:2571:16: 2571:24 (#0)
+                                                                            fun:
+                                                                                Expr {
+                                                                                    ty: FnDef(DefId(0:1211 ~ t[964a]::geo::ops::origin), Binder { value: [], bound_vars: [] })
+                                                                                    temp_scope_id: 5
+                                                                                    span: t.rs:2571:16: 2571:22 (#0)
+                                                                                    kind: 
+                                                                                        Scope {
+                                                                                            region_scope: Node(5)
+                                                                                            hir_id: HirId(DefId(0:1228 ~ t[964a]::build).5)
+                                                                                            value:
+                                                                                                Expr {
+                                                                                                    ty: FnDef(DefId(0:1211 ~ t[964a]::geo::ops::origin), Binder { value: [], bound_vars: [] })
+                                                                                                    temp_scope_id: 5
+                                                                                                    span: t.rs:2571:16: 2571:22 (#0)
+                                                                                                    kind: 
+                                                                                                        ZstLiteral(user_ty: None)
+                                                                                                }
+                                                                                        }
+                                                                                }
+                                                                            args: []
+                                                                        }
+                                                                }
+                                                        }
+                                                }
+                                            )
+                                            else_block: None
+                                            hir_id: HirId(DefId(0:1228 ~ t[964a]::build).7)
+                                            span: t.rs:2571:5: 2571:24 (#0)
+                                        }
+                                    }
+                                    Stmt {
+                                        kind: Let {
+                                            remainder_scope: Remainder { block: 1, first_statement_index: 2}
+                                            init_scope: Node(9)
+                                            pattern: 
+                                                Pat {
+                                                    ty: geo::Point
+                                                    span: t.rs:2572:9: 2572:10 (#0)
+                                                    kind: PatKind {
+                                                        Binding {
+                                                            name: "p"
+                                                            mode: BindingMode(No, Not)
+                                                            var: LocalVarId(HirId(DefId(0:1228 ~ t[964a]::build).17))
+                                                            ty: geo::Point
+                                                            is_primary: true
+                                                            is_shorthand: false
+                                                            subpattern: None
+                                                        }
+                                                    }
+                                                }
+                                            ,
+                                            initializer: Some(
+                                                Expr {
+                                                    ty: geo::Point
+                                                    temp_scope_id: 10
+                                                    span: t.rs:2572:13: 2572:33 (#0)
+                                                    kind: 
+                                                        Scope {
+                                                            region_scope: Node(10)
+                                                            hir_id: HirId(DefId(0:1228 ~ t[964a]::build).10)
+                                                            value:
+                                                                Expr {
+                                                                    ty: geo::Point
+                                                                    temp_scope_id: 10
+                                                                    span: t.rs:2572:13: 2572:33 (#0)
+                                                                    kind: 
+                                                                        Adt {
+                                                                            adt_def:
+                                                                                AdtDef {
+                                                                                    did: DefId(0:1205 ~ t[964a]::geo::Point)
+                                                                                    variants: [VariantDef { def_id: DefId(0:1205 ~ t[964a]::geo::Point), ctor: None, name: "Point", discr: Relative(0), fields: [FieldDef { did: DefId(0:1206 ~ t[964a]::geo::Point::coords), name: "coords", vis: Public, mut_restriction: Unrestricted, safety: Safe, value: None }, FieldDef { did: DefId(0:1208 ~ t[964a]::geo::Point::tag), name: "tag", vis: Public, mut_restriction: Unrestricted, safety: Safe, value: None }], tainted: None, flags:  }]
+                                                                                    flags: IS_STRUCT
+                                                                                    repr: ReprOptions { int: None, align: None, pack: None, flags: , scalable: None, field_shuffle_seed: 9610882337129235219 }
+                                                                                }
+                                                                                variant_index: 0
+                                                                                args: []
+                                                                                user_ty: None
+                                                                                field 1:
+                                                                                    Expr {
+                                                                                        ty: u8
+                                                                                        temp_scope_id: 15
+                                                                                        span: t.rs:2572:22: 2572:23 (#0)
+                                                                                        kind: 
+                                                                                            Scope {
+                                                                                                region_scope: Node(15)
+                                                                                                hir_id: HirId(DefId(0:1228 ~ t[964a]::build).15)
+                                                                                                value:
+                                                                                                    Expr {
+                                                                                                        ty: u8
+                                                                                                        temp_scope_id: 15
+                                                                                                        span: t.rs:2572:22: 2572:23 (#0)
+                                                                                                        kind: 
+                                                                                                            Literal( lit: Spanned { node: Int(Pu128(7), Unsuffixed), span: t.rs:2572:22: 2572:23 (#0) }, neg: false)
+
+                                                                                                    }
+                                                                                            }
+                                                                                    }
+                                                                                base:
+                                                                                    FruInfo {
+                                                                                        base: 
+                                                                                            Expr {
+                                                                                                ty: geo::Point
+                                                                                                temp_scope_id: 11
+                                                                                                span: t.rs:2572:27: 2572:31 (#0)
+                                                                                                kind: 
+                                                                                                    Scope {
+                                                                                                        region_scope: Node(11)
+                                                                                                        hir_id: HirId(DefId(0:1228 ~ t[964a]::build).11)
+                                                                                                        value:
+                                                                                                            Expr {
+                                                                                                                ty: geo::Point
+                                                                                                                temp_scope_id: 11
+                                                                                                                span: t.rs:2572:27: 2572:31 (#0)
+                                                                                                                kind: 
+                                                                                                                    VarRef {
+                                                                                                                        id: LocalVarId(HirId(DefId(0:1228 ~ t[964a]::build).8))
+                                                                                                                    }
+                                                                                                            }
+                                                                                                    }
+                                                                                            }
+                                                                                        field_types: [
+                                                                                            ty: [i64; 2_usize]
+                                                                                            ty: u8
+                                                                                        ]
+                                                                                    }
+                                                                        }
+                                                                }
+                                                        }
+                                                }
+                                            )
+                                            else_block: None
+                                            hir_id: HirId(DefId(0:1228 ~ t[964a]::build).16)
+                                            span: t.rs:2572:5: 2572:33 (#0)
+                                        }
+                                    }
+                                    Stmt {
+                                        kind: Let {
+                                            remainder_scope: Remainder { block: 1, first_statement_index: 3}
+                                            init_scope: Node(18)
+                                            pattern: 
+                                                Pat {
+                                                    ty: Meters
+                                                    span: t.rs:2573:9: 2573:10 (#0)
+                                                    kind: PatKind {
+                                                        Binding {
+                                                            name: "m"
+                                                            mode: BindingMode(No, Not)
+                                                            var: LocalVarId(HirId(DefId(0:1228 ~ t[964a]::build).24))
+                                                            ty: Meters
+                                                            is_primary: true
+                                                            is_shorthand: false
+                                                            subpattern: None
+                                                        }
+                                                    }
+                                                }
+                                            ,
+                                            initializer: Some(
+                                                Expr {
+                                                    ty: Meters
+                                                    temp_scope_id: 19
+                                                    span: t.rs:2573:13: 2573:24 (#0)
+                                                    kind: 
+                                                        Scope {
+                                                            region_scope: Node(19)
+                                                            hir_id: HirId(DefId(0:1228 ~ t[964a]::build).19)
+                                                            value:
+                                                                Expr {
+                                                                    ty: Meters
+                                                                    temp_scope_id: 19
+                                                                    span: t.rs:2573:13: 2573:24 (#0)
+                                                                    kind: 
+                                                                        Adt {
+                                                                            adt_def:
+                                                                                AdtDef {
+                                                                                    did: DefId(0:1215 ~ t[964a]::Meters)
+                                                                                    variants: [VariantDef { def_id: DefId(0:1215 ~ t[964a]::Meters), ctor: Some((Fn, DefId(0:1216 ~ t[964a]::Meters::{constructor#0}))), name: "Meters", discr: Relative(0), fields: [FieldDef { did: DefId(0:1217 ~ t[964a]::Meters::0), name: "0", vis: Public, mut_restriction: Unrestricted, safety: Safe, value: None }], tainted: None, flags:  }]
+                                                                                    flags: IS_STRUCT | HAS_CTOR
+                                                                                    repr: ReprOptions { int: None, align: None, pack: None, flags: , scalable: None, field_shuffle_seed: 11926711625370709802 }
+                                                                                }
+                                                                                variant_index: 0
+                                                                                args: []
+                                                                                user_ty: None
+                                                                                field 0:
+                                                                                    Expr {
+                                                                                        ty: f64
+                                                                                        temp_scope_id: 22
+                                                                                        span: t.rs:2573:20: 2573:23 (#0)
+                                                                                        kind: 
+                                                                                            Scope {
+                                                                                                region_scope: Node(22)
+                                                                                                hir_id: HirId(DefId(0:1228 ~ t[964a]::build).22)
+                                                                                                value:
+                                                                                                    Expr {
+                                                                                                        ty: f64
+                                                                                                        temp_scope_id: 22
+                                                                                                        span: t.rs:2573:20: 2573:23 (#0)
+                                                                                                        kind: 
+                                                                                                            Literal( lit: Spanned { node: Float("1.5", Unsuffixed), span: t.rs:2573:20: 2573:23 (#0) }, neg: false)
+
+                                                                                                    }
+                                                                                            }
+                                                                                    }
+                                                                                base: None
+                                                                        }
+                                                                }
+                                                        }
+                                                }
+                                            )
+                                            else_block: None
+                                            hir_id: HirId(DefId(0:1228 ~ t[964a]::build).23)
+                                            span: t.rs:2573:5: 2573:24 (#0)
+                                        }
+                                    }
+                                    Stmt {
+                                        kind: Let {
+                                            remainder_scope: Remainder { block: 1, first_statement_index: 4}
+                                            init_scope: Node(25)
+                                            pattern: 
+                                                Pat {
+                                                    ty: Marker
+                                                    span: t.rs:2574:9: 2574:11 (#0)
+                                                    kind: PatKind {
+                                                        Binding {
+                                                            name: "_k"
+                                                            mode: BindingMode(No, Not)
+                                                            var: LocalVarId(HirId(DefId(0:1228 ~ t[964a]::build).29))
+                                                            ty: Marker
+                                                            is_primary: true
+                                                            is_shorthand: false
+                                                            subpattern: None
+                                                        }
+                                                    }
+                                                }
+                                            ,
+                                            initializer: Some(
+                                                Expr {
+                                                    ty: Marker
+                                                    temp_scope_id: 26
+                                                    span: t.rs:2574:14: 2574:20 (#0)
+                                                    kind: 
+                                                        Scope {
+                                                            region_scope: Node(26)
+                                                            hir_id: HirId(DefId(0:1228 ~ t[964a]::build).26)
+                                                            value:
+                                                                Expr {
+                                                                    ty: Marker
+                                                                    temp_scope_id: 26
+                                                                    span: t.rs:2574:14: 2574:20 (#0)
+                                                                    kind: 
+                                                                        Adt {
+                                                                            adt_def:
+                                                                                AdtDef {
+                                                                                    did: DefId(0:1218 ~ t[964a]::Marker)
+                                                                                    variants: [VariantDef { def_id: DefId(0:1218 ~ t[964a]::Marker), ctor: Some((Const, DefId(0:1219 ~ t[964a]::Marker::{constructor#0}))), name: "Marker", discr: Relative(0), fields: [], tainted: None, flags:  }]
+                                                                                    flags: IS_STRUCT | HAS_CTOR
+                                                                                    repr: ReprOptions { int: None, align: None, pack: None, flags: , scalable: None, field_shuffle_seed: 14046196096420014406 }
+                                                                                }
+                                                                                variant_index: 0
+                                                                                args: []
+                                                                                user_ty: None
+                                                                                base: None
+                                                                        }
+                                                                }
+                                                        }
+                                                }
+                                            )
+                                            else_block: None
+                                            hir_id: HirId(DefId(0:1228 ~ t[964a]::build).28)
+                                            span: t.rs:2574:5: 2574:20 (#0)
+                                        }
+                                    }
+                                    Stmt {
+                                        kind: Let {
+                                            remainder_scope: Remainder { block: 1, first_statement_index: 5}
+                                            init_scope: Node(30)
+                                            pattern: 
+                                                Pat {
+                                                    ty: *const geo::Point
+                                                    span: t.rs:2575:9: 2575:12 (#0)
+                                                    extra: PatExtra {
+                                                        expanded_const: None
+                                                        ascriptions: [
+                                                            Ascription { annotation: CanonicalUserTypeAnnotation { user_ty: Canonical { value: UserType { kind: Ty(*const geo::Point), bounds: [] }, max_universe: U0, var_kinds: [] }, span: t.rs:2575:14: 2575:22 (#0), inferred_ty: *const geo::Point }, variance: + }
+                                                        ]
+                                                    }
+                                                    kind: PatKind {
+                                                        Binding {
+                                                            name: "raw"
+                                                            mode: BindingMode(No, Not)
+                                                            var: LocalVarId(HirId(DefId(0:1228 ~ t[964a]::build).38))
+                                                            ty: *const geo::Point
+                                                            is_primary: true
+                                                            is_shorthand: false
+                                                            subpattern: None
+                                                        }
+                                                    }
+                                                }
+                                            ,
+                                            initializer: Some(
+                                                Expr {
+                                                    ty: *const geo::Point
+                                                    temp_scope_id: 34
+                                                    span: t.rs:2575:25: 2575:27 (#0)
+                                                    kind: 
+                                                        Scope {
+                                                            region_scope: Node(34)
+                                                            hir_id: HirId(DefId(0:1228 ~ t[964a]::build).34)
+                                                            value:
+                                                                Expr {
+                                                                    ty: *const geo::Point
+                                                                    temp_scope_id: 34
+                                                                    span: t.rs:2575:25: 2575:27 (#0)
+                                                                    kind: 
+                                                                        RawBorrow {
+                                                                            mutability: Not
+                                                                            arg:
+                                                                                Expr {
+                                                                                    ty: geo::Point
+                                                                                    temp_scope_id: 34
+                                                                                    span: t.rs:2575:25: 2575:27 (#0)
+                                                                                    kind: 
+                                                                                        Deref {
+                                                                                            Expr {
+                                                                                                ty: &'{erased} geo::Point
+                                                                                                temp_scope_id: 34
+                                                                                                span: t.rs:2575:25: 2575:27 (#0)
+                                                                                                kind: 
+                                                                                                    Borrow (
+                                                                                                        borrow_kind: Shared
+                                                                                                        arg:
+                                                                                                            Expr {
+                                                                                                                ty: geo::Point
+                                                                                                                temp_scope_id: 35
+                                                                                                                span: t.rs:2575:26: 2575:27 (#0)
+                                                                                                                kind: 
+                                                                                                                    Scope {
+                                                                                                                        region_scope: Node(35)
+                                                                                                                        hir_id: HirId(DefId(0:1228 ~ t[964a]::build).35)
+                                                                                                                        value:
+                                                                                                                            Expr {
+                                                                                                                                ty: geo::Point
+                                                                                                                                temp_scope_id: 35
+                                                                                                                                span: t.rs:2575:26: 2575:27 (#0)
+                                                                                                                                kind: 
+                                                                                                                                    VarRef {
+                                                                                                                                        id: LocalVarId(HirId(DefId(0:1228 ~ t[964a]::build).17))
+                                                                                                                                    }
+                                                                                                                            }
+                                                                                                                    }
+                                                                                                            }
+                                                                                                    )
+                                                                                            }
+                                                                                        }
+                                                                                }
+                                                                        }
+                                                                }
+                                                        }
+                                                }
+                                            )
+                                            else_block: None
+                                            hir_id: HirId(DefId(0:1228 ~ t[964a]::build).37)
+                                            span: t.rs:2575:5: 2575:27 (#0)
+                                        }
+                                    }
+                                    Stmt {
+                                        kind: Let {
+                                            remainder_scope: Remainder { block: 1, first_statement_index: 6}
+                                            init_scope: Node(39)
+                                            pattern: 
+                                                Pat {
+                                                    ty: u8
+                                                    span: t.rs:2576:9: 2576:12 (#0)
+                                                    kind: PatKind {
+                                                        Binding {
+                                                            name: "lvl"
+                                                            mode: BindingMode(No, Not)
+                                                            var: LocalVarId(HirId(DefId(0:1228 ~ t[964a]::build).47))
+                                                            ty: u8
+                                                            is_primary: true
+                                                            is_shorthand: false
+                                                            subpattern: None
+                                                        }
+                                                    }
+                                                }
+                                            ,
+                                            initializer: Some(
+                                                Expr {
+                                                    ty: u8
+                                                    temp_scope_id: 40
+                                                    span: t.rs:2576:15: 2576:32 (#0)
+                                                    kind: 
+                                                        Scope {
+                                                            region_scope: Node(40)
+                                                            hir_id: HirId(DefId(0:1228 ~ t[964a]::build).40)
+                                                            value:
+                                                                Expr {
+                                                                    ty: u8
+                                                                    temp_scope_id: 40
+                                                                    span: t.rs:2576:15: 2576:32 (#0)
+                                                                    kind: 
+                                                                        Cast {
+                                                                            source:
+                                                                                Expr {
+                                                                                    ty: u8
+                                                                                    temp_scope_id: 40
+                                                                                    span: t.rs:2576:15: 2576:32 (#0)
+                                                                                    kind: 
+                                                                                        Binary {
+                                                                                            op: Add
+                                                                                            lhs:
+                                                                                                Expr {
+                                                                                                    ty: u8
+                                                                                                    temp_scope_id: 40
+                                                                                                    span: t.rs:2576:15: 2576:32 (#0)
+                                                                                                    kind: 
+                                                                                                        NamedConst {
+                                                                                                            def_id: DefId(0:1226 ~ t[964a]::Level::High::{constant#0})
+                                                                                                            user_ty: None
+                                                                                                            args: []
+                                                                                                        }
+                                                                                                }
+                                                                                            rhs:
+                                                                                                Expr {
+                                                                                                    ty: u8
+                                                                                                    temp_scope_id: 40
+                                                                                                    span: t.rs:2576:15: 2576:32 (#0)
+                                                                                                    kind: 
+                                                                                                        NonHirLiteral {
+                                                                                                            lit: 0x00
+                                                                                                            user_ty: None
+                                                                                                        }
+                                                                                                }
+                                                                                        }
+                                                                                }
+                                                                        }
+                                                                }
+                                                        }
+                                                }
+                                            )
+                                            else_block: None
+                                            hir_id: HirId(DefId(0:1228 ~ t[964a]::build).46)
+                                            span: t.rs:2576:5: 2576:32 (#0)
+                                        }
+                                    }
+                                    Stmt {
+                                        kind: Let {
+                                            remainder_scope: Remainder { block: 1, first_statement_index: 7}
+                                            init_scope: Node(48)
+                                            pattern: 
+                                                Pat {
+                                                    ty: [u8; 3_usize]
+                                                    span: t.rs:2577:9: 2577:12 (#0)
+                                                    extra: PatExtra {
+                                                        expanded_const: None
+                                                        ascriptions: [
+                                                            Ascription { annotation: CanonicalUserTypeAnnotation { user_ty: Canonical { value: UserType { kind: Ty([u8; 3_usize]), bounds: [] }, max_universe: U0, var_kinds: [] }, span: t.rs:2577:14: 2577:21 (#0), inferred_ty: [u8; 3_usize] }, variance: + }
+                                                        ]
+                                                    }
+                                                    kind: PatKind {
+                                                        Binding {
+                                                            name: "arr"
+                                                            mode: BindingMode(No, Not)
+                                                            var: LocalVarId(HirId(DefId(0:1228 ~ t[964a]::build).62))
+                                                            ty: [u8; 3_usize]
+                                                            is_primary: true
+                                                            is_shorthand: false
+                                                            subpattern: None
+                                                        }
+                                                    }
+                                                }
+                                            ,
+                                            initializer: Some(
+                                                Expr {
+                                                    ty: [u8; 3_usize]
+                                                    temp_scope_id: 55
+                                                    span: t.rs:2577:24: 2577:32 (#0)
+                                                    kind: 
+                                                        Scope {
+                                                            region_scope: Node(55)
+                                                            hir_id: HirId(DefId(0:1228 ~ t[964a]::build).55)
+                                                            value:
+                                                                Expr {
+                                                                    ty: [u8; 3_usize]
+                                                                    temp_scope_id: 55
+                                                                    span: t.rs:2577:24: 2577:32 (#0)
+                                                                    kind: 
+                                                                        Repeat {
+                                                                            count: 3_usize
+                                                                            value:
+                                                                                Expr {
+                                                                                    ty: u8
+                                                                                    temp_scope_id: 56
+                                                                                    span: t.rs:2577:25: 2577:28 (#0)
+                                                                                    kind: 
+                                                                                        Scope {
+                                                                                            region_scope: Node(56)
+                                                                                            hir_id: HirId(DefId(0:1228 ~ t[964a]::build).56)
+                                                                                            value:
+                                                                                                Expr {
+                                                                                                    ty: u8
+                                                                                                    temp_scope_id: 56
+                                                                                                    span: t.rs:2577:25: 2577:28 (#0)
+                                                                                                    kind: 
+                                                                                                        VarRef {
+                                                                                                            id: LocalVarId(HirId(DefId(0:1228 ~ t[964a]::build).47))
+                                                                                                        }
+                                                                                                }
+                                                                                        }
+                                                                                }
+                                                                        }
+                                                                }
+                                                        }
+                                                }
+                                            )
+                                            else_block: None
+                                            hir_id: HirId(DefId(0:1228 ~ t[964a]::build).61)
+                                            span: t.rs:2577:5: 2577:32 (#0)
+                                        }
+                                    }
+                                ]
+                                expr:
+                                    Expr {
+                                        ty: i64
+                                        temp_scope_id: 63
+                                        span: t.rs:2578:5: 2578:60 (#0)
+                                        kind: 
+                                            Scope {
+                                                region_scope: Node(63)
+                                                hir_id: HirId(DefId(0:1228 ~ t[964a]::build).63)
+                                                value:
+                                                    Expr {
+                                                        ty: i64
+                                                        temp_scope_id: 63
+                                                        span: t.rs:2578:5: 2578:60 (#0)
+                                                        kind: 
+                                                            Binary {
+                                                                op: Add
+                                                                lhs:
+                                                                    Expr {
+                                                                        ty: i64
+                                                                        temp_scope_id: 64
+                                                                        span: t.rs:2578:5: 2578:45 (#0)
+                                                                        kind: 
+                                                                            Scope {
+                                                                                region_scope: Node(64)
+                                                                                hir_id: HirId(DefId(0:1228 ~ t[964a]::build).64)
+                                                                                value:
+                                                                                    Expr {
+                                                                                        ty: i64
+                                                                                        temp_scope_id: 64
+                                                                                        span: t.rs:2578:5: 2578:45 (#0)
+                                                                                        kind: 
+                                                                                            Binary {
+                                                                                                op: Add
+                                                                                                lhs:
+                                                                                                    Expr {
+                                                                                                        ty: i64
+                                                                                                        temp_scope_id: 65
+                                                                                                        span: t.rs:2578:5: 2578:28 (#0)
+                                                                                                        kind: 
+                                                                                                            Scope {
+                                                                                                                region_scope: Node(65)
+                                                                                                                hir_id: HirId(DefId(0:1228 ~ t[964a]::build).65)
+                                                                                                                value:
+                                                                                                                    Expr {
+                                                                                                                        ty: i64
+                                                                                                                        temp_scope_id: 65
+                                                                                                                        span: t.rs:2578:5: 2578:28 (#0)
+                                                                                                                        kind: 
+                                                                                                                            Binary {
+                                                                                                                                op: Add
+                                                                                                                                lhs:
+                                                                                                                                    Expr {
+                                                                                                                                        ty: i64
+                                                                                                                                        temp_scope_id: 66
+                                                                                                                                        span: t.rs:2578:5: 2578:15 (#0)
+                                                                                                                                        kind: 
+                                                                                                                                            Scope {
+                                                                                                                                                region_scope: Node(66)
+                                                                                                                                                hir_id: HirId(DefId(0:1228 ~ t[964a]::build).66)
+                                                                                                                                                value:
+                                                                                                                                                    Expr {
+                                                                                                                                                        ty: i64
+                                                                                                                                                        temp_scope_id: 66
+                                                                                                                                                        span: t.rs:2578:5: 2578:15 (#0)
+                                                                                                                                                        kind: 
+                                                                                                                                                            Call {
+                                                                                                                                                                ty: FnDef(DefId(0:1229 ~ t[964a]::build::helper), Binder { value: [], bound_vars: [Region(BrNamed(DefId(0:1641 ~ t[964a]::build::helper::'_)))] })
+                                                                                                                                                                from_hir_call: true
+                                                                                                                                                                fn_span: t.rs:2578:5: 2578:15 (#0)
+                                                                                                                                                                fun:
+                                                                                                                                                                    Expr {
+                                                                                                                                                                        ty: FnDef(DefId(0:1229 ~ t[964a]::build::helper), Binder { value: [], bound_vars: [Region(BrNamed(DefId(0:1641 ~ t[964a]::build::helper::'_)))] })
+                                                                                                                                                                        temp_scope_id: 67
+                                                                                                                                                                        span: t.rs:2578:5: 2578:11 (#0)
+                                                                                                                                                                        kind: 
+                                                                                                                                                                            Scope {
+                                                                                                                                                                                region_scope: Node(67)
+                                                                                                                                                                                hir_id: HirId(DefId(0:1228 ~ t[964a]::build).67)
+                                                                                                                                                                                value:
+                                                                                                                                                                                    Expr {
+                                                                                                                                                                                        ty: FnDef(DefId(0:1229 ~ t[964a]::build::helper), Binder { value: [], bound_vars: [Region(BrNamed(DefId(0:1641 ~ t[964a]::build::helper::'_)))] })
+                                                                                                                                                                                        temp_scope_id: 67
+                                                                                                                                                                                        span: t.rs:2578:5: 2578:11 (#0)
+                                                                                                                                                                                        kind: 
+                                                                                                                                                                                            ZstLiteral(user_ty: None)
+                                                                                                                                                                                    }
+                                                                                                                                                                            }
+                                                                                                                                                                    }
+                                                                                                                                                                args: [
+                                                                                                                                                                    Expr {
+                                                                                                                                                                        ty: &'{erased} geo::Point
+                                                                                                                                                                        temp_scope_id: 69
+                                                                                                                                                                        span: t.rs:2578:12: 2578:14 (#0)
+                                                                                                                                                                        kind: 
+                                                                                                                                                                            Scope {
+                                                                                                                                                                                region_scope: Node(69)
+                                                                                                                                                                                hir_id: HirId(DefId(0:1228 ~ t[964a]::build).69)
+                                                                                                                                                                                value:
+                                                                                                                                                                                    Expr {
+                                                                                                                                                                                        ty: &'{erased} geo::Point
+                                                                                                                                                                                        temp_scope_id: 69
+                                                                                                                                                                                        span: t.rs:2578:12: 2578:14 (#0)
+                                                                                                                                                                                        kind: 
+                                                                                                                                                                                            Borrow (
+                                                                                                                                                                                                borrow_kind: Shared
+                                                                                                                                                                                                arg:
+                                                                                                                                                                                                    Expr {
+                                                                                                                                                                                                        ty: geo::Point
+                                                                                                                                                                                                        temp_scope_id: 69
+                                                                                                                                                                                                        span: t.rs:2578:12: 2578:14 (#0)
+                                                                                                                                                                                                        kind: 
+                                                                                                                                                                                                            Deref {
+                                                                                                                                                                                                                Expr {
+                                                                                                                                                                                                                    ty: &'{erased} geo::Point
+                                                                                                                                                                                                                    temp_scope_id: 69
+                                                                                                                                                                                                                    span: t.rs:2578:12: 2578:14 (#0)
+                                                                                                                                                                                                                    kind: 
+                                                                                                                                                                                                                        Borrow (
+                                                                                                                                                                                                                            borrow_kind: Shared
+                                                                                                                                                                                                                            arg:
+                                                                                                                                                                                                                                Expr {
+                                                                                                                                                                                                                                    ty: geo::Point
+                                                                                                                                                                                                                                    temp_scope_id: 70
+                                                                                                                                                                                                                                    span: t.rs:2578:13: 2578:14 (#0)
+                                                                                                                                                                                                                                    kind: 
+                                                                                                                                                                                                                                        Scope {
+                                                                                                                                                                                                                                            region_scope: Node(70)
+                                                                                                                                                                                                                                            hir_id: HirId(DefId(0:1228 ~ t[964a]::build).70)
+                                                                                                                                                                                                                                            value:
+                                                                                                                                                                                                                                                Expr {
+                                                                                                                                                                                                                                                    ty: geo::Point
+                                                                                                                                                                                                                                                    temp_scope_id: 70
+                                                                                                                                                                                                                                                    span: t.rs:2578:13: 2578:14 (#0)
+                                                                                                                                                                                                                                                    kind: 
+                                                                                                                                                                                                                                                        VarRef {
+                                                                                                                                                                                                                                                            id: LocalVarId(HirId(DefId(0:1228 ~ t[964a]::build).17))
+                                                                                                                                                                                                                                                        }
+                                                                                                                                                                                                                                                }
+                                                                                                                                                                                                                                        }
+                                                                                                                                                                                                                                }
+                                                                                                                                                                                                                        )
+                                                                                                                                                                                                                }
+                                                                                                                                                                                                            }
+                                                                                                                                                                                                    }
+                                                                                                                                                                                            )
+                                                                                                                                                                                    }
+                                                                                                                                                                            }
+                                                                                                                                                                    }
+                                                                                                                                                                ]
+                                                                                                                                                            }
+                                                                                                                                                    }
+                                                                                                                                            }
+                                                                                                                                    }
+                                                                                                                                rhs:
+                                                                                                                                    Expr {
+                                                                                                                                        ty: i64
+                                                                                                                                        temp_scope_id: 72
+                                                                                                                                        span: t.rs:2578:18: 2578:28 (#0)
+                                                                                                                                        kind: 
+                                                                                                                                            Scope {
+                                                                                                                                                region_scope: Node(72)
+                                                                                                                                                hir_id: HirId(DefId(0:1228 ~ t[964a]::build).72)
+                                                                                                                                                value:
+                                                                                                                                                    Expr {
+                                                                                                                                                        ty: i64
+                                                                                                                                                        temp_scope_id: 72
+                                                                                                                                                        span: t.rs:2578:18: 2578:28 (#0)
+                                                                                                                                                        kind: 
+                                                                                                                                                            Cast {
+                                                                                                                                                                source:
+                                                                                                                                                                    Expr {
+                                                                                                                                                                        ty: f64
+                                                                                                                                                                        temp_scope_id: 73
+                                                                                                                                                                        span: t.rs:2578:18: 2578:21 (#0)
+                                                                                                                                                                        kind: 
+                                                                                                                                                                            Scope {
+                                                                                                                                                                                region_scope: Node(73)
+                                                                                                                                                                                hir_id: HirId(DefId(0:1228 ~ t[964a]::build).73)
+                                                                                                                                                                                value:
+                                                                                                                                                                                    Expr {
+                                                                                                                                                                                        ty: f64
+                                                                                                                                                                                        temp_scope_id: 73
+                                                                                                                                                                                        span: t.rs:2578:18: 2578:21 (#0)
+                                                                                                                                                                                        kind: 
+                                                                                                                                                                                            Field {
+                                                                                                                                                                                                variant_index: 0
+                                                                                                                                                                                                name: 0
+                                                                                                                                                                                                lhs:
+                                                                                                                                                                                                    Expr {
+                                                                                                                                                                                                        ty: Meters
+                                                                                                                                                                                                        temp_scope_id: 74
+                                                                                                                                                                                                        span: t.rs:2578:18: 2578:19 (#0)
+                                                                                                                                                                                                        kind: 
+                                                                                                                                                                                                            Scope {
+                                                                                                                                                                                                                region_scope: Node(74)
+                                                                                                                                                                                                                hir_id: HirId(DefId(0:1228 ~ t[964a]::build).74)
+                                                                                                                                                                                                                value:
+                                                                                                                                                                                                                    Expr {
+                                                                                                                                                                                                                        ty: Meters
+                                                                                                                                                                                                                        temp_scope_id: 74
+                                                                                                                                                                                                                        span: t.rs:2578:18: 2578:19 (#0)
+                                                                                                                                                                                                                        kind: 
+                                                                                                                                                                                                                            VarRef {
+                                                                                                                                                                                                                                id: LocalVarId(HirId(DefId(0:1228 ~ t[964a]::build).24))
+                                                                                                                                                                                                                            }
+                                                                                                                                                                                                                    }
+                                                                                                                                                                                                            }
+                                                                                                                                                                                                    }
+                                                                                                                                                                                            }
+                                                                                                                                                                                    }
+                                                                                                                                                                            }
+                                                                                                                                                                    }
+                                                                                                                                                            }
+                                                                                                                                                    }
+                                                                                                                                            }
+                                                                                                                                    }
+                                                                                                                            }
+                                                                                                                    }
+                                                                                                            }
+                                                                                                    }
+                                                                                                rhs:
+                                                                                                    Expr {
+                                                                                                        ty: i64
+                                                                                                        temp_scope_id: 78
+                                                                                                        span: t.rs:2578:31: 2578:45 (#0)
+                                                                                                        kind: 
+                                                                                                            Scope {
+                                                                                                                region_scope: Node(78)
+                                                                                                                hir_id: HirId(DefId(0:1228 ~ t[964a]::build).78)
+                                                                                                                value:
+                                                                                                                    Expr {
+                                                                                                                        ty: i64
+                                                                                                                        temp_scope_id: 78
+                                                                                                                        span: t.rs:2578:31: 2578:45 (#0)
+                                                                                                                        kind: 
+                                                                                                                            Call {
+                                                                                                                                ty: FnDef(DefId(0:1233 ~ t[964a]::LenHint::len_hint), Binder { value: [[u8; 3_usize]], bound_vars: [Region(BrNamed(DefId(0:1642 ~ t[964a]::LenHint::len_hint::'_)))] })
+                                                                                                                                from_hir_call: true
+                                                                                                                                fn_span: t.rs:2578:35: 2578:45 (#0)
+                                                                                                                                fun:
+                                                                                                                                    Expr {
+                                                                                                                                        ty: FnDef(DefId(0:1233 ~ t[964a]::LenHint::len_hint), Binder { value: [[u8; 3_usize]], bound_vars: [Region(BrNamed(DefId(0:1642 ~ t[964a]::LenHint::len_hint::'_)))] })
+                                                                                                                                        temp_scope_id: 78
+                                                                                                                                        span: t.rs:2578:35: 2578:43 (#0)
+                                                                                                                                        kind: 
+                                                                                                                                            ZstLiteral(user_ty: None)
+                                                                                                                                    }
+                                                                                                                                args: [
+                                                                                                                                    Expr {
+                                                                                                                                        ty: &'{erased} [u8; 3_usize]
+                                                                                                                                        temp_scope_id: 80
+                                                                                                                                        span: t.rs:2578:31: 2578:34 (#0)
+                                                                                                                                        kind: 
+                                                                                                                                            Scope {
+                                                                                                                                                region_scope: Node(80)
+                                                                                                                                                hir_id: HirId(DefId(0:1228 ~ t[964a]::build).80)
+                                                                                                                                                value:
+                                                                                                                                                    Expr {
+                                                                                                                                                        ty: &'{erased} [u8; 3_usize]
+                                                                                                                                                        temp_scope_id: 80
+                                                                                                                                                        span: t.rs:2578:31: 2578:34 (#0)
+                                                                                                                                                        kind: 
+                                                                                                                                                            Borrow (
+                                                                                                                                                                borrow_kind: Shared
+                                                                                                                                                                arg:
+                                                                                                                                                                    Expr {
+                                                                                                                                                                        ty: [u8; 3_usize]
+                                                                                                                                                                        temp_scope_id: 80
+                                                                                                                                                                        span: t.rs:2578:31: 2578:34 (#0)
+                                                                                                                                                                        kind: 
+                                                                                                                                                                            VarRef {
+                                                                                                                                                                                id: LocalVarId(HirId(DefId(0:1228 ~ t[964a]::build).62))
+                                                                                                                                                                            }
+                                                                                                                                                                    }
+                                                                                                                                                            )
+                                                                                                                                                    }
+                                                                                                                                            }
+                                                                                                                                    }
+                                                                                                                                ]
+                                                                                                                            }
+                                                                                                                    }
+                                                                                                            }
+                                                                                                    }
+                                                                                            }
+                                                                                    }
+                                                                            }
+                                                                    }
+                                                                rhs:
+                                                                    Expr {
+                                                                        ty: i64
+                                                                        temp_scope_id: 82
+                                                                        span: t.rs:2578:48: 2578:60 (#0)
+                                                                        kind: 
+                                                                            Scope {
+                                                                                region_scope: Node(82)
+                                                                                hir_id: HirId(DefId(0:1228 ~ t[964a]::build).82)
+                                                                                value:
+                                                                                    Expr {
+                                                                                        ty: i64
+                                                                                        temp_scope_id: 82
+                                                                                        span: t.rs:2578:48: 2578:60 (#0)
+                                                                                        kind: 
+                                                                                            Cast {
+                                                                                                source:
+                                                                                                    Expr {
+                                                                                                        ty: u32
+                                                                                                        temp_scope_id: 83
+                                                                                                        span: t.rs:2578:48: 2578:53 (#0)
+                                                                                                        kind: 
+                                                                                                            Scope {
+                                                                                                                region_scope: Node(83)
+                                                                                                                hir_id: HirId(DefId(0:1228 ~ t[964a]::build).83)
+                                                                                                                value:
+                                                                                                                    Expr {
+                                                                                                                        ty: u32
+                                                                                                                        temp_scope_id: 83
+                                                                                                                        span: t.rs:2578:48: 2578:53 (#0)
+                                                                                                                        kind: 
+                                                                                                                            Deref {
+                                                                                                                                Expr {
+                                                                                                                                    ty: &'{erased} u32
+                                                                                                                                    temp_scope_id: 83
+                                                                                                                                    span: t.rs:2578:48: 2578:53 (#0)
+                                                                                                                                    kind: 
+                                                                                                                                        StaticRef {
+                                                                                                                                            def_id: DefId(0:1227 ~ t[964a]::LIMIT)
+                                                                                                                                            ty: &'{erased} u32
+                                                                                                                                            alloc_id: alloc2
+                                                                                                                                        }
+                                                                                                                                }
+                                                                                                                            }
+                                                                                                                    }
+                                                                                                            }
+                                                                                                    }
+                                                                                            }
+                                                                                    }
+                                                                            }
+                                                                    }
+                                                            }
+                                                    }
+                                            }
+                                    }
+                            }
+                    }
+            }
+    }
+
+
+DefId(0:1229 ~ t[964a]::build::helper):
+params: [
+    Param {
+        ty: &'{erased} geo::Point
+        ty_span: Some(t.rs:2568:18: 2568:20 (#0))
+        self_kind: None
+        hir_id: Some(HirId(DefId(0:1229 ~ t[964a]::build::helper).1))
+        param: Some( 
+            Pat {
+                ty: &'{erased} geo::Point
+                span: t.rs:2568:15: 2568:16 (#0)
+                kind: PatKind {
+                    Binding {
+                        name: "p"
+                        mode: BindingMode(No, Not)
+                        var: LocalVarId(HirId(DefId(0:1229 ~ t[964a]::build::helper).2))
+                        ty: &'{erased} geo::Point
+                        is_primary: true
+                        is_shorthand: false
+                        subpattern: None
+                    }
+                }
+            }
+        )
+    }
+]
+body:
+    Expr {
+        ty: i64
+        temp_scope_id: 15
+        span: t.rs:2568:29: 2570:6 (#0)
+        kind: 
+            Scope {
+                region_scope: Node(15)
+                hir_id: HirId(DefId(0:1229 ~ t[964a]::build::helper).15)
+                value:
+                    Expr {
+                        ty: i64
+                        temp_scope_id: 15
+                        span: t.rs:2568:29: 2570:6 (#0)
+                        kind: 
+                            Block {
+                                targeted_by_break: false
+                                span: t.rs:2568:29: 2570:6 (#0)
+                                region_scope: Node(3)
+                                safety_mode: Safe
+                                stmts: []
+                                expr:
+                                    Expr {
+                                        ty: i64
+                                        temp_scope_id: 4
+                                        span: t.rs:2569:9: 2569:34 (#0)
+                                        kind: 
+                                            Scope {
+                                                region_scope: Node(4)
+                                                hir_id: HirId(DefId(0:1229 ~ t[964a]::build::helper).4)
+                                                value:
+                                                    Expr {
+                                                        ty: i64
+                                                        temp_scope_id: 4
+                                                        span: t.rs:2569:9: 2569:34 (#0)
+                                                        kind: 
+                                                            Binary {
+                                                                op: Add
+                                                                lhs:
+                                                                    Expr {
+                                                                        ty: i64
+                                                                        temp_scope_id: 5
+                                                                        span: t.rs:2569:9: 2569:20 (#0)
+                                                                        kind: 
+                                                                            Scope {
+                                                                                region_scope: Node(5)
+                                                                                hir_id: HirId(DefId(0:1229 ~ t[964a]::build::helper).5)
+                                                                                value:
+                                                                                    Expr {
+                                                                                        ty: i64
+                                                                                        temp_scope_id: 5
+                                                                                        span: t.rs:2569:9: 2569:20 (#0)
+                                                                                        kind: 
+                                                                                            Index {
+                                                                                                lhs:
+                                                                                                    Expr {
+                                                                                                        ty: [i64; 2_usize]
+                                                                                                        temp_scope_id: 6
+                                                                                                        span: t.rs:2569:9: 2569:17 (#0)
+                                                                                                        kind: 
+                                                                                                            Scope {
+                                                                                                                region_scope: Node(6)
+                                                                                                                hir_id: HirId(DefId(0:1229 ~ t[964a]::build::helper).6)
+                                                                                                                value:
+                                                                                                                    Expr {
+                                                                                                                        ty: [i64; 2_usize]
+                                                                                                                        temp_scope_id: 6
+                                                                                                                        span: t.rs:2569:9: 2569:17 (#0)
+                                                                                                                        kind: 
+                                                                                                                            Field {
+                                                                                                                                variant_index: 0
+                                                                                                                                name: 0
+                                                                                                                                lhs:
+                                                                                                                                    Expr {
+                                                                                                                                        ty: geo::Point
+                                                                                                                                        temp_scope_id: 7
+                                                                                                                                        span: t.rs:2569:9: 2569:10 (#0)
+                                                                                                                                        kind: 
+                                                                                                                                            Scope {
+                                                                                                                                                region_scope: Node(7)
+                                                                                                                                                hir_id: HirId(DefId(0:1229 ~ t[964a]::build::helper).7)
+                                                                                                                                                value:
+                                                                                                                                                    Expr {
+                                                                                                                                                        ty: geo::Point
+                                                                                                                                                        temp_scope_id: 7
+                                                                                                                                                        span: t.rs:2569:9: 2569:10 (#0)
+                                                                                                                                                        kind: 
+                                                                                                                                                            Deref {
+                                                                                                                                                                Expr {
+                                                                                                                                                                    ty: &'{erased} geo::Point
+                                                                                                                                                                    temp_scope_id: 7
+                                                                                                                                                                    span: t.rs:2569:9: 2569:10 (#0)
+                                                                                                                                                                    kind: 
+                                                                                                                                                                        VarRef {
+                                                                                                                                                                            id: LocalVarId(HirId(DefId(0:1229 ~ t[964a]::build::helper).2))
+                                                                                                                                                                        }
+                                                                                                                                                                }
+                                                                                                                                                            }
+                                                                                                                                                    }
+                                                                                                                                            }
+                                                                                                                                    }
+                                                                                                                            }
+                                                                                                                    }
+                                                                                                            }
+                                                                                                    }
+                                                                                                index:
+                                                                                                    Expr {
+                                                                                                        ty: usize
+                                                                                                        temp_scope_id: 9
+                                                                                                        span: t.rs:2569:18: 2569:19 (#0)
+                                                                                                        kind: 
+                                                                                                            Scope {
+                                                                                                                region_scope: Node(9)
+                                                                                                                hir_id: HirId(DefId(0:1229 ~ t[964a]::build::helper).9)
+                                                                                                                value:
+                                                                                                                    Expr {
+                                                                                                                        ty: usize
+                                                                                                                        temp_scope_id: 9
+                                                                                                                        span: t.rs:2569:18: 2569:19 (#0)
+                                                                                                                        kind: 
+                                                                                                                            Literal( lit: Spanned { node: Int(Pu128(0), Unsuffixed), span: t.rs:2569:18: 2569:19 (#0) }, neg: false)
+
+                                                                                                                    }
+                                                                                                            }
+                                                                                                    }
+                                                                                            }
+                                                                                    }
+                                                                            }
+                                                                    }
+                                                                rhs:
+                                                                    Expr {
+                                                                        ty: i64
+                                                                        temp_scope_id: 10
+                                                                        span: t.rs:2569:23: 2569:34 (#0)
+                                                                        kind: 
+                                                                            Scope {
+                                                                                region_scope: Node(10)
+                                                                                hir_id: HirId(DefId(0:1229 ~ t[964a]::build::helper).10)
+                                                                                value:
+                                                                                    Expr {
+                                                                                        ty: i64
+                                                                                        temp_scope_id: 10
+                                                                                        span: t.rs:2569:23: 2569:34 (#0)
+                                                                                        kind: 
+                                                                                            Index {
+                                                                                                lhs:
+                                                                                                    Expr {
+                                                                                                        ty: [i64; 2_usize]
+                                                                                                        temp_scope_id: 11
+                                                                                                        span: t.rs:2569:23: 2569:31 (#0)
+                                                                                                        kind: 
+                                                                                                            Scope {
+                                                                                                                region_scope: Node(11)
+                                                                                                                hir_id: HirId(DefId(0:1229 ~ t[964a]::build::helper).11)
+                                                                                                                value:
+                                                                                                                    Expr {
+                                                                                                                        ty: [i64; 2_usize]
+                                                                                                                        temp_scope_id: 11
+                                                                                                                        span: t.rs:2569:23: 2569:31 (#0)
+                                                                                                                        kind: 
+                                                                                                                            Field {
+                                                                                                                                variant_index: 0
+                                                                                                                                name: 0
+                                                                                                                                lhs:
+                                                                                                                                    Expr {
+                                                                                                                                        ty: geo::Point
+                                                                                                                                        temp_scope_id: 12
+                                                                                                                                        span: t.rs:2569:23: 2569:24 (#0)
+                                                                                                                                        kind: 
+                                                                                                                                            Scope {
+                                                                                                                                                region_scope: Node(12)
+                                                                                                                                                hir_id: HirId(DefId(0:1229 ~ t[964a]::build::helper).12)
+                                                                                                                                                value:
+                                                                                                                                                    Expr {
+                                                                                                                                                        ty: geo::Point
+                                                                                                                                                        temp_scope_id: 12
+                                                                                                                                                        span: t.rs:2569:23: 2569:24 (#0)
+                                                                                                                                                        kind: 
+                                                                                                                                                            Deref {
+                                                                                                                                                                Expr {
+                                                                                                                                                                    ty: &'{erased} geo::Point
+                                                                                                                                                                    temp_scope_id: 12
+                                                                                                                                                                    span: t.rs:2569:23: 2569:24 (#0)
+                                                                                                                                                                    kind: 
+                                                                                                                                                                        VarRef {
+                                                                                                                                                                            id: LocalVarId(HirId(DefId(0:1229 ~ t[964a]::build::helper).2))
+                                                                                                                                                                        }
+                                                                                                                                                                }
+                                                                                                                                                            }
+                                                                                                                                                    }
+                                                                                                                                            }
+                                                                                                                                    }
+                                                                                                                            }
+                                                                                                                    }
+                                                                                                            }
+                                                                                                    }
+                                                                                                index:
+                                                                                                    Expr {
+                                                                                                        ty: usize
+                                                                                                        temp_scope_id: 14
+                                                                                                        span: t.rs:2569:32: 2569:33 (#0)
+                                                                                                        kind: 
+                                                                                                            Scope {
+                                                                                                                region_scope: Node(14)
+                                                                                                                hir_id: HirId(DefId(0:1229 ~ t[964a]::build::helper).14)
+                                                                                                                value:
+                                                                                                                    Expr {
+                                                                                                                        ty: usize
+                                                                                                                        temp_scope_id: 14
+                                                                                                                        span: t.rs:2569:32: 2569:33 (#0)
+                                                                                                                        kind: 
+                                                                                                                            Literal( lit: Spanned { node: Int(Pu128(1), Unsuffixed), span: t.rs:2569:32: 2569:33 (#0) }, neg: false)
+
+                                                                                                                    }
+                                                                                                            }
+                                                                                                    }
+                                                                                            }
+                                                                                    }
+                                                                            }
+                                                                    }
+                                                            }
+                                                    }
+                                            }
+                                    }
+                            }
+                    }
+            }
+    }
+
+
+DefId(0:1231 ~ t[964a]::build::{constant#1}):
+params: [
+]
+body:
+    Expr {
+        ty: usize
+        temp_scope_id: 59
+        span: t.rs:2577:30: 2577:31 (#0)
+        kind: 
+            Scope {
+                region_scope: Node(59)
+                hir_id: HirId(DefId(0:1228 ~ t[964a]::build).59)
+                value:
+                    Expr {
+                        ty: usize
+                        temp_scope_id: 59
+                        span: t.rs:2577:30: 2577:31 (#0)
+                        kind: 
+                            Literal( lit: Spanned { node: Int(Pu128(3), Unsuffixed), span: t.rs:2577:30: 2577:31 (#0) }, neg: false)
+
+                    }
+            }
+    }
+
+
+DefId(0:1230 ~ t[964a]::build::{constant#0}):
+params: [
+]
+body:
+    Expr {
+        ty: usize
+        temp_scope_id: 52
+        span: t.rs:2577:19: 2577:20 (#0)
+        kind: 
+            Scope {
+                region_scope: Node(52)
+                hir_id: HirId(DefId(0:1228 ~ t[964a]::build).52)
+                value:
+                    Expr {
+                        ty: usize
+                        temp_scope_id: 52
+                        span: t.rs:2577:19: 2577:20 (#0)
+                        kind: 
+                            Literal( lit: Spanned { node: Int(Pu128(3), Unsuffixed), span: t.rs:2577:19: 2577:20 (#0) }, neg: false)
+
+                    }
+            }
+    }
+
+
+DefId(0:1237 ~ t[964a]::{impl#392}::len_hint):
+params: [
+    Param {
+        ty: &'{erased} [u8; N/#0]
+        ty_span: None
+        self_kind: Some(RefImm)
+        hir_id: Some(HirId(DefId(0:1237 ~ t[964a]::{impl#392}::len_hint).1))
+        param: Some( 
+            Pat {
+                ty: &'{erased} [u8; N/#0]
+                span: t.rs:2586:17: 2586:22 (#0)
+                kind: PatKind {
+                    Binding {
+                        name: "self"
+                        mode: BindingMode(No, Not)
+                        var: LocalVarId(HirId(DefId(0:1237 ~ t[964a]::{impl#392}::len_hint).2))
+                        ty: &'{erased} [u8; N/#0]
+                        is_primary: true
+                        is_shorthand: false
+                        subpattern: None
+                    }
+                }
+            }
+        )
+    }
+]
+body:
+    Expr {
+        ty: i64
+        temp_scope_id: 9
+        span: t.rs:2586:31: 2588:6 (#0)
+        kind: 
+            Scope {
+                region_scope: Node(9)
+                hir_id: HirId(DefId(0:1237 ~ t[964a]::{impl#392}::len_hint).9)
+                value:
+                    Expr {
+                        ty: i64
+                        temp_scope_id: 9
+                        span: t.rs:2586:31: 2588:6 (#0)
+                        kind: 
+                            Block {
+                                targeted_by_break: false
+                                span: t.rs:2586:31: 2588:6 (#0)
+                                region_scope: Node(3)
+                                safety_mode: Safe
+                                stmts: []
+                                expr:
+                                    Expr {
+                                        ty: i64
+                                        temp_scope_id: 4
+                                        span: t.rs:2587:9: 2587:17 (#0)
+                                        kind: 
+                                            Scope {
+                                                region_scope: Node(4)
+                                                hir_id: HirId(DefId(0:1237 ~ t[964a]::{impl#392}::len_hint).4)
+                                                value:
+                                                    Expr {
+                                                        ty: i64
+                                                        temp_scope_id: 4
+                                                        span: t.rs:2587:9: 2587:17 (#0)
+                                                        kind: 
+                                                            Cast {
+                                                                source:
+                                                                    Expr {
+                                                                        ty: usize
+                                                                        temp_scope_id: 5
+                                                                        span: t.rs:2587:9: 2587:10 (#0)
+                                                                        kind: 
+                                                                            Scope {
+                                                                                region_scope: Node(5)
+                                                                                hir_id: HirId(DefId(0:1237 ~ t[964a]::{impl#392}::len_hint).5)
+                                                                                value:
+                                                                                    Expr {
+                                                                                        ty: usize
+                                                                                        temp_scope_id: 5
+                                                                                        span: t.rs:2587:9: 2587:10 (#0)
+                                                                                        kind: 
+                                                                                            ConstParam {
+                                                                                                def_id: DefId(0:1235 ~ t[964a]::{impl#392}::N)
+                                                                                                param: N/#0
+                                                                                            }
+                                                                                    }
+                                                                            }
+                                                                    }
+                                                            }
+                                                    }
+                                            }
+                                    }
+                            }
+                    }
+            }
+    }
+
+

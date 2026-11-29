@@ -1,0 +1,260 @@
+== Color::Green::{constant}@6:13
+typeck Color::Green::{constant#0}
+  AnonConst@6:13 `5`: isize
+  ExprLit@6:13 `5`: isize
+== id
+typeck id
+  Param@9:11 `x`: u8
+  PatBinding@9:11 `x`: u8 mode=""
+  Block@9:24 `{ x }`: u8
+  ExprPath@10:5 `x`: u8
+  ExprBlock@9:24 `{ x }`: u8
+  sig Item@9:1 `pub fn id(x: u8) -> u8 { x }`: fn(u8) -> u8
+== numeric
+typeck numeric
+  Param@13:16 `x`: i32
+  PatBinding@13:16 `x`: i32 mode=""
+  Param@13:24 `f`: f64
+  PatBinding@13:24 `f`: f64 mode=""
+  Block@13:39 `{ let a = x as u8; let b = x as i64; ...`: f32
+  ExprCast@14:13 `x as u8`: u8
+  ExprPath@14:13 `x`: i32
+  Ty@14:18 `u8`: u8
+  LetStmt@14:5 `let a = x as u8;`: u8
+  PatBinding@14:9 `a`: u8 mode=""
+  ExprCast@15:13 `x as i64`: i64
+  ExprPath@15:13 `x`: i32
+  Ty@15:18 `i64`: i64
+  LetStmt@15:5 `let b = x as i64;`: i64
+  PatBinding@15:9 `b`: i64 mode=""
+  ExprCast@16:13 `f as i32`: i32
+  ExprPath@16:13 `f`: f64
+  Ty@16:18 `i32`: i32
+  LetStmt@16:5 `let c = f as i32;`: i32
+  PatBinding@16:9 `c`: i32 mode=""
+  ExprCast@17:13 `a as f64`: f64
+  ExprPath@17:13 `a`: u8
+  Ty@17:18 `f64`: f64
+  LetStmt@17:5 `let d = a as f64;`: f64
+  PatBinding@17:9 `d`: f64 mode=""
+  ExprCast@18:5 `f as f32`: f32
+  ExprPath@18:5 `f`: f64
+  Ty@18:10 `f32`: f32
+  ExprBlock@13:39 `{ let a = x as u8; let b = x as i64; ...`: f32
+  sig Item@13:1 `pub fn numeric(x: i32, f: f64) -> f32...`: fn(i32, f64) -> f32
+== enum_cast
+typeck enum_cast
+  Param@21:18 `c`: Color
+  PatBinding@21:18 `c`: Color mode=""
+  Block@21:35 `{ c as i32 }`: i32
+  ExprCast@22:5 `c as i32`: i32
+  ExprPath@22:5 `c`: Color
+  Ty@22:10 `i32`: i32
+  ExprBlock@21:35 `{ c as i32 }`: i32
+  sig Item@21:1 `pub fn enum_cast(c: Color) -> i32 { c...`: fn(Color) -> i32
+== prim_int
+typeck prim_int
+  Param@25:17 `b`: bool
+  PatBinding@25:17 `b`: bool mode=""
+  Param@25:26 `c`: char
+  PatBinding@25:26 `c`: char mode=""
+  Block@25:42 `{ (b as u32) + (c as u32) }`: u32
+  ExprBinary@26:5 `(b as u32) + (c as u32)`: u32
+  ExprCast@26:5 `(b as u32)`: u32
+  ExprPath@26:6 `b`: bool
+  Ty@26:11 `u32`: u32
+  ExprCast@26:18 `(c as u32)`: u32
+  ExprPath@26:19 `c`: char
+  Ty@26:24 `u32`: u32
+  ExprBlock@25:42 `{ (b as u32) + (c as u32) }`: u32
+  sig Item@25:1 `pub fn prim_int(b: bool, c: char) -> ...`: fn(bool, char) -> u32
+== u8_char
+typeck u8_char
+  Param@29:16 `x`: u8
+  PatBinding@29:16 `x`: u8 mode=""
+  Block@29:31 `{ x as char }`: char
+  ExprCast@30:5 `x as char`: char
+  ExprPath@30:5 `x`: u8
+  Ty@30:10 `char`: char
+  ExprBlock@29:31 `{ x as char }`: char
+  sig Item@29:1 `pub fn u8_char(x: u8) -> char { x as ...`: fn(u8) -> char
+== ptr_ptr
+typeck ptr_ptr
+  Param@33:16 `p`: *const u8
+  PatBinding@33:16 `p`: *const u8 mode=""
+  Param@33:30 `q`: *mut [u8]
+  PatBinding@33:30 `q`: *mut [u8] mode=""
+  Param@33:44 `r`: *const dyn Shape2
+  PatBinding@33:44 `r`: *const dyn Shape2 mode=""
+  Block@33:80 `{ let a = q as *mut [i8]; let b = q a...`: *const u16
+  ExprCast@34:13 `q as *mut [i8]`: *mut [i8]
+  ExprPath@34:13 `q`: *mut [u8]
+  Ty@34:24 `i8`: i8
+  Ty@34:23 `[i8]`: [i8]
+  Ty@34:18 `*mut [i8]`: *mut [i8]
+  LetStmt@34:5 `let a = q as *mut [i8];`: *mut [i8]
+  PatBinding@34:9 `a`: *mut [i8] mode=""
+  ExprCast@35:13 `q as *const u8`: *const u8
+  ExprPath@35:13 `q`: *mut [u8]
+  Ty@35:25 `u8`: u8
+  Ty@35:18 `*const u8`: *const u8
+  LetStmt@35:5 `let b = q as *const u8;`: *const u8
+  PatBinding@35:9 `b`: *const u8 mode=""
+  ExprCast@36:13 `r as *const ()`: *const ()
+  ExprPath@36:13 `r`: *const dyn Shape2
+  Ty@36:25 `()`: ()
+  Ty@36:18 `*const ()`: *const ()
+  LetStmt@36:5 `let c = r as *const ();`: *const ()
+  PatBinding@36:9 `c`: *const () mode=""
+  ExprCast@37:5 `p as *const u16`: *const u16
+  ExprPath@37:5 `p`: *const u8
+  Ty@37:17 `u16`: u16
+  Ty@37:10 `*const u16`: *const u16
+  ExprBlock@33:80 `{ let a = q as *mut [i8]; let b = q a...`: *const u16
+  sig Item@33:1 `pub fn ptr_ptr(p: *const u8, q: *mut ...`: fn(*const u8, *mut [u8], *const dyn Shape2) -> *const u16
+== ptr_addr
+typeck ptr_addr
+  Param@41:17 `p`: *const u8
+  PatBinding@41:17 `p`: *const u8 mode=""
+  Block@41:40 `{ let n = p as usize; let q = n as *m...`: usize
+  ExprCast@42:13 `p as usize`: usize
+  ExprPath@42:13 `p`: *const u8
+  Ty@42:18 `usize`: usize
+  LetStmt@42:5 `let n = p as usize;`: usize
+  PatBinding@42:9 `n`: usize mode=""
+  ExprCast@43:13 `n as *mut i32`: *mut i32
+  ExprPath@43:13 `n`: usize
+  Ty@43:23 `i32`: i32
+  Ty@43:18 `*mut i32`: *mut i32
+  LetStmt@43:5 `let q = n as *mut i32;`: *mut i32
+  PatBinding@43:9 `q`: *mut i32 mode=""
+  ExprPath@44:5 `n`: usize
+  ExprBlock@41:40 `{ let n = p as usize; let q = n as *m...`: usize
+  sig Item@41:1 `pub fn ptr_addr(p: *const u8) -> usiz...`: fn(*const u8) -> usize
+== fn_casts
+typeck fn_casts
+  Block@47:28 `{ let p = id as *const (); let f = id...`: usize
+  ExprCast@48:13 `id as *const ()`: *const ()
+  ExprPath@48:13 `id`: fn(u8) -> u8 {id}
+      adj Pointer(ReifyFnPointer(Safe)) -> fn(u8) -> u8
+  Ty@48:26 `()`: ()
+  Ty@48:19 `*const ()`: *const ()
+  LetStmt@48:5 `let p = id as *const ();`: *const ()
+  PatBinding@48:9 `p`: *const () mode=""
+  ExprCast@49:13 `id as fn(u8) -> u8`: fn(u8) -> u8
+  ExprPath@49:13 `id`: fn(u8) -> u8 {id}
+      adj Pointer(ReifyFnPointer(Safe)) -> fn(u8) -> u8
+  Ty@49:19 `fn(u8) -> u8`: fn(u8) -> u8
+  Ty@49:22 `u8`: u8
+  Ty@49:29 `u8`: u8
+  LetStmt@49:5 `let f = id as fn(u8) -> u8;`: fn(u8) -> u8
+  PatBinding@49:9 `f`: fn(u8) -> u8 mode=""
+  ExprCast@50:13 `f as usize`: usize
+  ExprPath@50:13 `f`: fn(u8) -> u8
+  Ty@50:18 `usize`: usize
+  LetStmt@50:5 `let n = f as usize;`: usize
+  PatBinding@50:9 `n`: usize mode=""
+  ExprCast@51:5 `id as usize`: usize
+  ExprPath@51:5 `id`: fn(u8) -> u8 {id}
+      adj Pointer(ReifyFnPointer(Safe)) -> fn(u8) -> u8
+  Ty@51:11 `usize`: usize
+  ExprBlock@47:28 `{ let p = id as *const (); let f = id...`: usize
+  sig Item@47:1 `pub fn fn_casts() -> usize { let p = ...`: fn() -> usize
+  coercion-cast ExprPath@49:13 `id`
+== array_ptr
+typeck array_ptr
+  Param@54:18 `a`: &[u8; 4]
+  PatBinding@54:18 `a`: &[u8; 4] mode=""
+  Param@54:31 `m`: &mut [i32; 2]
+  PatBinding@54:31 `m`: &mut [i32; 2] mode=""
+  Block@54:49 `{ let p = a as *const u8; let q = m a...`: ()
+  ExprCast@55:13 `a as *const u8`: *const u8
+  ExprPath@55:13 `a`: &[u8; 4]
+      adj Deref(Builtin) -> [u8; 4]
+      adj Borrow(RawPtr(Not)) -> *const [u8; 4]
+  Ty@55:25 `u8`: u8
+  Ty@55:18 `*const u8`: *const u8
+  LetStmt@55:5 `let p = a as *const u8;`: *const u8
+  PatBinding@55:9 `p`: *const u8 mode=""
+  ExprCast@56:13 `m as *mut i32`: *mut i32
+  ExprPath@56:13 `m`: &mut [i32; 2]
+      adj Deref(Builtin) -> [i32; 2]
+      adj Borrow(RawPtr(Mut)) -> *mut [i32; 2]
+  Ty@56:23 `i32`: i32
+  Ty@56:18 `*mut i32`: *mut i32
+  LetStmt@56:5 `let q = m as *mut i32;`: *mut i32
+  PatBinding@56:9 `q`: *mut i32 mode=""
+  ExprCast@57:13 `m as *const i32`: *const i32
+  ExprPath@57:13 `m`: &mut [i32; 2]
+      adj Deref(Builtin) -> [i32; 2]
+      adj Borrow(RawPtr(Mut)) -> *mut [i32; 2]
+  Ty@57:25 `i32`: i32
+  Ty@57:18 `*const i32`: *const i32
+  LetStmt@57:5 `let r = m as *const i32;`: *const i32
+  PatBinding@57:9 `r`: *const i32 mode=""
+  ExprBlock@54:49 `{ let p = a as *const u8; let q = m a...`: ()
+  sig Item@54:1 `pub fn array_ptr(a: &[u8; 4], m: &mut...`: fn(&[u8; 4], &mut [i32; 2])
+== array_ptr::{constant}@54:27
+typeck array_ptr::{constant#0}
+  AnonConst@54:27 `4`: usize
+  ExprLit@54:27 `4`: usize
+== array_ptr::{constant}@54:45
+typeck array_ptr::{constant#1}
+  AnonConst@54:45 `2`: usize
+  ExprLit@54:45 `2`: usize
+== coercion_casts
+typeck coercion_casts
+  Param@60:23 `x`: &mut i32
+  PatBinding@60:23 `x`: &mut i32 mode=""
+  Param@60:36 `a`: &[u8; 3]
+  PatBinding@60:36 `a`: &[u8; 3] mode=""
+  Block@60:49 `{ let p = x as *mut i32; let s = a as...`: ()
+  ExprCast@61:13 `x as *mut i32`: *mut i32
+  ExprPath@61:13 `x`: &mut i32
+      adj Deref(Builtin) -> i32
+      adj Borrow(RawPtr(Mut)) -> *mut i32
+  Ty@61:23 `i32`: i32
+  Ty@61:18 `*mut i32`: *mut i32
+  LetStmt@61:5 `let p = x as *mut i32;`: *mut i32
+  PatBinding@61:9 `p`: *mut i32 mode=""
+  ExprCast@62:13 `a as &[u8]`: &[u8]
+  ExprPath@62:13 `a`: &[u8; 3]
+      adj Deref(Builtin) -> [u8; 3]
+      adj Borrow(Ref(Not)) -> &[u8; 3]
+      adj Pointer(Unsize) -> &[u8]
+  Ty@62:20 `u8`: u8
+  Ty@62:19 `[u8]`: [u8]
+  Ty@62:18 `&[u8]`: &[u8]
+  LetStmt@62:5 `let s = a as &[u8];`: &[u8]
+  PatBinding@62:9 `s`: &[u8] mode=""
+  ExprCast@63:13 `x as &i32`: &i32
+  ExprPath@63:13 `x`: &mut i32
+      adj Deref(Builtin) -> i32
+      adj Borrow(Ref(Not)) -> &i32
+  Ty@63:19 `i32`: i32
+  Ty@63:18 `&i32`: &i32
+  LetStmt@63:5 `let c = x as &i32;`: &i32
+  PatBinding@63:9 `c`: &i32 mode=""
+  ExprBlock@60:49 `{ let p = x as *mut i32; let s = a as...`: ()
+  sig Item@60:1 `pub fn coercion_casts(x: &mut i32, a:...`: fn(&mut i32, &[u8; 3])
+  coercion-cast ExprPath@61:13 `x`
+  coercion-cast ExprPath@62:13 `a`
+  coercion-cast ExprPath@63:13 `x`
+== coercion_casts::{constant}@60:45
+typeck coercion_casts::{constant#0}
+  AnonConst@60:45 `3`: usize
+  ExprLit@60:45 `3`: usize
+== infer_cast
+typeck infer_cast
+  Block@66:28 `{ let x = 3; let y = x as u64; y }`: u64
+  ExprLit@67:13 `3`: i32
+  LetStmt@67:5 `let x = 3;`: i32
+  PatBinding@67:9 `x`: i32 mode=""
+  ExprCast@68:13 `x as u64`: u64
+  ExprPath@68:13 `x`: i32
+  Ty@68:18 `u64`: u64
+  LetStmt@68:5 `let y = x as u64;`: u64
+  PatBinding@68:9 `y`: u64 mode=""
+  ExprPath@69:5 `y`: u64
+  ExprBlock@66:28 `{ let x = 3; let y = x as u64; y }`: u64
+  sig Item@66:1 `pub fn infer_cast() -> u64 { let x = ...`: fn() -> u64

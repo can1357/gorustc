@@ -1,0 +1,44 @@
+#![attr = LintCheck([LintCheck {lint_name: LintName { tool: None, name: "dead_code" },
+kind: Allow}])]
+extern crate std;
+#[attr = PreludeImport]
+use std::prelude::rust_2024::*;
+#[attr = Inline(Hint)]
+fn a() { }
+#[attr = Inline(Always)]
+fn b() { }
+#[attr = Inline(Never)]
+#[attr = Cold]
+fn c() { }
+#[attr = MustUse]
+fn d() -> i32 { 1 }
+#[attr = MustUse {reason: "reason"}]
+fn e() -> i32 { 1 }
+#[attr = TrackCaller]
+fn g() { }
+#[attr = NoMangle]
+extern "C" fn h() { }
+#[attr = Repr {reprs: [ReprC]}]
+struct S {
+    a: u8,
+}
+#[attr = Repr {reprs: [ReprInt(UnsignedInt(u8))]}]
+enum E { A, }
+#[attr = Repr {reprs: [ReprC, ReprPacked(Align(2 bytes))]}]
+struct P(u8);
+#[attr = Repr {reprs: [ReprTransparent]}]
+struct T(u8);
+#[attr = Repr {reprs: [ReprAlign(Align(16 bytes))]}]
+struct Al(u8);
+#[attr = NonExhaustive]
+struct NE;
+#[attr = LintCheck([LintCheck {lint_name: LintName { tool: None, name: "unused_variables" },
+kind: Allow},
+LintCheck {lint_name: LintName { tool: Some("clippy"), name: "all" },
+kind: Allow}])]
+fn i() { }
+#[attr = LintCheck([LintCheck {lint_name: LintName { tool: None, name: "warnings" },
+kind: Deny},
+LintCheck {lint_name: LintName { tool: None, name: "missing_docs" },
+kind: Warn}])]
+fn j() { }

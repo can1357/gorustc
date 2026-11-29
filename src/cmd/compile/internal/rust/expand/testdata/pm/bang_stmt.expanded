@@ -1,0 +1,7 @@
+#![feature(prelude_import)]
+extern crate std;
+#[prelude_import]
+use std::prelude::rust_2021::*;
+extern crate pmtest;
+use pmtest::{ShowInput, record, replace, respan_attr, make, remember, recall};
+fn f() { let z = 3; let y = 4; }

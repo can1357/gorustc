@@ -1,0 +1,16 @@
+#![feature(prelude_import)]
+#![feature(macro_attr)]
+extern crate std;
+#[prelude_import]
+use std::prelude::rust_2021::*;
+macro_rules! wrap { attr($n:ident) ($($i:tt)*) => { mod $n { $($i)* } } }
+mod m1 {
+    mod m2 {
+        struct S;
+        #[automatically_derived]
+        impl ::core::clone::Clone for S {
+            #[inline]
+            fn clone(&self) -> Self { S }
+        }
+    }
+}

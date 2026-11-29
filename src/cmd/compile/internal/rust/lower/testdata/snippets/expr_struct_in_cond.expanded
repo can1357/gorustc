@@ -1,0 +1,18 @@
+#![feature(prelude_import)]
+extern crate std;
+#[prelude_import]
+use std::prelude::rust_2024::*;
+struct P {
+    x: i32,
+}
+#[automatically_derived]
+impl ::core::marker::StructuralPartialEq for P { }
+#[automatically_derived]
+impl ::core::cmp::PartialEq for P {
+    #[inline]
+    fn eq(&self, other: &Self) -> bool { self.x == other.x }
+}
+fn f(p: P) -> bool {
+    if p == (P { x: 1 }) { return true; }
+    match (P { x: 2 }) { P { x } => x == 2, }
+}

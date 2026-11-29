@@ -1,0 +1,117 @@
+== MyTrait1::my_fn
+typeck MyTrait1::my_fn
+  Param@6:14 `&self`: &Self
+  PatBinding@6:14 `&self`: &Self mode=""
+  Block@6:28 `{ 1 }`: u32
+  ExprLit@7:9 `1`: u32
+  ExprBlock@6:28 `{ 1 }`: u32
+  sig TraitItem@6:5 `fn my_fn(&self) -> u32 { 1 }`: fn(&Self) -> u32
+== <Foo<()> as Deref>::deref
+typeck <Foo<()> as Deref>::deref
+  Param@14:14 `&self`: &Foo<()>
+  PatBinding@14:14 `&self`: &Foo<()> mode=""
+  Block@14:50 `{ loop {} }`: &dyn MyTrait1
+  ExprLoop@15:9 `loop {}`: !
+      adj NeverToAny -> &dyn MyTrait1
+  Block@15:14 `{}`: ()
+  ExprBlock@14:50 `{ loop {} }`: &dyn MyTrait1
+      adj Deref(Builtin) -> dyn MyTrait1
+      adj Borrow(Ref(Not)) -> &dyn MyTrait1
+      adj Pointer(Unsize) -> &dyn MyTrait1
+  sig ImplItem@14:5 `fn deref(&self) -> &(dyn MyTrait1 + '...`: fn(&Foo<()>) -> &dyn MyTrait1
+== MyTrait2::my_fn2
+typeck MyTrait2::my_fn2
+  Param@19:15 `&self`: &Self
+  PatBinding@19:15 `&self`: &Self mode=""
+  Block@19:29 `{ 2 }`: u32
+  ExprLit@20:9 `2`: u32
+  ExprBlock@19:29 `{ 2 }`: u32
+  sig TraitItem@19:5 `fn my_fn2(&self) -> u32 { 2 }`: fn(&Self) -> u32
+== <Bar<u8> as Deref>::deref
+typeck <Bar<u8> as Deref>::deref
+  Param@27:14 `&self`: &Bar<u8>
+  PatBinding@27:14 `&self`: &Bar<u8> mode=""
+  Block@27:50 `{ &self.1 }`: &dyn MyTrait2
+  ExprAddrOf@28:9 `&self.1`: &u32
+      adj Deref(Builtin) -> u32
+      adj Borrow(Ref(Not)) -> &u32
+      adj Pointer(Unsize) -> &dyn MyTrait2
+  ExprFieldAccess@28:10 `self.1`: u32 field=1
+  ExprPath@28:10 `self`: &Bar<u8>
+      adj Deref(Builtin) -> Bar<u8>
+  ExprBlock@27:50 `{ &self.1 }`: &dyn MyTrait2
+      adj Deref(Builtin) -> dyn MyTrait2
+      adj Borrow(Ref(Not)) -> &dyn MyTrait2
+      adj Pointer(Unsize) -> &dyn MyTrait2
+  sig ImplItem@27:5 `fn deref(&self) -> &(dyn MyTrait2 + '...`: fn(&Bar<u8>) -> &dyn MyTrait2
+== make_foo
+typeck make_foo
+  Block@31:32 `{ loop {} }`: Foo<T>
+  ExprLoop@32:5 `loop {}`: !
+      adj NeverToAny -> Foo<T>
+  Block@32:10 `{}`: ()
+  ExprBlock@31:32 `{ loop {} }`: Foo<T>
+  sig Item@31:1 `pub fn make_foo<T>() -> Foo<T> { loop...`: fn() -> Foo<T>
+== make_bar
+typeck make_bar
+  Block@34:32 `{ loop {} }`: Bar<T>
+  ExprLoop@35:5 `loop {}`: !
+      adj NeverToAny -> Bar<T>
+  Block@35:10 `{}`: ()
+  ExprBlock@34:32 `{ loop {} }`: Bar<T>
+  sig Item@34:1 `pub fn make_bar<T>() -> Bar<T> { loop...`: fn() -> Bar<T>
+== earlier_step_wins
+typeck earlier_step_wins
+  Block@38:35 `{ let foo = make_foo(); let r = foo.m...`: u32
+  ExprCall@39:15 `make_foo()`: Foo<u32>
+  ExprPath@39:15 `make_foo`: fn() -> Foo<u32> {make_foo::<u32>} args=[u32]
+  LetStmt@39:5 `let foo = make_foo();`: Foo<u32>
+  PatBinding@39:9 `foo`: Foo<u32> mode=""
+  ExprMethodCall@40:13 `foo.my_fn()`: u32 args=[Foo<u32>] res=AssocFn(MyTrait1::my_fn)
+  ExprPath@40:13 `foo`: Foo<u32>
+      adj Borrow(Ref(Not)) -> &Foo<u32>
+  LetStmt@40:5 `let r = foo.my_fn();`: u32
+  PatBinding@40:9 `r`: u32 mode=""
+  Ty@41:13 `Foo<u32>`: Foo<u32>
+  Ty@41:17 `u32`: u32
+  ExprPath@41:24 `foo`: Foo<u32>
+  LetStmt@41:5 `let _x: Foo<u32> = foo;`: Foo<u32>
+  PatBinding@41:9 `_x`: Foo<u32> mode=""
+  ExprPath@42:5 `r`: u32
+  ExprBlock@38:35 `{ let foo = make_foo(); let r = foo.m...`: u32
+  sig Item@38:1 `pub fn earlier_step_wins() -> u32 { l...`: fn() -> u32
+== earlier_step_wins_through_ref
+typeck earlier_step_wins_through_ref
+  Block@44:47 `{ let foo = make_foo(); let r = (&foo...`: u32
+  ExprCall@45:15 `make_foo()`: Foo<u32>
+  ExprPath@45:15 `make_foo`: fn() -> Foo<u32> {make_foo::<u32>} args=[u32]
+  LetStmt@45:5 `let foo = make_foo();`: Foo<u32>
+  PatBinding@45:9 `foo`: Foo<u32> mode=""
+  ExprMethodCall@46:13 `(&foo).my_fn()`: u32 args=[Foo<u32>] res=AssocFn(MyTrait1::my_fn)
+  ExprAddrOf@46:13 `(&foo)`: &Foo<u32>
+      adj Deref(Builtin) -> Foo<u32>
+      adj Borrow(Ref(Not)) -> &Foo<u32>
+  ExprPath@46:15 `foo`: Foo<u32>
+  LetStmt@46:5 `let r = (&foo).my_fn();`: u32
+  PatBinding@46:9 `r`: u32 mode=""
+  Ty@47:13 `Foo<u32>`: Foo<u32>
+  Ty@47:17 `u32`: u32
+  ExprPath@47:24 `foo`: Foo<u32>
+  LetStmt@47:5 `let _x: Foo<u32> = foo;`: Foo<u32>
+  PatBinding@47:9 `_x`: Foo<u32> mode=""
+  ExprPath@48:5 `r`: u32
+  ExprBlock@44:47 `{ let foo = make_foo(); let r = (&foo...`: u32
+  sig Item@44:1 `pub fn earlier_step_wins_through_ref(...`: fn() -> u32
+== only_the_dyn_step_applies
+typeck only_the_dyn_step_applies
+  Block@50:43 `{ let bar = make_bar(); bar.my_fn2() }`: u32
+  ExprCall@51:15 `make_bar()`: Bar<u8>
+  ExprPath@51:15 `make_bar`: fn() -> Bar<u8> {make_bar::<u8>} args=[u8]
+  LetStmt@51:5 `let bar = make_bar();`: Bar<u8>
+  PatBinding@51:9 `bar`: Bar<u8> mode=""
+  ExprMethodCall@52:5 `bar.my_fn2()`: u32 args=[dyn MyTrait2] res=AssocFn(MyTrait2::my_fn2)
+  ExprPath@52:5 `bar`: Bar<u8>
+      adj Deref(Overloaded(Not)) -> dyn MyTrait2
+      adj Borrow(Ref(Not)) -> &dyn MyTrait2
+  ExprBlock@50:43 `{ let bar = make_bar(); bar.my_fn2() }`: u32
+  sig Item@50:1 `pub fn only_the_dyn_step_applies() ->...`: fn() -> u32

@@ -1,0 +1,43 @@
+fn arith(_1: i32, _2: i32) -> i32 {
+debug a => _1;
+debug b => _2;
+let mut _0: i32;
+let mut _3: i32;
+let mut _4: i32;
+let mut _5: i32;
+let mut _6: i32;
+let mut _7: (i32, bool);
+let mut _8: (i32, bool);
+let mut _9: (i32, bool);
+bb0: {
+StorageLive(_3);
+StorageLive(_4);
+_4 = copy _1;
+StorageLive(_5);
+StorageLive(_6);
+_6 = copy _2;
+_7 = MulWithOverflow(copy _6, const 2_i32);
+assert(!move (_7.1: bool), "attempt to compute `{} * {}`, which would overflow", move _6, const 2_i32) -> [success: bb1, unwind: bb4];
+}
+bb1: {
+_5 = move (_7.0: i32);
+StorageDead(_6);
+_8 = AddWithOverflow(copy _4, copy _5);
+assert(!move (_8.1: bool), "attempt to compute `{} + {}`, which would overflow", move _4, move _5) -> [success: bb2, unwind: bb4];
+}
+bb2: {
+_3 = move (_8.0: i32);
+StorageDead(_5);
+StorageDead(_4);
+_9 = SubWithOverflow(copy _3, const 1_i32);
+assert(!move (_9.1: bool), "attempt to compute `{} - {}`, which would overflow", move _3, const 1_i32) -> [success: bb3, unwind: bb4];
+}
+bb3: {
+_0 = move (_9.0: i32);
+StorageDead(_3);
+return;
+}
+bb4 (cleanup): {
+resume;
+}
+}

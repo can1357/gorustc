@@ -1,0 +1,10 @@
+#![attr = Feature([gen_blocks#0, async_iterator#0])]
+extern crate std;
+#[attr = PreludeImport]
+use std::prelude::rust_2024::*;
+fn f()
+    ->
+        /*impl Trait*/ {
+    |mut _task_context: ResumeTy|
+        { _task_context = (yield AsyncGenReady(1)); }
+}

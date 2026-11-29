@@ -1,0 +1,122 @@
+== C1
+typeck C1
+  Item@2:1 `pub const C1: u32 = 1 + 2;`: u32
+  ExprBinary@2:21 `1 + 2`: u32
+  ExprLit@2:21 `1`: u32
+  ExprLit@2:25 `2`: u32
+== C2
+typeck C2
+  Item@3:1 `pub const C2: (i8, f32) = (1, 2.0);`: (i8, f32)
+  ExprTup@3:27 `(1, 2.0)`: (i8, f32)
+  ExprLit@3:28 `1`: i8
+  ExprLit@3:31 `2.0`: f32
+== S1
+typeck S1
+  Item@4:1 `pub static S1: [u16; 3] = [1, 2, 3];`: [u16; 3]
+  ExprArray@4:27 `[1, 2, 3]`: [u16; 3]
+  ExprLit@4:28 `1`: u16
+  ExprLit@4:31 `2`: u16
+  ExprLit@4:34 `3`: u16
+== S1::{constant}@4:22
+typeck S1::{constant#0}
+  AnonConst@4:22 `3`: usize
+  ExprLit@4:22 `3`: usize
+== N
+typeck N
+  Item@5:1 `pub const N: usize = 4;`: usize
+  ExprLit@5:22 `4`: usize
+== <Cp as Clone>::clone
+typeck <Cp as Clone>::clone
+  Param@8:30 `&self`: &Cp
+  PatBinding@8:30 `&self`: &Cp mode=""
+  Block@8:43 `{ *self }`: Cp
+  ExprUnary@8:45 `*self`: Cp
+  ExprPath@8:46 `self`: &Cp
+  ExprBlock@8:43 `{ *self }`: Cp
+  sig ImplItem@8:21 `fn clone(&self) -> Cp { *self }`: fn(&Cp) -> Cp
+== const_blocks
+typeck const_blocks
+  Block@11:30 `{ let a = const { 5 }; let b: u64 = c...`: u64
+  ConstBlock@12:13 `const { 5 }`: i32
+  ConstBlock@? ``: i32
+  ExprBlock@12:19 `{ 5 }`: i32
+  Block@12:19 `{ 5 }`: i32
+  ExprLit@12:21 `5`: i32
+  LetStmt@12:5 `let a = const { 5 };`: i32
+  PatBinding@12:9 `a`: i32 mode=""
+  Ty@13:12 `u64`: u64
+  ConstBlock@13:18 `const { 1 + 1 }`: u64
+  ConstBlock@? ``: u64
+  ExprBlock@13:24 `{ 1 + 1 }`: u64
+  Block@13:24 `{ 1 + 1 }`: u64
+  ExprBinary@13:26 `1 + 1`: u64
+  ExprLit@13:26 `1`: u64
+  ExprLit@13:30 `1`: u64
+  LetStmt@13:5 `let b: u64 = const { 1 + 1 };`: u64
+  PatBinding@13:9 `b`: u64 mode=""
+  ConstBlock@14:13 `const { N * 2 }`: usize
+  ConstBlock@? ``: usize
+  ExprBlock@14:19 `{ N * 2 }`: usize
+  Block@14:19 `{ N * 2 }`: usize
+  ExprBinary@14:21 `N * 2`: usize
+  ExprPath@14:21 `N`: usize
+  ExprLit@14:25 `2`: usize
+  LetStmt@14:5 `let c = const { N * 2 };`: usize
+  PatBinding@14:9 `c`: usize mode=""
+  ExprPath@15:5 `b`: u64
+  ExprBlock@11:30 `{ let a = const { 5 }; let b: u64 = c...`: u64
+  sig Item@11:1 `pub fn const_blocks() -> u64 { let a ...`: fn() -> u64
+== repeats
+typeck repeats
+  Param@18:16 `x`: Cp
+  PatBinding@18:16 `x`: Cp mode=""
+  Block@18:23 `{ let a = [0; 8]; let b = [x; 4]; let...`: ()
+  ExprRepeat@19:13 `[0; 8]`: [i32; 8]
+  ExprLit@19:14 `0`: i32
+  LetStmt@19:5 `let a = [0; 8];`: [i32; 8]
+  PatBinding@19:9 `a`: [i32; 8] mode=""
+  ExprRepeat@20:13 `[x; 4]`: [Cp; 4]
+  ExprPath@20:14 `x`: Cp
+  LetStmt@20:5 `let b = [x; 4];`: [Cp; 4]
+  PatBinding@20:9 `b`: [Cp; 4] mode=""
+  ExprRepeat@21:13 `[1u8; 3]`: [u8; 3]
+  ExprLit@21:14 `1u8`: u8
+  LetStmt@21:5 `let c = [1u8; 3];`: [u8; 3]
+  PatBinding@21:9 `c`: [u8; 3] mode=""
+  Ty@22:13 `i16`: i16
+  Ty@22:12 `[i16; 3]`: [i16; 3]
+  ExprRepeat@22:23 `[7; 3]`: [i16; 3]
+  ExprLit@22:24 `7`: i16
+  LetStmt@22:5 `let d: [i16; 3] = [7; 3];`: [i16; 3]
+  PatBinding@22:9 `d`: [i16; 3] mode=""
+  ExprRepeat@23:13 `[Option::None::<u8>; 2]`: [Option<u8>; 2]
+  ExprPath@23:14 `Option::None::<u8>`: Option<u8> args=[u8]
+  Ty@23:29 `u8`: u8
+  LetStmt@23:5 `let e = [Option::None::<u8>; 2];`: [Option<u8>; 2]
+  PatBinding@23:9 `e`: [Option<u8>; 2] mode=""
+  ExprBlock@18:23 `{ let a = [0; 8]; let b = [x; 4]; let...`: ()
+  sig Item@18:1 `pub fn repeats(x: Cp) { let a = [0; 8...`: fn(Cp)
+== repeats::{constant}@19:17
+typeck repeats::{constant#0}
+  AnonConst@19:17 `8`: usize
+  ExprLit@19:17 `8`: usize
+== repeats::{constant}@20:17
+typeck repeats::{constant#1}
+  AnonConst@20:17 `4`: usize
+  ExprLit@20:17 `4`: usize
+== repeats::{constant}@21:19
+typeck repeats::{constant#2}
+  AnonConst@21:19 `3`: usize
+  ExprLit@21:19 `3`: usize
+== repeats::{constant}@22:18
+typeck repeats::{constant#3}
+  AnonConst@22:18 `3`: usize
+  ExprLit@22:18 `3`: usize
+== repeats::{constant}@22:27
+typeck repeats::{constant#4}
+  AnonConst@22:27 `3`: usize
+  ExprLit@22:27 `3`: usize
+== repeats::{constant}@23:34
+typeck repeats::{constant#5}
+  AnonConst@23:34 `2`: usize
+  ExprLit@23:34 `2`: usize

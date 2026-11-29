@@ -1,0 +1,104 @@
+// ---- end of prelude ----
+// Or-patterns (nested, with bindings in every alternative), `@` bindings
+// with subpatterns, let-else, if-let chains and while-let.
+enum E { A(u32), B(u32), C, }
+
+fn or_bind(e: &'_ E)
+    ->
+        u32 ({
+    (match (e as &E) {
+        E::A(n) | E::B(n) => (*(n as &u32) as u32),
+        E::C => (0 as u32),
+    } as u32)
+} as u32)
+
+fn nested_or(o: Option<u8>)
+    ->
+        bool ({
+    ((matches_small as
+            fn(Option<u8>) -> bool {matches_small})((o as Option<u8>)) as
+        bool)
+} as bool)
+
+fn matches_small(o: Option<u8>)
+    ->
+        bool ({
+    (match (o as Option<u8>) {
+        Some(1 | 2 | 3) => (true as bool),
+        _ => (false as bool),
+    } as bool)
+} as bool)
+
+fn at_range(x: u32)
+    ->
+        u32 ({
+    (match (x as u32) {
+        n@1...5 => (n as u32),
+        n@6 | 7 => ((n as u32) + (1 as u32) as u32),
+        _ => (0 as u32),
+    } as u32)
+} as u32)
+
+fn at_struct(o: Option<(u8, u8)>)
+    ->
+        u8 ({
+    (match (o as Option<(u8, u8)>) {
+        whole@Some((a, _)) => {
+            let w: Option<(u8, u8)> = (whole as Option<(u8, u8)>);
+            (a as u8)
+        }
+        None => (0 as u8),
+    } as u8)
+} as u8)
+
+fn at_ref(o: &'_ Option<u32>)
+    ->
+        u32 ({
+    (match (o as &Option<u32>) {
+        s@Some(_) => { let r: &Option<u32> = (s as &Option<u32>); (1 as u32) }
+        None => (0 as u32),
+    } as u32)
+} as u32)
+
+fn let_else(o: Option<u32>)
+    ->
+        u32 ({
+    let Some(x) = (o as Option<u32>) else { (return (0 as u32) as !); };
+    (x as u32)
+} as u32)
+
+fn let_else_ref(o: &'_ Option<(u32, u8)>)
+    ->
+        u8 ({
+    let Some((_, b)) = (o as &Option<(u32, u8)>) else
+        { (return (0 as u8) as !) };
+    (*(b as &u8) as u8)
+} as u8)
+
+fn let_chain(a: Option<u32>, b: &'_ Option<u32>)
+    ->
+        u32 ({
+    (if (((let Some(x) = (a as Option<u32>) as bool) &&
+                (let Some(y) = (b as &Option<u32>) as bool) as bool) &&
+            ((x as u32) > (*(y as &u32) as u32) as bool) as bool) {
+        ((x as u32) - (*(y as &u32) as u32) as u32)
+    } else { (0 as u32) } as u32)
+} as u32)
+
+fn while_let(mut o: Option<u32>)
+    ->
+        u32 ({
+    let mut n = (0 as u32);
+    (loop {
+        (if (let Some(x) = (o as Option<u32>) as bool) {
+            ((n as u32) += (x as u32) as ());
+            ((o as Option<u32>) =
+                (if ((x as u32) > (0 as u32) as bool) {
+                    ((Some as
+                            fn(u32) -> Option<u32> {Option::<u32>::Some})(((x as u32) -
+                            (1 as u32) as u32)) as Option<u32>)
+                } else { (None as Option<u32>) } as Option<u32>) as ());
+        } else { (break as !); } as ())
+    } as ())
+    (n as u32)
+} as u32)

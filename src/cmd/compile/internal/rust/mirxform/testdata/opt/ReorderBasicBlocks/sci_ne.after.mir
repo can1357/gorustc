@@ -1,0 +1,22 @@
+// MIR for `sci_ne` after ReorderBasicBlocks
+
+fn sci_ne(_1: char) -> i32 {
+    debug x => _1;
+    let mut _0: i32;
+
+    bb0: {
+        switchInt(copy _1) -> [97: bb1, otherwise: bb2];
+    }
+
+    bb1: {
+        _0 = f2() -> [return: bb3, unwind continue];
+    }
+
+    bb2: {
+        _0 = f1() -> [return: bb3, unwind continue];
+    }
+
+    bb3: {
+        return;
+    }
+}

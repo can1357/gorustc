@@ -1,0 +1,93 @@
+// ---- end of prelude ----
+// Default binding modes (edition 2024): bindings through `&` and `&mut`
+// scrutinees, nested references, explicit `ref`/`ref mut`/`mut` without an
+// inherited reference, `&`/`&mut` patterns against real references, and
+// binding modes in `let` and parameters.
+struct Pair {
+    a: u32,
+    b: u64,
+}
+
+fn through_shared(o: &'_ Option<u32>)
+    ->
+        u32 ({
+    (match (o as &Option<u32>) {
+        Some(x) => (*(x as &u32) as u32),
+        None => (0 as u32),
+    } as u32)
+} as u32)
+
+fn through_mut(o:
+        &'_ mut Option<u32>) ({
+    (if (let Some(x) = (o as &mut Option<u32>) as bool) {
+        ((*(x as &mut u32) as u32) += (1 as u32) as ());
+    } as ())
+} as ())
+
+fn nested_refs(o: &'_ &'_ Option<&'_ u32>)
+    ->
+        u32 ({
+    (match (o as &&Option<&u32>) {
+        Some(x) => (*(*(x as &&u32) as &u32) as u32),
+        None => (0 as u32),
+    } as u32)
+} as u32)
+
+fn mut_then_shared(p: &'_ mut (u32, &'_ Pair))
+    ->
+        u64 ({
+    let (n, Pair {  a,  b }) = (p as &mut (u32, &Pair));
+    ((*(n as &mut u32) as u32) += (*(a as &u32) as u32) as ());
+    (*(b as &u64) as u64)
+} as u64)
+
+fn explicit_ref(p: Pair)
+    ->
+        u64 ({
+    let Pair {  ref a,  ref b } = (p as Pair);
+    ((*(b as &u64) as u64) + ((*(a as &u32) as u32) as u64 as u64) as u64)
+} as u64)
+
+fn explicit_ref_mut(mut p: Pair)
+    ->
+        u32 ({
+    let Pair {  ref mut a, .. } = (p as Pair);
+    ((*(a as &mut u32) as u32) += (1 as u32) as ());
+    ((p as Pair).a as u32)
+} as u32)
+
+fn mut_by_value(t: (u32, u32))
+    ->
+        u32 ({
+    let (mut x, y) = (t as (u32, u32));
+    ((x as u32) += (y as u32) as ());
+    (x as u32)
+} as u32)
+
+fn ref_pattern(r: &'_ (u32, u32))
+    ->
+        u32 ({
+    let &(x, y) = (r as &(u32, u32));
+    ((x as u32) + (y as u32) as u32)
+} as u32)
+
+fn ref_mut_pattern(r: &'_ mut (u32, u32))
+    ->
+        u32 ({
+    let &mut (ref mut x, y) = (r as &mut (u32, u32));
+    ((*(x as &mut u32) as u32) += (y as u32) as ());
+    (*(x as &mut u32) as u32)
+} as u32)
+
+fn param_patterns(&a: &'_ u32, (b, c): (u32, &'_ u32))
+    ->
+        u32 ({
+    (((a as u32) + (b as u32) as u32) + (*(c as &u32) as u32) as u32)
+} as u32)
+
+fn ref_in_option(o: Option<&'_ u32>)
+    ->
+        u32 ({
+    (match (o as Option<&u32>) { Some(&n) => (n as u32), None => (0 as u32), }
+        as u32)
+} as u32)

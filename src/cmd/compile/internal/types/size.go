@@ -67,8 +67,10 @@ var CalcSizeDisabled bool
 var defercalc int
 
 // RoundUp rounds o to a multiple of r, r is a power of 2.
+// Go types never need more than 8; stack slots of non-Go frontends
+// (types.NewMemBlock) may be aligned to up to 128 bytes.
 func RoundUp(o int64, r int64) int64 {
-	if r < 1 || r > 8 || r&(r-1) != 0 {
+	if r < 1 || r > 128 || r&(r-1) != 0 {
 		base.Fatalf("Round %d", r)
 	}
 	return (o + r - 1) &^ (r - 1)

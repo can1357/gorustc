@@ -1,0 +1,79 @@
+// ---- end of prelude ----
+// The cast matrix: numeric, enum, bool/char, u8 to char, pointer to
+// pointer and to/from addresses, fn to pointer/int, array refs to element
+// pointers, and coercion casts.
+enum Color { Red, Green = (5 as isize), Blue, }
+fn id(x: u8) -> u8 ({ (x as u8) } as u8)
+
+fn numeric(x: i32, f: f64)
+    ->
+        f32 ({
+    let a = ((x as i32) as u8 as u8);
+    let b = ((x as i32) as i64 as i64);
+    let c = ((f as f64) as i32 as i32);
+    let d = ((a as u8) as f64 as f64);
+    ((f as f64) as f32 as f32)
+} as f32)
+
+fn enum_cast(c: Color) -> i32 ({ ((c as Color) as i32 as i32) } as i32)
+
+fn prim_int(b: bool, c: char)
+    ->
+        u32 ({
+    (((b as bool) as u32 as u32) + ((c as char) as u32 as u32) as u32)
+} as u32)
+
+fn u8_char(x: u8) -> char ({ ((x as u8) as char as char) } as char)
+
+fn ptr_ptr(p: *const u8, q: *mut [u8], r: *const dyn Shape2)
+    ->
+        *const u16 ({
+    let a = ((q as *mut [u8]) as *mut [i8] as *mut [i8]);
+    let b = ((q as *mut [u8]) as *const u8 as *const u8);
+    let c = ((r as *const dyn Shape2) as *const () as *const ());
+    ((p as *const u8) as *const u16 as *const u16)
+} as *const u16)
+trait Shape2 { }
+
+fn ptr_addr(p: *const u8)
+    ->
+        usize ({
+    let n = ((p as *const u8) as usize as usize);
+    let q = ((n as usize) as *mut i32 as *mut i32);
+    (n as usize)
+} as usize)
+
+fn fn_casts()
+    ->
+        usize ({
+    let p = ((id as fn(u8) -> u8 {id}) as *const () as *const ());
+    let f = ((id as fn(u8) -> u8 {id}) as fn(u8) -> u8 as fn(u8) -> u8);
+    let n = ((f as fn(u8) -> u8) as usize as usize);
+    ((id as fn(u8) -> u8 {id}) as usize as usize)
+} as usize)
+
+fn array_ptr(a: &'_ [u8; (4 as usize)],
+    m:
+        &'_ mut [i32; (2 as
+            usize)]) ({
+    let p = ((a as &[u8; 4]) as *const u8 as *const u8);
+    let q = ((m as &mut [i32; 2]) as *mut i32 as *mut i32);
+    let r = ((m as &mut [i32; 2]) as *const i32 as *const i32);
+} as ())
+
+fn coercion_casts(x: &'_ mut i32,
+    a:
+        &'_ [u8; (3 as
+            usize)]) ({
+    let p = ((x as &mut i32) as *mut i32 as *mut i32);
+    let s = ((a as &[u8; 3]) as &[u8] as &[u8]);
+    let c = ((x as &mut i32) as &i32 as &i32);
+} as ())
+
+fn infer_cast()
+    ->
+        u64 ({
+    let x = (3 as i32);
+    let y = ((x as i32) as u64 as u64);
+    (y as u64)
+} as u64)

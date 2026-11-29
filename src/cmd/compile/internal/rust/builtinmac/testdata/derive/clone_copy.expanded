@@ -1,0 +1,439 @@
+#![feature(prelude_import)]
+extern crate std;
+#[prelude_import]
+use std::prelude::rust_2021::*;
+struct Unit;
+#[automatically_derived]
+#[doc(hidden)]
+unsafe impl ::core::clone::TrivialClone for Unit { }
+#[automatically_derived]
+impl ::core::clone::Clone for Unit {
+    #[inline]
+    fn clone(&self) -> Self { *self }
+}
+#[automatically_derived]
+impl ::core::marker::Copy for Unit { }
+
+pub struct Tuple(i32, pub String);
+#[automatically_derived]
+#[doc(hidden)]
+unsafe impl ::core::clone::TrivialClone for Tuple { }
+#[automatically_derived]
+impl ::core::clone::Clone for Tuple {
+    #[inline]
+    fn clone(&self) -> Self {
+        let _: ::core::clone::AssertParamIsClone<i32>;
+        let _: ::core::clone::AssertParamIsClone<String>;
+        *self
+    }
+}
+#[automatically_derived]
+impl ::core::marker::Copy for Tuple { }
+
+#[allow(dead_code)]
+struct Named {
+    a: u8,
+    pub(crate) b: Vec<u32>,
+}
+#[automatically_derived]
+#[doc(hidden)]
+#[allow(dead_code)]
+unsafe impl ::core::clone::TrivialClone for Named { }
+#[automatically_derived]
+#[allow(dead_code)]
+impl ::core::clone::Clone for Named {
+    #[inline]
+    fn clone(&self) -> Self {
+        let _: ::core::clone::AssertParamIsClone<u8>;
+        let _: ::core::clone::AssertParamIsClone<Vec<u32>>;
+        *self
+    }
+}
+#[automatically_derived]
+#[allow(dead_code)]
+impl ::core::marker::Copy for Named { }
+
+struct Generic<'a, T: Copy + 'a, U> where U: Default {
+    x: &'a T,
+    y: U,
+}
+#[automatically_derived]
+impl<'a, T: ::core::clone::Clone + Copy + 'a, U: ::core::clone::Clone>
+    ::core::clone::Clone for Generic<'a, T, U> where U: Default {
+    #[inline]
+    fn clone(&self) -> Self {
+        Generic {
+            x: ::core::clone::Clone::clone(&self.x),
+            y: ::core::clone::Clone::clone(&self.y),
+        }
+    }
+}
+#[automatically_derived]
+impl<'a, T: ::core::marker::Copy + Copy + 'a, U: ::core::marker::Copy>
+    ::core::marker::Copy for Generic<'a, T, U> where U: Default {
+}
+
+struct Lifetimes<'a, 'b: 'a> {
+    a: &'a str,
+    b: &'b [u8],
+}
+#[automatically_derived]
+#[doc(hidden)]
+unsafe impl<'a, 'b: 'a> ::core::clone::TrivialClone for Lifetimes<'a, 'b> { }
+#[automatically_derived]
+impl<'a, 'b: 'a> ::core::clone::Clone for Lifetimes<'a, 'b> {
+    #[inline]
+    fn clone(&self) -> Self {
+        let _: ::core::clone::AssertParamIsClone<&'a str>;
+        let _: ::core::clone::AssertParamIsClone<&'b [u8]>;
+        *self
+    }
+}
+#[automatically_derived]
+impl<'a, 'b: 'a> ::core::marker::Copy for Lifetimes<'a, 'b> { }
+
+struct Consts<T, const N : usize = 3> {
+    arr: [T; N],
+}
+#[automatically_derived]
+impl<T: ::core::clone::Clone, const N : usize> ::core::clone::Clone for
+    Consts<T, N> {
+    #[inline]
+    fn clone(&self) -> Self {
+        Consts { arr: ::core::clone::Clone::clone(&self.arr) }
+    }
+}
+#[automatically_derived]
+impl<T: ::core::marker::Copy, const N : usize> ::core::marker::Copy for
+    Consts<T, N> {
+}
+
+#[repr(packed)]
+struct Packed {
+    a: u8,
+    b: u32,
+}
+#[automatically_derived]
+#[doc(hidden)]
+unsafe impl ::core::clone::TrivialClone for Packed { }
+#[automatically_derived]
+impl ::core::clone::Clone for Packed {
+    #[inline]
+    fn clone(&self) -> Self {
+        let _: ::core::clone::AssertParamIsClone<u8>;
+        let _: ::core::clone::AssertParamIsClone<u32>;
+        *self
+    }
+}
+#[automatically_derived]
+impl ::core::marker::Copy for Packed { }
+
+#[repr(C, packed(2))]
+struct PackedGeneric<T: Copy> {
+    a: T,
+    b: u16,
+}
+#[automatically_derived]
+impl<T: ::core::clone::Clone + ::core::marker::Copy + Copy>
+    ::core::clone::Clone for PackedGeneric<T> {
+    #[inline]
+    fn clone(&self) -> Self {
+        PackedGeneric {
+            a: ::core::clone::Clone::clone(&{ self.a }),
+            b: ::core::clone::Clone::clone(&{ self.b }),
+        }
+    }
+}
+#[automatically_derived]
+impl<T: ::core::marker::Copy + Copy> ::core::marker::Copy for PackedGeneric<T>
+    {
+}
+
+struct Projections<T: Iterator, U> {
+    a: Vec<T>,
+    b: <T as Iterator>::Item,
+    c: T::Item,
+    d: fn(U) -> U,
+    e: for<'x> fn(&'x T::Item),
+    f: Option<Box<dyn Fn(T) -> U>>,
+}
+#[automatically_derived]
+impl<T: ::core::clone::Clone + Iterator, U: ::core::clone::Clone>
+    ::core::clone::Clone for Projections<T, U> where
+    T::Item: ::core::clone::Clone, for<'x> T::Item: ::core::clone::Clone {
+    #[inline]
+    fn clone(&self) -> Self {
+        Projections {
+            a: ::core::clone::Clone::clone(&self.a),
+            b: ::core::clone::Clone::clone(&self.b),
+            c: ::core::clone::Clone::clone(&self.c),
+            d: ::core::clone::Clone::clone(&self.d),
+            e: ::core::clone::Clone::clone(&self.e),
+            f: ::core::clone::Clone::clone(&self.f),
+        }
+    }
+}
+#[automatically_derived]
+impl<T: ::core::marker::Copy + Iterator, U: ::core::marker::Copy>
+    ::core::marker::Copy for Projections<T, U> where
+    T::Item: ::core::marker::Copy, for<'x> T::Item: ::core::marker::Copy {
+}
+
+struct Raw {
+    r#type: u8,
+    r#fn: (),
+}
+#[automatically_derived]
+#[doc(hidden)]
+unsafe impl ::core::clone::TrivialClone for Raw { }
+#[automatically_derived]
+impl ::core::clone::Clone for Raw {
+    #[inline]
+    fn clone(&self) -> Self {
+        let _: ::core::clone::AssertParamIsClone<u8>;
+        let _: ::core::clone::AssertParamIsClone<()>;
+        *self
+    }
+}
+#[automatically_derived]
+impl ::core::marker::Copy for Raw { }
+
+struct Scalars(bool, String, char, &'static u8, *const f64, ());
+#[automatically_derived]
+#[doc(hidden)]
+unsafe impl ::core::clone::TrivialClone for Scalars { }
+#[automatically_derived]
+impl ::core::clone::Clone for Scalars {
+    #[inline]
+    fn clone(&self) -> Self {
+        let _: ::core::clone::AssertParamIsClone<bool>;
+        let _: ::core::clone::AssertParamIsClone<String>;
+        let _: ::core::clone::AssertParamIsClone<char>;
+        let _: ::core::clone::AssertParamIsClone<&'static u8>;
+        let _: ::core::clone::AssertParamIsClone<*const f64>;
+        let _: ::core::clone::AssertParamIsClone<()>;
+        *self
+    }
+}
+#[automatically_derived]
+impl ::core::marker::Copy for Scalars { }
+
+enum Empty {}
+#[automatically_derived]
+#[doc(hidden)]
+unsafe impl ::core::clone::TrivialClone for Empty { }
+#[automatically_derived]
+impl ::core::clone::Clone for Empty {
+    #[inline]
+    fn clone(&self) -> Self { *self }
+}
+#[automatically_derived]
+impl ::core::marker::Copy for Empty { }
+
+enum Fieldless { A, B, C, }
+#[automatically_derived]
+#[doc(hidden)]
+unsafe impl ::core::clone::TrivialClone for Fieldless { }
+#[automatically_derived]
+impl ::core::clone::Clone for Fieldless {
+    #[inline]
+    fn clone(&self) -> Self { *self }
+}
+#[automatically_derived]
+impl ::core::marker::Copy for Fieldless { }
+
+enum Single { Only(u8), }
+#[automatically_derived]
+#[doc(hidden)]
+unsafe impl ::core::clone::TrivialClone for Single { }
+#[automatically_derived]
+impl ::core::clone::Clone for Single {
+    #[inline]
+    fn clone(&self) -> Self {
+        let _: ::core::clone::AssertParamIsClone<u8>;
+        *self
+    }
+}
+#[automatically_derived]
+impl ::core::marker::Copy for Single { }
+
+enum SingleUnit { Alone, }
+#[automatically_derived]
+#[doc(hidden)]
+unsafe impl ::core::clone::TrivialClone for SingleUnit { }
+#[automatically_derived]
+impl ::core::clone::Clone for SingleUnit {
+    #[inline]
+    fn clone(&self) -> Self { *self }
+}
+#[automatically_derived]
+impl ::core::marker::Copy for SingleUnit { }
+
+enum Mixed<T> {
+    A,
+    B(T, u8),
+    C {
+        x: T,
+        y: Box<T>,
+    },
+    D,
+}
+#[automatically_derived]
+impl<T: ::core::clone::Clone> ::core::clone::Clone for Mixed<T> {
+    #[inline]
+    fn clone(&self) -> Self {
+        match self {
+            Self::A => Mixed::A,
+            Self::B(__self_0, __self_1) =>
+                Mixed::B(::core::clone::Clone::clone(__self_0),
+                    ::core::clone::Clone::clone(__self_1)),
+            Self::C { x: __self_0, y: __self_1 } =>
+                Mixed::C {
+                    x: ::core::clone::Clone::clone(__self_0),
+                    y: ::core::clone::Clone::clone(__self_1),
+                },
+            Self::D => Mixed::D,
+        }
+    }
+}
+#[automatically_derived]
+impl<T: ::core::marker::Copy> ::core::marker::Copy for Mixed<T> { }
+
+#[repr(u8)]
+enum Discr { A = 1, B = 5, C, }
+#[automatically_derived]
+#[doc(hidden)]
+unsafe impl ::core::clone::TrivialClone for Discr { }
+#[automatically_derived]
+impl ::core::clone::Clone for Discr {
+    #[inline]
+    fn clone(&self) -> Self { *self }
+}
+#[automatically_derived]
+impl ::core::marker::Copy for Discr { }
+
+enum Shapes { T(), S {}, U, }
+#[automatically_derived]
+#[doc(hidden)]
+unsafe impl ::core::clone::TrivialClone for Shapes { }
+#[automatically_derived]
+impl ::core::clone::Clone for Shapes {
+    #[inline]
+    fn clone(&self) -> Self { *self }
+}
+#[automatically_derived]
+impl ::core::marker::Copy for Shapes { }
+
+enum Dataful {
+    A(u8),
+    B,
+    C,
+    D(u16),
+    E {
+        e: u32,
+    },
+}
+#[automatically_derived]
+#[doc(hidden)]
+unsafe impl ::core::clone::TrivialClone for Dataful { }
+#[automatically_derived]
+impl ::core::clone::Clone for Dataful {
+    #[inline]
+    fn clone(&self) -> Self {
+        let _: ::core::clone::AssertParamIsClone<u8>;
+        let _: ::core::clone::AssertParamIsClone<u16>;
+        let _: ::core::clone::AssertParamIsClone<u32>;
+        *self
+    }
+}
+#[automatically_derived]
+impl ::core::marker::Copy for Dataful { }
+
+enum r#enum { r#struct, r#match(u8), }
+#[automatically_derived]
+#[doc(hidden)]
+unsafe impl ::core::clone::TrivialClone for r#enum { }
+#[automatically_derived]
+impl ::core::clone::Clone for r#enum {
+    #[inline]
+    fn clone(&self) -> Self {
+        let _: ::core::clone::AssertParamIsClone<u8>;
+        *self
+    }
+}
+#[automatically_derived]
+impl ::core::marker::Copy for r#enum { }
+
+#[repr(packed)]
+enum PackedEnum { A, }
+
+fn body() {
+    struct Local<T>(T);
+    #[automatically_derived]
+    impl<T: ::core::clone::Clone> ::core::clone::Clone for Local<T> {
+        #[inline]
+        fn clone(&self) -> Self {
+            Local(::core::clone::Clone::clone(&self.0))
+        }
+    }
+    #[automatically_derived]
+    impl<T: ::core::marker::Copy> ::core::marker::Copy for Local<T> { }
+    enum LocalEnum {
+        X {
+            a: u8,
+        },
+        Y,
+    }
+    #[automatically_derived]
+    #[doc(hidden)]
+    unsafe impl ::core::clone::TrivialClone for LocalEnum { }
+    #[automatically_derived]
+    impl ::core::clone::Clone for LocalEnum {
+        #[inline]
+        fn clone(&self) -> Self {
+            let _: ::core::clone::AssertParamIsClone<u8>;
+            *self
+        }
+    }
+    #[automatically_derived]
+    impl ::core::marker::Copy for LocalEnum { }
+}
+
+union Un {
+    a: u32,
+    b: f32,
+}
+#[automatically_derived]
+#[doc(hidden)]
+unsafe impl ::core::clone::TrivialClone for Un { }
+#[automatically_derived]
+impl ::core::clone::Clone for Un {
+    #[inline]
+    fn clone(&self) -> Self {
+        let _: ::core::clone::AssertParamIsCopy<Self>;
+        *self
+    }
+}
+#[automatically_derived]
+impl ::core::marker::Copy for Un { }
+
+union GenUn<T: Copy> {
+    a: T,
+    b: u8,
+}
+#[automatically_derived]
+#[doc(hidden)]
+unsafe impl<T: ::core::marker::Copy + ::core::clone::TrivialClone + Copy>
+    ::core::clone::TrivialClone for GenUn<T> {
+}
+#[automatically_derived]
+impl<T: ::core::marker::Copy + ::core::clone::Clone + Copy>
+    ::core::clone::Clone for GenUn<T> {
+    #[inline]
+    fn clone(&self) -> Self {
+        let _: ::core::clone::AssertParamIsCopy<Self>;
+        *self
+    }
+}
+#[automatically_derived]
+impl<T: ::core::marker::Copy + Copy> ::core::marker::Copy for GenUn<T> { }

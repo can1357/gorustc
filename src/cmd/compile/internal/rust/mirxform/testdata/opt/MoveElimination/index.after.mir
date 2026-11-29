@@ -1,0 +1,49 @@
+// MIR for `index` after MoveElimination
+
+fn index(_1: [[u64; 4]; 3], _2: usize) -> [u64; 4] {
+    debug v => _1;
+    debug i => _2;
+    let mut _0: [u64; 4];
+    let _3: usize;
+    let mut _5: bool;
+    let _6: ();
+    let _7: &[u64; 4];
+    scope 1 {
+        debug j => _3;
+        let _4: [u64; 4];
+        scope 2 {
+            debug x => _0;
+        }
+    }
+
+    bb0: {
+        nop;
+        StorageLive(_3);
+        _3 = opaque::<usize>(move _2) -> [return: bb1, unwind continue];
+    }
+
+    bb1: {
+        StorageLive(_5);
+        _5 = Lt(copy _3, const 3_usize);
+        assert(move _5, "index out of bounds: the length is {} but the index is {}", const 3_usize, copy _3) -> [success: bb2, unwind continue];
+    }
+
+    bb2: {
+        StorageDead(_5);
+        _0 = copy _1[_3];
+        StorageDead(_3);
+        nop;
+        StorageLive(_7);
+        _7 = &_0;
+        StorageLive(_6);
+        _6 = observe::<[u64; 4]>(move _7) -> [return: bb3, unwind continue];
+    }
+
+    bb3: {
+        StorageDead(_6);
+        StorageDead(_7);
+        nop;
+        nop;
+        return;
+    }
+}

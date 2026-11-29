@@ -1,0 +1,6 @@
+#![feature(prelude_import)]
+#![feature(gen_blocks)]
+extern crate std;
+#[prelude_import]
+use std::prelude::rust_2024::*;
+fn f() -> impl Iterator<Item = i32> { gen { yield 1; yield 2; } }

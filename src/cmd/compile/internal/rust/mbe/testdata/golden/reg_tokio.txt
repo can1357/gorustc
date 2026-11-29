@@ -1,0 +1,368 @@
+== 848:5
+> expanding `select! { v = rx1.recv() => { println(v) } Some(x) = rx2.recv(), if ready => handle(x),
+| _ = sleep(d) => {}, else => { break } }`
+> to `$crate :: select!
+| (@ { start = { $crate :: macros :: support :: thread_rng_n(BRANCHES) }; () } v
+| = rx1.recv() => { println(v) } Some(x) = rx2.recv(), if ready => handle(x), _
+| = sleep(d) => {}, else => { break })`
+> expanding `select! { @ { start = { $crate :: macros :: support :: thread_rng_n(BRANCHES) }; () } v
+| = rx1.recv() => { println(v) } Some(x) = rx2.recv(), if ready => handle(x), _
+| = sleep(d) => {}, else => { break } }`
+> to `$crate :: select!
+| (@
+| {
+|     start = { $crate :: macros :: support :: thread_rng_n(BRANCHES) }; (_) ()
+|     v = rx1.recv(), if true => { println(v) },
+| } Some(x) = rx2.recv(), if ready => handle(x), _ = sleep(d) => {}, else =>
+| { break })`
+> expanding `select! { @
+| {
+|     start = { $crate :: macros :: support :: thread_rng_n(BRANCHES) }; (_) ()
+|     v = rx1.recv(), if true => { println(v) },
+| } Some(x) = rx2.recv(), if ready => handle(x), _ = sleep(d) => {}, else =>
+| { break } }`
+> to `$crate :: select!
+| (@
+| {
+|     start = { $crate :: macros :: support :: thread_rng_n(BRANCHES) }; (_ _)
+|     () v = rx1.recv(), if true => { println(v) }, (_) Some(x) = rx2.recv(), if
+|     ready => handle(x),
+| } _ = sleep(d) => {}, else => { break })`
+> expanding `select! { @
+| {
+|     start = { $crate :: macros :: support :: thread_rng_n(BRANCHES) }; (_ _)
+|     () v = rx1.recv(), if true => { println(v) }, (_) Some(x) = rx2.recv(), if
+|     ready => handle(x),
+| } _ = sleep(d) => {}, else => { break } }`
+> to `$crate :: select!
+| (@
+| {
+|     start = { $crate :: macros :: support :: thread_rng_n(BRANCHES) }; (_ _ _)
+|     () v = rx1.recv(), if true => { println(v) }, (_) Some(x) = rx2.recv(), if
+|     ready => handle(x), (_ _) _ = sleep(d), if true => {},
+| } else => { break })`
+> expanding `select! { @
+| {
+|     start = { $crate :: macros :: support :: thread_rng_n(BRANCHES) }; (_ _ _)
+|     () v = rx1.recv(), if true => { println(v) }, (_) Some(x) = rx2.recv(), if
+|     ready => handle(x), (_ _) _ = sleep(d), if true => {},
+| } else => { break } }`
+> to `$crate :: select!
+| (@
+| {
+|     start = { $crate :: macros :: support :: thread_rng_n(BRANCHES) }; (_ _ _)
+|     () v = rx1.recv(), if true => { println(v) }, (_) Some(x) = rx2.recv(), if
+|     ready => handle(x), (_ _) _ = sleep(d), if true => {}, ; { break }
+| })`
+> expanding `select! { @
+| {
+|     start = { $crate :: macros :: support :: thread_rng_n(BRANCHES) }; (_ _ _)
+|     () v = rx1.recv(), if true => { println(v) }, (_) Some(x) = rx2.recv(), if
+|     ready => handle(x), (_ _) _ = sleep(d), if true => {}, ; { break }
+| } }`
+> to `{
+|     #[doc(hidden)] mod __tokio_select_util
+|     { $crate :: select_priv_declare_output_enum! ((_ _ _)); } use $crate ::
+|     macros :: support :: Pin; const BRANCHES : u32 = $crate :: count! (_ _ _);
+|     let mut disabled : __tokio_select_util :: Mask = Default :: default(); if
+|     ! true
+|     {
+|         let mask : __tokio_select_util :: Mask = 1 << $crate :: count! ();
+|         disabled |= mask;
+|     } if ! ready
+|     {
+|         let mask : __tokio_select_util :: Mask = 1 << $crate :: count! (_);
+|         disabled |= mask;
+|     } if ! true
+|     {
+|         let mask : __tokio_select_util :: Mask = 1 << $crate :: count! (_ _);
+|         disabled |= mask;
+|     } let mut output =
+|     {
+|         let futures_init = (rx1.recv(), rx2.recv(), sleep(d),); let mut
+|         futures =
+|         ($crate :: macros :: support :: IntoFuture ::
+|         into_future($crate :: count_field! (futures_init.)), $crate :: macros
+|         :: support :: IntoFuture ::
+|         into_future($crate :: count_field! (futures_init._)), $crate :: macros
+|         :: support :: IntoFuture ::
+|         into_future($crate :: count_field! (futures_init._ _)),); let mut
+|         futures = & mut futures; $crate :: macros :: support ::
+|         poll_fn(| cx |
+|         {
+|             $crate :: macros :: support :: ready!
+|             ($crate :: macros :: support :: poll_budget_available(cx)); let
+|             mut is_pending = false; let start =
+|             { $crate :: macros :: support :: thread_rng_n(BRANCHES) }; for i
+|             in 0 .. BRANCHES
+|             {
+|                 let branch; #[allow(clippy :: modulo_one)]
+|                 { branch = (start + i) % BRANCHES; } match branch
+|                 {
+|                     #[allow(unreachable_code)] $crate :: count! () =>
+|                     {
+|                         let mask = 1 << branch; if disabled & mask == mask
+|                         { continue; } let (fut, ..) = & mut * futures; let mut fut =
+|                         unsafe
+|                         {
+|                             $crate :: macros :: support :: Pin :: new_unchecked(fut)
+|                         }; let out = match $crate :: macros :: support :: Future ::
+|                         poll(fut, cx)
+|                         {
+|                             $crate :: macros :: support :: Poll :: Ready(out) => out,
+|                             $crate :: macros :: support :: Poll :: Pending =>
+|                             { is_pending = true; continue; }
+|                         }; disabled |= mask; #[allow(unused_variables)]
+|                         #[allow(unused_mut)] match & out
+|                         {
+|                             $crate :: select_priv_clean_pattern! (v) => {} _ =>
+|                             continue,
+|                         } return $crate :: macros :: support :: Poll ::
+|                         Ready($crate :: select_variant!
+|                         (__tokio_select_util :: Out, ())(out));
+|                     } #[allow(unreachable_code)] $crate :: count! (_) =>
+|                     {
+|                         let mask = 1 << branch; if disabled & mask == mask
+|                         { continue; } let (_, fut, ..) = & mut * futures; let mut
+|                         fut = unsafe
+|                         {
+|                             $crate :: macros :: support :: Pin :: new_unchecked(fut)
+|                         }; let out = match $crate :: macros :: support :: Future ::
+|                         poll(fut, cx)
+|                         {
+|                             $crate :: macros :: support :: Poll :: Ready(out) => out,
+|                             $crate :: macros :: support :: Poll :: Pending =>
+|                             { is_pending = true; continue; }
+|                         }; disabled |= mask; #[allow(unused_variables)]
+|                         #[allow(unused_mut)] match & out
+|                         {
+|                             $crate :: select_priv_clean_pattern! (Some(x)) => {} _ =>
+|                             continue,
+|                         } return $crate :: macros :: support :: Poll ::
+|                         Ready($crate :: select_variant!
+|                         (__tokio_select_util :: Out, (_))(out));
+|                     } #[allow(unreachable_code)] $crate :: count! (_ _) =>
+|                     {
+|                         let mask = 1 << branch; if disabled & mask == mask
+|                         { continue; } let (_, _, fut, ..) = & mut * futures; let mut
+|                         fut = unsafe
+|                         {
+|                             $crate :: macros :: support :: Pin :: new_unchecked(fut)
+|                         }; let out = match $crate :: macros :: support :: Future ::
+|                         poll(fut, cx)
+|                         {
+|                             $crate :: macros :: support :: Poll :: Ready(out) => out,
+|                             $crate :: macros :: support :: Poll :: Pending =>
+|                             { is_pending = true; continue; }
+|                         }; disabled |= mask; #[allow(unused_variables)]
+|                         #[allow(unused_mut)] match & out
+|                         {
+|                             $crate :: select_priv_clean_pattern! (_) => {} _ =>
+|                             continue,
+|                         } return $crate :: macros :: support :: Poll ::
+|                         Ready($crate :: select_variant!
+|                         (__tokio_select_util :: Out, (_ _))(out));
+|                     } _ => unreachable!
+|                     ("reaching this means there probably is an off by one bug"),
+|                 }
+|             } if is_pending { $crate :: macros :: support :: Poll :: Pending }
+|             else
+|             {
+|                 $crate :: macros :: support :: Poll ::
+|                 Ready(__tokio_select_util :: Out :: Disabled)
+|             }
+|         }).await
+|     }; match output
+|     {
+|         $crate :: select_variant! (__tokio_select_util :: Out, () (v)) =>
+|         { println(v) }, $crate :: select_variant!
+|         (__tokio_select_util :: Out, (_) (Some(x))) => handle(x), $crate ::
+|         select_variant! (__tokio_select_util :: Out, (_ _) (_)) => {},
+|         __tokio_select_util :: Out :: Disabled => { break }, _ => unreachable!
+|         ("failed to match bind"),
+|     }
+| }`
+> expanding `count! { _ _ _ }`
+> to `3`
+> expanding `count! {  }`
+> to `0`
+> expanding `count! { _ }`
+> to `1`
+> expanding `count! { _ _ }`
+> to `2`
+> expanding `count_field! { futures_init. }`
+> to `futures_init.0`
+> expanding `count_field! { futures_init._ }`
+> to `futures_init.1`
+> expanding `count_field! { futures_init._ _ }`
+> to `futures_init.2`
+> expanding `count! {  }`
+> to `0`
+> expanding `select_variant! { __tokio_select_util :: Out, () }`
+> to `__tokio_select_util :: Out :: _0`
+> expanding `count! { _ }`
+> to `1`
+> expanding `select_variant! { __tokio_select_util :: Out, (_) }`
+> to `__tokio_select_util :: Out :: _1`
+> expanding `count! { _ _ }`
+> to `2`
+> expanding `select_variant! { __tokio_select_util :: Out, (_ _) }`
+> to `__tokio_select_util :: Out :: _2`
+> expanding `unreachable! { "reaching this means there probably is an off by one bug" }`
+> to `loop {}`
+> expanding `select_variant! { __tokio_select_util :: Out, () (v) }`
+> to `__tokio_select_util :: Out :: _0(v)`
+> expanding `select_variant! { __tokio_select_util :: Out, (_) (Some(x)) }`
+> to `__tokio_select_util :: Out :: _1(Some(x))`
+> expanding `select_variant! { __tokio_select_util :: Out, (_ _) (_) }`
+> to `__tokio_select_util :: Out :: _2(_)`
+> expanding `unreachable! { "failed to match bind" }`
+> to `loop {}`
+== 854:13
+> expanding `select! { biased; a = fut_a => a, b = fut_b => b + 1, }`
+> to `$crate :: select! (@ { start = 0; () } a = fut_a => a, b = fut_b => b + 1,)`
+> expanding `select! { @ { start = 0; () } a = fut_a => a, b = fut_b => b + 1, }`
+> to `$crate :: select!
+| (@ { start = 0; (_) () a = fut_a, if true => a, } b = fut_b => b + 1,)`
+> expanding `select! { @ { start = 0; (_) () a = fut_a, if true => a, } b = fut_b => b + 1, }`
+> to `$crate :: select!
+| (@
+| {
+|     start = 0; (_ _) () a = fut_a, if true => a, (_) b = fut_b, if true =>
+|     b + 1,
+| })`
+> expanding `select! { @
+| {
+|     start = 0; (_ _) () a = fut_a, if true => a, (_) b = fut_b, if true =>
+|     b + 1,
+| } }`
+> to `$crate :: select!
+| (@
+| {
+|     start = 0; (_ _) () a = fut_a, if true => a, (_) b = fut_b, if true =>
+|     b + 1, ; panic! ("all branches are disabled and there is no else branch")
+| })`
+> expanding `select! { @
+| {
+|     start = 0; (_ _) () a = fut_a, if true => a, (_) b = fut_b, if true =>
+|     b + 1, ; panic! ("all branches are disabled and there is no else branch")
+| } }`
+> to `{
+|     #[doc(hidden)] mod __tokio_select_util
+|     { $crate :: select_priv_declare_output_enum! ((_ _)); } use $crate ::
+|     macros :: support :: Pin; const BRANCHES : u32 = $crate :: count! (_ _);
+|     let mut disabled : __tokio_select_util :: Mask = Default :: default(); if
+|     ! true
+|     {
+|         let mask : __tokio_select_util :: Mask = 1 << $crate :: count! ();
+|         disabled |= mask;
+|     } if ! true
+|     {
+|         let mask : __tokio_select_util :: Mask = 1 << $crate :: count! (_);
+|         disabled |= mask;
+|     } let mut output =
+|     {
+|         let futures_init = (fut_a, fut_b,); let mut futures =
+|         ($crate :: macros :: support :: IntoFuture ::
+|         into_future($crate :: count_field! (futures_init.)), $crate :: macros
+|         :: support :: IntoFuture ::
+|         into_future($crate :: count_field! (futures_init._)),); let mut
+|         futures = & mut futures; $crate :: macros :: support ::
+|         poll_fn(| cx |
+|         {
+|             $crate :: macros :: support :: ready!
+|             ($crate :: macros :: support :: poll_budget_available(cx)); let
+|             mut is_pending = false; let start = 0; for i in 0 .. BRANCHES
+|             {
+|                 let branch; #[allow(clippy :: modulo_one)]
+|                 { branch = (start + i) % BRANCHES; } match branch
+|                 {
+|                     #[allow(unreachable_code)] $crate :: count! () =>
+|                     {
+|                         let mask = 1 << branch; if disabled & mask == mask
+|                         { continue; } let (fut, ..) = & mut * futures; let mut fut =
+|                         unsafe
+|                         {
+|                             $crate :: macros :: support :: Pin :: new_unchecked(fut)
+|                         }; let out = match $crate :: macros :: support :: Future ::
+|                         poll(fut, cx)
+|                         {
+|                             $crate :: macros :: support :: Poll :: Ready(out) => out,
+|                             $crate :: macros :: support :: Poll :: Pending =>
+|                             { is_pending = true; continue; }
+|                         }; disabled |= mask; #[allow(unused_variables)]
+|                         #[allow(unused_mut)] match & out
+|                         {
+|                             $crate :: select_priv_clean_pattern! (a) => {} _ =>
+|                             continue,
+|                         } return $crate :: macros :: support :: Poll ::
+|                         Ready($crate :: select_variant!
+|                         (__tokio_select_util :: Out, ())(out));
+|                     } #[allow(unreachable_code)] $crate :: count! (_) =>
+|                     {
+|                         let mask = 1 << branch; if disabled & mask == mask
+|                         { continue; } let (_, fut, ..) = & mut * futures; let mut
+|                         fut = unsafe
+|                         {
+|                             $crate :: macros :: support :: Pin :: new_unchecked(fut)
+|                         }; let out = match $crate :: macros :: support :: Future ::
+|                         poll(fut, cx)
+|                         {
+|                             $crate :: macros :: support :: Poll :: Ready(out) => out,
+|                             $crate :: macros :: support :: Poll :: Pending =>
+|                             { is_pending = true; continue; }
+|                         }; disabled |= mask; #[allow(unused_variables)]
+|                         #[allow(unused_mut)] match & out
+|                         {
+|                             $crate :: select_priv_clean_pattern! (b) => {} _ =>
+|                             continue,
+|                         } return $crate :: macros :: support :: Poll ::
+|                         Ready($crate :: select_variant!
+|                         (__tokio_select_util :: Out, (_))(out));
+|                     } _ => unreachable!
+|                     ("reaching this means there probably is an off by one bug"),
+|                 }
+|             } if is_pending { $crate :: macros :: support :: Poll :: Pending }
+|             else
+|             {
+|                 $crate :: macros :: support :: Poll ::
+|                 Ready(__tokio_select_util :: Out :: Disabled)
+|             }
+|         }).await
+|     }; match output
+|     {
+|         $crate :: select_variant! (__tokio_select_util :: Out, () (a)) => a,
+|         $crate :: select_variant! (__tokio_select_util :: Out, (_) (b)) =>
+|         b + 1, __tokio_select_util :: Out :: Disabled =>
+|         panic! ("all branches are disabled and there is no else branch"), _ =>
+|         unreachable! ("failed to match bind"),
+|     }
+| }`
+> expanding `count! { _ _ }`
+> to `2`
+> expanding `count! {  }`
+> to `0`
+> expanding `count! { _ }`
+> to `1`
+> expanding `count_field! { futures_init. }`
+> to `futures_init.0`
+> expanding `count_field! { futures_init._ }`
+> to `futures_init.1`
+> expanding `count! {  }`
+> to `0`
+> expanding `select_variant! { __tokio_select_util :: Out, () }`
+> to `__tokio_select_util :: Out :: _0`
+> expanding `count! { _ }`
+> to `1`
+> expanding `select_variant! { __tokio_select_util :: Out, (_) }`
+> to `__tokio_select_util :: Out :: _1`
+> expanding `unreachable! { "reaching this means there probably is an off by one bug" }`
+> to `loop {}`
+> expanding `select_variant! { __tokio_select_util :: Out, () (a) }`
+> to `__tokio_select_util :: Out :: _0(a)`
+> expanding `select_variant! { __tokio_select_util :: Out, (_) (b) }`
+> to `__tokio_select_util :: Out :: _1(b)`
+> expanding `panic! { "all branches are disabled and there is no else branch" }`
+> to `loop {}`
+> expanding `unreachable! { "failed to match bind" }`
+> to `loop {}`

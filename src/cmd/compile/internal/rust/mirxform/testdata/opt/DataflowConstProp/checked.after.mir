@@ -1,0 +1,47 @@
+// MIR for `checked` after DataflowConstProp
+
+fn checked(_1: u8) -> u8 {
+    debug x => _1;
+    let mut _0: u8;
+    let _2: u8;
+    let mut _4: u8;
+    let mut _5: (u8, bool);
+    let mut _6: u8;
+    let mut _7: u8;
+    scope 1 {
+        debug a => _2;
+        let _3: u8;
+        scope 2 {
+            debug b => _3;
+        }
+    }
+
+    bb0: {
+        StorageLive(_2);
+        _2 = const 200_u8;
+        StorageLive(_3);
+        StorageLive(_4);
+        _4 = const 200_u8;
+        _5 = const (250_u8, false);
+        assert(!const false, "attempt to compute `{} + {}`, which would overflow", const 200_u8, const 50_u8) -> [success: bb1, unwind continue];
+    }
+
+    bb1: {
+        _3 = const 250_u8;
+        StorageDead(_4);
+        StorageLive(_6);
+        _6 = const 250_u8;
+        StorageLive(_7);
+        _7 = copy _1;
+        _0 = BitXor(const 250_u8, move _7);
+        StorageDead(_7);
+        StorageDead(_6);
+        StorageDead(_3);
+        StorageDead(_2);
+        return;
+    }
+}
+
+alloc96 (size: 2, align: 1) {
+    fa 00                                           │ ..
+}

@@ -283,6 +283,10 @@ func linkpcln(ctxt *Link, cursym *LSym) {
 	pcln.Funcdata = make([]*LSym, nfuncdata)
 
 	pcln.Pcsp = funcpctab(ctxt, cursym, "pctospadj", pctospadj, nil)
+	if ctxt.PcspOnly {
+		pcln.Pcdata, pcln.Funcdata = nil, nil
+		return
+	}
 	pcln.Pcfile = funcpctab(ctxt, cursym, "pctofile", pctofileline, pcln)
 	pcln.Pcline = funcpctab(ctxt, cursym, "pctoline", pctofileline, nil)
 

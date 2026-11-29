@@ -1,0 +1,66 @@
+// MIR for `casts` after DataflowConstProp
+
+fn casts() -> (u8, f32, i64) {
+    let mut _0: (u8, f32, i64);
+    let _1: i32;
+    let mut _3: i32;
+    let mut _5: i32;
+    let mut _7: f32;
+    let mut _8: f32;
+    let mut _9: u8;
+    let mut _10: f32;
+    let mut _11: i64;
+    scope 1 {
+        debug a => _1;
+        let _2: u8;
+        scope 2 {
+            debug b => _2;
+            let _4: f32;
+            scope 3 {
+                debug c => _4;
+                let _6: i64;
+                scope 4 {
+                    debug d => _6;
+                }
+            }
+        }
+    }
+
+    bb0: {
+        StorageLive(_1);
+        _1 = const 300_i32;
+        StorageLive(_2);
+        StorageLive(_3);
+        _3 = const 300_i32;
+        _2 = const 44_u8;
+        StorageDead(_3);
+        StorageLive(_4);
+        StorageLive(_5);
+        _5 = const 300_i32;
+        _4 = const 300f32;
+        StorageDead(_5);
+        StorageLive(_6);
+        StorageLive(_7);
+        StorageLive(_8);
+        _8 = const 300f32;
+        _7 = const 600f32;
+        StorageDead(_8);
+        _6 = const 600_i64;
+        StorageDead(_7);
+        StorageLive(_9);
+        _9 = const 44_u8;
+        StorageLive(_10);
+        _10 = const 300f32;
+        StorageLive(_11);
+        _11 = const 600_i64;
+        _0 = (const 44_u8, const 300f32, const 600_i64);
+        StorageDead(_11);
+        StorageDead(_10);
+        StorageDead(_9);
+        StorageDead(_6);
+        StorageDead(_4);
+        StorageDead(_2);
+        StorageDead(_1);
+        return;
+    }
+}

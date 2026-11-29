@@ -1,0 +1,29 @@
+// MIR for `gvn_enum` after CopyProp
+
+fn gvn_enum(_1: u32) -> u32 {
+    debug x => _1;
+    let mut _0: u32;
+    let _2: E;
+    let mut _6: u8;
+    scope 1 {
+        debug e => _2;
+        let _3: u32;
+        let _4: u8;
+        let _5: u8;
+        scope 2 {
+            debug y => _1;
+        }
+        scope 3 {
+            debug a => _4;
+            debug b => _5;
+        }
+    }
+
+    bb0: {
+        StorageLive(_2);
+        _2 = E::A(copy _1);
+        _0 = copy _1;
+        StorageDead(_2);
+        return;
+    }
+}

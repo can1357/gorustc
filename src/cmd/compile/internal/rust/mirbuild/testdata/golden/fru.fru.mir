@@ -1,0 +1,8 @@
+fn fru(_1: S3) -> S3 {
+debug s => _1;
+let mut _0: S3;
+bb0: {
+_0 = S3 { a: copy (_1.0: i32), b: const 1_i32, c: copy (_1.2: i32) };
+return;
+}
+}

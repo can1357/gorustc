@@ -1,0 +1,10 @@
+// MIR for `shim_ref::{closure#0}` 0 coroutine_closure_by_ref
+
+fn shim_ref::{closure#0}(_1: &{async closure@src/async_block.rs:75:13: 75:32}, _2: u32) -> {async closure body@src/async_block.rs:75:33: 75:39} {
+    let mut _0: {async closure body@src/async_block.rs:75:33: 75:39};
+
+    bb0: {
+        _0 = {coroutine@src/async_block.rs:75:33: 75:39 (#0)} { x: move _2, y: copy ((*_1).0: &u32) };
+        return;
+    }
+}

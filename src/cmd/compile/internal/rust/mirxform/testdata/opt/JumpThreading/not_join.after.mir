@@ -1,0 +1,63 @@
+// MIR for `not_join` after JumpThreading
+
+fn not_join(_1: bool, _2: u32) -> u32 {
+    debug x => _1;
+    debug y => _2;
+    let mut _0: u32;
+    let _3: bool;
+    let mut _5: bool;
+    scope 1 {
+        debug a => _3;
+        let _4: bool;
+        scope 2 {
+            debug b => _4;
+        }
+    }
+
+    bb0: {
+        StorageLive(_3);
+        switchInt(copy _1) -> [0: bb2, otherwise: bb1];
+    }
+
+    bb1: {
+        _3 = Eq(copy _2, const 7_u32);
+        goto -> bb3;
+    }
+
+    bb2: {
+        _3 = const false;
+        goto -> bb7;
+    }
+
+    bb3: {
+        StorageLive(_4);
+        StorageLive(_5);
+        _5 = copy _3;
+        _4 = Not(move _5);
+        StorageDead(_5);
+        switchInt(copy _4) -> [0: bb5, otherwise: bb4];
+    }
+
+    bb4: {
+        _0 = opaque(const 1_u32) -> [return: bb6, unwind continue];
+    }
+
+    bb5: {
+        _0 = opaque(const 2_u32) -> [return: bb6, unwind continue];
+    }
+
+    bb6: {
+        StorageDead(_4);
+        StorageDead(_3);
+        return;
+    }
+
+    bb7: {
+        StorageLive(_4);
+        StorageLive(_5);
+        _5 = copy _3;
+        _4 = Not(move _5);
+        StorageDead(_5);
+        goto -> bb4;
+    }
+}

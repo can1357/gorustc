@@ -1,0 +1,12 @@
+	
+::E	Variant Ty PathSegment FieldDef Variant Ctor Ty PathSegment FieldDef Variant Ctor
+::S	Ty PathSegment FieldDef Ty PathSegment FieldDef Ty PathSegment FieldDef
+::T	Ctor Ty PathSegment FieldDef Ty PathSegment FieldDef
+::U	Ctor
+::f	Param Pat Block Stmt Expr PathSegment ExprField Expr ExprField Expr PathSegment ExprField Expr LetStmt Pat Stmt Expr Expr Expr PathSegment PathSegment PathSegment ExprField Expr LetStmt Pat Stmt Expr Expr PathSegment PathSegment LetStmt Pat Stmt Expr Expr PathSegment Expr Expr LetStmt Pat Stmt Expr PathSegment ExprField Expr ExprField Expr LetStmt Pat Stmt Expr PathSegment LetStmt Pat Stmt Expr PathSegment PathSegment ExprField Expr LetStmt Pat Stmt Expr Expr PathSegment PathSegment Expr LetStmt Pat Stmt Expr PathSegment PathSegment LetStmt Pat Expr Ty PathSegment
+::std	
+::{impl#0}	PathSegment PathSegment PathSegment PathSegment TraitRef Ty PathSegment
+::{impl#0}::default	Block Expr PathSegment ExprField Expr Expr PathSegment PathSegment PathSegment PathSegment PathSegment ExprField Expr Expr PathSegment PathSegment PathSegment PathSegment PathSegment ExprField Expr Expr PathSegment PathSegment PathSegment PathSegment PathSegment Expr Ty PathSegment
+::{impl#1}	Ty PathSegment
+::{impl#1}::new	Param Pat Block Expr PathSegment ExprField Expr PathSegment ExprField Expr ExprField Expr Expr Ty PathSegment Ty PathSegment
+::{use#0}	PathSegment PathSegment PathSegment

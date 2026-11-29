@@ -1,0 +1,11 @@
+extern crate std;
+#[attr = PreludeImport]
+use std::prelude::rust_2024::*;
+use std::fmt::Debug;
+fn f<impl Debug>(a: &'_ dyn Debug, b: Box<dyn Debug + Send>, c: impl Debug,
+    d: &'_ dyn Debug + Sync) -> /*impl Trait*/ where impl Debug: Debug { 1 }
+fn g<impl Iterator<Item = u8> + Clone>(x: impl Iterator<Item = u8> + Clone)
+    -> /*impl Trait*/ where impl Iterator<Item = u8> + Clone: Iterator<Item =
+    u8> + Clone { x }
+fn h<T>(t: T) -> Box<dyn Fn(T) -> String> where
+    T: Debug { ::core::panicking::panic_default_msg() }

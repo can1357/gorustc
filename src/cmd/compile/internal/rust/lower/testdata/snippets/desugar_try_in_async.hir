@@ -1,0 +1,21 @@
+extern crate std;
+#[attr = PreludeImport]
+use std::prelude::rust_2024::*;
+async fn f(x: Result<i32, String>)
+    ->
+        /*impl Trait*/ |mut _task_context: ResumeTy|
+    {
+        let x = x;
+        {
+            let _t =
+                {
+                    let y =
+                        match branch(x) {
+                            Break {  0: residual } => return from_residual(residual),
+                            Continue {  0: val } => val,
+                        };
+                    Ok(y)
+                };
+            _t
+        }
+    }

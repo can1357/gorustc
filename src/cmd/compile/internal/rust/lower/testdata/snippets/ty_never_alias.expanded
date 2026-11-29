@@ -1,0 +1,7 @@
+#![feature(prelude_import)]
+#![feature(never_type)]
+extern crate std;
+#[prelude_import]
+use std::prelude::rust_2024::*;
+type N = !;
+fn f() -> Result<i32, !> { Ok(1) }

@@ -1,0 +1,19 @@
+// ---- end of prelude ----
+// Repeat counts naming constants inside generic bodies are evaluated with
+// the anon const's identity args (rustc RepeatExprCount anon consts).
+const N: usize = (3 as usize);
+
+fn rep<T>(x: T) -> [T; (3 as usize)] where
+    T: Copy ({ ([(x as T); (N as usize)] as [T; 3]) } as [T; 3])
+
+struct Grid<T> {
+    cells: [T; (N as usize)],
+}
+
+impl <T> Grid<T> where T: Copy {
+    fn filled(v: T)
+        ->
+            Grid<T> ({
+        (Grid { cells: ([(v as T); (N as usize)] as [T; 3]) } as Grid<T>)
+    } as Grid<T>)
+}

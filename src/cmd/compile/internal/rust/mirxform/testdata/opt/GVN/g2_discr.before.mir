@@ -1,0 +1,17 @@
+// MIR for `g2_discr` before GVN
+
+fn g2_discr() -> isize {
+    let mut _0: isize;
+    let _1: core::option::Option<u8>;
+    scope 1 {
+        debug o => _1;
+    }
+
+    bb0: {
+        StorageLive(_1);
+        _1 = Option::<u8>::Some(const 3_u8);
+        _0 = discriminant(_1);
+        StorageDead(_1);
+        return;
+    }
+}

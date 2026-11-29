@@ -1,0 +1,26 @@
+// MIR for `gvn_float` after GVN
+
+fn gvn_float(_1: f64) -> f64 {
+    debug x => _1;
+    let mut _0: f64;
+    let _2: f64;
+    let mut _3: f64;
+    let mut _4: f64;
+    scope 1 {
+        debug a => _2;
+    }
+
+    bb0: {
+        StorageLive(_2);
+        _2 = const 3f64;
+        StorageLive(_3);
+        _3 = copy _1;
+        StorageLive(_4);
+        _4 = const 3f64;
+        _0 = Add(copy _1, const 3f64);
+        StorageDead(_4);
+        StorageDead(_3);
+        StorageDead(_2);
+        return;
+    }
+}

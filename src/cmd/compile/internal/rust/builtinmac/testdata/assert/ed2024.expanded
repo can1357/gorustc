@@ -1,0 +1,71 @@
+#![feature(prelude_import)]
+extern crate std;
+#[prelude_import]
+use std::prelude::rust_2024::*;
+// edition:2024
+pub fn f(x: i32, v: Vec<i32>, s: &str, o: Option<i32>) {
+    if !(x > 0) { ::core::panicking::panic("assertion failed: x > 0") };
+    if !(x > 0) { ::core::panicking::panic("assertion failed: x > 0") };
+    if !true { ::core::panicking::panic("assertion failed: true") };
+    if !(x == 1 && v.is_empty() || !s.is_empty()) {
+        ::core::panicking::panic("assertion failed: x == 1 && v.is_empty() || !s.is_empty()")
+    };
+    if !(v.iter().map(|e| e * 2).filter(|&e| e > 1).count() == 3) {
+        ::core::panicking::panic("assertion failed: v.iter().map(|e| e * 2).filter(|&e| e > 1).count() == 3")
+    };
+    if !{ let y = x + 1; y > 2 } {
+        ::core::panicking::panic("assertion failed: { let y = x + 1; y > 2 }")
+    };
+    if !(|a: i32| a > 0)(x) {
+        ::core::panicking::panic("assertion failed: (|a: i32| a > 0)(x)")
+    };
+    if !if x > 1 { true } else { false } {
+        ::core::panicking::panic("assertion failed: if x > 1 { true } else { false }")
+    };
+    if !match o { Some(_) => true, None => false, } {
+        ::core::panicking::panic("assertion failed: match o { Some(_) => true, None => false, }")
+    };
+    if !o.is_some_and(|v| v == 3) {
+        { ::core::panicking::panic_fmt(format_args!("message")); }
+    };
+    if !(x > 0) {
+        { ::core::panicking::panic_fmt(format_args!("x was {0}", x)); }
+    };
+    if !(x > 0) {
+        {
+            ::core::panicking::panic_fmt(format_args!("x was {1} and {0}", s,
+                    x));
+        }
+    };
+    if !(x > 0) { { ::core::panicking::panic_display(&x); } };
+    if !(x > 0) { { ::core::panicking::panic_display(&x); } };
+    if !(x > 0) {
+        {
+            ::core::panicking::panic_fmt(format_args!("braces {{}} {0:?}",
+                    v));
+        }
+    };
+    if !(s == "a{b}c") {
+        ::core::panicking::panic("assertion failed: s == \"a{b}c\"")
+    };
+    if !(unsafe { *v.as_ptr() } == 1) {
+        ::core::panicking::panic("assertion failed: unsafe { *v.as_ptr() } == 1")
+    };
+    if !(-x < 0 && x as u8 != 3) {
+        ::core::panicking::panic("assertion failed: -x < 0 && x as u8 != 3")
+    };
+    if !(v[0] < 1 << 3) {
+        ::core::panicking::panic("assertion failed: v[0] < 1 << 3")
+    };
+    if !(&v[..] == [1, 2]) {
+        ::core::panicking::panic("assertion failed: &v[..] == [1, 2]")
+    };
+    if !(x > 0) {
+        { ::core::panicking::panic_fmt(format_args!("{0} {1}", x, x)); }
+    };
+    let _r =
+        ||
+            if !(x != 7) {
+                ::core::panicking::panic("assertion failed: x != 7")
+            };
+}

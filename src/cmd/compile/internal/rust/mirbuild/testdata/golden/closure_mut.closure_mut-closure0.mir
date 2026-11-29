@@ -1,0 +1,17 @@
+fn {closure#0}(_1: &mut {closure}) -> () {
+debug n => (*((*_1).0: &mut i32));
+let mut _0: ();
+let mut _2: (i32, bool);
+bb0: {
+_2 = AddWithOverflow(copy (*((*_1).0: &mut i32)), const 1_i32);
+assert(!move (_2.1: bool), "attempt to compute `{} + {}`, which would overflow", copy (*((*_1).0: &mut i32)), const 1_i32) -> [success: bb1, unwind: bb2];
+}
+bb1: {
+(*((*_1).0: &mut i32)) = move (_2.0: i32);
+_0 = const ();
+return;
+}
+bb2 (cleanup): {
+resume;
+}
+}

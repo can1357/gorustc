@@ -1,0 +1,47 @@
+fn moves() -> () {
+debug a => _1;
+debug b => _2;
+let _1: D;
+let _2: D;
+let _3: ();
+let mut _0: ();
+let mut _4: D;
+bb0: {
+StorageLive(_1);
+_1 = mk() -> [return: bb1, unwind: bb8];
+}
+bb1: {
+StorageLive(_2);
+_2 = move _1;
+StorageLive(_3);
+StorageLive(_4);
+_4 = move _2;
+_3 = use_d(move _4) -> [return: bb2, unwind: bb5];
+}
+bb2: {
+StorageDead(_4);
+StorageDead(_3);
+_0 = const ();
+drop(_2) -> [return: bb3, unwind: bb7];
+}
+bb3: {
+StorageDead(_2);
+drop(_1) -> [return: bb4, unwind: bb8];
+}
+bb4: {
+StorageDead(_1);
+return;
+}
+bb5 (cleanup): {
+drop(_4) -> [return: bb6, unwind terminate(cleanup)];
+}
+bb6 (cleanup): {
+drop(_2) -> [return: bb7, unwind terminate(cleanup)];
+}
+bb7 (cleanup): {
+drop(_1) -> [return: bb8, unwind terminate(cleanup)];
+}
+bb8 (cleanup): {
+resume;
+}
+}

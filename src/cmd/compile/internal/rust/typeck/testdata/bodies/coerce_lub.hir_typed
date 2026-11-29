@@ -1,0 +1,90 @@
+// ---- end of prelude ----
+// CoerceMany: LUBs of if/match/break-with-value arms, never-typed arms,
+// fn items and closures meeting at fn pointers, `&mut`/`&` arms.
+fn f1(x: i32) -> i32 ({ (x as i32) } as i32)
+fn f2(x: i32) -> i32 ({ (x as i32) } as i32)
+
+fn if_never(b: bool)
+    ->
+        i32 ({
+    (if (b as bool) { (1 as i32) } else { (return (2 as i32) as !) } as i32)
+} as i32)
+
+fn match_never(o: Option<u8>)
+    ->
+        u8 ({
+    (match (o as Option<u8>) {
+        Some(v) => (v as u8),
+        None => (loop { } as !),
+    } as u8)
+} as u8)
+
+fn fn_item_lub(b: bool)
+    ->
+        i32 ({
+    let f =
+        (if (b as bool) {
+            (f1 as fn(i32) -> i32 {f1})
+        } else { (f2 as fn(i32) -> i32 {f2}) } as fn(i32) -> i32);
+    ((f as fn(i32) -> i32)((1 as i32)) as i32)
+} as i32)
+
+fn fn_item_match_lub(n: u8)
+    ->
+        i32 ({
+    let f =
+        (match (n as u8) {
+            0 => (f1 as fn(i32) -> i32 {f1}),
+            1 => (f2 as fn(i32) -> i32 {f2}),
+            _ => (f1 as fn(i32) -> i32 {f1}),
+        } as fn(i32) -> i32);
+    ((f as fn(i32) -> i32)((2 as i32)) as i32)
+} as i32)
+
+fn closure_fn_lub(b: bool)
+    ->
+        i32 ({
+    let f =
+        (if (b as bool) {
+            (f1 as fn(i32) -> i32 {f1})
+        } else {
+            (|x: i32| ((x as i32) - (1 as i32) as i32) as
+                {closure@t.rs:2605:32: 2605:40})
+        } as fn(i32) -> i32);
+    ((f as fn(i32) -> i32)((3 as i32)) as i32)
+} as i32)
+
+fn mut_shared_lub<'a>(b: bool, x: &'a mut i32, y: &'a i32)
+    ->
+        &'a i32 ({
+    (if (b as bool) { (x as &mut i32) } else { (y as &i32) } as &i32)
+} as &i32)
+
+fn break_value(n: i32)
+    ->
+        i32 ({
+    let r =
+        (loop {
+            (if ((n as i32) > (3 as i32) as bool) { (break (n as i32) as !); }
+                as ())
+            (break (0 as i32) as !);
+        } as i32);
+    (r as i32)
+} as i32)
+
+fn break_never(n: i32)
+    ->
+        u8 ({
+    (loop {
+        (if ((n as i32) > (0 as i32) as bool) { (break (1 as u8) as !); } as
+            ())
+        (return (2 as u8) as !);
+    } as u8)
+} as u8)
+
+fn expected_slice_lub<'a>(b: bool, x: &'a [u8; (2 as usize)],
+    y: &'a [u8; (3 as usize)])
+    ->
+        &'a [u8] ({
+    (if (b as bool) { (x as &[u8; 2]) } else { (y as &[u8; 3]) } as &[u8])
+} as &[u8])

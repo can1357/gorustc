@@ -1,0 +1,17 @@
+// MIR for `std::ptr::drop_glue` after InstSimplify-before-inline
+
+fn std::ptr::drop_glue(_1: &mut S) -> () {
+    let mut _0: ();
+    let mut _2: &mut S;
+    let mut _3: ();
+
+    bb0: {
+        _2 = copy _1;
+        _3 = <S as Drop>::drop(move _2) -> [return: bb1, unwind continue];
+    }
+
+    bb1: {
+        _0 = const ();
+        return;
+    }
+}

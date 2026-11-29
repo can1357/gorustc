@@ -1,0 +1,6 @@
+#![feature(prelude_import)]
+extern crate std;
+#[prelude_import]
+use std::prelude::rust_2024::*;
+fn f(a: *const *mut u8, b: *mut [u8], c: *const dyn Fn(),
+    d: *mut (i32, i32)) {}

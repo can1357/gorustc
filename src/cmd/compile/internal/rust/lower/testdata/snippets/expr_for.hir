@@ -1,0 +1,91 @@
+extern crate std;
+#[attr = PreludeImport]
+use std::prelude::rust_2024::*;
+fn f(v: &'_ [i32])
+    ->
+        i32 {
+    let mut s = 0;
+    {
+        let _t =
+            match into_iter(Range { start: 0, end: 10 }) {
+                mut iter =>
+                    loop {
+                        match next(&mut iter) {
+                            None {} => break,
+                            Some {  0: i } => { s += i; }
+                        }
+                    },
+            };
+        _t
+    };
+    {
+        let _t =
+            match into_iter(v) {
+                mut iter =>
+                    loop {
+                        match next(&mut iter) {
+                            None {} => break,
+                            Some {  0: x } => { s += *x; }
+                        }
+                    },
+            };
+        _t
+    };
+    {
+        let _t =
+            match into_iter(Range { start: 0, end: 3 }) {
+                mut iter =>
+                    'a: loop {
+                        match next(&mut iter) {
+                            None {} => break,
+                            Some {  0: i } => {
+                                {
+                                    let _t =
+                                        match into_iter(Range { start: 0, end: 3 }) {
+                                            mut iter =>
+                                                loop {
+                                                    match next(&mut iter) {
+                                                        None {} => break,
+                                                        Some {  0: j } => {
+                                                            if i == j { continue 'a; }
+                                                            if j > 2 { break 'a; }
+                                                        }
+                                                    }
+                                                },
+                                        };
+                                    _t
+                                }
+                            }
+                        }
+                    },
+            };
+        _t
+    };
+    {
+        let _t =
+            match into_iter(range_inclusive_new(0, 2)) {
+                mut iter =>
+                    loop {
+                        match next(&mut iter) {
+                            None {} => break,
+                            Some {  0: _ } => { }
+                        }
+                    },
+            };
+        _t
+    };
+    {
+        let _t =
+            match into_iter(v.iter().enumerate()) {
+                mut iter =>
+                    loop {
+                        match next(&mut iter) {
+                            None {} => break,
+                            Some {  0: (i, x) } => { s += i as i32 * x; }
+                        }
+                    },
+            };
+        _t
+    };
+    s
+}

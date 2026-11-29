@@ -1,0 +1,58 @@
+== 9:1
+> expanding `ed_pat_or! { A | B }`
+> to `fn two_pats() { match v { A => 1, B => 2 } }`
+== 10:1
+> expanding `ed_pat_or! { Some(x) | C | D }`
+> to `fn pat_or_tts() {}`
+== 16:1
+> expanding `ed_pat_greedy! { A | B }`
+> to `fn pat_tts() {}`
+== 17:1
+> expanding `ed_pat_greedy! { Some(x) }`
+> to `fn one_pat() { match v { Some(x) => 1 } }`
+== 20:1
+> expanding `ed_pat_param_or! { X | Y }`
+> to `fn pp() { match v { X | Y => () } }`
+== 26:1
+> expanding `ed_expr! { 1 + 2 }`
+> to `const E : () = { 1 + 2; };`
+== 27:1
+> expanding `ed_expr! { const { 5 } }`
+> to `const TT : () = ();`
+== 28:1
+> expanding `ed_expr! { _ }`
+> to `const TT : () = ();`
+== 34:1
+> expanding `ed_expr2021! { const { 5 } }`
+> to `const TT2021 : () = ();`
+== 35:1
+> expanding `ed_expr2021! { _ }`
+> to `const TT2021 : () = ();`
+== 36:1
+> expanding `ed_expr2021! { x.y }`
+> to `const E2021 : () = { x.y; };`
+== 42:1
+> expanding `ed_ident! { async }`
+> to `const IDENT : & str = stringify! (async);`
+== 43:1
+> expanding `ed_ident! { dyn }`
+> to `const IDENT : & str = stringify! (dyn);`
+== 44:1
+> expanding `ed_ident! { try }`
+> to `const IDENT : & str = stringify! (try);`
+== 45:1
+> expanding `ed_ident! { gen }`
+> to `const IDENT : & str = stringify! (gen);`
+== 46:1
+> expanding `ed_ident! { fn }`
+> to `const IDENT : & str = stringify! (fn);`
+== 47:1
+> expanding `ed_ident! { _ }`
+> to `const TT_ONLY : & str = stringify! (_);`
+== 50:1
+> expanding `ed_printing! { try!(a) async(b) }`
+> to `const P : & str = stringify!
+| (try!(a) async(b)try! (x) async(y) dyn(z) gen(w) await! (q));`
+== 53:1
+> expanding `ed_dyn_ty! { dyn Trait }`
+> to `type DT = Box < dyn Trait > ;`

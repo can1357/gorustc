@@ -1,0 +1,23 @@
+#![feature(prelude_import)]
+extern crate std;
+#[prelude_import]
+use std::prelude::rust_2021::*;
+pub fn captures(a: i32, width: usize, prec: usize, s: &str, _x: u8,
+    été: u8) {
+    let _ = format_args!("{0}", a);
+    let _ = format_args!("{0} {0}", a);
+    let _ = format_args!("{0:?} {1:>10}", a, s);
+    let _ = format_args!("{1} {0}", s, a);
+    let _ = format_args!("{0} {2} {1}", 1, 2, a);
+    let _ = format_args!("{0:1$}", a, width);
+    let _ = format_args!("{0:.1$}", a, prec);
+    let _ = format_args!("{0:2$.1$}", a, prec, width);
+    let _ = format_args!("{0:>2$.1$} {3}", s, prec, width, a);
+    let _ = format_args!("{0:1$}", a, width);
+    let _ = format_args!("{0:2$.1$}", a, prec, width);
+    let _ = format_args!("{1} {0}", 2, a);
+    let _ = format_args!("{0} {1}", 2, a);
+    let _ = format_args!("{0}", _x);
+    let _ = format_args!("{0}", été);
+    let _ = format_args!("{0:#x}{0:#o}", a);
+}

@@ -1,0 +1,50 @@
+#![feature(prelude_import)]
+extern crate std;
+#[prelude_import]
+use std::prelude::rust_2018::*;
+// edition:2018
+pub struct A;
+unsafe impl std::alloc::GlobalAlloc for A {
+    unsafe fn alloc(&self, _l: std::alloc::Layout) -> *mut u8 {
+        std::ptr::null_mut()
+    }
+    unsafe fn dealloc(&self, _p: *mut u8, _l: std::alloc::Layout) {}
+}
+pub fn f() {
+    static INNER: A = A;
+    const _: () =
+        {
+            #[rustc_std_internal_symbol]
+            #[rustc_allocator]
+            unsafe fn __rust_alloc(size: usize, align: ::core::mem::Alignment)
+                -> *mut u8 {
+                ::core::alloc::GlobalAlloc::alloc(&INNER,
+                    ::core::alloc::Layout::from_size_alignment_unchecked(size,
+                        align))
+            }
+            #[rustc_std_internal_symbol]
+            #[rustc_deallocator]
+            unsafe fn __rust_dealloc(ptr: *mut u8, size: usize,
+                align: ::core::mem::Alignment) -> () {
+                ::core::alloc::GlobalAlloc::dealloc(&INNER, ptr,
+                    ::core::alloc::Layout::from_size_alignment_unchecked(size,
+                        align))
+            }
+            #[rustc_std_internal_symbol]
+            #[rustc_reallocator]
+            unsafe fn __rust_realloc(ptr: *mut u8, size: usize,
+                align: ::core::mem::Alignment, new_size: usize) -> *mut u8 {
+                ::core::alloc::GlobalAlloc::realloc(&INNER, ptr,
+                    ::core::alloc::Layout::from_size_alignment_unchecked(size,
+                        align), new_size)
+            }
+            #[rustc_std_internal_symbol]
+            #[rustc_allocator_zeroed]
+            unsafe fn __rust_alloc_zeroed(size: usize,
+                align: ::core::mem::Alignment) -> *mut u8 {
+                ::core::alloc::GlobalAlloc::alloc_zeroed(&INNER,
+                    ::core::alloc::Layout::from_size_alignment_unchecked(size,
+                        align))
+            }
+        };
+}

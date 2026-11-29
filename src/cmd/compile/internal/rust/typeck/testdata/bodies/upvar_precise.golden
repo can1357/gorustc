@@ -1,0 +1,174 @@
+== take
+typeck take
+  Param@18:16 `_t`: T
+  PatBinding@18:16 `_t`: T mode=""
+  Block@18:23 `{}`: ()
+  ExprBlock@18:23 `{}`: ()
+  sig Item@18:1 `pub fn take<T>(_t: T) {}`: fn(T)
+== disjoint_fields
+typeck disjoint_fields
+  Param@20:24 `o`: Outer
+  PatBinding@20:24 `o`: Outer mode=""
+  Block@20:41 `{ let mut o = o; let mut c = || { o.b...`: i32
+  ExprPath@21:17 `o`: Outer
+  LetStmt@21:5 `let mut o = o;`: Outer
+  PatBinding@21:9 `mut o`: Outer mode="mut"
+  Closure@22:17 `|| { o.b += 1; o.a.x }`: {closure@t.rs:22:17: 22:19}
+  ExprBlock@22:20 `{ o.b += 1; o.a.x }`: i32
+  Block@22:20 `{ o.b += 1; o.a.x }`: i32
+  ExprAssignOp@23:9 `o.b += 1`: ()
+  ExprFieldAccess@23:9 `o.b`: u8 field=1
+  ExprPath@23:9 `o`: Outer
+  ExprLit@23:16 `1`: u8
+  ExprFieldAccess@24:9 `o.a.x`: i32 field=0
+  ExprFieldAccess@24:9 `o.a`: Inner field=0
+  ExprPath@24:9 `o`: Outer
+  LetStmt@22:5 `let mut c = || { o.b += 1; o.a.x };`: {closure@t.rs:22:17: 22:19}
+  PatBinding@22:9 `mut c`: {closure@t.rs:22:17: 22:19} mode="mut"
+  ExprCall@26:5 `c()`: i32 args=[{closure@t.rs:22:17: 22:19}, ()] res=AssocFn(FnMut::call_mut)
+  ExprPath@26:5 `c`: {closure@t.rs:22:17: 22:19}
+      adj Borrow(Ref(Mut { allow_two_phase_borrow: No })) -> &mut {closure@t.rs:22:17: 22:19}
+  ExprBlock@20:41 `{ let mut o = o; let mut c = || { o.b...`: i32
+  sig Item@20:1 `pub fn disjoint_fields(o: Outer) -> i...`: fn(Outer) -> i32
+  sig Closure@22:17 `|| { o.b += 1; o.a.x }`: extern "rust-call" fn() -> i32
+  captures disjoint_fields::{closure#0}:
+    o.a.x ByRef(Immutable) mut=true ty=i32
+    o.b ByRef(Mutable) mut=true ty=u8
+== descendant_then_ancestor
+typeck descendant_then_ancestor
+  Param@29:33 `o`: Outer
+  PatBinding@29:33 `o`: Outer mode=""
+  Block@29:43 `{ let c = || { let _x = &o.a.x; let _...`: ()
+  Closure@30:13 `|| { let _x = &o.a.x; let _a = &o.a; }`: {closure@t.rs:30:13: 30:15}
+  ExprBlock@30:16 `{ let _x = &o.a.x; let _a = &o.a; }`: ()
+  Block@30:16 `{ let _x = &o.a.x; let _a = &o.a; }`: ()
+  ExprAddrOf@31:18 `&o.a.x`: &i32
+  ExprFieldAccess@31:19 `o.a.x`: i32 field=0
+  ExprFieldAccess@31:19 `o.a`: Inner field=0
+  ExprPath@31:19 `o`: Outer
+  LetStmt@31:9 `let _x = &o.a.x;`: &i32
+  PatBinding@31:13 `_x`: &i32 mode=""
+  ExprAddrOf@32:18 `&o.a`: &Inner
+  ExprFieldAccess@32:19 `o.a`: Inner field=0
+  ExprPath@32:19 `o`: Outer
+  LetStmt@32:9 `let _a = &o.a;`: &Inner
+  PatBinding@32:13 `_a`: &Inner mode=""
+  LetStmt@30:5 `let c = || { let _x = &o.a.x; let _a ...`: {closure@t.rs:30:13: 30:15}
+  PatBinding@30:9 `c`: {closure@t.rs:30:13: 30:15} mode=""
+  ExprCall@34:5 `c()`: () args=[{closure@t.rs:30:13: 30:15}, ()] res=AssocFn(Fn::call)
+  ExprPath@34:5 `c`: {closure@t.rs:30:13: 30:15}
+      adj Borrow(Ref(Not)) -> &{closure@t.rs:30:13: 30:15}
+  ExprBlock@29:43 `{ let c = || { let _x = &o.a.x; let _...`: ()
+  sig Item@29:1 `pub fn descendant_then_ancestor(o: Ou...`: fn(Outer)
+  sig Closure@30:13 `|| { let _x = &o.a.x; let _a = &o.a; }`: extern "rust-call" fn()
+  captures descendant_then_ancestor::{closure#0}:
+    o.a ByRef(Immutable) mut=false ty=Inner
+== ancestor_mut_and_descendant_read
+typeck ancestor_mut_and_descendant_read
+  Param@37:41 `mut o`: Outer
+  PatBinding@37:41 `mut o`: Outer mode="mut"
+  Block@37:55 `{ let mut c = || { let _x = o.a.y; le...`: ()
+  Closure@38:17 `|| { let _x = o.a.y; let _m = &mut o....`: {closure@t.rs:38:17: 38:19}
+  ExprBlock@38:20 `{ let _x = o.a.y; let _m = &mut o.a; }`: ()
+  Block@38:20 `{ let _x = o.a.y; let _m = &mut o.a; }`: ()
+  ExprFieldAccess@39:18 `o.a.y`: i32 field=1
+  ExprFieldAccess@39:18 `o.a`: Inner field=0
+  ExprPath@39:18 `o`: Outer
+  LetStmt@39:9 `let _x = o.a.y;`: i32
+  PatBinding@39:13 `_x`: i32 mode=""
+  ExprAddrOf@40:18 `&mut o.a`: &mut Inner
+  ExprFieldAccess@40:23 `o.a`: Inner field=0
+  ExprPath@40:23 `o`: Outer
+  LetStmt@40:9 `let _m = &mut o.a;`: &mut Inner
+  PatBinding@40:13 `_m`: &mut Inner mode=""
+  LetStmt@38:5 `let mut c = || { let _x = o.a.y; let ...`: {closure@t.rs:38:17: 38:19}
+  PatBinding@38:9 `mut c`: {closure@t.rs:38:17: 38:19} mode="mut"
+  ExprCall@42:5 `c()`: () args=[{closure@t.rs:38:17: 38:19}, ()] res=AssocFn(FnMut::call_mut)
+  ExprPath@42:5 `c`: {closure@t.rs:38:17: 38:19}
+      adj Borrow(Ref(Mut { allow_two_phase_borrow: No })) -> &mut {closure@t.rs:38:17: 38:19}
+  ExprBlock@37:55 `{ let mut c = || { let _x = o.a.y; le...`: ()
+  sig Item@37:1 `pub fn ancestor_mut_and_descendant_re...`: fn(Outer)
+  sig Closure@38:17 `|| { let _x = o.a.y; let _m = &mut o....`: extern "rust-call" fn()
+  captures ancestor_mut_and_descendant_read::{closure#0}:
+    o.a ByRef(Mutable) mut=true ty=Inner
+== field_order_sorted
+typeck field_order_sorted
+  Param@45:27 `o`: Outer
+  PatBinding@45:27 `o`: Outer mode=""
+  Block@45:37 `{ let c = || { let _n = &o.name; let ...`: ()
+  Closure@46:13 `|| { let _n = &o.name; let _b = &o.b;...`: {closure@t.rs:46:13: 46:15}
+  ExprBlock@46:16 `{ let _n = &o.name; let _b = &o.b; le...`: ()
+  Block@46:16 `{ let _n = &o.name; let _b = &o.b; le...`: ()
+  ExprAddrOf@47:18 `&o.name`: &Name
+  ExprFieldAccess@47:19 `o.name`: Name field=2
+  ExprPath@47:19 `o`: Outer
+  LetStmt@47:9 `let _n = &o.name;`: &Name
+  PatBinding@47:13 `_n`: &Name mode=""
+  ExprAddrOf@48:18 `&o.b`: &u8
+  ExprFieldAccess@48:19 `o.b`: u8 field=1
+  ExprPath@48:19 `o`: Outer
+  LetStmt@48:9 `let _b = &o.b;`: &u8
+  PatBinding@48:13 `_b`: &u8 mode=""
+  ExprAddrOf@49:18 `&o.a.x`: &i32
+  ExprFieldAccess@49:19 `o.a.x`: i32 field=0
+  ExprFieldAccess@49:19 `o.a`: Inner field=0
+  ExprPath@49:19 `o`: Outer
+  LetStmt@49:9 `let _x = &o.a.x;`: &i32
+  PatBinding@49:13 `_x`: &i32 mode=""
+  LetStmt@46:5 `let c = || { let _n = &o.name; let _b...`: {closure@t.rs:46:13: 46:15}
+  PatBinding@46:9 `c`: {closure@t.rs:46:13: 46:15} mode=""
+  ExprCall@51:5 `c()`: () args=[{closure@t.rs:46:13: 46:15}, ()] res=AssocFn(Fn::call)
+  ExprPath@51:5 `c`: {closure@t.rs:46:13: 46:15}
+      adj Borrow(Ref(Not)) -> &{closure@t.rs:46:13: 46:15}
+  ExprBlock@45:37 `{ let c = || { let _n = &o.name; let ...`: ()
+  sig Item@45:1 `pub fn field_order_sorted(o: Outer) {...`: fn(Outer)
+  sig Closure@46:13 `|| { let _n = &o.name; let _b = &o.b;...`: extern "rust-call" fn()
+  captures field_order_sorted::{closure#0}:
+    o.a.x ByRef(Immutable) mut=false ty=i32
+    o.b ByRef(Immutable) mut=false ty=u8
+    o.name ByRef(Immutable) mut=false ty=Name
+== tuple_fields
+typeck tuple_fields
+  Param@54:21 `t`: (Name, u8)
+  PatBinding@54:21 `t`: (Name, u8) mode=""
+  Block@54:36 `{ let c = || { take(t.0); let _b = t....`: ()
+  Closure@55:13 `|| { take(t.0); let _b = t.1; }`: {closure@t.rs:55:13: 55:15}
+  ExprBlock@55:16 `{ take(t.0); let _b = t.1; }`: ()
+  Block@55:16 `{ take(t.0); let _b = t.1; }`: ()
+  ExprCall@56:9 `take(t.0)`: ()
+  ExprPath@56:9 `take`: fn(Name) {take::<Name>} args=[Name]
+  ExprFieldAccess@56:14 `t.0`: Name field=0
+  ExprPath@56:14 `t`: (Name, u8)
+  ExprFieldAccess@57:18 `t.1`: u8 field=1
+  ExprPath@57:18 `t`: (Name, u8)
+  LetStmt@57:9 `let _b = t.1;`: u8
+  PatBinding@57:13 `_b`: u8 mode=""
+  LetStmt@55:5 `let c = || { take(t.0); let _b = t.1; };`: {closure@t.rs:55:13: 55:15}
+  PatBinding@55:9 `c`: {closure@t.rs:55:13: 55:15} mode=""
+  ExprCall@59:5 `c()`: () args=[{closure@t.rs:55:13: 55:15}, ()] res=AssocFn(FnOnce::call_once)
+  ExprPath@59:5 `c`: {closure@t.rs:55:13: 55:15}
+  ExprBlock@54:36 `{ let c = || { take(t.0); let _b = t....`: ()
+  sig Item@54:1 `pub fn tuple_fields(t: (Name, u8)) { ...`: fn((Name, u8))
+  sig Closure@55:13 `|| { take(t.0); let _b = t.1; }`: extern "rust-call" fn()
+  captures tuple_fields::{closure#0}:
+    t.0 ByValue mut=false ty=Name
+    t.1 ByRef(Immutable) mut=false ty=u8
+== move_out_of_field
+typeck move_out_of_field
+  Param@62:26 `o`: Outer
+  PatBinding@62:26 `o`: Outer mode=""
+  Block@62:36 `{ let c = || take(o.name); c(); }`: ()
+  Closure@63:13 `|| take(o.name)`: {closure@t.rs:63:13: 63:15}
+  ExprCall@63:16 `take(o.name)`: ()
+  ExprPath@63:16 `take`: fn(Name) {take::<Name>} args=[Name]
+  ExprFieldAccess@63:21 `o.name`: Name field=2
+  ExprPath@63:21 `o`: Outer
+  LetStmt@63:5 `let c = || take(o.name);`: {closure@t.rs:63:13: 63:15}
+  PatBinding@63:9 `c`: {closure@t.rs:63:13: 63:15} mode=""
+  ExprCall@64:5 `c()`: () args=[{closure@t.rs:63:13: 63:15}, ()] res=AssocFn(FnOnce::call_once)
+  ExprPath@64:5 `c`: {closure@t.rs:63:13: 63:15}
+  ExprBlock@62:36 `{ let c = || take(o.name); c(); }`: ()
+  sig Item@62:1 `pub fn move_out_of_field(o: Outer) { ...`: fn(Outer)
+  sig Closure@63:13 `|| take(o.name)`: extern "rust-call" fn()
+  captures move_out_of_field::{closure#0}:
+    o.name ByValue mut=false ty=Name

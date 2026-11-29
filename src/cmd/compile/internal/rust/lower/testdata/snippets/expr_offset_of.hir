@@ -1,0 +1,9 @@
+extern crate std;
+#[attr = PreludeImport]
+use std::prelude::rust_2024::*;
+use std::mem::offset_of;
+struct S {
+    a: u8,
+    b: (u16, u32),
+}
+fn f() -> usize { const { offset_of!(S, a) } + const { offset_of!(S, b.1) } }

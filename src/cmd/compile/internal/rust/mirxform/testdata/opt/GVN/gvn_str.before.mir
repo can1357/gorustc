@@ -1,0 +1,31 @@
+// MIR for `gvn_str` before GVN
+
+fn gvn_str() -> u8 {
+    let mut _0: u8;
+    let _1: &[u8; 3];
+    let _2: usize;
+    let mut _3: bool;
+    scope 1 {
+        debug s => _1;
+    }
+
+    bb0: {
+        StorageLive(_1);
+        _1 = const b"abc";
+        StorageLive(_2);
+        _2 = const 1_usize;
+        _3 = Lt(copy _2, const 3_usize);
+        assert(move _3, "index out of bounds: the length is {} but the index is {}", const 3_usize, copy _2) -> [success: bb1, unwind unreachable];
+    }
+
+    bb1: {
+        _0 = copy (*_1)[_2];
+        StorageDead(_1);
+        StorageDead(_2);
+        return;
+    }
+}
+
+alloc1 (size: 3, align: 1) {
+    61 62 63                                        │ abc
+}

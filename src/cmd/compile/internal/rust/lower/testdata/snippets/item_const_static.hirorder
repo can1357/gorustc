@@ -1,0 +1,11 @@
+	
+::A	Ty PathSegment Expr
+::B	Ty PathSegment Ty Expr
+::C	Ty PathSegment AnonConst Expr ConstArg Ty Expr Expr Expr Expr
+::D	Ty PathSegment Expr
+::E	Ty PathSegment Expr
+::F	Ty PathSegment Expr Expr PathSegment Expr
+::G	Ty PathSegment Ty Expr PathSegment
+::_	Ty Expr
+::std	
+::{use#0}	PathSegment PathSegment PathSegment

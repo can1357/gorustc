@@ -1,0 +1,6 @@
+#![feature(prelude_import)]
+#![feature(yeet_expr)]
+extern crate std;
+#[prelude_import]
+use std::prelude::rust_2024::*;
+fn f(x: i32) -> Result<i32, i32> { if x < 0 { do yeet x; } Ok(x) }

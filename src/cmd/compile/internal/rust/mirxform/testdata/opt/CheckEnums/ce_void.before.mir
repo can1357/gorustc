@@ -1,0 +1,14 @@
+// MIR for `ce_void` before CheckEnums
+
+fn ce_void(_1: ()) -> Void {
+    debug x => _1;
+    let mut _0: Void;
+    let mut _2: ();
+
+    bb0: {
+        StorageLive(_2);
+        _2 = copy _1;
+        _0 = move _2 as Void (Transmute);
+        unreachable;
+    }
+}

@@ -1,0 +1,92 @@
+// ---- end of prelude ----
+// Literal and range patterns: integers (incl. negative), char and integer
+// inclusive/exclusive/half-open ranges, floats, bools, &str literals and
+// byte-string literals against arrays and slices.
+fn ints(x: i32)
+    ->
+        u8 ({
+    (match (x as i32) {
+        -1 => (0 as u8),
+        0 => (1 as u8),
+        1...9 => (2 as u8),
+        10..20 => (3 as u8),
+        20... => (4 as u8),
+        _ => (5 as u8),
+    } as u8)
+} as u8)
+
+fn chars(c: char)
+    ->
+        u8 ({
+    (match (c as char) {
+        'a'...'z' => (0 as u8),
+        'A'..'Z' => (1 as u8),
+        '_' => (2 as u8),
+        ...'9' => (3 as u8),
+        _ => (4 as u8),
+    } as u8)
+} as u8)
+
+fn through_ref(r: &'_ u8)
+    ->
+        bool ({
+    (match (r as &u8) {
+        0 | 1 => (true as bool),
+        2...5 => (true as bool),
+        _ => (false as bool),
+    } as bool)
+} as bool)
+
+fn floats(f: f64)
+    ->
+        bool ({
+    (match (f as f64) {
+        0.0 => (true as bool),
+        1.5...2.5 => (true as bool),
+        _ => (false as bool),
+    } as bool)
+} as bool)
+
+fn bools(b: (bool, bool))
+    ->
+        u8 ({
+    (match (b as (bool, bool)) {
+        (true, false) => (1 as u8),
+        (false, true) => (2 as u8),
+        _ => (0 as u8),
+    } as u8)
+} as u8)
+
+fn strs(s: &'_ str)
+    ->
+        u8 ({
+    (match (s as &str) {
+        "a" => (1 as u8),
+        "bc" => (2 as u8),
+        _ => (0 as u8),
+    } as u8)
+} as u8)
+
+fn byte_array(b: &'_ [u8; (2 as usize)])
+    ->
+        bool ({
+    (match (b as &[u8; 2]) { b"ok" => (true as bool), _ => (false as bool), }
+        as bool)
+} as bool)
+
+fn byte_slice(b: &'_ [u8])
+    ->
+        u8 ({
+    (match (b as &[u8]) {
+        b"" => (0 as u8),
+        b"xy" => (2 as u8),
+        _ => (1 as u8),
+    } as u8)
+} as u8)
+
+fn suffixed(x: u64)
+    ->
+        bool ({
+    (match (x as u64) { 3u64 => (true as bool), _ => (false as bool), } as
+        bool)
+} as bool)

@@ -1,0 +1,47 @@
+// MIR for `zst` before RemoveZsts
+
+fn zst(_1: i32) -> i32 {
+    debug x => _1;
+    let mut _0: i32;
+    let _2: ();
+    let mut _6: ();
+    let mut _7: std::marker::PhantomData<i32>;
+    scope 1 {
+        debug u => _2;
+        let _3: std::marker::PhantomData<i32>;
+        scope 2 {
+            debug p => _3;
+            let _4: ();
+            scope 3 {
+                debug y => _4;
+                let _5: ((), std::marker::PhantomData<i32>);
+                scope 4 {
+                    debug t => _5;
+                }
+            }
+        }
+    }
+
+    bb0: {
+        StorageLive(_2);
+        _2 = ();
+        StorageLive(_3);
+        _3 = PhantomData::<i32>;
+        StorageLive(_4);
+        _4 = copy _2;
+        StorageLive(_5);
+        StorageLive(_6);
+        _6 = ();
+        StorageLive(_7);
+        _7 = copy _3;
+        _5 = (move _6, move _7);
+        StorageDead(_7);
+        StorageDead(_6);
+        _0 = copy _1;
+        StorageDead(_5);
+        StorageDead(_4);
+        StorageDead(_3);
+        StorageDead(_2);
+        return;
+    }
+}

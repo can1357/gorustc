@@ -1,0 +1,22 @@
+#![feature(prelude_import)]
+// edition:2021
+// rustc-flags: --test
+#![feature(custom_test_frameworks)]
+#![test_runner(crate::my_runner)]
+#![reexport_test_harness_main = "test_main"]
+extern crate std;
+#[prelude_import]
+use std::prelude::rust_2021::*;
+pub fn my_runner(tests: &[&i32]) { let _ = tests; }
+#[rustc_test_marker = "A"]
+pub static A: i32 = 1;
+#[rustc_test_marker = "B"]
+pub const B: i32 = 2;
+mod m {
+    #[rustc_test_marker = "m::C"]
+    pub static C: i32 = 3;
+}
+#[rustc_main]
+#[coverage(off)]
+#[doc(hidden)]
+pub fn test_main() -> () { crate::my_runner(&[&A, &B, &C]) }

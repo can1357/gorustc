@@ -1,0 +1,12 @@
+// MIR for `srp_assume` before SsaRangePropagation
+
+fn srp_assume(_1: bool) -> bool {
+    debug x => _1;
+    let mut _0: bool;
+
+    bb0: {
+        assume(copy _1);
+        _0 = copy _1;
+        return;
+    }
+}

@@ -1,0 +1,280 @@
+== Shape::sides
+typeck Shape::sides
+  Param@7:14 `&self`: &Self
+  PatBinding@7:14 `&self`: &Self mode=""
+  Block@7:28 `{ Self::SIDES }`: u32
+  ExprPath@8:9 `Self::SIDES`: u32 args=[Self] res=AssocConst(Shape::SIDES)
+  Ty@8:9 `Self`: Self
+  ExprBlock@7:28 `{ Self::SIDES }`: u32
+  sig TraitItem@7:5 `fn sides(&self) -> u32 { Self::SIDES }`: fn(&Self) -> u32
+== <Tri as Shape>::SIDES
+typeck <Tri as Shape>::SIDES
+  ImplItem@14:5 `const SIDES: u32 = 3;`: u32
+  ExprLit@14:24 `3`: u32
+== ZERO
+typeck ZERO
+  Item@17:1 `pub const ZERO: u32 = 0;`: u32
+  ExprLit@17:23 `0`: u32
+== classify
+typeck classify
+  Param@23:17 `n`: u32
+  PatBinding@23:17 `n`: u32 mode=""
+  Block@23:32 `{ match n { ZERO => 10, Tri::SIDES =>...`: u32
+  ExprMatch@24:5 `match n { ZERO => 10, Tri::SIDES => 2...`: u32
+  ExprPath@24:11 `n`: u32
+  PatExpr@25:9 `ZERO`: u32
+  PatExpr@25:9 `ZERO`: u32
+  ExprLit@25:17 `10`: u32
+  PatExpr@26:9 `Tri::SIDES`: u32 args=[Tri] res=AssocConst(Shape::SIDES)
+  Ty@26:9 `Tri`: Tri
+  PatExpr@26:9 `Tri::SIDES`: u32
+  ExprLit@26:23 `20`: u32
+  PatRange@27:9 `<Tri as Shape>::SIDES..=7`: u32
+  Ty@27:10 `Tri`: Tri
+  PatExpr@27:9 `<Tri as Shape>::SIDES`: u32 args=[Tri]
+  PatExpr@27:33 `7`: u32
+  ExprLit@27:38 `30`: u32
+  PatBinding@28:9 `x @ (8 | 9)`: u32 mode=""
+  PatOr@28:14 `8 | 9`: u32
+  PatExpr@28:14 `8`: u32
+  PatExpr@28:14 `8`: u32
+  PatExpr@28:18 `9`: u32
+  PatExpr@28:18 `9`: u32
+  ExprPath@28:24 `x`: u32
+  PatWild@29:9 `_`: u32
+  ExprBlock@29:14 `unsafe { COUNTER }`: u32
+  Block@29:14 `unsafe { COUNTER }`: u32
+  ExprPath@29:23 `COUNTER`: u32
+  ExprBlock@23:32 `{ match n { ZERO => 10, Tri::SIDES =>...`: u32
+  sig Item@23:1 `pub fn classify(n: u32) -> u32 { matc...`: fn(u32) -> u32
+== sum_where
+typeck sum_where
+  Param@33:21 `a`: T
+  PatBinding@33:21 `a`: T mode=""
+  Param@33:27 `b`: T
+  PatBinding@33:27 `b`: T mode=""
+  Block@36:1 `{ a.sides() + b.sides() }`: u32
+  ExprBinary@37:5 `a.sides() + b.sides()`: u32
+  ExprMethodCall@37:5 `a.sides()`: u32 args=[T] res=AssocFn(Shape::sides)
+  ExprPath@37:5 `a`: T
+      adj Borrow(Ref(Not)) -> &T
+  ExprMethodCall@37:17 `b.sides()`: u32 args=[T] res=AssocFn(Shape::sides)
+  ExprPath@37:17 `b`: T
+      adj Borrow(Ref(Not)) -> &T
+  ExprBlock@36:1 `{ a.sides() + b.sides() }`: u32
+  sig Item@33:1 `pub fn sum_where<T>(a: T, b: T) -> u3...`: fn(T, T) -> u32
+== make_adder
+typeck make_adder
+  Param@40:19 `k`: i32
+  PatBinding@40:19 `k`: i32 mode=""
+  Block@40:50 `{ move |x| x + k }`: {closure@t.rs:41:5: 41:13}
+  Closure@41:5 `move |x| x + k`: {closure@t.rs:41:5: 41:13}
+  Param@41:11 `x`: i32
+  PatBinding@41:11 `x`: i32 mode=""
+  ExprBinary@41:14 `x + k`: i32
+  ExprPath@41:14 `x`: i32
+  ExprPath@41:18 `k`: i32
+  Ty@41:11 `x`: i32
+  ExprBlock@40:50 `{ move |x| x + k }`: {closure@t.rs:41:5: 41:13}
+  sig Item@40:1 `pub fn make_adder(k: i32) -> impl Fn(...`: fn(i32) -> {closure@t.rs:41:5: 41:13}
+  sig Closure@41:5 `move |x| x + k`: extern "rust-call" fn(i32) -> i32
+  captures make_adder::{closure#0}:
+    k ByValue mut=false ty=i32
+  hidden make_adder::{opaque#0} = {closure@t.rs:41:5: 41:13}
+== apply_twice
+typeck apply_twice
+  Param@44:20 `f`: impl Fn(i32) -> i32
+  PatBinding@44:20 `f`: impl Fn(i32) -> i32 mode=""
+  Param@44:44 `x`: i32
+  PatBinding@44:44 `x`: i32 mode=""
+  Block@44:59 `{ f(f(x)) }`: i32
+  ExprCall@45:5 `f(f(x))`: i32 args=[impl Fn(i32) -> i32, (i32,)] res=AssocFn(Fn::call)
+  ExprPath@45:5 `f`: impl Fn(i32) -> i32
+      adj Borrow(Ref(Not)) -> &impl Fn(i32) -> i32
+  ExprCall@45:7 `f(x)`: i32 args=[impl Fn(i32) -> i32, (i32,)] res=AssocFn(Fn::call)
+  ExprPath@45:7 `f`: impl Fn(i32) -> i32
+      adj Borrow(Ref(Not)) -> &impl Fn(i32) -> i32
+  ExprPath@45:9 `x`: i32
+  ExprBlock@44:59 `{ f(f(x)) }`: i32
+  sig Item@44:1 `pub fn apply_twice(f: impl Fn(i32) ->...`: fn(impl Fn(i32) -> i32, i32) -> i32
+== nested
+typeck nested
+  Block@48:24 `{ let outer = 2; let f = |a: i32| { l...`: i32
+  ExprLit@49:17 `2`: i32
+  LetStmt@49:5 `let outer = 2;`: i32
+  PatBinding@49:9 `outer`: i32 mode=""
+  Closure@50:13 `|a: i32| { let g = |b: i32| a * b + o...`: {closure@t.rs:50:13: 50:21}
+  Param@50:14 `a`: i32
+  PatBinding@50:14 `a`: i32 mode=""
+  ExprBlock@50:22 `{ let g = |b: i32| a * b + outer; g(a) }`: i32
+  Block@50:22 `{ let g = |b: i32| a * b + outer; g(a) }`: i32
+  Closure@51:17 `|b: i32| a * b + outer`: {closure@t.rs:51:17: 51:25}
+  Param@51:18 `b`: i32
+  PatBinding@51:18 `b`: i32 mode=""
+  ExprBinary@51:26 `a * b + outer`: i32
+  ExprBinary@51:26 `a * b`: i32
+  ExprPath@51:26 `a`: i32
+  ExprPath@51:30 `b`: i32
+  ExprPath@51:34 `outer`: i32
+  Ty@51:21 `i32`: i32
+  LetStmt@51:9 `let g = |b: i32| a * b + outer;`: {closure@t.rs:51:17: 51:25}
+  PatBinding@51:13 `g`: {closure@t.rs:51:17: 51:25} mode=""
+  ExprCall@52:9 `g(a)`: i32 args=[{closure@t.rs:51:17: 51:25}, (i32,)] res=AssocFn(Fn::call)
+  ExprPath@52:9 `g`: {closure@t.rs:51:17: 51:25}
+      adj Borrow(Ref(Not)) -> &{closure@t.rs:51:17: 51:25}
+  ExprPath@52:11 `a`: i32
+  Ty@50:17 `i32`: i32
+  LetStmt@50:5 `let f = |a: i32| { let g = |b: i32| a...`: {closure@t.rs:50:13: 50:21}
+  PatBinding@50:9 `f`: {closure@t.rs:50:13: 50:21} mode=""
+  ExprCall@54:13 `apply_twice(make_adder(1), f(3))`: i32
+  ExprPath@54:13 `apply_twice`: fn(impl Fn(i32) -> i32, i32) -> i32 {apply_twice::<impl Fn(i32) -> i32>} args=[impl Fn(i32) -> i32]
+  ExprCall@54:25 `make_adder(1)`: impl Fn(i32) -> i32
+  ExprPath@54:25 `make_adder`: fn(i32) -> impl Fn(i32) -> i32 {make_adder}
+  ExprLit@54:36 `1`: i32
+  ExprCall@54:40 `f(3)`: i32 args=[{closure@t.rs:50:13: 50:21}, (i32,)] res=AssocFn(Fn::call)
+  ExprPath@54:40 `f`: {closure@t.rs:50:13: 50:21}
+      adj Borrow(Ref(Not)) -> &{closure@t.rs:50:13: 50:21}
+  ExprLit@54:42 `3`: i32
+  LetStmt@54:5 `let y = apply_twice(make_adder(1), f(...`: i32
+  PatBinding@54:9 `y`: i32 mode=""
+  ExprBinary@55:13 `y + 1`: i32
+  ExprPath@55:13 `y`: i32
+  ExprLit@55:17 `1`: i32
+  LetStmt@55:5 `let y = y + 1;`: i32
+  PatBinding@55:9 `y`: i32 mode=""
+  ExprBlock@56:13 `'blk: { if y > 100 { break 'blk 1; } y }`: i32
+  Block@56:13 `'blk: { if y > 100 { break 'blk 1; } y }`: i32
+  ExprIf@57:9 `if y > 100 { break 'blk 1; }`: ()
+  ExprBinary@57:12 `y > 100`: bool
+  ExprPath@57:12 `y`: i32
+  ExprLit@57:16 `100`: i32
+  Block@57:20 `{ break 'blk 1; }`: !
+  ExprBreak@58:13 `break 'blk 1`: !
+  ExprLit@58:24 `1`: i32
+  ExprBlock@57:20 `{ break 'blk 1; }`: !
+      adj NeverToAny -> ()
+  ExprPath@60:9 `y`: i32
+  LetStmt@56:5 `let z = 'blk: { if y > 100 { break 'b...`: i32
+  PatBinding@56:9 `z`: i32 mode=""
+  ConstBlock@62:13 `const { 4 + 1 }`: i32
+  ConstBlock@? ``: i32
+  ExprBlock@62:19 `{ 4 + 1 }`: i32
+  Block@62:19 `{ 4 + 1 }`: i32
+  ExprBinary@62:21 `4 + 1`: i32
+  ExprLit@62:21 `4`: i32
+  ExprLit@62:25 `1`: i32
+  LetStmt@62:5 `let w = const { 4 + 1 };`: i32
+  PatBinding@62:9 `w`: i32 mode=""
+  ExprBinary@63:5 `z + w`: i32
+  ExprPath@63:5 `z`: i32
+  ExprPath@63:9 `w`: i32
+  ExprBlock@48:24 `{ let outer = 2; let f = |a: i32| { l...`: i32
+  sig Item@48:1 `pub fn nested() -> i32 { let outer = ...`: fn() -> i32
+  sig Closure@50:13 `|a: i32| { let g = |b: i32| a * b + o...`: extern "rust-call" fn(i32) -> i32
+  sig Closure@51:17 `|b: i32| a * b + outer`: extern "rust-call" fn(i32) -> i32
+  captures nested::{closure#0}:
+    outer ByRef(Immutable) mut=false ty=i32
+  captures nested::{closure#0}::{closure#0}:
+    a ByRef(Immutable) mut=false ty=i32
+    outer ByRef(Immutable) mut=false ty=i32
+== Buf<N>::new
+typeck Buf<N>::new
+  Block@71:26 `{ Self { data: [0; N] } }`: Buf<N>
+  ExprStruct@72:9 `Self { data: [0; N] }`: Buf<N>
+  ExprRepeat@72:22 `[0; N]`: [u8; N]
+  ExprLit@72:23 `0`: u8
+  ExprBlock@71:26 `{ Self { data: [0; N] } }`: Buf<N>
+  ExprField@72:16 `data: [0; N]`: field=0
+  sig ImplItem@71:5 `pub fn new() -> Self { Self { data: [...`: fn() -> Buf<N>
+== Buf<N>::len
+typeck Buf<N>::len
+  Param@74:16 `&self`: &Buf<N>
+  PatBinding@74:16 `&self`: &Buf<N> mode=""
+  Block@74:32 `{ N }`: usize
+  ExprPath@75:9 `N`: usize args=[N]
+  ExprBlock@74:32 `{ N }`: usize
+  sig ImplItem@74:5 `pub fn len(&self) -> usize { N }`: fn(&Buf<N>) -> usize
+== bufs
+typeck bufs
+  Block@79:24 `{ fn local<T: Shape>(t: &T) -> u32 { ...`: usize
+  Ty@83:12 `Buf<4>`: Buf<4>
+  ExprCall@83:21 `Buf::new()`: Buf<4>
+  ExprPath@83:21 `Buf::new`: fn() -> Buf<4> {Buf::<4>::new} args=[4] res=AssocFn(Buf<N>::new)
+  Ty@83:21 `Buf`: Buf<4>
+  LetStmt@83:5 `let b: Buf<4> = Buf::new();`: Buf<4>
+  PatBinding@83:9 `b`: Buf<4> mode=""
+  ExprCall@84:13 `Buf::<2>::new()`: Buf<2>
+  ExprPath@84:13 `Buf::<2>::new`: fn() -> Buf<2> {Buf::<2>::new} args=[2] res=AssocFn(Buf<N>::new)
+  Ty@84:13 `Buf::<2>`: Buf<2>
+  LetStmt@84:5 `let c = Buf::<2>::new();`: Buf<2>
+  PatBinding@84:9 `c`: Buf<2> mode=""
+  ExprBinary@85:5 `b.len() + c.len() + local(&Tri) as usize`: usize
+  ExprBinary@85:5 `b.len() + c.len()`: usize
+  ExprMethodCall@85:5 `b.len()`: usize args=[4] res=AssocFn(Buf<N>::len)
+  ExprPath@85:5 `b`: Buf<4>
+      adj Borrow(Ref(Not)) -> &Buf<4>
+  ExprMethodCall@85:15 `c.len()`: usize args=[2] res=AssocFn(Buf<N>::len)
+  ExprPath@85:15 `c`: Buf<2>
+      adj Borrow(Ref(Not)) -> &Buf<2>
+  ExprCast@85:25 `local(&Tri) as usize`: usize
+  ExprCall@85:25 `local(&Tri)`: u32
+  ExprPath@85:25 `local`: fn(&Tri) -> u32 {bufs::local::<Tri>} args=[Tri]
+  ExprAddrOf@85:31 `&Tri`: &Tri
+      adj Deref(Builtin) -> Tri
+      adj Borrow(Ref(Not)) -> &Tri
+  ExprPath@85:32 `Tri`: Tri
+  Ty@85:40 `usize`: usize
+  ExprBlock@79:24 `{ fn local<T: Shape>(t: &T) -> u32 { ...`: usize
+  sig Item@79:1 `pub fn bufs() -> usize { fn local<T: ...`: fn() -> usize
+== bufs::local
+typeck bufs::local
+  Param@80:24 `t`: &T
+  PatBinding@80:24 `t`: &T mode=""
+  Block@80:38 `{ t.sides() }`: u32
+  ExprMethodCall@81:9 `t.sides()`: u32 args=[T] res=AssocFn(Shape::sides)
+  ExprPath@81:9 `t`: &T
+      adj Deref(Builtin) -> T
+      adj Borrow(Ref(Not)) -> &T
+  ExprBlock@80:38 `{ t.sides() }`: u32
+  sig Item@80:5 `fn local<T: Shape>(t: &T) -> u32 { t....`: fn(&T) -> u32
+== bufs::{constant}@83:16
+typeck bufs::{constant#0}
+  AnonConst@83:16 `4`: usize
+  ExprLit@83:16 `4`: usize
+== bufs::{constant}@84:19
+typeck bufs::{constant#1}
+  AnonConst@84:19 `2`: usize
+  ExprLit@84:19 `2`: usize
+== eval
+typeck eval
+  Param@93:13 `op`: &Op
+  PatBinding@93:13 `op`: &Op mode=""
+  Block@93:29 `{ match *op { Op::Add(a, b) | Op::Add...`: i32
+  ExprMatch@94:5 `match *op { Op::Add(a, b) | Op::Add(b...`: i32
+  ExprUnary@94:11 `*op`: Op
+  ExprPath@94:12 `op`: &Op
+  PatOr@95:9 `Op::Add(a, b) | Op::Add(b, a)`: Op
+  PatTupleStruct@95:9 `Op::Add(a, b)`: Op
+  PatBinding@95:17 `a`: i32 mode=""
+  PatBinding@95:20 `b`: i32 mode=""
+  PatTupleStruct@95:25 `Op::Add(b, a)`: Op
+  PatBinding@95:33 `b`: i32 mode=""
+  PatBinding@95:36 `a`: i32 mode=""
+  ExprBinary@95:42 `a > b`: bool
+  ExprPath@95:42 `a`: i32
+  ExprPath@95:46 `b`: i32
+  ExprBinary@95:51 `a - b`: i32
+  ExprPath@95:51 `a`: i32
+  ExprPath@95:55 `b`: i32
+  PatTupleStruct@96:9 `Op::Add(a, b)`: Op
+  PatBinding@96:17 `a`: i32 mode=""
+  PatBinding@96:20 `b`: i32 mode=""
+  ExprBinary@96:26 `a + b`: i32
+  ExprPath@96:26 `a`: i32
+  ExprPath@96:30 `b`: i32
+  PatTupleStruct@97:9 `Op::Neg(v)`: Op
+  PatBinding@97:17 `v`: i32 mode=""
+  ExprUnary@97:23 `-v`: i32
+  ExprPath@97:24 `v`: i32
+  ExprBlock@93:29 `{ match *op { Op::Add(a, b) | Op::Add...`: i32
+  sig Item@93:1 `pub fn eval(op: &Op) -> i32 { match *...`: fn(&Op) -> i32

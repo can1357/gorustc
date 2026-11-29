@@ -1,0 +1,5 @@
+#![attr = Feature([yeet_expr#0])]
+extern crate std;
+#[attr = PreludeImport]
+use std::prelude::rust_2024::*;
+fn f(x: i32) -> Result<i32, i32> { if x < 0 { return from_yeet(x); } Ok(x) }

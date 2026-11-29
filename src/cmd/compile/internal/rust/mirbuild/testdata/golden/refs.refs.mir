@@ -1,0 +1,19 @@
+fn refs(_1: i32) -> i32 {
+debug r => _2;
+debug s => _3;
+debug x => _1;
+let _2: &mut i32;
+let _3: &i32;
+let mut _0: i32;
+bb0: {
+StorageLive(_2);
+_2 = &mut _1;
+(*_2) = const 5_i32;
+StorageLive(_3);
+_3 = &_1;
+_0 = copy (*_3);
+StorageDead(_3);
+StorageDead(_2);
+return;
+}
+}

@@ -1,0 +1,41 @@
+fn {closure#0}(_1: {coroutine}, _2: ()) -> ()
+yields i32
+{
+let _3: ();
+let _4: ();
+let mut _0: ();
+bb0: {
+StorageLive(_3);
+_3 = yield(const 1_i32) -> [resume: bb1, drop: bb5];
+}
+bb1: {
+StorageDead(_3);
+StorageLive(_4);
+_4 = yield(const 2_i32) -> [resume: bb2, drop: bb4];
+}
+bb2: {
+StorageDead(_4);
+_0 = const ();
+drop(_1) -> [return: bb3, unwind: bb8, drop: bb7];
+}
+bb3: {
+return;
+}
+bb4: {
+StorageDead(_4);
+goto -> bb6;
+}
+bb5: {
+StorageDead(_3);
+goto -> bb6;
+}
+bb6: {
+drop(_1) -> [return: bb7, unwind: bb8];
+}
+bb7: {
+coroutine_drop;
+}
+bb8 (cleanup): {
+resume;
+}
+}

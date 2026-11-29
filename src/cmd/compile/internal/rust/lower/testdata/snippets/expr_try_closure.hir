@@ -1,0 +1,16 @@
+extern crate std;
+#[attr = PreludeImport]
+use std::prelude::rust_2024::*;
+fn f(x: Option<i32>)
+    ->
+        Option<i32> {
+    let c =
+        |y: Option<i32>| -> Option<i32>
+            {
+                Some(match branch(y) {
+                            Break {  0: residual } => return from_residual(residual),
+                            Continue {  0: val } => val,
+                        } + 1)
+            };
+    c(x)
+}

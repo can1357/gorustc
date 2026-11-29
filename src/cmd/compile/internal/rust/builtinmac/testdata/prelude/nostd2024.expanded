@@ -1,0 +1,7 @@
+#![feature(prelude_import)]
+// edition:2024
+#![no_std]
+extern crate core;
+#[prelude_import]
+use core::prelude::rust_2024::*;
+pub fn f() {}

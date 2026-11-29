@@ -1,0 +1,26 @@
+extern crate std;
+#[attr = PreludeImport]
+use std::prelude::rust_2024::*;
+use std::future::Future;
+fn f() -> /*impl Trait*/ { |mut _task_context: ResumeTy| { 1 } }
+fn g(x: i32)
+    ->
+        /*impl Trait*/ {
+    move |mut _task_context: ResumeTy|
+        {
+            x +
+                match into_future(f()) {
+                    mut __awaitee =>
+                        loop {
+                            match unsafe {
+                                    poll(new_unchecked(&mut __awaitee),
+                                        get_context(_task_context))
+                                } {
+                                Ready {  0: result } => break result,
+                                Pending {} => { }
+                            }
+                            _task_context = (yield ());
+                        },
+                }
+        }
+}

@@ -1,0 +1,17 @@
+// MIR for `whole` after PromoteTemps
+
+fn whole() -> &P {
+    let mut _0: &P;
+    let _1: &P;
+    let _2: P;
+    let mut _3: &P;
+
+    bb0: {
+        StorageLive(_1);
+        _3 = const whole::promoted[0];
+        _1 = &(*_3);
+        _0 = &(*_1);
+        StorageDead(_1);
+        return;
+    }
+}

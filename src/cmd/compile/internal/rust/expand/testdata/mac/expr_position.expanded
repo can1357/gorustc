@@ -1,0 +1,6 @@
+#![feature(prelude_import)]
+extern crate std;
+#[prelude_import]
+use std::prelude::rust_2021::*;
+macro_rules! one { () => { 1 } }
+fn f() { let x = 1; let y = (1, [1, 2]); }

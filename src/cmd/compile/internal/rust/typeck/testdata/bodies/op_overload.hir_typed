@@ -1,0 +1,146 @@
+// ---- end of prelude ----
+// Overloaded operators: user Add/Sub/Neg/Not/AddAssign/PartialEq/
+// PartialOrd impls, by-ref comparison autoref, operators on references,
+// mixed Rhs types, inference of the Rhs from impls.
+struct V(i32, i32);
+
+impl Clone for V {
+    fn clone(&self) -> V ({ (*(self as &V) as V) } as V)
+}
+impl Copy for V { }
+
+impl Add for V {
+    type
+    Output
+    =
+    V;
+    fn add(self, o: V)
+        ->
+            V ({
+        ((V as
+                fn(i32, i32) -> V {V})((((self as V).0 as i32) +
+                ((o as V).0 as i32) as i32),
+            (((self as V).1 as i32) + ((o as V).1 as i32) as i32)) as V)
+    } as V)
+}
+
+impl Add<i32> for V {
+    type
+    Output
+    =
+    V;
+    fn add(self, o: i32)
+        ->
+            V ({
+        ((V as
+                fn(i32, i32) -> V {V})((((self as V).0 as i32) + (o as i32) as
+                i32), (((self as V).1 as i32) + (o as i32) as i32)) as V)
+    } as V)
+}
+
+impl <'a> Sub<&'a V> for &'a V {
+    type
+    Output
+    =
+    V;
+    fn sub(self, o: &'_ V)
+        ->
+            V ({
+        ((V as
+                fn(i32, i32) -> V {V})((((self as &V).0 as i32) -
+                ((o as &V).0 as i32) as i32),
+            (((self as &V).1 as i32) - ((o as &V).1 as i32) as i32)) as V)
+    } as V)
+}
+
+impl Neg for V {
+    type
+    Output
+    =
+    V;
+    fn neg(self)
+        ->
+            V ({
+        ((V as
+                fn(i32, i32) -> V {V})((-((self as V).0 as i32) as i32),
+            (-((self as V).1 as i32) as i32)) as V)
+    } as V)
+}
+
+impl Not for V {
+    type
+    Output
+    =
+    bool;
+    fn not(self)
+        ->
+            bool ({
+        ((((self as V).0 as i32) == (0 as i32) as bool) &&
+            (((self as V).1 as i32) == (0 as i32) as bool) as bool)
+    } as bool)
+}
+
+impl AddAssign<i32> for V {
+    fn add_assign(&mut self,
+        o:
+            i32) ({
+        (((self as &mut V).0 as i32) += (o as i32) as ());
+        (((self as &mut V).1 as i32) += (o as i32) as ());
+    } as ())
+}
+
+impl PartialEq for V {
+    fn eq(&self, o: &'_ V)
+        ->
+            bool ({
+        ((((self as &V).0 as i32) == ((o as &V).0 as i32) as bool) &&
+            (((self as &V).1 as i32) == ((o as &V).1 as i32) as bool) as bool)
+    } as bool)
+}
+
+impl PartialOrd for V {
+    fn lt(&self, o: &'_ V)
+        ->
+            bool ({ (((self as &V).0 as i32) < ((o as &V).0 as i32) as bool) }
+        as bool)
+    fn le(&self, o: &'_ V)
+        ->
+            bool ({
+        (((self as &V).0 as i32) <= ((o as &V).0 as i32) as bool)
+    } as bool)
+    fn gt(&self, o: &'_ V)
+        ->
+            bool ({ (((self as &V).0 as i32) > ((o as &V).0 as i32) as bool) }
+        as bool)
+    fn ge(&self, o: &'_ V)
+        ->
+            bool ({
+        (((self as &V).0 as i32) >= ((o as &V).0 as i32) as bool)
+    } as bool)
+}
+
+fn add_values(a: V, b: V)
+    -> V ({ (((a as V) + (b as V) as V) + (1 as i32) as V) } as V)
+
+fn sub_refs(a: &'_ V, b: &'_ V) -> V ({ ((a as &V) - (b as &V) as V) } as V)
+
+fn unary(a: V)
+    ->
+        (V,
+        bool) ({ (((-(a as V) as V), (!(a as V) as bool)) as (V, bool)) } as
+    (V, bool))
+
+fn compound(mut a: V) -> V ({ ((a as V) += (3 as i32) as ()); (a as V) } as V)
+
+fn comparisons(a: V, b: V)
+    ->
+        bool ({
+    ((((a as V) == (b as V) as bool) || ((a as V) < (b as V) as bool) as bool)
+        || ((a as V) >= (b as V) as bool) as bool)
+} as bool)
+
+fn compare_refs(a: &'_ V, b: &'_ V)
+    -> bool ({ ((*(a as &V) as V) != (*(b as &V) as V) as bool) } as bool)
+
+fn infer_rhs(a: V)
+    -> V ({ let k = (2 as i32); ((a as V) + (k as i32) as V) } as V)

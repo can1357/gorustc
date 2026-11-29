@@ -1,0 +1,130 @@
+DefId(fru):
+params: [
+    Param {
+        ty: S
+        ty_span: None
+        self_kind: None
+        hir_id: Some(HirId(0:43.8))
+        param: Some( 
+            Pat {
+                ty: S
+                span: 65539..65540
+                kind: PatKind {
+                    Binding {
+                        name: "s"
+                        mode: BindingMode(No, Not)
+                        var: LocalVarId(HirId(0:43.1))
+                        ty: S
+                        is_primary: true
+                        is_shorthand: false
+                        subpattern: None
+                    }
+                }
+            }
+        )
+    }
+]
+body:
+    Expr {
+        ty: S
+        temp_scope_id: 10
+        span: 65539..65540
+        kind: 
+            Scope {
+                region_scope: Node(10)
+                hir_id: HirId(0:43.10)
+                value:
+                    Expr {
+                        ty: S
+                        temp_scope_id: 10
+                        span: 65539..65540
+                        kind: 
+                            Block {
+                                targeted_by_break: false
+                                span: 65539..65540
+                                region_scope: Node(9)
+                                safety_mode: Safe
+                                stmts: []
+                                expr:
+                                    Expr {
+                                        ty: S
+                                        temp_scope_id: 7
+                                        span: 65539..65540
+                                        kind: 
+                                            Scope {
+                                                region_scope: Node(7)
+                                                hir_id: HirId(0:43.7)
+                                                value:
+                                                    Expr {
+                                                        ty: S
+                                                        temp_scope_id: 7
+                                                        span: 65539..65540
+                                                        kind: 
+                                                            Adt {
+                                                                adt_def:
+                                                                    AdtDef {
+                                                                        did: t::S
+                                                                        variants: [VariantDef { def_id: t::S, ctor: None, name: "S", discr: Relative(0), fields: [FieldDef { did: t::S::a, name: "a", vis: Restricted(ModId(t)), mut_restriction: Unrestricted, safety: Safe, value: Some(t) }, FieldDef { did: t::S::b, name: "b", vis: Restricted(ModId(t)), mut_restriction: Unrestricted, safety: Safe, value: Some(t) }], tainted: None, flags:  }]
+                                                                        flags: IS_STRUCT
+                                                                        repr: ReprOptions { int: None, align: None, pack: None, flags: , scalable: None, field_shuffle_seed: 0 }
+                                                                    }
+                                                                    variant_index: 0
+                                                                    args: []
+                                                                    user_ty: None
+                                                                    field 0:
+                                                                        Expr {
+                                                                            ty: i32
+                                                                            temp_scope_id: 3
+                                                                            span: 65539..65540
+                                                                            kind: 
+                                                                                Scope {
+                                                                                    region_scope: Node(3)
+                                                                                    hir_id: HirId(0:43.3)
+                                                                                    value:
+                                                                                        Expr {
+                                                                                            ty: i32
+                                                                                            temp_scope_id: 3
+                                                                                            span: 65539..65540
+                                                                                            kind: 
+                                                                                                Literal( lit: Spanned { node: Int(Pu128(1), Unsuffixed), span: 65539..65540 }, neg: false)
+
+                                                                                        }
+                                                                                }
+                                                                        }
+                                                                    base:
+                                                                        FruInfo {
+                                                                            base: 
+                                                                                Expr {
+                                                                                    ty: S
+                                                                                    temp_scope_id: 5
+                                                                                    span: 65539..65540
+                                                                                    kind: 
+                                                                                        Scope {
+                                                                                            region_scope: Node(5)
+                                                                                            hir_id: HirId(0:43.5)
+                                                                                            value:
+                                                                                                Expr {
+                                                                                                    ty: S
+                                                                                                    temp_scope_id: 5
+                                                                                                    span: 65539..65540
+                                                                                                    kind: 
+                                                                                                        VarRef {
+                                                                                                            id: LocalVarId(HirId(0:43.1))
+                                                                                                        }
+                                                                                                }
+                                                                                        }
+                                                                                }
+                                                                            field_types: [
+                                                                                ty: i32
+                                                                                ty: i32
+                                                                            ]
+                                                                        }
+                                                            }
+                                                    }
+                                            }
+                                    }
+                            }
+                    }
+            }
+    }
+

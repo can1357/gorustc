@@ -1,0 +1,14 @@
+#![feature(prelude_import)]
+extern crate std;
+#[prelude_import]
+use std::prelude::rust_2021::*;
+extern crate pmtest;
+use pmtest::{ShowInput, record, replace, respan_attr, make, remember, recall};
+enum E {
+    B(u8),
+    C {
+        y: u8,
+    },
+}
+const SHOW_E: &str =
+    "enum E { B ( # [ cfg ( unix ) ] u8 , ) , C { y : u8 } } ";

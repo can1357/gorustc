@@ -1,0 +1,83 @@
+// MIR for `f` before LowerSliceLenCalls
+
+fn f(_1: bool) -> () {
+    debug c => _1;
+    let mut _0: ();
+    let _2: P;
+    let mut _3: S;
+    let mut _4: S;
+    let mut _5: bool;
+    let mut _7: bool;
+    scope 1 {
+        debug p => _2;
+        let _6: S;
+        scope 2 {
+            debug _x => _6;
+        }
+    }
+
+    bb0: {
+        _7 = const false;
+        StorageLive(_2);
+        StorageLive(_3);
+        _3 = S(const 1_i32);
+        StorageLive(_4);
+        _4 = S(const 2_i32);
+        _7 = const true;
+        _2 = P { a: move _3, b: move _4 };
+        StorageDead(_4);
+        StorageDead(_3);
+        StorageLive(_5);
+        _5 = copy _1;
+        switchInt(move _5) -> [0: bb3, otherwise: bb1];
+    }
+
+    bb1: {
+        StorageLive(_6);
+        _7 = const false;
+        _6 = move (_2.0: S);
+        _0 = const ();
+        drop(_6) -> [return: bb2, unwind: bb10];
+    }
+
+    bb2: {
+        StorageDead(_6);
+        goto -> bb4;
+    }
+
+    bb3: {
+        _0 = const ();
+        goto -> bb4;
+    }
+
+    bb4: {
+        StorageDead(_5);
+        switchInt(copy _7) -> [0: bb8, otherwise: bb9];
+    }
+
+    bb5: {
+        _7 = const false;
+        StorageDead(_2);
+        return;
+    }
+
+    bb6 (cleanup): {
+        resume;
+    }
+
+    bb7 (cleanup): {
+        drop((_2.1: S)) -> [return: bb6, unwind terminate(cleanup)];
+    }
+
+    bb8: {
+        drop((_2.1: S)) -> [return: bb5, unwind: bb6];
+    }
+
+    bb9: {
+        drop((_2.0: S)) -> [return: bb8, unwind: bb7];
+    }
+
+    bb10 (cleanup): {
+        drop((_2.1: S)) -> [return: bb6, unwind terminate(cleanup)];
+    }
+}

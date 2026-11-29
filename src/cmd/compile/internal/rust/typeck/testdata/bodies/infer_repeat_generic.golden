@@ -1,0 +1,40 @@
+== N
+typeck N
+  Item@3:1 `pub const N: usize = 3;`: usize
+  ExprLit@3:22 `3`: usize
+== rep
+typeck rep
+  Param@5:21 `x`: T
+  PatBinding@5:21 `x`: T mode=""
+  Block@5:37 `{ [x; N] }`: [T; 3]
+  ExprRepeat@6:5 `[x; N]`: [T; 3]
+  ExprPath@6:6 `x`: T
+  ExprBlock@5:37 `{ [x; N] }`: [T; 3]
+  sig Item@5:1 `pub fn rep<T: Copy>(x: T) -> [T; 3] {...`: fn(T) -> [T; 3]
+== rep::{constant}@5:34
+typeck rep::{constant#0}
+  AnonConst@5:34 `3`: usize
+  ExprLit@5:34 `3`: usize
+== rep::{constant}@6:9
+typeck rep::{constant#1}
+  AnonConst@6:9 `N`: usize
+  ExprPath@6:9 `N`: usize
+== Grid::{constant}@10:16
+typeck Grid::cells::{constant#0}
+  AnonConst@10:16 `N`: usize
+  ExprPath@10:16 `N`: usize
+== Grid<T>::filled
+typeck Grid<T>::filled
+  Param@14:19 `v`: T
+  PatBinding@14:19 `v`: T mode=""
+  Block@14:36 `{ Grid { cells: [v; N] } }`: Grid<T>
+  ExprStruct@15:9 `Grid { cells: [v; N] }`: Grid<T>
+  ExprRepeat@15:23 `[v; N]`: [T; 3]
+  ExprPath@15:24 `v`: T
+  ExprBlock@14:36 `{ Grid { cells: [v; N] } }`: Grid<T>
+  ExprField@15:16 `cells: [v; N]`: field=0
+  sig ImplItem@14:5 `pub fn filled(v: T) -> Grid<T> { Grid...`: fn(T) -> Grid<T>
+== Grid<T>::filled::{constant}@15:27
+typeck Grid<T>::filled::{constant#0}
+  AnonConst@15:27 `N`: usize
+  ExprPath@15:27 `N`: usize

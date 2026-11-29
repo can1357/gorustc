@@ -50,6 +50,16 @@ type Config struct {
 	haveBswap16    bool      // architecture implements Bswap16
 	haveCondSelect bool      // architecture implements CondSelect
 
+	// NoGoRuntime is set by non-Go frontends (cmd/compile/internal/rust/backend)
+	// whose output runs without the Go runtime and is linked by a system linker:
+	// the g register is never (re)loaded, and compiler-generated symbols such as
+	// jump tables are private to their function rather than shared through the
+	// obj.Link symbol table.
+	NoGoRuntime bool
+	// NoLineTable skips the "number lines" pass, which only places
+	// statement marks for DWARF line tables, for frontends that emit none.
+	NoLineTable bool
+
 	// mulRecipes[x] = function to build v * x from v.
 	mulRecipes map[int64]mulRecipe
 }

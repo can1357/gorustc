@@ -449,15 +449,17 @@ var genericOps = []opData{
 	//
 	// Subsequent architecture-specific lowering only changes the opcode.
 
-	{name: "ClosureCall", argLength: -1, aux: "CallOff", call: true}, // arg0=code pointer, arg1=context ptr, arg2..argN-1 are register inputs, argN=memory.  auxint=arg size.  Returns Result of register results, plus memory.
-	{name: "StaticCall", argLength: -1, aux: "CallOff", call: true},  // call function aux.(*obj.LSym), arg0..argN-1 are register inputs, argN=memory.  auxint=arg size.  Returns Result of register results, plus memory.
-	{name: "InterCall", argLength: -1, aux: "CallOff", call: true},   // interface call.  arg0=code pointer, arg1..argN-1 are register inputs, argN=memory, auxint=arg size.  Returns Result of register results, plus memory.
-	{name: "TailCall", argLength: -1, aux: "CallOff", call: true},    // tail call function aux.(*obj.LSym), arg0..argN-1 are register inputs, argN=memory.  auxint=arg size.  Returns Result of register results, plus memory.
+	{name: "ClosureCall", argLength: -1, aux: "CallOff", call: true},   // arg0=code pointer, arg1=context ptr, arg2..argN-1 are register inputs, argN=memory.  auxint=arg size.  Returns Result of register results, plus memory.
+	{name: "StaticCall", argLength: -1, aux: "CallOff", call: true},    // call function aux.(*obj.LSym), arg0..argN-1 are register inputs, argN=memory.  auxint=arg size.  Returns Result of register results, plus memory.
+	{name: "InterCall", argLength: -1, aux: "CallOff", call: true},     // interface call.  arg0=code pointer, arg1..argN-1 are register inputs, argN=memory, auxint=arg size.  Returns Result of register results, plus memory.
+	{name: "TailCall", argLength: -1, aux: "CallOff", call: true},      // tail call function aux.(*obj.LSym), arg0..argN-1 are register inputs, argN=memory.  auxint=arg size.  Returns Result of register results, plus memory.
+	{name: "TailInterCall", argLength: -1, aux: "CallOff", call: true}, // tail call by pointer (non-Go frontends). arg0=code pointer, arg1..argN-1 are register inputs, argN=memory.  auxint=arg size.  Returns Result of register results, plus memory.
 
-	{name: "ClosureLECall", argLength: -1, aux: "CallOff", call: true}, // late-expanded closure call. arg0=code pointer, arg1=context ptr,  arg2..argN-1 are inputs, argN is mem. auxint = arg size. Result is tuple of result(s), plus mem.
-	{name: "StaticLECall", argLength: -1, aux: "CallOff", call: true},  // late-expanded static call function aux.(*ssa.AuxCall.Fn). arg0..argN-1 are inputs, argN is mem. auxint = arg size. Result is tuple of result(s), plus mem.
-	{name: "InterLECall", argLength: -1, aux: "CallOff", call: true},   // late-expanded interface call. arg0=code pointer, arg1..argN-1 are inputs, argN is mem. auxint = arg size. Result is tuple of result(s), plus mem.
-	{name: "TailLECall", argLength: -1, aux: "CallOff", call: true},    // late-expanded static tail call function aux.(*ssa.AuxCall.Fn). arg0..argN-1 are inputs, argN is mem. auxint = arg size. Result is tuple of result(s), plus mem.
+	{name: "ClosureLECall", argLength: -1, aux: "CallOff", call: true},   // late-expanded closure call. arg0=code pointer, arg1=context ptr,  arg2..argN-1 are inputs, argN is mem. auxint = arg size. Result is tuple of result(s), plus mem.
+	{name: "StaticLECall", argLength: -1, aux: "CallOff", call: true},    // late-expanded static call function aux.(*ssa.AuxCall.Fn). arg0..argN-1 are inputs, argN is mem. auxint = arg size. Result is tuple of result(s), plus mem.
+	{name: "InterLECall", argLength: -1, aux: "CallOff", call: true},     // late-expanded interface call. arg0=code pointer, arg1..argN-1 are inputs, argN is mem. auxint = arg size. Result is tuple of result(s), plus mem.
+	{name: "TailLECall", argLength: -1, aux: "CallOff", call: true},      // late-expanded static tail call function aux.(*ssa.AuxCall.Fn). arg0..argN-1 are inputs, argN is mem. auxint = arg size. Result is tuple of result(s), plus mem.
+	{name: "TailInterLECall", argLength: -1, aux: "CallOff", call: true}, // late-expanded tail call by pointer (non-Go frontends). arg0=code pointer, arg1..argN-1 are inputs, argN is mem. auxint = arg size. Result is tuple of result(s), plus mem.
 
 	// Conversions: signed extensions, zero (unsigned) extensions, truncations
 	{name: "SignExt8to16", argLength: 1, typ: "Int16"},
@@ -670,6 +672,23 @@ var genericOps = []opData{
 
 	// Publication barrier
 	{name: "PubBarrier", argLength: 1, hasSideEffects: true}, // Do data barrier. arg0=memory.
+
+	// Operations used by non-Go frontends (cmd/compile/internal/rust/backend).
+	{name: "AtomicLoad16", argLength: 2, typ: "(UInt16,Mem)"},                           // Load from arg0.  arg1=memory.  Returns loaded value and new memory.
+	{name: "AtomicStore16", argLength: 3, typ: "Mem", hasSideEffects: true},             // Store arg1 to *arg0.  arg2=memory.  Returns memory.
+	{name: "AtomicExchange16", argLength: 3, typ: "(UInt16,Mem)", hasSideEffects: true}, // Store arg1 to *arg0.  arg2=memory.  Returns old contents of *arg0 and new memory.
+	// if *arg0==arg1, then set *arg0=arg2.  arg3=memory.  Returns the old contents of *arg0 (whether or not the store happened) and new memory.
+	{name: "AtomicCompareAndSwapOld8", argLength: 4, typ: "(UInt8,Mem)", hasSideEffects: true},
+	{name: "AtomicCompareAndSwapOld16", argLength: 4, typ: "(UInt16,Mem)", hasSideEffects: true},
+	{name: "AtomicCompareAndSwapOld32", argLength: 4, typ: "(UInt32,Mem)", hasSideEffects: true},
+	{name: "AtomicCompareAndSwapOld64", argLength: 4, typ: "(UInt64,Mem)", hasSideEffects: true},
+	{name: "MemFence", argLength: 1, aux: "Bool", typ: "Mem", hasSideEffects: true}, // Memory barrier. arg0=memory. auxint=true: sequentially consistent hardware fence; false: compiler-only ordering barrier. Returns memory.
+	{name: "SpinHint", argLength: 1, typ: "Mem", hasSideEffects: true},              // Spin-wait loop hint (x86 PAUSE). arg0=memory. Returns memory.
+	{name: "Trap", argLength: 1, typ: "Mem", hasSideEffects: true},                  // Raise an illegal-instruction trap. arg0=memory. Returns memory (control never continues).
+	// The exception pointer the unwinder delivers on entry to a landing pad
+	// block (the second successor of a Defer block used as an invoke).
+	// Must be the first value of its block. arg0=memory.
+	{name: "LandingPad", argLength: 1, typ: "BytePtr", hasSideEffects: true},
 
 	// Clobber experiment op
 	{name: "Clobber", argLength: 0, typ: "Void", aux: "SymOff", symEffect: "None"}, // write an invalid pointer value to the given pointer slot of a stack variable

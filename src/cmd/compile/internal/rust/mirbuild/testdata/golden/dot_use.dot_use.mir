@@ -1,0 +1,25 @@
+fn dot_use(_1: U) -> (U, U) {
+debug x => _1;
+debug y => _2;
+let _2: U;
+let mut _0: (U, U);
+let mut _3: &U;
+let mut _4: U;
+let mut _5: U;
+bb0: {
+StorageLive(_2);
+_3 = &_1;
+_2 = <U as Clone>::clone(move _3) -> [return: bb1, unwind unreachable];
+}
+bb1: {
+StorageLive(_4);
+_4 = move _1;
+StorageLive(_5);
+_5 = move _2;
+_0 = (move _4, move _5);
+StorageDead(_5);
+StorageDead(_4);
+StorageDead(_2);
+return;
+}
+}

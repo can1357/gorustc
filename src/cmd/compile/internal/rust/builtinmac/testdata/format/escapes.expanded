@@ -1,0 +1,23 @@
+#![feature(prelude_import)]
+extern crate std;
+#[prelude_import]
+use std::prelude::rust_2021::*;
+pub fn escapes(a: i32) {
+    let _ = format_args!("{{}}");
+    let _ = format_args!("{{{0}}}", a);
+    let _ = format_args!("{{a}} {0}", a);
+    let _ = format_args!("a\nb {0} c\td", a);
+    let _ = format_args!("😀 {0}", a);
+    let _ = format_args!("AB {0}", a);
+    let _ = format_args!("\"quoted\" \\ {0}", a);
+    let _ = format_args!("é ü 日本 {0} ß", a);
+    let _ = format_args!("raw {0} \\n", a);
+    let _ = format_args!("raw \"hash\" {0} {{}}", a);
+    let _ = format_args!("raw ## \"#\" {0}", a);
+    let _ = format_args!("line one\nline two {1}\n    indented {0}", 1, a);
+    let _ = format_args!("cont {0} after", a);
+    let _ = format_args!("\0 nul {0}", a);
+    let _ = format_args!("é{0}\u{301}", a);
+    let _ = format_args!("tab\t{0:>4}\r\n", a);
+    let _ = format_args!("{0}\'{0}\'", a);
+}

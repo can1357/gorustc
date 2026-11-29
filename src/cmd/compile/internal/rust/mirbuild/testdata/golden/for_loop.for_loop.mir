@@ -1,0 +1,112 @@
+fn for_loop() -> i32 {
+debug iter => _5;
+debug s => _1;
+debug x => _13;
+let _13: i32;
+let _2: ();
+let _7: ();
+let mut _0: i32;
+let mut _10: &mut Counter;
+let mut _11: isize;
+let mut _12: !;
+let mut _14: i32;
+let mut _1: i32;
+let mut _3: Counter;
+let mut _4: Counter;
+let mut _5: Counter;
+let mut _6: ();
+let mut _8: Option<i32>;
+let mut _9: &mut Counter;
+bb0: {
+StorageLive(_1);
+_1 = const 0_i32;
+StorageLive(_2);
+StorageLive(_3);
+StorageLive(_4);
+_4 = Counter { n: const 0_i32 };
+_3 = <Counter as IntoIterator>::into_iter(move _4) -> [return: bb1, unwind: bb17];
+}
+bb1: {
+StorageDead(_4);
+StorageLive(_5);
+_5 = move _3;
+goto -> bb3;
+}
+bb2: {
+unreachable;
+}
+bb3: {
+goto -> bb4;
+}
+bb4: {
+StorageLive(_7);
+StorageLive(_8);
+StorageLive(_9);
+StorageLive(_10);
+_10 = &mut _5;
+_9 = &mut (*_10);
+_8 = <Counter as Iterator>::next(move _9) -> [return: bb5, unwind: bb17];
+}
+bb5: {
+StorageDead(_9);
+_11 = discriminant(_8);
+switchInt(move _11) -> [0: bb7, 1: bb9, otherwise: bb6];
+}
+bb6: {
+unreachable;
+}
+bb7: {
+goto -> bb11;
+}
+bb8: {
+goto -> bb6;
+}
+bb9: {
+StorageLive(_13);
+_13 = copy ((_8 as Some).0: i32);
+StorageLive(_14);
+_14 = copy _13;
+_1 = BitXor(copy _1, move _14);
+StorageDead(_14);
+_7 = const ();
+StorageDead(_13);
+goto -> bb14;
+}
+bb10: {
+goto -> bb6;
+}
+bb11: {
+_2 = const ();
+goto -> bb15;
+}
+bb12: {
+unreachable;
+}
+bb13: {
+goto -> bb14;
+}
+bb14: {
+StorageDead(_10);
+StorageDead(_8);
+StorageDead(_7);
+_6 = const ();
+goto -> bb3;
+}
+bb15: {
+StorageDead(_10);
+StorageDead(_8);
+StorageDead(_7);
+StorageDead(_5);
+goto -> bb16;
+}
+bb16: {
+StorageDead(_3);
+StorageDead(_2);
+_0 = copy _1;
+StorageDead(_1);
+return;
+}
+bb17 (cleanup): {
+resume;
+}
+}

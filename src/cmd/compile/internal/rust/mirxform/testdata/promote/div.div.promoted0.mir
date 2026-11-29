@@ -1,0 +1,12 @@
+// MIR for `div::promoted[0]` before ImpossibleClauses
+
+const div::promoted[0]: &i32 = {
+    let mut _0: &i32;
+    let mut _1: i32;
+
+    bb0: {
+        _1 = Div(const 10_i32, const 3_i32);
+        _0 = &_1;
+        return;
+    }
+}

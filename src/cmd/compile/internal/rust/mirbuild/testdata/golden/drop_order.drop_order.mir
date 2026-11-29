@@ -1,0 +1,60 @@
+fn drop_order() -> () {
+debug a => _1;
+debug b => _2;
+debug c => _4;
+debug e => _5;
+let _1: D;
+let _2: D;
+let _3: ();
+let _4: D;
+let _5: D;
+let mut _0: ();
+bb0: {
+StorageLive(_1);
+_1 = mk() -> [return: bb1, unwind: bb11];
+}
+bb1: {
+StorageLive(_2);
+_2 = mk() -> [return: bb2, unwind: bb10];
+}
+bb2: {
+StorageLive(_3);
+StorageLive(_4);
+_4 = mk() -> [return: bb3, unwind: bb9];
+}
+bb3: {
+_3 = const ();
+drop(_4) -> [return: bb4, unwind: bb9];
+}
+bb4: {
+StorageDead(_4);
+StorageDead(_3);
+StorageLive(_5);
+_5 = mk() -> [return: bb5, unwind: bb9];
+}
+bb5: {
+_0 = const ();
+drop(_5) -> [return: bb6, unwind: bb9];
+}
+bb6: {
+StorageDead(_5);
+drop(_2) -> [return: bb7, unwind: bb10];
+}
+bb7: {
+StorageDead(_2);
+drop(_1) -> [return: bb8, unwind: bb11];
+}
+bb8: {
+StorageDead(_1);
+return;
+}
+bb9 (cleanup): {
+drop(_2) -> [return: bb10, unwind terminate(cleanup)];
+}
+bb10 (cleanup): {
+drop(_1) -> [return: bb11, unwind terminate(cleanup)];
+}
+bb11 (cleanup): {
+resume;
+}
+}

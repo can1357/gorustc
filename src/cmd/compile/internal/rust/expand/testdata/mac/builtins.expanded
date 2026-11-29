@@ -1,0 +1,14 @@
+#![feature(prelude_import)]
+extern crate std;
+#[prelude_import]
+use std::prelude::rust_2021::*;
+fn f() {
+    let _a = "a + b * c";
+    let _b = "x12.5truec";
+    let _c = 1u32;
+    let _d = 111u32;
+    let _e = "lib.rs";
+    let _f = true;
+    let _g = false;
+    let _h = "lib";
+}

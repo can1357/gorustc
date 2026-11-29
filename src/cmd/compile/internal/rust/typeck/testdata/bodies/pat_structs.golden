@@ -1,0 +1,175 @@
+== LIMIT
+typeck LIMIT
+  Item@20:1 `pub const LIMIT: u32 = 7;`: u32
+  ExprLit@20:24 `7`: u32
+== struct_rest
+typeck struct_rest
+  Param@22:20 `p`: P3
+  PatBinding@22:20 `p`: P3 mode=""
+  Block@22:34 `{ let P3 { z, .. } = p; z }`: u32
+  ExprPath@23:24 `p`: P3
+  LetStmt@23:5 `let P3 { z, .. } = p;`: P3
+  PatStruct@23:9 `P3 { z, .. }`: P3
+  PatBinding@23:14 `z`: u32 mode=""
+  ExprPath@24:5 `z`: u32
+  ExprBlock@22:34 `{ let P3 { z, .. } = p; z }`: u32
+  PatField@23:14 `z`: field=2
+  sig Item@22:1 `pub fn struct_rest(p: P3) -> u32 { le...`: fn(P3) -> u32
+== struct_rename
+typeck struct_rename
+  Param@27:22 `p`: &P3
+  PatBinding@27:22 `p`: &P3 mode=""
+  Block@27:37 `{ let P3 { y: yy, x: _, z: _ } = p; *...`: u16
+  ExprPath@28:36 `p`: &P3
+  LetStmt@28:5 `let P3 { y: yy, x: _, z: _ } = p;`: &P3
+  PatStruct@28:9 `P3 { y: yy, x: _, z: _ }`: P3
+      patadj BuiltinDeref from &P3
+  PatBinding@28:17 `yy`: &u16 mode="ref"
+  PatWild@28:24 `_`: u8
+  PatWild@28:30 `_`: u32
+  ExprUnary@29:5 `*yy`: u16
+  ExprPath@29:6 `yy`: &u16
+  ExprBlock@27:37 `{ let P3 { y: yy, x: _, z: _ } = p; *...`: u16
+  PatField@28:14 `y: yy`: field=1
+  PatField@28:21 `x: _`: field=0
+  PatField@28:27 `z: _`: field=2
+  sig Item@27:1 `pub fn struct_rename(p: &P3) -> u16 {...`: fn(&P3) -> u16
+== tuple_struct_rest
+typeck tuple_struct_rest
+  Param@32:26 `t`: T4
+  PatBinding@32:26 `t`: T4 mode=""
+  Block@32:40 `{ let T4(a, .., d) = t; (a as u64) + d }`: u64
+  ExprPath@33:24 `t`: T4
+  LetStmt@33:5 `let T4(a, .., d) = t;`: T4
+  PatTupleStruct@33:9 `T4(a, .., d)`: T4
+  PatBinding@33:12 `a`: u8 mode=""
+  PatBinding@33:19 `d`: u64 mode=""
+  ExprBinary@34:5 `(a as u64) + d`: u64
+  ExprCast@34:5 `(a as u64)`: u64
+  ExprPath@34:6 `a`: u8
+  Ty@34:11 `u64`: u64
+  ExprPath@34:18 `d`: u64
+  ExprBlock@32:40 `{ let T4(a, .., d) = t; (a as u64) + d }`: u64
+  sig Item@32:1 `pub fn tuple_struct_rest(t: T4) -> u6...`: fn(T4) -> u64
+== tuple_struct_rest_front
+typeck tuple_struct_rest_front
+  Param@37:32 `t`: &T4
+  PatBinding@37:32 `t`: &T4 mode=""
+  Block@37:47 `{ let T4(.., c, d) = t; (*c as u64) +...`: u64
+  ExprPath@38:24 `t`: &T4
+  LetStmt@38:5 `let T4(.., c, d) = t;`: &T4
+  PatTupleStruct@38:9 `T4(.., c, d)`: T4
+      patadj BuiltinDeref from &T4
+  PatBinding@38:16 `c`: &u32 mode="ref"
+  PatBinding@38:19 `d`: &u64 mode="ref"
+  ExprBinary@39:5 `(*c as u64) + *d`: u64
+  ExprCast@39:5 `(*c as u64)`: u64
+  ExprUnary@39:6 `*c`: u32
+  ExprPath@39:7 `c`: &u32
+  Ty@39:12 `u64`: u64
+  ExprUnary@39:19 `*d`: u64
+  ExprPath@39:20 `d`: &u64
+  ExprBlock@37:47 `{ let T4(.., c, d) = t; (*c as u64) +...`: u64
+  sig Item@37:1 `pub fn tuple_struct_rest_front(t: &T4...`: fn(&T4) -> u64
+== tuple_rest
+typeck tuple_rest
+  Param@42:19 `t`: (u8, u16, u32, u64)
+  PatBinding@42:19 `t`: (u8, u16, u32, u64) mode=""
+  Block@42:50 `{ let (_, .., c, _) = t; c }`: u32
+  ExprPath@43:25 `t`: (u8, u16, u32, u64)
+  LetStmt@43:5 `let (_, .., c, _) = t;`: (u8, u16, u32, u64)
+  PatTuple@43:9 `(_, .., c, _)`: (u8, u16, u32, u64)
+  PatWild@43:10 `_`: u8
+  PatBinding@43:17 `c`: u32 mode=""
+  PatWild@43:20 `_`: u64
+  ExprPath@44:5 `c`: u32
+  ExprBlock@42:50 `{ let (_, .., c, _) = t; c }`: u32
+  sig Item@42:1 `pub fn tuple_rest(t: (u8, u16, u32, u...`: fn((u8, u16, u32, u64)) -> u32
+== tuple_rest_end
+typeck tuple_rest_end
+  Param@47:23 `t`: &(u8, u16, u32)
+  PatBinding@47:23 `t`: &(u8, u16, u32) mode=""
+  Block@47:49 `{ let (a, ..) = t; *a }`: u8
+  ExprPath@48:19 `t`: &(u8, u16, u32)
+  LetStmt@48:5 `let (a, ..) = t;`: &(u8, u16, u32)
+  PatTuple@48:9 `(a, ..)`: (u8, u16, u32)
+      patadj BuiltinDeref from &(u8, u16, u32)
+  PatBinding@48:10 `a`: &u8 mode="ref"
+  ExprUnary@49:5 `*a`: u8
+  ExprPath@49:6 `a`: &u8
+  ExprBlock@47:49 `{ let (a, ..) = t; *a }`: u8
+  sig Item@47:1 `pub fn tuple_rest_end(t: &(u8, u16, u...`: fn(&(u8, u16, u32)) -> u8
+== variants
+typeck variants
+  Param@52:17 `m`: &Msg
+  PatBinding@52:17 `m`: &Msg mode=""
+  Block@52:33 `{ match m { Msg::Quit => 0, Msg::Move...`: i32
+  ExprMatch@53:5 `match m { Msg::Quit => 0, Msg::Move {...`: i32
+  ExprPath@53:11 `m`: &Msg
+  PatExpr@54:9 `Msg::Quit`: Msg
+  PatExpr@54:9 `Msg::Quit`: Msg
+      patadj BuiltinDeref from &Msg
+  ExprLit@54:22 `0`: i32
+  PatStruct@55:9 `Msg::Move { x, .. }`: Msg
+      patadj BuiltinDeref from &Msg
+  PatBinding@55:21 `x`: &i32 mode="ref"
+  ExprUnary@55:32 `*x`: i32
+  ExprPath@55:33 `x`: &i32
+  PatTupleStruct@56:9 `Msg::Write(n, _)`: Msg
+      patadj BuiltinDeref from &Msg
+  PatBinding@56:20 `n`: &u32 mode="ref"
+  PatWild@56:23 `_`: u8
+  ExprCast@56:29 `*n as i32`: i32
+  ExprUnary@56:29 `*n`: u32
+  ExprPath@56:30 `n`: &u32
+  Ty@56:35 `i32`: i32
+  ExprBlock@52:33 `{ match m { Msg::Quit => 0, Msg::Move...`: i32
+  PatField@55:21 `x`: field=0
+  sig Item@52:1 `pub fn variants(m: &Msg) -> i32 { mat...`: fn(&Msg) -> i32
+== unit_and_const
+typeck unit_and_const
+  Param@60:23 `u`: Unit
+  PatBinding@60:23 `u`: Unit mode=""
+  Param@60:32 `n`: u32
+  PatBinding@60:32 `n`: u32 mode=""
+  Block@60:48 `{ let Unit = u; match n { LIMIT => tr...`: bool
+  ExprPath@61:16 `u`: Unit
+  LetStmt@61:5 `let Unit = u;`: Unit
+  PatExpr@61:9 `Unit`: Unit
+  PatExpr@61:9 `Unit`: Unit
+  ExprMatch@62:5 `match n { LIMIT => true, _ => false, }`: bool
+  ExprPath@62:11 `n`: u32
+  PatExpr@63:9 `LIMIT`: u32
+  PatExpr@63:9 `LIMIT`: u32
+  ExprLit@63:18 `true`: bool
+  PatWild@64:9 `_`: u32
+  ExprLit@64:14 `false`: bool
+  ExprBlock@60:48 `{ let Unit = u; match n { LIMIT => tr...`: bool
+  sig Item@60:1 `pub fn unit_and_const(u: Unit, n: u32...`: fn(Unit, u32) -> bool
+== nested
+typeck nested
+  Param@68:15 `o`: Option<(P3, T4)>
+  PatBinding@68:15 `o`: Option<(P3, T4)> mode=""
+  Block@68:43 `{ match o { Some((P3 { x, .. }, T4(_,...`: u64
+  ExprMatch@69:5 `match o { Some((P3 { x, .. }, T4(_, _...`: u64
+  ExprPath@69:11 `o`: Option<(P3, T4)>
+  PatTupleStruct@70:9 `Some((P3 { x, .. }, T4(_, _, _, w)))`: Option<(P3, T4)> args=[(P3, T4)]
+  PatTuple@70:14 `(P3 { x, .. }, T4(_, _, _, w))`: (P3, T4)
+  PatStruct@70:15 `P3 { x, .. }`: P3
+  PatBinding@70:20 `x`: u8 mode=""
+  PatTupleStruct@70:29 `T4(_, _, _, w)`: T4
+  PatWild@70:32 `_`: u8
+  PatWild@70:35 `_`: u16
+  PatWild@70:38 `_`: u32
+  PatBinding@70:41 `w`: u64 mode=""
+  ExprBinary@70:49 `(x as u64) + w`: u64
+  ExprCast@70:49 `(x as u64)`: u64
+  ExprPath@70:50 `x`: u8
+  Ty@70:55 `u64`: u64
+  ExprPath@70:62 `w`: u64
+  PatExpr@71:9 `None`: Option<(P3, T4)>
+  PatExpr@71:9 `None`: Option<(P3, T4)> args=[(P3, T4)]
+  ExprLit@71:17 `0`: u64
+  ExprBlock@68:43 `{ match o { Some((P3 { x, .. }, T4(_,...`: u64
+  PatField@70:20 `x`: field=0
+  sig Item@68:1 `pub fn nested(o: Option<(P3, T4)>) ->...`: fn(Option<(P3, T4)>) -> u64

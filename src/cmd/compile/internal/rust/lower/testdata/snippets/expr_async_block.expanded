@@ -1,0 +1,7 @@
+#![feature(prelude_import)]
+extern crate std;
+#[prelude_import]
+use std::prelude::rust_2024::*;
+use std::future::Future;
+fn f() -> impl Future<Output = i32> { async { 1 } }
+fn g(x: i32) -> impl Future<Output = i32> { async move { x + f().await } }

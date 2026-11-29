@@ -1,0 +1,15 @@
+// MIR for `moved` before RemoveUninitDrops
+
+fn moved(_1: (S, i32)) -> S {
+    debug s => _1;
+    let mut _0: S;
+
+    bb0: {
+        _0 = move (_1.0: S);
+        drop(_1) -> [return: bb1, unwind continue];
+    }
+
+    bb1: {
+        return;
+    }
+}

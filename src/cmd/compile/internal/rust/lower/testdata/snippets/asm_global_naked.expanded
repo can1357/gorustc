@@ -1,0 +1,8 @@
+#![feature(prelude_import)]
+extern crate std;
+#[prelude_import]
+use std::prelude::rust_2024::*;
+use std::arch::{global_asm, naked_asm};
+global_asm! (".globl foo\nfoo: ret");
+#[unsafe(naked)]
+extern "C" fn naked() -> i32 { naked_asm!("mov eax, 42\nret") }

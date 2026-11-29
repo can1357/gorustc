@@ -1,0 +1,43 @@
+// MIR for `cp_chain` before GVN
+
+fn cp_chain(_1: u32) -> u32 {
+    debug x => _1;
+    let mut _0: u32;
+    let _2: u32;
+    let _4: u32;
+    let mut _5: u32;
+    scope 1 {
+        debug y => _2;
+        let _3: u32;
+        scope 2 {
+            debug z => _3;
+            let _6: u32;
+            scope 3 {
+                debug w => _6;
+            }
+        }
+    }
+
+    bb0: {
+        StorageLive(_2);
+        _2 = copy _1;
+        StorageLive(_3);
+        _3 = copy _2;
+        StorageLive(_4);
+        StorageLive(_5);
+        _5 = copy _3;
+        _4 = opaque::<u32>(move _5) -> [return: bb1, unwind unreachable];
+    }
+
+    bb1: {
+        StorageDead(_5);
+        StorageDead(_4);
+        StorageLive(_6);
+        _6 = copy _3;
+        _0 = copy _6;
+        StorageDead(_6);
+        StorageDead(_3);
+        StorageDead(_2);
+        return;
+    }
+}

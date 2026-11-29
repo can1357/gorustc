@@ -1,0 +1,10 @@
+#![feature(prelude_import)]
+extern crate std;
+#[prelude_import]
+use std::prelude::rust_2024::*;
+async fn a() -> Option<i32> { Some(1) }
+async fn b() -> Option<i32> {
+    let x = a().await?;
+    let y = async { 2 }.await;
+    Some(x + y)
+}

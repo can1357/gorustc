@@ -1,0 +1,876 @@
+# Definitions and instances of testdata/mangle_test.rs (and of the core and
+# alloc items it instantiates or references), in the description language
+# of dsl_test.go. Every instance must mangle to a symbol rustc emitted
+# (rustc_symbols.txt, see regen.sh).
+
+crate mangle_test local
+crate core
+crate alloc
+
+# ================================================================ core
+
+trait core::marker::Send @auto
+trait core::marker::Sync @auto
+trait core::any::Any
+fn core::any::Any::type_id
+impl core::any::{impl#0}<T> = T : core::any::Any
+fn core::any::{impl#0}::type_id
+
+trait core::clone::Clone
+fn core::clone::Clone::clone
+
+trait core::ops::function::FnOnce<Args>
+type core::ops::function::FnOnce::Output
+fn core::ops::function::FnOnce::call_once
+trait core::ops::function::FnMut<Args> : core::ops::function::FnOnce
+fn core::ops::function::FnMut::call_mut
+trait core::ops::function::Fn<Args> : core::ops::function::FnMut
+fn core::ops::function::Fn::call
+
+trait core::ops::drop::Drop
+fn core::ops::drop::Drop::drop
+trait core::ops::deref::DerefMut
+fn core::ops::deref::DerefMut::deref_mut
+impl core::ops::deref::{impl#3}<T> = &mut T : core::ops::deref::DerefMut
+fn core::ops::deref::{impl#3}::deref_mut
+
+struct core::ops::range::Range<Idx>
+
+trait core::iter::traits::iterator::Iterator
+type core::iter::traits::iterator::Iterator::Item
+struct core::iter::sources::empty::Empty<T>
+fn core::iter::sources::empty::empty<T>
+
+enum core::option::Option<T> { None, Some(T) }
+enum core::result::Result<T, E> { Ok(T), Err(E) }
+struct core::cell::Cell<T>
+
+fn core::ptr::drop_glue<T>
+fn core::mem::drop<T>
+struct core::ptr::non_null::NonNull<T>
+impl core::ptr::non_null::{impl#3}<T> = core::ptr::non_null::NonNull<T>
+fn core::ptr::non_null::{impl#3}::new_unchecked
+fn core::ptr::non_null::{impl#3}::new_unchecked::precondition_check @inline
+
+fn core::pin::pin_new_unchecked_in_helper<T>
+struct core::pin::PinMacroHelper<T>
+
+trait core::future::into_future::IntoFuture
+fn core::future::into_future::IntoFuture::into_future
+impl core::future::into_future::{impl#0}<F> = F : core::future::into_future::IntoFuture
+fn core::future::into_future::{impl#0}::into_future
+
+struct core::task::wake::RawWaker
+struct core::task::wake::Context
+struct core::task::wake::Waker
+impl core::task::wake::{impl#0} = core::task::wake::RawWaker
+const core::task::wake::{impl#0}::NOOP
+const core::task::wake::{impl#0}::NOOP::VTABLE
+closure core::task::wake::{impl#0}::NOOP::VTABLE::{closure#0}
+closure core::task::wake::{impl#0}::NOOP::VTABLE::{closure#1}
+closure core::task::wake::{impl#0}::NOOP::VTABLE::{closure#2}
+closure core::task::wake::{impl#0}::NOOP::VTABLE::{closure#3}
+impl core::task::wake::{impl#2} = core::task::wake::Context
+fn core::task::wake::{impl#2}::from_waker @inline
+impl core::task::wake::{impl#8} = core::task::wake::Waker
+fn core::task::wake::{impl#8}::noop @inline
+
+struct core::alloc::layout::Layout
+impl core::alloc::layout::{impl#0} = core::alloc::layout::Layout
+fn core::alloc::layout::{impl#0}::from_size_align_unchecked
+fn core::alloc::layout::{impl#0}::from_size_align_unchecked::precondition_check @inline
+fn core::alloc::layout::{impl#0}::from_size_alignment_unchecked
+fn core::alloc::layout::{impl#0}::from_size_alignment_unchecked::precondition_check @inline
+trait core::alloc::Allocator
+fn core::alloc::Allocator::deallocate
+struct core::mem::alignment::Alignment
+impl core::mem::alignment::{impl#0} = core::mem::alignment::Alignment
+fn core::mem::alignment::{impl#0}::new_unchecked
+fn core::mem::alignment::{impl#0}::new_unchecked::precondition_check @inline
+
+impl core::num::{impl#11} = usize
+fn core::num::{impl#11}::unchecked_add
+fn core::num::{impl#11}::unchecked_add::precondition_check @inline
+fn core::num::{impl#11}::unchecked_mul
+fn core::num::{impl#11}::unchecked_mul::precondition_check @inline
+
+trait core::slice::index::SliceIndex<T>
+fn core::slice::index::SliceIndex::get_unchecked_mut
+impl core::slice::index::{impl#2}<T> = usize : core::slice::index::SliceIndex<[T]>
+fn core::slice::index::{impl#2}::get_unchecked_mut
+fn core::slice::index::{impl#2}::get_unchecked_mut::precondition_check @inline
+impl core::slice::index::{impl#4}<T> = core::ops::range::Range<usize> : core::slice::index::SliceIndex<[T]>
+fn core::slice::index::{impl#4}::get_unchecked_mut
+fn core::slice::index::{impl#4}::get_unchecked_mut::precondition_check @inline
+
+struct core::ops::try_trait::NeverShortCircuit<T>
+struct core::ops::try_trait::NeverShortCircuitResidual
+trait core::ops::try_trait::Try
+fn core::ops::try_trait::Try::from_output
+fn core::ops::try_trait::Try::branch
+trait core::ops::try_trait::FromResidual<R>
+fn core::ops::try_trait::FromResidual::from_residual
+impl core::ops::try_trait::{impl#0}<T> = core::ops::try_trait::NeverShortCircuit<T>
+fn core::ops::try_trait::{impl#0}::wrap_mut_1<A, F>
+closure core::ops::try_trait::{impl#0}::wrap_mut_1::{closure#0}
+impl core::ops::try_trait::{impl#1}<T> = core::ops::try_trait::NeverShortCircuit<T> : core::ops::try_trait::Try
+fn core::ops::try_trait::{impl#1}::from_output
+fn core::ops::try_trait::{impl#1}::branch
+impl core::ops::try_trait::{impl#2}<T> = core::ops::try_trait::NeverShortCircuit<T> : core::ops::try_trait::FromResidual<core::ops::try_trait::NeverShortCircuitResidual>
+fn core::ops::try_trait::{impl#2}::from_residual
+
+struct core::array::Guard<T>
+trait core::array::SpecArrayClone
+fn core::array::SpecArrayClone::clone<const N: usize>
+fn core::array::try_from_fn<R, const N: usize, F>
+fn core::array::try_from_fn_erased<R, F>
+impl core::array::{impl#20}<T, const N: usize> = [T; N] : core::clone::Clone
+fn core::array::{impl#20}::clone
+impl core::array::{impl#22}<T> = T : core::array::SpecArrayClone
+fn core::array::{impl#22}::clone<const N: usize>
+closure core::array::{impl#22}::clone::{closure#0}
+impl core::array::{impl#23}<T> = T : core::array::SpecArrayClone
+fn core::array::{impl#23}::clone<const N: usize>
+impl core::array::{impl#24}<T, const N: usize> = [T; N]
+fn core::array::{impl#24}::as_slice
+impl core::array::{impl#26}<T> = core::array::Guard<T> : core::ops::drop::Drop
+fn core::array::{impl#26}::drop
+
+fn core::panicking::panic_in_cleanup
+fn core::panicking::panic_nounwind_fmt
+fn core::panicking::panic_const::panic_const_add_overflow
+fn core::panicking::panic_const::panic_const_async_fn_resumed
+fn core::panicking::panic_const::panic_const_async_fn_resumed_panic
+fn core::panicking::panic_const::panic_const_coroutine_resumed
+
+# ================================================================ alloc
+
+struct alloc::alloc::Global
+fn alloc::alloc::handle_alloc_error
+fn alloc::alloc::{extern#0}::__rust_alloc @foreign @internal
+fn alloc::alloc::{extern#0}::__rust_alloc_zeroed @foreign @internal
+fn alloc::alloc::{extern#0}::__rust_dealloc @foreign @internal
+fn alloc::alloc::{extern#0}::__rust_no_alloc_shim_is_unstable_v2 @foreign @internal
+impl alloc::alloc::{impl#2} = alloc::alloc::Global
+fn alloc::alloc::{impl#2}::alloc_impl_runtime @inline
+impl alloc::alloc::{impl#3} = alloc::alloc::Global : core::alloc::Allocator
+fn alloc::alloc::{impl#3}::deallocate @inline
+
+struct alloc::boxed::Box<T, A = alloc::alloc::Global>
+fn alloc::boxed::box_new_uninit @inline
+impl alloc::boxed::{impl#19}<T, A> = alloc::boxed::Box<T, A> : core::ops::drop::Drop
+fn alloc::boxed::{impl#19}::drop
+
+struct alloc::raw_vec::RawVec<T, A = alloc::alloc::Global>
+struct alloc::raw_vec::RawVecInner<A = alloc::alloc::Global>
+impl alloc::raw_vec::{impl#6}<T, A> = alloc::raw_vec::RawVec<T, A> : core::ops::drop::Drop
+fn alloc::raw_vec::{impl#6}::drop
+impl alloc::raw_vec::{impl#7}<A> = alloc::raw_vec::RawVecInner<A>
+fn alloc::raw_vec::{impl#7}::current_memory
+impl alloc::raw_vec::{impl#8}<A> = alloc::raw_vec::RawVecInner<A>
+fn alloc::raw_vec::{impl#8}::deallocate
+
+struct alloc::string::String
+impl alloc::string::{impl#0} = alloc::string::String
+fn alloc::string::{impl#0}::new @inline
+fn alloc::string::{impl#0}::len @inline
+impl alloc::string::{impl#6} = alloc::string::String : core::clone::Clone
+fn alloc::string::{impl#6}::clone
+
+struct alloc::vec::Vec<T, A = alloc::alloc::Global>
+impl alloc::vec::{impl#0}<T> = alloc::vec::Vec<T>
+fn alloc::vec::{impl#0}::new
+impl alloc::vec::{impl#27}<T, A> = alloc::vec::Vec<T, A> : core::ops::drop::Drop
+fn alloc::vec::{impl#27}::drop
+
+struct alloc::collections::btree::map::BTreeMap<K, V, A = alloc::alloc::Global>
+
+# ================================================================ mangle_test: items
+
+fn mangle_test::p<T>
+fn mangle_test::g<T>
+fn mangle_test::two<A, B>
+fn mangle_test::call_fn<F>
+fn mangle_test::call_fn_mut<F>
+fn mangle_test::call_fn_once<F>
+fn mangle_test::call_fn1<F>
+fn mangle_test::cl<T>
+fn mangle_test::dr<T>
+fn mangle_test::f0
+fn mangle_test::f1
+fn mangle_test::id<T>
+
+struct mangle_test::S0;
+struct mangle_test::W<T>(T)
+struct mangle_test::Pair<A, B = u8>(A, B)
+enum mangle_test::En<T> { A(T), B }
+union mangle_test::Un { a: u32, b: f32 }
+struct mangle_test::Arr<const N: usize>([u8; N])
+struct mangle_test::HasDrop(u8)
+impl mangle_test::{impl#0} = mangle_test::HasDrop : core::ops::drop::Drop
+fn mangle_test::{impl#0}::drop
+foreign mangle_test::{extern#0}::Opaque
+
+struct mangle_test::m1::m2::Deep;
+fn mangle_test::m1::m2::deep
+fn mangle_test::m1::m2::deep_g<T>
+fn mangle_test::m1::_under
+fn mangle_test::match::fn
+fn mangle_test::日本::東京
+struct mangle_test::日本::Ünï;
+fn mangle_test::grüße
+
+trait mangle_test::Tr
+fn mangle_test::Tr::m
+fn mangle_test::Tr::d
+fn mangle_test::Tr::dg<U>
+trait mangle_test::GTr<A, B = u8>
+fn mangle_test::GTr::gm
+trait mangle_test::WithAssoc
+type mangle_test::WithAssoc::Out
+fn mangle_test::WithAssoc::wa
+trait mangle_test::Dy
+fn mangle_test::Dy::dm
+fn mangle_test::Dy::by_val
+
+impl mangle_test::{impl#1} = mangle_test::S0 : mangle_test::Tr
+fn mangle_test::{impl#1}::m
+impl mangle_test::{impl#2}<T> = mangle_test::W<T> : mangle_test::Tr
+fn mangle_test::{impl#2}::m
+impl mangle_test::{impl#3} = u8 : mangle_test::Tr
+fn mangle_test::{impl#3}::m
+impl mangle_test::{impl#4} = &str : mangle_test::Tr
+fn mangle_test::{impl#4}::m
+impl mangle_test::{impl#5} = [u8] : mangle_test::Tr
+fn mangle_test::{impl#5}::m
+impl mangle_test::{impl#6} = (u8, i8) : mangle_test::Tr
+fn mangle_test::{impl#6}::m
+impl mangle_test::{impl#7} = fn(u8) -> u8 : mangle_test::Tr
+fn mangle_test::{impl#7}::m
+impl mangle_test::{impl#8} = dyn mangle_test::Dy : mangle_test::Tr
+fn mangle_test::{impl#8}::m
+impl mangle_test::{impl#9}<const N: usize> = [u8; N] : mangle_test::Tr
+fn mangle_test::{impl#9}::m
+impl mangle_test::{impl#10} = mangle_test::S0 : mangle_test::GTr<i32>
+fn mangle_test::{impl#10}::gm
+impl mangle_test::{impl#11}<T> = mangle_test::W<T> : mangle_test::GTr<T, T>
+fn mangle_test::{impl#11}::gm
+impl mangle_test::{impl#12} = mangle_test::S0 : mangle_test::WithAssoc
+fn mangle_test::{impl#12}::wa
+impl mangle_test::{impl#13} = mangle_test::S0 : mangle_test::Dy
+fn mangle_test::{impl#13}::dm
+fn mangle_test::{impl#13}::by_val
+impl mangle_test::{impl#14} = u8 : mangle_test::Dy
+fn mangle_test::{impl#14}::dm
+fn mangle_test::{impl#14}::by_val
+impl mangle_test::{impl#15}<T> = mangle_test::W<T>
+fn mangle_test::{impl#15}::new
+fn mangle_test::{impl#15}::get<U>
+fn mangle_test::{impl#15}::nested
+fn mangle_test::{impl#15}::nested::inner
+impl mangle_test::{impl#16}<const N: usize> = mangle_test::Arr<N>
+fn mangle_test::{impl#16}::len
+fn mangle_test::{impl#16}::len::inner_arr
+struct mangle_test::Pr<A, B>(A, B)
+impl mangle_test::{impl#17}<I> = mangle_test::Pr<I, core::iter::traits::iterator::Iterator::Item<I>> : mangle_test::Tr
+fn mangle_test::{impl#17}::m
+fn mangle_test::{impl#17}::m::inner_proj
+impl mangle_test::{impl#18} = mangle_test::S0
+fn mangle_test::{impl#18}::inherent
+fn mangle_test::{impl#18}::inherent_g<T>
+impl mangle_test::{impl#19} = mangle_test::m1::m2::Deep
+fn mangle_test::{impl#19}::far_impl
+
+struct mangle_test::CP { a: u8, b: bool }
+struct mangle_test::CT(u16, char)
+struct mangle_test::CU;
+enum mangle_test::CE { A, B(u8), C { x: i32, y: bool } }
+fn mangle_test::cu<const N: usize>
+fn mangle_test::cu8<const N: u8>
+fn mangle_test::cu128<const N: u128>
+fn mangle_test::ci8<const N: i8>
+fn mangle_test::ci32<const N: i32>
+fn mangle_test::ci128<const N: i128>
+fn mangle_test::cb<const B: bool>
+fn mangle_test::cc<const C: char>
+fn mangle_test::cadt<const X: mangle_test::CP>
+fn mangle_test::ctuple<const X: mangle_test::CT>
+fn mangle_test::cunit<const X: mangle_test::CU>
+fn mangle_test::cenum<const X: mangle_test::CE>
+fn mangle_test::ctup<const X: (u8, bool)>
+fn mangle_test::carr<const X: [u8; 3]>
+fn mangle_test::cstr<const X: &str>
+fn mangle_test::cslice<const X: &[u8]>
+fn mangle_test::cref<const X: &u8>
+fn mangle_test::tc_mix<T, const N: usize>
+
+fn mangle_test::roots_consts
+fn mangle_test::roots_prims
+fn mangle_test::roots_compound
+fn mangle_test::roots_fn_types
+fn mangle_test::roots_backrefs
+fn mangle_test::roots_traits
+fn mangle_test::roots_closures
+closure mangle_test::roots_closures::{closure#0}
+closure mangle_test::roots_closures::{closure#1}
+closure mangle_test::roots_closures::{closure#2}
+closure mangle_test::roots_closures::{closure#3}
+closure mangle_test::roots_closures::{closure#4}
+closure mangle_test::roots_closures::{closure#5}
+closure mangle_test::roots_closures::{closure#6}
+closure mangle_test::roots_closures::{closure#7}
+fn mangle_test::gen_closure<T>
+closure mangle_test::gen_closure::{closure#0}
+closure mangle_test::gen_closure::{closure#1}
+fn mangle_test::tc @track_caller
+fn mangle_test::reify_tc
+fn mangle_test::reify_virtual
+fn mangle_test::vtable_shim
+closure mangle_test::vtable_shim::{closure#0}
+fn mangle_test::fnptr_shims
+fn mangle_test::box_dyn_fn
+fn mangle_test::clone_shims
+closure mangle_test::clone_shims::{closure#0}
+fn mangle_test::drops
+closure mangle_test::drops::{closure#0}
+fn mangle_test::af
+closure mangle_test::af::{closure#0} kind=async-fn
+fn mangle_test::ag<T>
+closure mangle_test::ag::{closure#0} kind=async-fn
+fn mangle_test::roots_coroutines
+closure mangle_test::roots_coroutines::{closure#0} kind=coroutine
+closure mangle_test::roots_coroutines::{closure#1} kind=gen-block
+closure mangle_test::roots_coroutines::{closure#2} kind=coroutine-closure
+closure mangle_test::roots_coroutines::{closure#2}::{closure#0} kind=async-closure
+synthetic mangle_test::roots_coroutines::{closure#2}::{synthetic#0}
+closure mangle_test::roots_coroutines::{closure#3} kind=async-block
+fn mangle_test::call_async_once<F>
+closure mangle_test::call_async_once::{closure#0} kind=async-fn
+fn mangle_test::outer
+fn mangle_test::outer::bar
+fn mangle_test::outer::bar#1
+fn mangle_test::outer::bar#2
+fn mangle_test::outer_impl
+struct mangle_test::outer_impl::Local;
+impl mangle_test::outer_impl::{impl#0} = mangle_test::outer_impl::Local : mangle_test::Tr
+fn mangle_test::outer_impl::{impl#0}::m
+impl mangle_test::outer_impl::{impl#1} = mangle_test::outer_impl::Local
+fn mangle_test::outer_impl::{impl#1}::own
+fn mangle_test::names
+
+static mangle_test::ST
+static mangle_test::STM
+static mangle_test::NSM
+static mangle_test::NSM::{nested#0}
+fn mangle_test::nm_fn @no_mangle
+static mangle_test::NM_STATIC @no_mangle
+fn mangle_test::en @export_name="exported_by_name"
+fn mangle_test::{extern#1}::renamed @foreign @link_name="real_c_name"
+fn mangle_test::{extern#1}::plain_c @foreign
+static mangle_test::{extern#1}::C_STATIC @foreign
+fn mangle_test::call_foreign
+fn mangle_test::internal_fn @internal
+fn mangle_test::{extern#2}::__gorustc_internal_decl @foreign @internal
+fn mangle_test::call_internal
+fn mangle_test::inl @inline
+fn mangle_test::use_inl
+struct mangle_test::T3<A, B, C>(A, B, C)
+fn mangle_test::roots_deep
+
+# ================================================================ instances: primitives
+
+inst mangle_test::p<bool>
+inst mangle_test::p<char>
+inst mangle_test::p<str>
+inst mangle_test::p<i8>
+inst mangle_test::p<i16>
+inst mangle_test::p<i32>
+inst mangle_test::p<i64>
+inst mangle_test::p<i128>
+inst mangle_test::p<isize>
+inst mangle_test::p<u8>
+inst mangle_test::p<u16>
+inst mangle_test::p<u32>
+inst mangle_test::p<u64>
+inst mangle_test::p<u128>
+inst mangle_test::p<usize>
+inst mangle_test::p<f16>
+inst mangle_test::p<f32>
+inst mangle_test::p<f64>
+inst mangle_test::p<f128>
+inst mangle_test::p<!>
+inst mangle_test::p<()>
+
+# ================================================================ instances: compound types
+
+inst mangle_test::p<&u8>
+inst mangle_test::p<&mut u8>
+inst mangle_test::p<*const u8>
+inst mangle_test::p<*mut u8>
+inst mangle_test::p<[u8]>
+inst mangle_test::p<[u8; 0]>
+inst mangle_test::p<[u8; 3]>
+inst mangle_test::p<[[u8; 2]; 70]>
+inst mangle_test::p<(u8,)>
+inst mangle_test::p<(u8, i8)>
+inst mangle_test::p<(u8, (i8, (u16, ())))>
+inst mangle_test::p<&[&str]>
+inst mangle_test::p<*const [*mut str]>
+inst mangle_test::p<&&&u8>
+inst mangle_test::p<&mut &mut [&u8; 2]>
+inst mangle_test::p<fn()>
+inst mangle_test::p<fn(u8) -> u8>
+inst mangle_test::p<unsafe fn()>
+inst mangle_test::p<extern "C" fn()>
+inst mangle_test::p<unsafe extern "C" fn(i32, ...) -> i32>
+inst mangle_test::p<extern "C-unwind" fn()>
+inst mangle_test::p<extern "system" fn()>
+inst mangle_test::p<extern "sysv64" fn(u8)>
+inst mangle_test::p<extern "rust-call" fn((u8,))>
+inst mangle_test::p<fn() -> !>
+inst mangle_test::p<fn(fn(u8)) -> fn() -> u8>
+inst mangle_test::p<dyn core::any::Any>
+inst mangle_test::p<dyn core::any::Any + core::marker::Send>
+inst mangle_test::p<dyn core::any::Any + core::marker::Send + core::marker::Sync>
+inst mangle_test::p<dyn core::marker::Send>
+inst mangle_test::p<dyn core::ops::function::Fn<(), Output = ()>>
+inst mangle_test::p<dyn core::ops::function::Fn<(u8,), Output = u8>>
+inst mangle_test::p<dyn core::ops::function::FnMut<(u8, (u16, i8)), Output = ()>>
+inst mangle_test::p<dyn core::iter::traits::iterator::Iterator<Item = u8>>
+inst mangle_test::p<dyn core::iter::traits::iterator::Iterator<Item = (u8, u8)> + core::marker::Send>
+inst mangle_test::p<dyn mangle_test::GTr<i32>>
+inst mangle_test::p<dyn mangle_test::GTr<i32, i64>>
+inst mangle_test::p<dyn mangle_test::WithAssoc<Out = u16>>
+inst mangle_test::p<dyn mangle_test::Tr>
+inst mangle_test::p<dyn mangle_test::Dy + core::marker::Sync>
+inst mangle_test::p<mangle_test::S0>
+inst mangle_test::p<mangle_test::W<u8>>
+inst mangle_test::p<mangle_test::W<mangle_test::W<u8>>>
+inst mangle_test::p<mangle_test::Pair<u8>>
+inst mangle_test::p<mangle_test::Pair<u8, i8>>
+inst mangle_test::p<mangle_test::En<char>>
+inst mangle_test::p<mangle_test::Un>
+inst mangle_test::p<mangle_test::Arr<5>>
+inst mangle_test::p<*const mangle_test::{extern#0}::Opaque>
+inst mangle_test::p<&mut mangle_test::{extern#0}::Opaque>
+inst mangle_test::p<mangle_test::m1::m2::Deep>
+inst mangle_test::p<mangle_test::日本::Ünï>
+inst mangle_test::p<pat(u32 is 1..=4294967295)>
+inst mangle_test::p<pat(i8 is -5..=5)>
+inst mangle_test::p<pat(char is '\0'..='\u{D7FF}' | '\u{E000}'..='\u{10FFFF}')>
+inst mangle_test::p<pat(*const u8 is !null)>
+inst mangle_test::p<core::option::Option<u8>>
+inst mangle_test::p<core::result::Result<u8, ()>>
+inst mangle_test::p<alloc::vec::Vec<u8>>
+inst mangle_test::p<alloc::string::String>
+inst mangle_test::p<alloc::boxed::Box<str>>
+inst mangle_test::p<alloc::boxed::Box<dyn mangle_test::Tr>>
+inst mangle_test::p<core::cell::Cell<u8>>
+inst mangle_test::two<u8, u8>
+inst mangle_test::two<str, [u8]>
+inst mangle_test::two<mangle_test::W<u8>, mangle_test::W<u8>>
+
+# ================================================================ instances: fn items as types
+
+inst mangle_test::g<mangle_test::f0>
+inst mangle_test::g<mangle_test::f1>
+inst mangle_test::g<mangle_test::id<u8>>
+inst mangle_test::g<mangle_test::id<mangle_test::W<u8>>>
+inst mangle_test::g<mangle_test::g<u8>>
+inst mangle_test::g<mangle_test::Tr::m<mangle_test::S0>>
+inst mangle_test::g<mangle_test::{impl#15}::new<u8>>
+inst mangle_test::g<core::option::Option::Some::{constructor#0}<u8>>
+inst mangle_test::g<mangle_test::W::{constructor#0}<u16>>
+inst mangle_test::g<mangle_test::En::A::{constructor#0}<u8>>
+
+# ================================================================ instances: backreferences
+
+inst mangle_test::p<(u8, u8)>
+inst mangle_test::p<(&u8, &u8)>
+inst mangle_test::p<(&mut u8, &u8, &mut u8)>
+inst mangle_test::p<mangle_test::W<mangle_test::W<mangle_test::W<u8>>>>
+inst mangle_test::p<(mangle_test::W<u8>, mangle_test::W<u8>, mangle_test::W<mangle_test::W<u8>>)>
+inst mangle_test::p<core::option::Option<core::option::Option<core::option::Option<core::option::Option<u8>>>>>
+inst mangle_test::p<alloc::vec::Vec<alloc::vec::Vec<alloc::vec::Vec<alloc::string::String>>>>
+inst mangle_test::p<(alloc::vec::Vec<u8>, alloc::vec::Vec<u8>)>
+inst mangle_test::p<fn(mangle_test::W<u8>) -> mangle_test::W<u8>>
+inst mangle_test::p<[mangle_test::W<(u8, mangle_test::W<u8>)>; 4]>
+inst mangle_test::p<(alloc::boxed::Box<dyn mangle_test::Tr>, alloc::boxed::Box<dyn mangle_test::Tr>)>
+inst mangle_test::p<core::result::Result<mangle_test::W<u8>, mangle_test::W<mangle_test::W<u8>>>>
+inst mangle_test::p<alloc::collections::btree::map::BTreeMap<alloc::string::String, alloc::vec::Vec<alloc::string::String>>>
+inst mangle_test::p<(mangle_test::m1::m2::Deep, mangle_test::W<mangle_test::m1::m2::Deep>)>
+inst mangle_test::p<(mangle_test::S0, mangle_test::Pair<mangle_test::S0, mangle_test::S0>, mangle_test::Pair<mangle_test::S0>)>
+inst mangle_test::p<(&str, &str, &[&str], &[&str])>
+inst mangle_test::p<([u8; 3], [u8; 3], [[u8; 3]; 3])>
+inst mangle_test::p<(fn(u8), fn(u8) -> u8, fn(fn(u8)))>
+inst mangle_test::p<(&dyn core::ops::function::Fn<(u8,), Output = u8>, mangle_test::W<&dyn core::ops::function::Fn<(u8,), Output = u8>>)>
+inst mangle_test::p<(mangle_test::Arr<3>, mangle_test::Arr<3>, mangle_test::Arr<4>)>
+inst mangle_test::p<mangle_test::En<mangle_test::En<mangle_test::En<mangle_test::W<u8>>>>>
+inst mangle_test::p<(*const mangle_test::W<u8>, *mut mangle_test::W<u8>, &mangle_test::W<u8>)>
+inst mangle_test::two<mangle_test::W<alloc::vec::Vec<u8>>, alloc::vec::Vec<mangle_test::W<u8>>>
+inst mangle_test::two<(u8, mangle_test::W<u8>), ((u8, mangle_test::W<u8>), u8)>
+inst mangle_test::two<core::option::Option<alloc::string::String>, core::option::Option<core::option::Option<alloc::string::String>>>
+inst mangle_test::{impl#15}::new<u8>
+inst mangle_test::{impl#15}::get<u8, mangle_test::W<u8>>
+inst mangle_test::{impl#15}::new<mangle_test::W<u8>>
+inst mangle_test::{impl#15}::get<mangle_test::W<u8>, mangle_test::W<mangle_test::W<u8>>>
+inst mangle_test::{impl#18}::inherent_g<mangle_test::W<mangle_test::W<mangle_test::W<u8>>>>
+inst mangle_test::Tr::dg<mangle_test::S0, mangle_test::W<mangle_test::S0>>
+inst mangle_test::m1::m2::deep_g<mangle_test::m1::m2::Deep>
+inst mangle_test::m1::m2::deep_g<mangle_test::W<mangle_test::m1::m2::Deep>>
+
+# ================================================================ instances: consts
+
+inst mangle_test::cu<0>
+inst mangle_test::cu<1>
+inst mangle_test::cu<62>
+inst mangle_test::cu<4096>
+inst mangle_test::cu<18446744073709551615>
+inst mangle_test::cu8<255>
+inst mangle_test::cu128<0xffffffffffffffffffffffffffffffff>
+inst mangle_test::cu128<0x123456789abcdef01122334455667788>
+inst mangle_test::ci8<0>
+inst mangle_test::ci8<-1>
+inst mangle_test::ci8<-128>
+inst mangle_test::ci8<127>
+inst mangle_test::ci32<-100000>
+inst mangle_test::ci128<-0x80000000000000000000000000000000>
+inst mangle_test::ci128<12>
+inst mangle_test::cb<true>
+inst mangle_test::cb<false>
+inst mangle_test::cc<'a'>
+inst mangle_test::cc<'ü'>
+inst mangle_test::cc<'\u{10FFFF}'>
+inst mangle_test::cadt<mangle_test::CP { a: 3, b: true }>
+inst mangle_test::ctuple<mangle_test::CT(7, 'x')>
+inst mangle_test::cunit<mangle_test::CU>
+inst mangle_test::cenum<mangle_test::CE::A>
+inst mangle_test::cenum<mangle_test::CE::B(9)>
+inst mangle_test::cenum<mangle_test::CE::C { x: -2, y: false }>
+inst mangle_test::ctup<(1, true)>
+inst mangle_test::carr<[1, 1, 2]>
+inst mangle_test::cstr<"abc">
+inst mangle_test::cstr<"">
+inst mangle_test::cstr<"ünï">
+inst mangle_test::cslice<&[1, 2, 1]>
+inst mangle_test::cref<&5>
+inst mangle_test::tc_mix<u8, 3>
+inst mangle_test::tc_mix<mangle_test::Arr<4>, 4>
+
+# ================================================================ instances: traits and impls
+
+inst mangle_test::{impl#1}::m
+inst mangle_test::Tr::d<mangle_test::S0>
+inst mangle_test::Tr::dg<mangle_test::S0, u8>
+inst mangle_test::{impl#2}::m<u8>
+inst mangle_test::Tr::d<mangle_test::W<u8>>
+inst mangle_test::Tr::dg<mangle_test::W<u8>, u16>
+inst mangle_test::{impl#3}::m
+inst mangle_test::Tr::d<u8>
+inst mangle_test::{impl#4}::m
+inst mangle_test::{impl#5}::m
+inst mangle_test::{impl#6}::m
+inst mangle_test::{impl#7}::m
+inst mangle_test::{impl#8}::m
+inst mangle_test::{impl#9}::m<3>
+inst mangle_test::{impl#9}::m<0>
+inst mangle_test::{impl#10}::gm
+inst mangle_test::{impl#11}::gm<u8>
+inst mangle_test::{impl#12}::wa
+inst mangle_test::{impl#13}::dm
+inst mangle_test::{impl#13}::by_val
+inst mangle_test::{impl#14}::dm
+inst mangle_test::{impl#14}::by_val
+inst mangle_test::{impl#18}::inherent
+inst mangle_test::{impl#15}::nested<u8>
+inst mangle_test::{impl#15}::nested<i64>
+inst mangle_test::{impl#15}::nested::inner
+inst mangle_test::{impl#16}::len<2>
+inst mangle_test::{impl#16}::len::inner_arr
+inst mangle_test::{impl#17}::m<core::iter::sources::empty::Empty<u8>>
+inst mangle_test::{impl#17}::m::inner_proj
+inst mangle_test::{impl#19}::far_impl
+inst mangle_test::outer_impl::{impl#0}::m
+inst mangle_test::outer_impl::{impl#1}::own
+inst mangle_test::{impl#0}::drop
+
+# ================================================================ instances: closures
+
+inst mangle_test::g<mangle_test::roots_closures::{closure#0}>
+inst mangle_test::g<mangle_test::roots_closures::{closure#1}>
+inst mangle_test::g<mangle_test::roots_closures::{closure#2}>
+inst mangle_test::roots_closures::{closure#0}
+inst mangle_test::roots_closures::{closure#1}
+inst mangle_test::roots_closures::{closure#3}
+inst mangle_test::roots_closures::{closure#4}
+inst mangle_test::roots_closures::{closure#5}
+inst mangle_test::roots_closures::{closure#6}
+inst mangle_test::roots_closures::{closure#7}
+inst mangle_test::call_fn<mangle_test::roots_closures::{closure#3}>
+inst mangle_test::call_fn_mut<mangle_test::roots_closures::{closure#4}>
+inst mangle_test::call_fn_once<mangle_test::roots_closures::{closure#5}>
+inst mangle_test::call_fn_once<mangle_test::roots_closures::{closure#6}>
+inst mangle_test::call_fn1<mangle_test::roots_closures::{closure#7}>
+inst mangle_test::call_fn1<mangle_test::f1>
+inst mangle_test::gen_closure<u8>
+inst mangle_test::gen_closure<(u8, i8)>
+inst mangle_test::gen_closure::{closure#0}<u8>
+inst mangle_test::gen_closure::{closure#1}<u8>
+inst mangle_test::gen_closure::{closure#0}<(u8, i8)>
+inst mangle_test::gen_closure::{closure#1}<(u8, i8)>
+
+# ================================================================ instances: shims
+
+inst reify mangle_test::tc
+inst reify mangle_test::Dy::dm<dyn mangle_test::Dy>
+inst vtable core::ops::function::FnOnce::call_once<mangle_test::vtable_shim::{closure#0}, ()>
+inst mangle_test::vtable_shim::{closure#0}
+inst mangle_test::call_fn<fn()>
+inst mangle_test::call_fn_mut<fn()>
+inst mangle_test::call_fn_once<fn()>
+inst mangle_test::call_fn1<fn(u8) -> u8>
+inst fnptr core::ops::function::Fn::call<fn(), ()>
+inst fnptr core::ops::function::FnMut::call_mut<fn(), ()>
+inst fnptr core::ops::function::FnOnce::call_once<fn(), ()>
+inst fnptr core::ops::function::Fn::call<fn(u8) -> u8, (u8,)>
+inst fnptr core::ops::function::FnMut::call_mut<fn(u8) -> u8, (u8,)>
+inst fnptr core::ops::function::FnOnce::call_once<fn(u8) -> u8, (u8,)>
+inst vtable core::ops::function::FnOnce::call_once<fn(u8) -> u8, (u8,)>
+inst fnptr core::ops::function::Fn::call<mangle_test::f1, (u8,)>
+inst mangle_test::cl<(u8, u16)>
+inst mangle_test::cl<[u8; 4]>
+inst mangle_test::cl<mangle_test::clone_shims::{closure#0}>
+inst mangle_test::cl<(u8, alloc::string::String)>
+inst mangle_test::cl<[alloc::string::String; 2]>
+inst mangle_test::cl<fn(u8) -> u8>
+inst clone core::clone::Clone::clone<(u8, u16)>
+inst clone core::clone::Clone::clone<mangle_test::clone_shims::{closure#0}>
+inst clone core::clone::Clone::clone<(u8, alloc::string::String)>
+inst clone core::clone::Clone::clone<fn(u8) -> u8>
+inst core::array::{impl#20}::clone<u8, 4>
+inst core::array::{impl#20}::clone<alloc::string::String, 2>
+inst mangle_test::dr<mangle_test::HasDrop>
+inst mangle_test::dr<mangle_test::W<mangle_test::HasDrop>>
+inst mangle_test::dr<(mangle_test::HasDrop, alloc::string::String)>
+inst mangle_test::dr<[mangle_test::HasDrop; 2]>
+inst mangle_test::dr<mangle_test::En<mangle_test::HasDrop>>
+inst mangle_test::dr<core::option::Option<alloc::vec::Vec<mangle_test::HasDrop>>>
+inst mangle_test::dr<alloc::boxed::Box<dyn core::any::Any>>
+inst mangle_test::dr<mangle_test::drops::{closure#0}>
+inst drop core::ptr::drop_glue<mangle_test::HasDrop>
+inst drop core::ptr::drop_glue<mangle_test::W<mangle_test::HasDrop>>
+inst drop core::ptr::drop_glue<(mangle_test::HasDrop, alloc::string::String)>
+inst drop core::ptr::drop_glue<(u8, alloc::string::String)>
+inst drop core::ptr::drop_glue<[mangle_test::HasDrop; 2]>
+inst drop core::ptr::drop_glue<[mangle_test::HasDrop]>
+inst drop core::ptr::drop_glue<[alloc::string::String; 2]>
+inst drop core::ptr::drop_glue<[alloc::string::String]>
+inst drop core::ptr::drop_glue<mangle_test::En<mangle_test::HasDrop>>
+inst drop core::ptr::drop_glue<core::option::Option<alloc::vec::Vec<mangle_test::HasDrop>>>
+inst drop core::ptr::drop_glue<alloc::boxed::Box<dyn core::any::Any>>
+inst drop core::ptr::drop_glue<dyn core::any::Any>
+inst drop core::ptr::drop_glue<alloc::raw_vec::RawVec<mangle_test::HasDrop>>
+inst drop core::ptr::drop_glue<alloc::raw_vec::RawVec<u8>>
+inst drop core::ptr::drop_glue<alloc::string::String>
+inst drop core::ptr::drop_glue<alloc::vec::Vec<mangle_test::HasDrop>>
+inst drop core::ptr::drop_glue<alloc::vec::Vec<u8>>
+inst drop core::ptr::drop_glue<core::array::Guard<alloc::string::String>>
+inst drop core::ptr::drop_glue<mangle_test::drops::{closure#0}>
+inst drop core::ptr::drop_glue<mangle_test::vtable_shim::{closure#0}>
+inst core::mem::drop<mangle_test::HasDrop>
+inst core::mem::drop<mangle_test::W<mangle_test::HasDrop>>
+inst core::mem::drop<(mangle_test::HasDrop, alloc::string::String)>
+inst core::mem::drop<[mangle_test::HasDrop; 2]>
+inst core::mem::drop<mangle_test::En<mangle_test::HasDrop>>
+inst core::mem::drop<core::option::Option<alloc::vec::Vec<mangle_test::HasDrop>>>
+inst core::mem::drop<alloc::boxed::Box<dyn core::any::Any>>
+inst core::mem::drop<alloc::string::String>
+inst core::mem::drop<mangle_test::drops::{closure#0}>
+
+# ================================================================ instances: coroutines
+
+inst mangle_test::af
+inst mangle_test::af::{closure#0}
+inst mangle_test::ag<u16>
+inst mangle_test::ag<mangle_test::W<u8>>
+inst mangle_test::ag::{closure#0}<u16>
+inst mangle_test::ag::{closure#0}<mangle_test::W<u8>>
+inst mangle_test::call_async_once<mangle_test::roots_coroutines::{closure#2}>
+inst mangle_test::call_async_once::{closure#0}<mangle_test::roots_coroutines::{closure#2}>
+inst mangle_test::roots_coroutines::{closure#0}
+inst mangle_test::roots_coroutines::{closure#1}
+inst mangle_test::roots_coroutines::{closure#2}
+inst mangle_test::roots_coroutines::{closure#2}::{closure#0}<|i16>
+inst mangle_test::roots_coroutines::{closure#2}::{synthetic#0}
+inst by_ref mangle_test::roots_coroutines::{closure#2}
+inst mangle_test::roots_coroutines::{closure#3}
+inst core::future::into_future::{impl#0}::into_future<mangle_test::roots_coroutines::{closure#2}::{closure#0}<|i32>>
+inst core::ops::deref::{impl#3}::deref_mut<mangle_test::af::{closure#0}>
+inst core::ops::deref::{impl#3}::deref_mut<mangle_test::ag::{closure#0}<u16>>
+inst core::ops::deref::{impl#3}::deref_mut<mangle_test::ag::{closure#0}<mangle_test::W<u8>>>
+inst core::ops::deref::{impl#3}::deref_mut<mangle_test::call_async_once::{closure#0}<mangle_test::roots_coroutines::{closure#2}>>
+inst core::ops::deref::{impl#3}::deref_mut<mangle_test::roots_coroutines::{closure#2}::{closure#0}<|i16>>
+inst core::ops::deref::{impl#3}::deref_mut<mangle_test::roots_coroutines::{closure#3}>
+inst core::pin::pin_new_unchecked_in_helper<mangle_test::af::{closure#0}>
+inst core::pin::pin_new_unchecked_in_helper<mangle_test::ag::{closure#0}<u16>>
+inst core::pin::pin_new_unchecked_in_helper<mangle_test::ag::{closure#0}<mangle_test::W<u8>>>
+inst core::pin::pin_new_unchecked_in_helper<mangle_test::call_async_once::{closure#0}<mangle_test::roots_coroutines::{closure#2}>>
+inst core::pin::pin_new_unchecked_in_helper<mangle_test::roots_coroutines::{closure#2}::{closure#0}<|i16>>
+inst core::pin::pin_new_unchecked_in_helper<mangle_test::roots_coroutines::{closure#3}>
+inst drop core::ptr::drop_glue<mangle_test::af::{closure#0}>
+inst drop core::ptr::drop_glue<mangle_test::ag::{closure#0}<u16>>
+inst drop core::ptr::drop_glue<mangle_test::ag::{closure#0}<mangle_test::W<u8>>>
+inst drop core::ptr::drop_glue<mangle_test::call_async_once::{closure#0}<mangle_test::roots_coroutines::{closure#2}>>
+inst drop core::ptr::drop_glue<mangle_test::roots_coroutines::{closure#0}>
+inst drop core::ptr::drop_glue<mangle_test::roots_coroutines::{closure#1}>
+inst drop core::ptr::drop_glue<mangle_test::roots_coroutines::{closure#2}::{closure#0}<|i16>>
+inst drop core::ptr::drop_glue<mangle_test::roots_coroutines::{closure#2}::{closure#0}<|i32>>
+inst drop core::ptr::drop_glue<mangle_test::roots_coroutines::{closure#3}>
+inst drop core::ptr::drop_glue<core::pin::PinMacroHelper<mangle_test::af::{closure#0}>>
+inst drop core::ptr::drop_glue<core::pin::PinMacroHelper<mangle_test::ag::{closure#0}<u16>>>
+inst drop core::ptr::drop_glue<core::pin::PinMacroHelper<mangle_test::ag::{closure#0}<mangle_test::W<u8>>>>
+inst drop core::ptr::drop_glue<core::pin::PinMacroHelper<mangle_test::call_async_once::{closure#0}<mangle_test::roots_coroutines::{closure#2}>>>
+inst drop core::ptr::drop_glue<core::pin::PinMacroHelper<mangle_test::roots_coroutines::{closure#2}::{closure#0}<|i16>>>
+inst drop core::ptr::drop_glue<core::pin::PinMacroHelper<mangle_test::roots_coroutines::{closure#3}>>
+
+# ================================================================ instances: nested items, names
+
+inst mangle_test::outer
+inst mangle_test::outer::bar
+inst mangle_test::outer::bar#1
+inst mangle_test::outer::bar#2
+inst mangle_test::outer_impl
+inst mangle_test::names
+inst mangle_test::m1::m2::deep
+inst mangle_test::m1::_under
+inst mangle_test::match::fn
+inst mangle_test::日本::東京
+inst mangle_test::grüße
+
+# ================================================================ instances: roots and plain fns
+
+inst mangle_test::roots_consts
+inst mangle_test::roots_prims
+inst mangle_test::roots_compound
+inst mangle_test::roots_fn_types
+inst mangle_test::roots_backrefs
+inst mangle_test::roots_traits
+inst mangle_test::roots_closures
+inst mangle_test::roots_coroutines
+inst mangle_test::f0
+inst mangle_test::f1
+inst mangle_test::tc
+inst mangle_test::reify_tc
+inst mangle_test::reify_virtual
+inst mangle_test::vtable_shim
+inst mangle_test::fnptr_shims
+inst mangle_test::box_dyn_fn
+inst mangle_test::clone_shims
+inst mangle_test::drops
+inst mangle_test::call_foreign
+inst mangle_test::call_internal
+inst mangle_test::use_inl
+inst mangle_test::inl
+
+# ================================================================ instances: statics and fixed names
+
+inst mangle_test::ST
+inst mangle_test::STM
+inst mangle_test::NSM
+inst mangle_test::NSM::{nested#0}
+inst mangle_test::nm_fn
+inst mangle_test::NM_STATIC
+inst mangle_test::en
+inst mangle_test::{extern#1}::renamed
+inst mangle_test::{extern#1}::plain_c
+inst mangle_test::{extern#1}::C_STATIC
+inst mangle_test::internal_fn
+inst mangle_test::{extern#2}::__gorustc_internal_decl
+inst alloc::alloc::{extern#0}::__rust_alloc
+inst alloc::alloc::{extern#0}::__rust_alloc_zeroed
+inst alloc::alloc::{extern#0}::__rust_dealloc
+inst alloc::alloc::{extern#0}::__rust_no_alloc_shim_is_unstable_v2
+
+# ================================================================ instances: core and alloc
+
+inst core::any::{impl#0}::type_id<u8>
+inst core::iter::sources::empty::empty<u8>
+inst core::ptr::non_null::{impl#3}::new_unchecked::precondition_check
+inst core::alloc::layout::{impl#0}::from_size_align_unchecked::precondition_check
+inst core::alloc::layout::{impl#0}::from_size_alignment_unchecked::precondition_check
+inst core::mem::alignment::{impl#0}::new_unchecked::precondition_check
+inst core::num::{impl#11}::unchecked_add::precondition_check
+inst core::num::{impl#11}::unchecked_mul::precondition_check
+inst core::slice::index::{impl#2}::get_unchecked_mut::precondition_check
+inst core::slice::index::{impl#4}::get_unchecked_mut::precondition_check
+inst core::task::wake::{impl#2}::from_waker
+inst core::task::wake::{impl#8}::noop
+inst core::task::wake::{impl#0}::NOOP::VTABLE::{closure#0}
+inst core::task::wake::{impl#0}::NOOP::VTABLE::{closure#1}
+inst core::task::wake::{impl#0}::NOOP::VTABLE::{closure#2}
+inst core::task::wake::{impl#0}::NOOP::VTABLE::{closure#3}
+inst once core::ops::function::FnOnce::call_once<core::task::wake::{impl#0}::NOOP::VTABLE::{closure#0}, (*const (),)>
+inst once core::ops::function::FnOnce::call_once<core::task::wake::{impl#0}::NOOP::VTABLE::{closure#1}, (*const (),)>
+inst once core::ops::function::FnOnce::call_once<core::task::wake::{impl#0}::NOOP::VTABLE::{closure#2}, (*const (),)>
+inst once core::ops::function::FnOnce::call_once<core::task::wake::{impl#0}::NOOP::VTABLE::{closure#3}, (*const (),)>
+inst core::array::{impl#24}::as_slice<u8, 2>
+inst core::array::{impl#22}::clone<alloc::string::String, 2>
+inst core::array::{impl#22}::clone::{closure#0}<alloc::string::String, 2>
+inst core::array::{impl#23}::clone<u8, 4>
+inst core::array::{impl#26}::drop<alloc::string::String>
+inst core::ops::try_trait::{impl#0}::wrap_mut_1::{closure#0}<alloc::string::String, usize, core::array::{impl#22}::clone::{closure#0}<alloc::string::String, 2>>
+inst core::ops::try_trait::{impl#1}::from_output<[alloc::string::String; 2]>
+inst core::ops::try_trait::{impl#1}::branch<alloc::string::String>
+inst core::ops::try_trait::{impl#2}::from_residual<[alloc::string::String; 2]>
+inst core::array::try_from_fn<core::ops::try_trait::NeverShortCircuit<alloc::string::String>, 2, core::ops::try_trait::{impl#0}::wrap_mut_1::{closure#0}<alloc::string::String, usize, core::array::{impl#22}::clone::{closure#0}<alloc::string::String, 2>>>
+inst core::array::try_from_fn_erased<core::ops::try_trait::NeverShortCircuit<alloc::string::String>, core::ops::try_trait::{impl#0}::wrap_mut_1::{closure#0}<alloc::string::String, usize, core::array::{impl#22}::clone::{closure#0}<alloc::string::String, 2>>>
+inst core::panicking::panic_in_cleanup
+inst core::panicking::panic_nounwind_fmt
+inst core::panicking::panic_const::panic_const_add_overflow
+inst core::panicking::panic_const::panic_const_async_fn_resumed
+inst core::panicking::panic_const::panic_const_async_fn_resumed_panic
+inst core::panicking::panic_const::panic_const_coroutine_resumed
+inst alloc::alloc::handle_alloc_error
+inst alloc::alloc::{impl#2}::alloc_impl_runtime
+inst alloc::alloc::{impl#3}::deallocate
+inst alloc::boxed::box_new_uninit
+inst alloc::boxed::{impl#19}::drop<dyn core::any::Any, alloc::alloc::Global>
+inst alloc::raw_vec::{impl#6}::drop<mangle_test::HasDrop, alloc::alloc::Global>
+inst alloc::raw_vec::{impl#6}::drop<u8, alloc::alloc::Global>
+inst alloc::raw_vec::{impl#7}::current_memory<alloc::alloc::Global>
+inst alloc::raw_vec::{impl#8}::deallocate<alloc::alloc::Global>
+inst alloc::string::{impl#0}::new
+inst alloc::string::{impl#0}::len
+inst alloc::string::{impl#6}::clone
+inst alloc::vec::{impl#0}::new<mangle_test::HasDrop>
+inst alloc::vec::{impl#27}::drop<mangle_test::HasDrop, alloc::alloc::Global>
+inst alloc::vec::{impl#27}::drop<u8, alloc::alloc::Global>
+
+# ================================================================ instances: deep nesting (backreferences)
+
+inst mangle_test::roots_deep
+inst mangle_test::p<mangle_test::W<mangle_test::W<mangle_test::W<mangle_test::W<mangle_test::W<mangle_test::W<mangle_test::W<mangle_test::W<u8>>>>>>>>>
+inst mangle_test::p<(mangle_test::W<mangle_test::W<u8>>, mangle_test::W<mangle_test::W<u8>>, mangle_test::W<mangle_test::W<mangle_test::W<u8>>>, mangle_test::W<mangle_test::W<mangle_test::W<u8>>>)>
+inst mangle_test::p<mangle_test::T3<mangle_test::W<u8>, mangle_test::T3<mangle_test::W<u8>, mangle_test::W<i8>, u8>, mangle_test::T3<mangle_test::T3<mangle_test::W<u8>, mangle_test::W<i8>, u8>, mangle_test::W<u8>, mangle_test::W<i8>>>>
+inst mangle_test::p<core::option::Option<core::result::Result<alloc::vec::Vec<alloc::boxed::Box<[mangle_test::W<(u8, u8)>]>>, mangle_test::W<alloc::vec::Vec<alloc::boxed::Box<[mangle_test::W<(u8, u8)>]>>>>>>
+inst mangle_test::p<fn(fn(fn(mangle_test::W<u8>) -> mangle_test::W<u8>) -> mangle_test::W<u8>) -> fn(mangle_test::W<u8>) -> mangle_test::W<u8>>
+inst mangle_test::p<[[[[mangle_test::W<u8>; 2]; 3]; 2]; 3]>
+inst mangle_test::p<(&&&mangle_test::W<u8>, &&mangle_test::W<u8>, &mangle_test::W<u8>, mangle_test::W<u8>, &mut &&mangle_test::W<u8>)>
+inst mangle_test::p<mangle_test::En<(mangle_test::En<mangle_test::W<u8>>, mangle_test::En<(mangle_test::En<mangle_test::W<u8>>, u8)>)>>
+inst mangle_test::p<mangle_test::Pair<mangle_test::Pair<mangle_test::Pair<u8>>, mangle_test::Pair<mangle_test::Pair<u8>, mangle_test::Pair<u8>>>>
+inst mangle_test::p<alloc::vec::Vec<(alloc::string::String, alloc::vec::Vec<(alloc::string::String, alloc::vec::Vec<(alloc::string::String, alloc::vec::Vec<alloc::string::String>)>)>)>>
+inst mangle_test::p<alloc::collections::btree::map::BTreeMap<alloc::vec::Vec<alloc::string::String>, alloc::collections::btree::map::BTreeMap<alloc::string::String, alloc::vec::Vec<alloc::vec::Vec<alloc::string::String>>>>>
+inst mangle_test::p<(dyn core::ops::function::Fn<(mangle_test::W<u8>,), Output = mangle_test::W<mangle_test::W<u8>>>,)>
+inst mangle_test::p<alloc::boxed::Box<dyn core::ops::function::Fn<(alloc::vec::Vec<mangle_test::W<u8>>,), Output = alloc::vec::Vec<mangle_test::W<u8>>>>>
+inst mangle_test::p<(*const *const *mut mangle_test::W<u8>, *mut *const *mut mangle_test::W<u8>)>
+inst mangle_test::p<mangle_test::W<(mangle_test::W<(mangle_test::W<(u8,)>,)>,)>>
+inst mangle_test::p<(mangle_test::Arr<1>, mangle_test::W<mangle_test::Arr<1>>, mangle_test::W<mangle_test::W<mangle_test::Arr<1>>>, [mangle_test::Arr<1>; 1])>
+inst mangle_test::p<core::cell::Cell<core::option::Option<core::cell::Cell<core::option::Option<mangle_test::W<u8>>>>>>
+inst mangle_test::p<(mangle_test::m1::m2::Deep, mangle_test::W<mangle_test::m1::m2::Deep>, mangle_test::W<mangle_test::W<mangle_test::m1::m2::Deep>>, (mangle_test::m1::m2::Deep,))>
+inst mangle_test::p<core::result::Result<core::result::Result<core::result::Result<u8, mangle_test::W<u8>>, mangle_test::W<u8>>, core::result::Result<u8, mangle_test::W<u8>>>>
+inst mangle_test::p<mangle_test::T3<fn(u8) -> u8, [fn(u8) -> u8; 2], (fn(u8) -> u8, &dyn core::ops::function::Fn<(u8,), Output = u8>)>>
+inst mangle_test::p<core::option::Option<&dyn core::iter::traits::iterator::Iterator<Item = mangle_test::W<u8>> + core::marker::Send>>
+inst mangle_test::two<mangle_test::W<mangle_test::W<mangle_test::W<mangle_test::W<u8>>>>, mangle_test::W<mangle_test::W<mangle_test::W<mangle_test::W<mangle_test::W<u8>>>>>>
+inst mangle_test::p<(u128, i128, (u128, (i128, (u128, (i128, mangle_test::W<(u128, i128)>)))))>
+inst mangle_test::p<(mangle_test::m1::m2::Deep, mangle_test::日本::Ünï, alloc::collections::btree::map::BTreeMap<u8, u8>, alloc::collections::btree::map::BTreeMap<u8, u8>, mangle_test::m1::m2::Deep, mangle_test::日本::Ünï, mangle_test::T3<alloc::collections::btree::map::BTreeMap<u8, u8>, mangle_test::m1::m2::Deep, mangle_test::日本::Ünï>)>
+inst mangle_test::p<mangle_test::T3<mangle_test::T3<mangle_test::T3<mangle_test::T3<u8, u8, u8>, mangle_test::T3<u8, u8, u8>, mangle_test::T3<u8, u8, u8>>, mangle_test::T3<mangle_test::T3<u8, u8, u8>, mangle_test::T3<u8, u8, u8>, mangle_test::T3<u8, u8, u8>>, u8>, mangle_test::T3<mangle_test::T3<mangle_test::T3<u8, u8, u8>, mangle_test::T3<u8, u8, u8>, mangle_test::T3<u8, u8, u8>>, u8, u8>, mangle_test::T3<u8, u8, u8>>>

@@ -1,0 +1,5 @@
+	
+::f	Block Expr Block Expr Block Expr Expr Stmt Stmt Stmt Expr Expr Ty PathSegment
+::std	
+::{use#0}	PathSegment PathSegment PathSegment
+::{use#1}	PathSegment PathSegment PathSegment

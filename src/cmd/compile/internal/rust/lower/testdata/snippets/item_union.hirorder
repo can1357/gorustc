@@ -1,0 +1,5 @@
+	
+::U	Ty PathSegment FieldDef Ty PathSegment FieldDef
+::V	PathSegment TraitRef WherePredicate PathSegment Ty GenericParam Ty PathSegment FieldDef Ty PathSegment AnonConst Expr ConstArg Ty FieldDef
+::std	
+::{use#0}	PathSegment PathSegment PathSegment

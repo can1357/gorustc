@@ -1,0 +1,12 @@
+// MIR for `empty::promoted[0]` before ImpossibleClauses
+
+const empty::promoted[0]: &mut [i32; 0] = {
+    let mut _0: &mut [i32; 0];
+    let mut _1: [i32; 0];
+
+    bb0: {
+        _1 = [];
+        _0 = &mut _1;
+        return;
+    }
+}

@@ -1,0 +1,17 @@
+#![feature(prelude_import)]
+#![feature(contracts)]
+#![allow(incomplete_features)]
+extern crate std;
+#[prelude_import]
+use std::prelude::rust_2024::*;
+fn inc(x: i32)
+    -> i32 rustc_requires(|| x > 0)rustc_ensures({ |ret: &i32| *ret > x }) {
+    if x > 100 { return x * 2; }
+    x + 1
+}
+fn q(v: Option<u8>)
+    -> Option<u8> rustc_ensures({ |r: &Option<u8>| r.is_some() }) {
+    let w = v?;
+    Some(w)
+}
+fn only_pre(n: u32) -> u32 rustc_requires(|| n != 0) { 10 / n }

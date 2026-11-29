@@ -1,0 +1,40 @@
+// MIR for `static_drop` before ElaborateDrops
+
+fn static_drop() -> () {
+    let mut _0: ();
+    let _1: S;
+    scope 1 {
+        debug _a => _1;
+        let _2: S;
+        scope 2 {
+            debug _b => _2;
+        }
+    }
+
+    bb0: {
+        StorageLive(_1);
+        _1 = S(const 1_i32);
+        StorageLive(_2);
+        _2 = S(const 2_i32);
+        _0 = const ();
+        drop(_2) -> [return: bb1, unwind: bb3];
+    }
+
+    bb1: {
+        StorageDead(_2);
+        drop(_1) -> [return: bb2, unwind continue];
+    }
+
+    bb2: {
+        StorageDead(_1);
+        return;
+    }
+
+    bb3 (cleanup): {
+        drop(_1) -> [return: bb4, unwind terminate(cleanup)];
+    }
+
+    bb4 (cleanup): {
+        resume;
+    }
+}

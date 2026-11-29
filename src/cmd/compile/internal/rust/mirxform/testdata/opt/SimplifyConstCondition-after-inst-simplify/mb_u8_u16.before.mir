@@ -1,0 +1,46 @@
+// MIR for `mb_u8_u16` before SimplifyConstCondition-after-inst-simplify
+
+fn mb_u8_u16(_1: u8) -> u16 {
+    debug x => _1;
+    let mut _0: u16;
+    let mut _2: !;
+    scope 1 (inlined #[track_caller] unreachable_unchecked) {
+        let _3: ();
+        scope 2 (inlined ub_checks::check_language_ub) {
+            scope 3 (inlined ub_checks::check_language_ub::runtime) {
+            }
+        }
+    }
+
+    bb0: {
+        switchInt(copy _1) -> [0: bb4, 1: bb3, 200: bb2, otherwise: bb1];
+    }
+
+    bb1: {
+        assume(const false);
+        _3 = unreachable_unchecked::precondition_check() -> [return: bb6, unwind unreachable];
+    }
+
+    bb2: {
+        _0 = const 200_u16;
+        goto -> bb5;
+    }
+
+    bb3: {
+        _0 = const 1_u16;
+        goto -> bb5;
+    }
+
+    bb4: {
+        _0 = const 0_u16;
+        goto -> bb5;
+    }
+
+    bb5: {
+        return;
+    }
+
+    bb6: {
+        unreachable;
+    }
+}

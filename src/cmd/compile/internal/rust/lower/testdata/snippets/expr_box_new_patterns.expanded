@@ -1,0 +1,5 @@
+#![feature(prelude_import)]
+extern crate std;
+#[prelude_import]
+use std::prelude::rust_2024::*;
+fn f(b: Box<Option<i32>>) -> i32 { match *b { Some(x) => x, None => 0, } }

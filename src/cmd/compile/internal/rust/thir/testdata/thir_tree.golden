@@ -1,0 +1,1639 @@
+params: [
+    Param {
+        ty: i32
+        ty_span: Some(2..3)
+        self_kind: None
+        hir_id: Some(HirId(0:10.1))
+        param: Some( 
+            Pat {
+                ty: i32
+                span: 1..2
+                kind: PatKind {
+                    Binding {
+                        name: "arg"
+                        mode: BindingMode(No, Not)
+                        var: LocalVarId(HirId(0:10.1))
+                        ty: i32
+                        is_primary: true
+                        is_shorthand: false
+                        subpattern: None
+                    }
+                }
+            }
+        )
+    }
+    Param {
+        ty: ()
+        ty_span: None
+        self_kind: None
+        hir_id: None
+        param: None
+    }
+]
+body:
+    Expr {
+        ty: ()
+        temp_scope_id: 184
+        span: 184..185
+        kind: 
+            Block {
+                targeted_by_break: false
+                span: 183..184
+                region_scope: Node(182)
+                safety_mode: Safe
+                stmts: [
+                    Stmt {
+                        kind: Expr {
+                            scope: Node(13)
+                            expr:
+                                Expr {
+                                    ty: ()
+                                    temp_scope_id: 12
+                                    span: 12..13
+                                    kind: 
+                                        Scope {
+                                            region_scope: Destruction(10)
+                                            hir_id: HirId(0:10.11)
+                                            value:
+                                                Expr {
+                                                    ty: ()
+                                                    temp_scope_id: 9
+                                                    span: 9..10
+                                                    kind: 
+                                                        Tuple {
+                                                            fields: [
+                                                            ]
+                                                        }
+                                                }
+                                        }
+                                }
+                        }
+                    }
+                    Stmt {
+                        kind: Expr {
+                            scope: Node(22)
+                            expr:
+                                Expr {
+                                    ty: ()
+                                    temp_scope_id: 21
+                                    span: 21..22
+                                    kind: 
+                                        If {
+                                            if_then_scope: IfThen(20)
+                                            cond:
+                                                Expr {
+                                                    ty: bool
+                                                    temp_scope_id: 1
+                                                    span: 1..2
+                                                    kind: 
+                                                        Literal( lit: Spanned { node: Bool(true), span: 0..0 }, neg: false)
+
+                                                }
+                                            then:
+                                                Expr {
+                                                    ty: ()
+                                                    temp_scope_id: 16
+                                                    span: 16..17
+                                                    kind: 
+                                                        Block {
+                                                            targeted_by_break: false
+                                                            span: 15..16
+                                                            region_scope: Node(14)
+                                                            safety_mode: Safe
+                                                            stmts: []
+                                                            expr: []
+                                                        }
+                                                }
+                                            else:
+                                                Expr {
+                                                    ty: ()
+                                                    temp_scope_id: 19
+                                                    span: 19..20
+                                                    kind: 
+                                                        Block {
+                                                            targeted_by_break: false
+                                                            span: 18..19
+                                                            region_scope: Node(17)
+                                                            safety_mode: Safe
+                                                            stmts: []
+                                                            expr: []
+                                                        }
+                                                }
+                                        }
+                                }
+                        }
+                    }
+                    Stmt {
+                        kind: Expr {
+                            scope: Node(28)
+                            expr:
+                                Expr {
+                                    ty: ()
+                                    temp_scope_id: 27
+                                    span: 27..28
+                                    kind: 
+                                        Call {
+                                            ty: fn item {DefId(0:30)}
+                                            from_hir_call: true
+                                            fn_span: 26..27
+                                            fun:
+                                                Expr {
+                                                    ty: fn item {DefId(0:30)}
+                                                    temp_scope_id: 23
+                                                    span: 23..24
+                                                    kind: 
+                                                        ZstLiteral(user_ty: None)
+                                                }
+                                            args: [
+                                                Expr {
+                                                    ty: i32
+                                                    temp_scope_id: 24
+                                                    span: 24..25
+                                                    kind: 
+                                                        Literal( lit: Spanned { node: Int(Pu128(7), Unsuffixed), span: 0..0 }, neg: false)
+
+                                                }
+                                                Expr {
+                                                    ty: i32
+                                                    temp_scope_id: 25
+                                                    span: 25..26
+                                                    kind: 
+                                                        Literal( lit: Spanned { node: Int(Pu128(7), Unsuffixed), span: 0..0 }, neg: false)
+
+                                                }
+                                            ]
+                                        }
+                                }
+                        }
+                    }
+                    Stmt {
+                        kind: Expr {
+                            scope: Node(32)
+                            expr:
+                                Expr {
+                                    ty: i32
+                                    temp_scope_id: 31
+                                    span: 31..32
+                                    kind: 
+                                        ByUse {
+                                            expr:
+                                                Expr {
+                                                    ty: i32
+                                                    temp_scope_id: 29
+                                                    span: 29..30
+                                                    kind: 
+                                                        Literal( lit: Spanned { node: Int(Pu128(7), Unsuffixed), span: 0..0 }, neg: false)
+
+                                                }
+                                            span: 30..31
+                                        }
+                                }
+                        }
+                    }
+                    Stmt {
+                        kind: Expr {
+                            scope: Node(35)
+                            expr:
+                                Expr {
+                                    ty: i32
+                                    temp_scope_id: 34
+                                    span: 34..35
+                                    kind: 
+                                        Deref {
+                                            Expr {
+                                                ty: &i32
+                                                temp_scope_id: 33
+                                                span: 33..34
+                                                kind: 
+                                                    StaticRef {
+                                                        def_id: DefId(0:31)
+                                                        ty: &i32
+                                                    }
+                                            }
+                                        }
+                                }
+                        }
+                    }
+                    Stmt {
+                        kind: Expr {
+                            scope: Node(39)
+                            expr:
+                                Expr {
+                                    ty: i32
+                                    temp_scope_id: 38
+                                    span: 38..39
+                                    kind: 
+                                        Binary {
+                                            op: Shl
+                                            lhs:
+                                                Expr {
+                                                    ty: i32
+                                                    temp_scope_id: 36
+                                                    span: 36..37
+                                                    kind: 
+                                                        Literal( lit: Spanned { node: Int(Pu128(7), Unsuffixed), span: 0..0 }, neg: false)
+
+                                                }
+                                            rhs:
+                                                Expr {
+                                                    ty: i32
+                                                    temp_scope_id: 37
+                                                    span: 37..38
+                                                    kind: 
+                                                        Literal( lit: Spanned { node: Int(Pu128(7), Unsuffixed), span: 0..0 }, neg: false)
+
+                                                }
+                                        }
+                                }
+                        }
+                    }
+                    Stmt {
+                        kind: Expr {
+                            scope: Node(41)
+                            expr:
+                                Expr {
+                                    ty: bool
+                                    temp_scope_id: 40
+                                    span: 40..41
+                                    kind: 
+                                        LogicalOp {
+                                            op: Or
+                                            lhs:
+                                                Expr {
+                                                    ty: bool
+                                                    temp_scope_id: 1
+                                                    span: 1..2
+                                                    kind: 
+                                                        Literal( lit: Spanned { node: Bool(true), span: 0..0 }, neg: false)
+
+                                                }
+                                            rhs:
+                                                Expr {
+                                                    ty: bool
+                                                    temp_scope_id: 1
+                                                    span: 1..2
+                                                    kind: 
+                                                        Literal( lit: Spanned { node: Bool(true), span: 0..0 }, neg: false)
+
+                                                }
+                                        }
+                                }
+                        }
+                    }
+                    Stmt {
+                        kind: Expr {
+                            scope: Node(44)
+                            expr:
+                                Expr {
+                                    ty: i32
+                                    temp_scope_id: 43
+                                    span: 43..44
+                                    kind: 
+                                        Unary {
+                                            op: Neg
+                                            arg:
+                                                Expr {
+                                                    ty: i32
+                                                    temp_scope_id: 42
+                                                    span: 42..43
+                                                    kind: 
+                                                        Literal( lit: Spanned { node: Int(Pu128(7), Unsuffixed), span: 0..0 }, neg: false)
+
+                                                }
+                                        }
+                                }
+                        }
+                    }
+                    Stmt {
+                        kind: Expr {
+                            scope: Node(47)
+                            expr:
+                                Expr {
+                                    ty: i64
+                                    temp_scope_id: 46
+                                    span: 46..47
+                                    kind: 
+                                        Cast {
+                                            source:
+                                                Expr {
+                                                    ty: i32
+                                                    temp_scope_id: 45
+                                                    span: 45..46
+                                                    kind: 
+                                                        Literal( lit: Spanned { node: Int(Pu128(7), Unsuffixed), span: 0..0 }, neg: false)
+
+                                                }
+                                        }
+                                }
+                        }
+                    }
+                    Stmt {
+                        kind: Expr {
+                            scope: Node(50)
+                            expr:
+                                Expr {
+                                    ty: i32
+                                    temp_scope_id: 49
+                                    span: 49..50
+                                    kind: 
+                                        ValueExpr {
+                                            source:
+                                                Expr {
+                                                    ty: i32
+                                                    temp_scope_id: 48
+                                                    span: 48..49
+                                                    kind: 
+                                                        Literal( lit: Spanned { node: Int(Pu128(7), Unsuffixed), span: 0..0 }, neg: false)
+
+                                                }
+                                        }
+                                }
+                        }
+                    }
+                    Stmt {
+                        kind: Expr {
+                            scope: Node(53)
+                            expr:
+                                Expr {
+                                    ty: i32
+                                    temp_scope_id: 52
+                                    span: 52..53
+                                    kind: 
+                                        NeverToAny {
+                                            source:
+                                                Expr {
+                                                    ty: !
+                                                    temp_scope_id: 51
+                                                    span: 51..52
+                                                    kind: 
+                                                        Return {
+                                                            value:
+                                                        }
+                                                }
+                                        }
+                                }
+                        }
+                    }
+                    Stmt {
+                        kind: Expr {
+                            scope: Node(55)
+                            expr:
+                                Expr {
+                                    ty: ()
+                                    temp_scope_id: 54
+                                    span: 54..55
+                                    kind: 
+                                        Pointer {
+                                            cast: ReifyFnPointer(Safe)
+                                            is_from_as_cast: true
+                                            source:
+                                                Expr {
+                                                    ty: fn item {DefId(0:30)}
+                                                    temp_scope_id: 23
+                                                    span: 23..24
+                                                    kind: 
+                                                        ZstLiteral(user_ty: None)
+                                                }
+                                        }
+                                }
+                        }
+                    }
+                    Stmt {
+                        kind: Expr {
+                            scope: Node(60)
+                            expr:
+                                Expr {
+                                    ty: i32
+                                    temp_scope_id: 59
+                                    span: 59..60
+                                    kind: 
+                                        Loop (
+                                            body:
+                                                Expr {
+                                                    ty: !
+                                                    temp_scope_id: 58
+                                                    span: 58..59
+                                                    kind: 
+                                                        Break (
+                                                            label: Node(56)
+                                                            value:
+                                                                Expr {
+                                                                    ty: i32
+                                                                    temp_scope_id: 57
+                                                                    span: 57..58
+                                                                    kind: 
+                                                                        Literal( lit: Spanned { node: Int(Pu128(7), Unsuffixed), span: 0..0 }, neg: false)
+
+                                                                }
+                                                        )
+                                                }
+                                        )
+                                }
+                        }
+                    }
+                    Stmt {
+                        kind: Expr {
+                            scope: Node(71)
+                            expr:
+                                Expr {
+                                    ty: ()
+                                    temp_scope_id: 70
+                                    span: 70..71
+                                    kind: 
+                                        LoopMatch {
+                                            state:
+                                                Expr {
+                                                    ty: u8
+                                                    temp_scope_id: 61
+                                                    span: 61..62
+                                                    kind: 
+                                                        VarRef {
+                                                            id: LocalVarId(HirId(0:10.93))
+                                                        }
+                                                }
+                                            region_scope: Node(68)
+                                            match_data:
+                                                LoopMatchMatchData {
+                                                    span: 69..70
+                                                    scrutinee:
+                                                        Expr {
+                                                            ty: u8
+                                                            temp_scope_id: 61
+                                                            span: 61..62
+                                                            kind: 
+                                                                VarRef {
+                                                                    id: LocalVarId(HirId(0:10.93))
+                                                                }
+                                                        }
+                                                    arms: [
+                                                        Arm {
+                                                            pattern: 
+                                                                Pat {
+                                                                    ty: u8
+                                                                    span: 0..0
+                                                                    kind: PatKind {
+                                                                        Wild
+                                                                    }
+                                                                }
+                                                            guard: None
+                                                            body: 
+                                                                Expr {
+                                                                    ty: !
+                                                                    temp_scope_id: 64
+                                                                    span: 64..65
+                                                                    kind: 
+                                                                        ConstContinue (
+                                                                            label: Node(62)
+                                                                            value:
+                                                                                Expr {
+                                                                                    ty: u8
+                                                                                    temp_scope_id: 63
+                                                                                    span: 63..64
+                                                                                    kind: 
+                                                                                        NonHirLiteral {
+                                                                                            lit: 0x03
+                                                                                            user_ty: None
+                                                                                        }
+                                                                                }
+                                                                        )
+                                                                }
+                                                            hir_id: HirId(0:10.65)
+                                                            scope: Node(66)
+                                                            span: 67..68
+                                                        }
+                                                    ]
+                                                }
+                                        }
+                                }
+                        }
+                    }
+                    Stmt {
+                        kind: Expr {
+                            scope: Node(75)
+                            expr:
+                                Expr {
+                                    ty: bool
+                                    temp_scope_id: 74
+                                    span: 74..75
+                                    kind: 
+                                        Let {
+                                            expr:
+                                                Expr {
+                                                    ty: i32
+                                                    temp_scope_id: 73
+                                                    span: 73..74
+                                                    kind: 
+                                                        Literal( lit: Spanned { node: Int(Pu128(7), Unsuffixed), span: 0..0 }, neg: false)
+
+                                                }
+                                            pat: Pat { ty: i32, span: 72..73, extra: None, kind: Binding { name: "y", mode: BindingMode(No, Not), var: LocalVarId(HirId(0:10.72)), ty: i32, subpattern: None, is_primary: true, is_shorthand: false } }
+                                        }
+                                }
+                        }
+                    }
+                    Stmt {
+                        kind: Expr {
+                            scope: Node(83)
+                            expr:
+                                Expr {
+                                    ty: ()
+                                    temp_scope_id: 82
+                                    span: 82..83
+                                    kind: 
+                                        Match {
+                                            scrutinee:
+                                                Expr {
+                                                    ty: i32
+                                                    temp_scope_id: 81
+                                                    span: 81..82
+                                                    kind: 
+                                                        Literal( lit: Spanned { node: Int(Pu128(7), Unsuffixed), span: 0..0 }, neg: false)
+
+                                                }
+                                            arms: [
+                                                Arm {
+                                                    pattern: 
+                                                        Pat {
+                                                            ty: i32
+                                                            span: 3..4
+                                                            kind: PatKind {
+                                                                Or {
+                                                                    pats: [
+                                                                        Pat {
+                                                                            ty: i32
+                                                                            span: 0..0
+                                                                            kind: PatKind {
+                                                                                Missing
+                                                                            }
+                                                                        }
+                                                                        Pat {
+                                                                            ty: i32
+                                                                            span: 4..5
+                                                                            kind: PatKind {
+                                                                                Wild
+                                                                            }
+                                                                        }
+                                                                        Pat {
+                                                                            ty: i32
+                                                                            span: 0..0
+                                                                            kind: PatKind {
+                                                                                Binding {
+                                                                                    name: "x"
+                                                                                    mode: BindingMode(Yes(Not, Mut), Not)
+                                                                                    var: LocalVarId(HirId(0:10.90))
+                                                                                    ty: &mut i32
+                                                                                    is_primary: true
+                                                                                    is_shorthand: true
+                                                                                    subpattern: Some( 
+                                                                                        Pat {
+                                                                                            ty: i32
+                                                                                            span: 2..3
+                                                                                            kind: PatKind {
+                                                                                                Binding {
+                                                                                                    name: "inner"
+                                                                                                    mode: BindingMode(No, Not)
+                                                                                                    var: LocalVarId(HirId(0:10.2))
+                                                                                                    ty: i32
+                                                                                                    is_primary: true
+                                                                                                    is_shorthand: false
+                                                                                                    subpattern: None
+                                                                                                }
+                                                                                            }
+                                                                                        }
+                                                                                    )
+                                                                                }
+                                                                            }
+                                                                        }
+                                                                        Pat {
+                                                                            ty: DefId(0:20)
+                                                                            span: 0..0
+                                                                            kind: PatKind {
+                                                                                Variant {
+                                                                                    adt_def: 
+                                                                                        AdtDef {
+                                                                                            did: DefId(0:20)
+                                                                                            variants: [VariantDef { def_id: DefId(0:21), ctor: None, name: "A", discr: Explicit(DefId(0:0)), fields: [FieldDef { did: DefId(0:22), name: "f", vis: Restricted(ModId(DefId(0:0))), mut_restriction: Unrestricted, safety: Safe, value: Some(DefId(0:0)) }], tainted: None, flags:  }, VariantDef { def_id: DefId(0:23), ctor: None, name: "B", discr: Explicit(DefId(0:0)), fields: [], tainted: None, flags:  }]
+                                                                                            flags: IS_ENUM
+                                                                                            repr: ReprOptions { int: None, align: None, pack: None, flags: , scalable: None, field_shuffle_seed: 0 }
+                                                                                        }
+                                                                                    args: []
+                                                                                    variant_index: 0
+                                                                                    subpatterns: [
+                                                                                        Pat {
+                                                                                            ty: i32
+                                                                                            span: 5..6
+                                                                                            kind: PatKind {
+                                                                                                Wild
+                                                                                            }
+                                                                                        }
+                                                                                    ]
+                                                                                }
+                                                                            }
+                                                                        }
+                                                                        Pat {
+                                                                            ty: (i32,)
+                                                                            span: 0..0
+                                                                            kind: PatKind {
+                                                                                Leaf { 
+                                                                                    subpatterns: [
+                                                                                        Pat {
+                                                                                            ty: i32
+                                                                                            span: 91..92
+                                                                                            kind: PatKind {
+                                                                                                Binding {
+                                                                                                    name: "l"
+                                                                                                    mode: BindingMode(No, Not)
+                                                                                                    var: LocalVarId(HirId(0:10.91))
+                                                                                                    ty: i32
+                                                                                                    is_primary: true
+                                                                                                    is_shorthand: false
+                                                                                                    subpattern: None
+                                                                                                }
+                                                                                            }
+                                                                                        }
+                                                                                    ]
+                                                                                }
+                                                                            }
+                                                                        }
+                                                                        Pat {
+                                                                            ty: &i32
+                                                                            span: 0..0
+                                                                            kind: PatKind {
+                                                                                Deref { 
+                                                                                    pin: Not
+                                                                                    subpattern:
+                                                                                    Pat {
+                                                                                        ty: i32
+                                                                                        span: 0..0
+                                                                                        kind: PatKind {
+                                                                                            Never
+                                                                                        }
+                                                                                    }
+                                                                                }
+                                                                            }
+                                                                        }
+                                                                        Pat {
+                                                                            ty: i32
+                                                                            span: 0..0
+                                                                            kind: PatKind {
+                                                                                DerefPattern { 
+                                                                                    subpattern:
+                                                                                    Pat {
+                                                                                        ty: i32
+                                                                                        span: 0..0
+                                                                                        kind: PatKind {
+                                                                                            Error
+                                                                                        }
+                                                                                    }
+                                                                                }
+                                                                            }
+                                                                        }
+                                                                        Pat {
+                                                                            ty: i32
+                                                                            span: 0..0
+                                                                            kind: PatKind {
+                                                                                Constant {
+                                                                                    value: 5
+                                                                                }
+                                                                            }
+                                                                        }
+                                                                        Pat {
+                                                                            ty: u8
+                                                                            span: 0..0
+                                                                            kind: PatKind {
+                                                                                Range ( PatRange { lo: Finite(Leaf(0x01)), hi: PosInfinity, end: Included, ty: u8 } )
+                                                                            }
+                                                                        }
+                                                                        Pat {
+                                                                            ty: [i32]
+                                                                            span: 0..0
+                                                                            kind: PatKind {
+                                                                                Slice {
+                                                                                    prefix: [
+                                                                                        Pat {
+                                                                                            ty: i32
+                                                                                            span: 6..7
+                                                                                            kind: PatKind {
+                                                                                                Wild
+                                                                                            }
+                                                                                        }
+                                                                                    ]
+                                                                                    slice: 
+                                                                                        Pat {
+                                                                                            ty: [i32]
+                                                                                            span: 0..0
+                                                                                            kind: PatKind {
+                                                                                                Wild
+                                                                                            }
+                                                                                        }
+                                                                                    suffix: [
+                                                                                        Pat {
+                                                                                            ty: i32
+                                                                                            span: 92..93
+                                                                                            kind: PatKind {
+                                                                                                Binding {
+                                                                                                    name: "last"
+                                                                                                    mode: BindingMode(No, Not)
+                                                                                                    var: LocalVarId(HirId(0:10.92))
+                                                                                                    ty: i32
+                                                                                                    is_primary: true
+                                                                                                    is_shorthand: false
+                                                                                                    subpattern: None
+                                                                                                }
+                                                                                            }
+                                                                                        }
+                                                                                    ]
+                                                                                }
+                                                                            }
+                                                                        }
+                                                                        Pat {
+                                                                            ty: [i32; 2]
+                                                                            span: 0..0
+                                                                            kind: PatKind {
+                                                                                Array {
+                                                                                    prefix: [
+                                                                                        Pat {
+                                                                                            ty: i32
+                                                                                            span: 7..8
+                                                                                            kind: PatKind {
+                                                                                                Wild
+                                                                                            }
+                                                                                        }
+                                                                                        Pat {
+                                                                                            ty: i32
+                                                                                            span: 8..9
+                                                                                            kind: PatKind {
+                                                                                                Wild
+                                                                                            }
+                                                                                        }
+                                                                                    ]
+                                                                                    suffix: [
+                                                                                    ]
+                                                                                }
+                                                                            }
+                                                                        }
+                                                                        Pat {
+                                                                            ty: i32
+                                                                            span: 0..0
+                                                                            kind: PatKind {
+                                                                                Guard pattern: {
+                                                                                    subpattern: 
+                                                                                        Pat {
+                                                                                            ty: i32
+                                                                                            span: 0..0
+                                                                                            kind: PatKind {
+                                                                                                Wild
+                                                                                            }
+                                                                                        }
+                                                                                    guard: 
+                                                                                        Expr {
+                                                                                            ty: bool
+                                                                                            temp_scope_id: 1
+                                                                                            span: 1..2
+                                                                                            kind: 
+                                                                                                Literal( lit: Spanned { node: Bool(true), span: 0..0 }, neg: false)
+
+                                                                                        }
+                                                                                }
+                                                                            }
+                                                                        }
+                                                                    ]
+                                                                }
+                                                            }
+                                                        }
+                                                    guard: 
+                                                        Expr {
+                                                            ty: bool
+                                                            temp_scope_id: 1
+                                                            span: 1..2
+                                                            kind: 
+                                                                Literal( lit: Spanned { node: Bool(true), span: 0..0 }, neg: false)
+
+                                                        }
+                                                    body: 
+                                                        Expr {
+                                                            ty: !
+                                                            temp_scope_id: 77
+                                                            span: 77..78
+                                                            kind: 
+                                                                Continue {
+                                                                    label: Node(76)
+                                                                }
+                                                        }
+                                                    hir_id: HirId(0:10.78)
+                                                    scope: MatchGuard(79)
+                                                    span: 80..81
+                                                }
+                                            ]
+                                            match_source: TryDesugar(HirId(0:10.94))
+                                        }
+                                }
+                        }
+                    }
+                    Stmt {
+                        kind: Expr {
+                            scope: Node(87)
+                            expr:
+                                Expr {
+                                    ty: ()
+                                    temp_scope_id: 86
+                                    span: 86..87
+                                    kind: 
+                                        Assign {
+                                            lhs:
+                                                Expr {
+                                                    ty: i32
+                                                    temp_scope_id: 84
+                                                    span: 84..85
+                                                    kind: 
+                                                        VarRef {
+                                                            id: LocalVarId(HirId(0:10.90))
+                                                        }
+                                                }
+                                            rhs:
+                                                Expr {
+                                                    ty: i32
+                                                    temp_scope_id: 85
+                                                    span: 85..86
+                                                    kind: 
+                                                        Literal( lit: Spanned { node: Int(Pu128(7), Unsuffixed), span: 0..0 }, neg: false)
+
+                                                }
+                                        }
+                                }
+                        }
+                    }
+                    Stmt {
+                        kind: Expr {
+                            scope: Node(91)
+                            expr:
+                                Expr {
+                                    ty: ()
+                                    temp_scope_id: 90
+                                    span: 90..91
+                                    kind: 
+                                        AssignOp {
+                                            op: SubAssign
+                                            lhs:
+                                                Expr {
+                                                    ty: i32
+                                                    temp_scope_id: 88
+                                                    span: 88..89
+                                                    kind: 
+                                                        UpvarRef {
+                                                            closure_def_id: DefId(0:40)
+                                                            var_hir_id: LocalVarId(HirId(0:10.95))
+                                                        }
+                                                }
+                                            rhs:
+                                                Expr {
+                                                    ty: i32
+                                                    temp_scope_id: 89
+                                                    span: 89..90
+                                                    kind: 
+                                                        Literal( lit: Spanned { node: Int(Pu128(7), Unsuffixed), span: 0..0 }, neg: false)
+
+                                                }
+                                        }
+                                }
+                        }
+                    }
+                    Stmt {
+                        kind: Expr {
+                            scope: Node(94)
+                            expr:
+                                Expr {
+                                    ty: i32
+                                    temp_scope_id: 93
+                                    span: 93..94
+                                    kind: 
+                                        Field {
+                                            variant_index: 0
+                                            name: 0
+                                            lhs:
+                                                Expr {
+                                                    ty: DefId(0:20)
+                                                    temp_scope_id: 92
+                                                    span: 92..93
+                                                    kind: 
+                                                        VarRef {
+                                                            id: LocalVarId(HirId(0:10.96))
+                                                        }
+                                                }
+                                        }
+                                }
+                        }
+                    }
+                    Stmt {
+                        kind: Expr {
+                            scope: Node(100)
+                            expr:
+                                Expr {
+                                    ty: i32
+                                    temp_scope_id: 99
+                                    span: 99..100
+                                    kind: 
+                                        Index {
+                                            lhs:
+                                                Expr {
+                                                    ty: [i32; 3]
+                                                    temp_scope_id: 96
+                                                    span: 96..97
+                                                    kind: 
+                                                        Repeat {
+                                                            count: 3
+                                                            value:
+                                                                Expr {
+                                                                    ty: i32
+                                                                    temp_scope_id: 95
+                                                                    span: 95..96
+                                                                    kind: 
+                                                                        Literal( lit: Spanned { node: Int(Pu128(7), Unsuffixed), span: 0..0 }, neg: false)
+
+                                                                }
+                                                        }
+                                                }
+                                            index:
+                                                Expr {
+                                                    ty: usize
+                                                    temp_scope_id: 98
+                                                    span: 98..99
+                                                    kind: 
+                                                        Array {
+                                                            fields: [
+                                                                Expr {
+                                                                    ty: i32
+                                                                    temp_scope_id: 97
+                                                                    span: 97..98
+                                                                    kind: 
+                                                                        Literal( lit: Spanned { node: Int(Pu128(7), Unsuffixed), span: 0..0 }, neg: false)
+
+                                                                }
+                                                            ]
+                                                        }
+                                                }
+                                        }
+                                }
+                        }
+                    }
+                    Stmt {
+                        kind: Expr {
+                            scope: Node(103)
+                            expr:
+                                Expr {
+                                    ty: &mut i32
+                                    temp_scope_id: 102
+                                    span: 102..103
+                                    kind: 
+                                        Borrow (
+                                            borrow_kind: Mut { kind: TwoPhaseBorrow }
+                                            arg:
+                                                Expr {
+                                                    ty: i32
+                                                    temp_scope_id: 101
+                                                    span: 101..102
+                                                    kind: 
+                                                        Literal( lit: Spanned { node: Int(Pu128(7), Unsuffixed), span: 0..0 }, neg: false)
+
+                                                }
+                                        )
+                                }
+                        }
+                    }
+                    Stmt {
+                        kind: Expr {
+                            scope: Node(106)
+                            expr:
+                                Expr {
+                                    ty: *mut i32
+                                    temp_scope_id: 105
+                                    span: 105..106
+                                    kind: 
+                                        RawBorrow {
+                                            mutability: Mut
+                                            arg:
+                                                Expr {
+                                                    ty: i32
+                                                    temp_scope_id: 104
+                                                    span: 104..105
+                                                    kind: 
+                                                        Literal( lit: Spanned { node: Int(Pu128(7), Unsuffixed), span: 0..0 }, neg: false)
+
+                                                }
+                                        }
+                                }
+                        }
+                    }
+                    Stmt {
+                        kind: Expr {
+                            scope: Node(109)
+                            expr:
+                                Expr {
+                                    ty: !
+                                    temp_scope_id: 108
+                                    span: 108..109
+                                    kind: 
+                                        Return {
+                                            value:
+                                                Expr {
+                                                    ty: ()
+                                                    temp_scope_id: 107
+                                                    span: 107..108
+                                                    kind: 
+                                                        Tuple {
+                                                            fields: [
+                                                            ]
+                                                        }
+                                                }
+                                        }
+                                }
+                        }
+                    }
+                    Stmt {
+                        kind: Expr {
+                            scope: Node(113)
+                            expr:
+                                Expr {
+                                    ty: !
+                                    temp_scope_id: 112
+                                    span: 112..113
+                                    kind: 
+                                        Become {
+                                            value:
+                                                Expr {
+                                                    ty: ()
+                                                    temp_scope_id: 111
+                                                    span: 111..112
+                                                    kind: 
+                                                        Call {
+                                                            ty: fn item {DefId(0:30)}
+                                                            from_hir_call: true
+                                                            fn_span: 110..111
+                                                            fun:
+                                                                Expr {
+                                                                    ty: fn item {DefId(0:30)}
+                                                                    temp_scope_id: 23
+                                                                    span: 23..24
+                                                                    kind: 
+                                                                        ZstLiteral(user_ty: None)
+                                                                }
+                                                            args: []
+                                                        }
+                                                }
+                                        }
+                                }
+                        }
+                    }
+                    Stmt {
+                        kind: Expr {
+                            scope: Node(115)
+                            expr:
+                                Expr {
+                                    ty: i32
+                                    temp_scope_id: 114
+                                    span: 114..115
+                                    kind: 
+                                        ConstBlock {
+                                            did: DefId(0:41)
+                                            args: [i32]
+                                        }
+                                }
+                        }
+                    }
+                    Stmt {
+                        kind: Expr {
+                            scope: Node(119)
+                            expr:
+                                Expr {
+                                    ty: DefId(0:20)
+                                    temp_scope_id: 118
+                                    span: 118..119
+                                    kind: 
+                                        Adt {
+                                            adt_def:
+                                                AdtDef {
+                                                    did: DefId(0:20)
+                                                    variants: [VariantDef { def_id: DefId(0:21), ctor: None, name: "A", discr: Explicit(DefId(0:0)), fields: [FieldDef { did: DefId(0:22), name: "f", vis: Restricted(ModId(DefId(0:0))), mut_restriction: Unrestricted, safety: Safe, value: Some(DefId(0:0)) }], tainted: None, flags:  }, VariantDef { def_id: DefId(0:23), ctor: None, name: "B", discr: Explicit(DefId(0:0)), fields: [], tainted: None, flags:  }]
+                                                    flags: IS_ENUM
+                                                    repr: ReprOptions { int: None, align: None, pack: None, flags: , scalable: None, field_shuffle_seed: 0 }
+                                                }
+                                                variant_index: 0
+                                                args: []
+                                                user_ty: None
+                                                field 0:
+                                                    Expr {
+                                                        ty: i32
+                                                        temp_scope_id: 116
+                                                        span: 116..117
+                                                        kind: 
+                                                            Literal( lit: Spanned { node: Int(Pu128(7), Unsuffixed), span: 0..0 }, neg: false)
+
+                                                    }
+                                                base:
+                                                    FruInfo {
+                                                        base: 
+                                                            Expr {
+                                                                ty: DefId(0:20)
+                                                                temp_scope_id: 117
+                                                                span: 117..118
+                                                                kind: 
+                                                                    VarRef {
+                                                                        id: LocalVarId(HirId(0:10.96))
+                                                                    }
+                                                            }
+                                                        field_types: [
+                                                            ty: i32
+                                                        ]
+                                                    }
+                                        }
+                                }
+                        }
+                    }
+                    Stmt {
+                        kind: Expr {
+                            scope: Node(121)
+                            expr:
+                                Expr {
+                                    ty: DefId(0:20)
+                                    temp_scope_id: 120
+                                    span: 120..121
+                                    kind: 
+                                        Adt {
+                                            adt_def:
+                                                AdtDef {
+                                                    did: DefId(0:20)
+                                                    variants: [VariantDef { def_id: DefId(0:21), ctor: None, name: "A", discr: Explicit(DefId(0:0)), fields: [FieldDef { did: DefId(0:22), name: "f", vis: Restricted(ModId(DefId(0:0))), mut_restriction: Unrestricted, safety: Safe, value: Some(DefId(0:0)) }], tainted: None, flags:  }, VariantDef { def_id: DefId(0:23), ctor: None, name: "B", discr: Explicit(DefId(0:0)), fields: [], tainted: None, flags:  }]
+                                                    flags: IS_ENUM
+                                                    repr: ReprOptions { int: None, align: None, pack: None, flags: , scalable: None, field_shuffle_seed: 0 }
+                                                }
+                                                variant_index: 1
+                                                args: []
+                                                user_ty: None
+                                                base: { defaulted fields }
+                                        }
+                                }
+                        }
+                    }
+                    Stmt {
+                        kind: Expr {
+                            scope: Node(125)
+                            expr:
+                                Expr {
+                                    ty: i32
+                                    temp_scope_id: 124
+                                    span: 124..125
+                                    kind: 
+                                        PlaceTypeAscription {
+                                            user_ty: None
+                                            user_ty_span: 123..124
+                                            source:
+                                                Expr {
+                                                    ty: i32
+                                                    temp_scope_id: 122
+                                                    span: 122..123
+                                                    kind: 
+                                                        Literal( lit: Spanned { node: Int(Pu128(7), Unsuffixed), span: 0..0 }, neg: false)
+
+                                                }
+                                        }
+                                }
+                        }
+                    }
+                    Stmt {
+                        kind: Expr {
+                            scope: Node(129)
+                            expr:
+                                Expr {
+                                    ty: i32
+                                    temp_scope_id: 128
+                                    span: 128..129
+                                    kind: 
+                                        ValueTypeAscription {
+                                            user_ty: None
+                                            user_ty_span: 127..128
+                                            source:
+                                                Expr {
+                                                    ty: i32
+                                                    temp_scope_id: 126
+                                                    span: 126..127
+                                                    kind: 
+                                                        Literal( lit: Spanned { node: Int(Pu128(7), Unsuffixed), span: 0..0 }, neg: false)
+
+                                                }
+                                        }
+                                }
+                        }
+                    }
+                    Stmt {
+                        kind: Expr {
+                            scope: Node(132)
+                            expr:
+                                Expr {
+                                    ty: i32
+                                    temp_scope_id: 131
+                                    span: 131..132
+                                    kind: 
+                                        PlaceUnwrapUnsafeBinder {
+                                            source:
+                                                Expr {
+                                                    ty: i32
+                                                    temp_scope_id: 130
+                                                    span: 130..131
+                                                    kind: 
+                                                        Literal( lit: Spanned { node: Int(Pu128(7), Unsuffixed), span: 0..0 }, neg: false)
+
+                                                }
+                                        }
+                                }
+                        }
+                    }
+                    Stmt {
+                        kind: Expr {
+                            scope: Node(135)
+                            expr:
+                                Expr {
+                                    ty: i32
+                                    temp_scope_id: 134
+                                    span: 134..135
+                                    kind: 
+                                        ValueUnwrapUnsafeBinder {
+                                            source:
+                                                Expr {
+                                                    ty: i32
+                                                    temp_scope_id: 133
+                                                    span: 133..134
+                                                    kind: 
+                                                        Literal( lit: Spanned { node: Int(Pu128(7), Unsuffixed), span: 0..0 }, neg: false)
+
+                                                }
+                                        }
+                                }
+                        }
+                    }
+                    Stmt {
+                        kind: Expr {
+                            scope: Node(138)
+                            expr:
+                                Expr {
+                                    ty: i32
+                                    temp_scope_id: 137
+                                    span: 137..138
+                                    kind: 
+                                        WrapUnsafeBinder {
+                                            source:
+                                                Expr {
+                                                    ty: i32
+                                                    temp_scope_id: 136
+                                                    span: 136..137
+                                                    kind: 
+                                                        Literal( lit: Spanned { node: Int(Pu128(7), Unsuffixed), span: 0..0 }, neg: false)
+
+                                                }
+                                        }
+                                }
+                        }
+                    }
+                    Stmt {
+                        kind: Expr {
+                            scope: Node(142)
+                            expr:
+                                Expr {
+                                    ty: {closure@DefId(0:40)<i8, extern "rust-call" fn(), (&mut i32,)>}
+                                    temp_scope_id: 141
+                                    span: 141..142
+                                    kind: 
+                                        Closure {
+                                            closure_expr:
+                                                ClosureExpr {
+                                                    closure_id: DefId(0:40)
+                                                    args: Closure([i8, extern "rust-call" fn(), (&mut i32,)])
+                                                    upvars: [
+                                                        Expr {
+                                                            ty: &mut i32
+                                                            temp_scope_id: 140
+                                                            span: 140..141
+                                                            kind: 
+                                                                Borrow (
+                                                                    borrow_kind: Mut { kind: ClosureCapture }
+                                                                    arg:
+                                                                        Expr {
+                                                                            ty: i32
+                                                                            temp_scope_id: 139
+                                                                            span: 139..140
+                                                                            kind: 
+                                                                                VarRef {
+                                                                                    id: LocalVarId(HirId(0:10.97))
+                                                                                }
+                                                                        }
+                                                                )
+                                                        }
+                                                    ,
+                                                    ]
+                                                    movability: None
+                                                    fake_reads: []
+                                                }
+                                        }
+                                }
+                        }
+                    }
+                    Stmt {
+                        kind: Expr {
+                            scope: Node(144)
+                            expr:
+                                Expr {
+                                    ty: i32
+                                    temp_scope_id: 143
+                                    span: 143..144
+                                    kind: 
+                                        NamedConst {
+                                            def_id: DefId(0:42)
+                                            user_ty: None
+                                            args: []
+                                        }
+                                }
+                        }
+                    }
+                    Stmt {
+                        kind: Expr {
+                            scope: Node(146)
+                            expr:
+                                Expr {
+                                    ty: usize
+                                    temp_scope_id: 145
+                                    span: 145..146
+                                    kind: 
+                                        ConstParam {
+                                            def_id: DefId(0:43)
+                                            param: N/#0
+                                        }
+                                }
+                        }
+                    }
+                    Stmt {
+                        kind: Expr {
+                            scope: Node(158)
+                            expr:
+                                Expr {
+                                    ty: ()
+                                    temp_scope_id: 157
+                                    span: 157..158
+                                    kind: 
+                                        InlineAsm {
+                                            expr:
+                                                InlineAsmExpr {
+                                                    asm_macro: Asm
+                                                    template: [
+                                                        String("mov ")
+                                                        Placeholder { operand_idx: 0, modifier: None, span: 149..150 }
+                                                    ]
+                                                    operands: [
+                                                        InlineAsmOperand::In {
+                                                            reg: Reg("rax")
+                                                            expr: 
+                                                                Expr {
+                                                                    ty: i32
+                                                                    temp_scope_id: 150
+                                                                    span: 150..151
+                                                                    kind: 
+                                                                        Literal( lit: Spanned { node: Int(Pu128(7), Unsuffixed), span: 0..0 }, neg: false)
+
+                                                                }
+                                                            }
+                                                        InlineAsmOperand::Out {
+                                                            reg: RegClass(reg)
+                                                            late: true
+                                                            place: Some( 
+                                                                Expr {
+                                                                    ty: i32
+                                                                    temp_scope_id: 151
+                                                                    span: 151..152
+                                                                    kind: 
+                                                                        VarRef {
+                                                                            id: LocalVarId(HirId(0:10.90))
+                                                                        }
+                                                                }
+                                                            )
+                                                            }
+                                                        InlineAsmOperand::Out {
+                                                            reg: RegClass(reg)
+                                                            late: false
+                                                            place: None
+                                                            }
+                                                        InlineAsmOperand::InOut {
+                                                            reg: RegClass(reg)
+                                                            late: false
+                                                            expr: 
+                                                                Expr {
+                                                                    ty: i32
+                                                                    temp_scope_id: 152
+                                                                    span: 152..153
+                                                                    kind: 
+                                                                        VarRef {
+                                                                            id: LocalVarId(HirId(0:10.90))
+                                                                        }
+                                                                }
+                                                            }
+                                                        InlineAsmOperand::SplitInOut {
+                                                            reg: RegClass(reg)
+                                                            late: false
+                                                            in_expr: 
+                                                                Expr {
+                                                                    ty: i32
+                                                                    temp_scope_id: 153
+                                                                    span: 153..154
+                                                                    kind: 
+                                                                        Literal( lit: Spanned { node: Int(Pu128(7), Unsuffixed), span: 0..0 }, neg: false)
+
+                                                                }
+                                                            out_expr: Some( 
+                                                                Expr {
+                                                                    ty: i32
+                                                                    temp_scope_id: 154
+                                                                    span: 154..155
+                                                                    kind: 
+                                                                        VarRef {
+                                                                            id: LocalVarId(HirId(0:10.90))
+                                                                        }
+                                                                }
+                                                            )
+                                                            }
+                                                        InlineAsmOperand::Const {
+                                                            value: Unevaluated(DefId(0:44), [], i32)
+                                                            span: 155..156
+                                                            }
+                                                        InlineAsmOperand::SymFn {
+                                                            value: 
+                                                                Expr {
+                                                                    ty: fn item {DefId(0:30)}
+                                                                    temp_scope_id: 23
+                                                                    span: 23..24
+                                                                    kind: 
+                                                                        ZstLiteral(user_ty: None)
+                                                                }
+                                                            }
+                                                        InlineAsmOperand::SymStatic {
+                                                            def_id: DefId(0:31)
+                                                            }
+                                                        InlineAsmOperand::Block {
+                                                            block:
+                                                                Block {
+                                                                    targeted_by_break: false
+                                                                    span: 148..149
+                                                                    region_scope: Node(147)
+                                                                    safety_mode: Safe
+                                                                    stmts: []
+                                                                    expr: []
+                                                                }
+                                                            }
+                                                    ]
+                                                    options: InlineAsmOptions(NOMEM | NOSTACK)
+                                                    line_spans: [156..157]
+                                                }
+                                        }
+                                }
+                        }
+                    }
+                    Stmt {
+                        kind: Expr {
+                            scope: Node(160)
+                            expr:
+                                Expr {
+                                    ty: *const i32
+                                    temp_scope_id: 159
+                                    span: 159..160
+                                    kind: 
+                                        ThreadLocalRef {
+                                            def_id: DefId(0:45)
+                                        }
+                                }
+                        }
+                    }
+                    Stmt {
+                        kind: Expr {
+                            scope: Node(163)
+                            expr:
+                                Expr {
+                                    ty: ()
+                                    temp_scope_id: 162
+                                    span: 162..163
+                                    kind: 
+                                        Yield {
+                                            value:
+                                                Expr {
+                                                    ty: ()
+                                                    temp_scope_id: 161
+                                                    span: 161..162
+                                                    kind: 
+                                                        Tuple {
+                                                            fields: [
+                                                            ]
+                                                        }
+                                                }
+                                        }
+                                }
+                        }
+                    }
+                    Stmt {
+                        kind: Expr {
+                            scope: Node(166)
+                            expr:
+                                Expr {
+                                    ty: DefId(0:20)
+                                    temp_scope_id: 165
+                                    span: 165..166
+                                    kind: 
+                                        Reborrow {
+                                            source:
+                                            mutability:
+                                            ty:
+                                        }
+                                }
+                        }
+                    }
+                    Stmt {
+                        kind: Let {
+                            remainder_scope: Remainder { block: 171, first_statement_index: 0}
+                            init_scope: Node(172)
+                            pattern: 
+                                Pat {
+                                    ty: i32
+                                    span: 167..168
+                                    kind: PatKind {
+                                        Binding {
+                                            name: "z"
+                                            mode: BindingMode(No, Not)
+                                            var: LocalVarId(HirId(0:10.167))
+                                            ty: i32
+                                            is_primary: true
+                                            is_shorthand: false
+                                            subpattern: None
+                                        }
+                                    }
+                                }
+                            ,
+                            initializer: Some(
+                                Expr {
+                                    ty: i32
+                                    temp_scope_id: 173
+                                    span: 173..174
+                                    kind: 
+                                        Literal( lit: Spanned { node: Int(Pu128(7), Unsuffixed), span: 0..0 }, neg: false)
+
+                                }
+                            )
+                            else_block: Some(
+                                Block {
+                                    targeted_by_break: false
+                                    span: 170..171
+                                    region_scope: Node(169)
+                                    safety_mode: Safe
+                                    stmts: []
+                                    expr:
+                                        Expr {
+                                            ty: !
+                                            temp_scope_id: 168
+                                            span: 168..169
+                                            kind: 
+                                                Return {
+                                                    value:
+                                                }
+                                        }
+                                }
+                            )
+                            hir_id: HirId(0:10.174)
+                            span: 175..176
+                        }
+                    }
+                    Stmt {
+                        kind: Let {
+                            remainder_scope: Remainder { block: 177, first_statement_index: 1}
+                            init_scope: Node(178)
+                            pattern: 
+                                Pat {
+                                    ty: i32
+                                    span: 176..177
+                                    kind: PatKind {
+                                        Wild
+                                    }
+                                }
+                            ,
+                            initializer: None
+                            else_block: None
+                            hir_id: HirId(0:10.179)
+                            span: 180..181
+                        }
+                    }
+                ]
+                expr:
+                    Expr {
+                        ty: ()
+                        temp_scope_id: 181
+                        span: 181..182
+                        kind: 
+                            Tuple {
+                                fields: [
+                                ]
+                            }
+                    }
+            }
+    }

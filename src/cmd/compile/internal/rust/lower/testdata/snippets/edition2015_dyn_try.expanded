@@ -1,0 +1,9 @@
+#![feature(prelude_import)]
+#![no_std]
+extern crate std;
+#[prelude_import]
+use ::std::prelude::rust_2015::*;
+// edition: 2015
+fn try() -> i32 { 1 }
+fn async() -> i32 { 2 }
+fn f() -> i32 { try() + async() }

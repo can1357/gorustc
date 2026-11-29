@@ -1,0 +1,67 @@
+// MIR for `f` after runtime-optimized
+
+fn f(_1: bool) -> () {
+    debug c => _1;
+    let mut _0: ();
+    let _2: P;
+    let mut _3: S;
+    let mut _4: S;
+    let mut _6: bool;
+    scope 1 {
+        debug p => _2;
+        let _5: S;
+        scope 2 {
+            debug _x => _5;
+        }
+    }
+
+    bb0: {
+        _6 = const false;
+        _3 = S(const 1_i32);
+        _4 = S(const 2_i32);
+        _6 = const true;
+        _2 = P { a: move _3, b: move _4 };
+        switchInt(copy _1) -> [0: bb2, otherwise: bb1];
+    }
+
+    bb1: {
+        _6 = const false;
+        _5 = move (_2.0: S);
+        _0 = const ();
+        drop(_5) -> [return: bb3, unwind: bb9];
+    }
+
+    bb2: {
+        _0 = const ();
+        goto -> bb3;
+    }
+
+    bb3: {
+        switchInt(copy _6) -> [0: bb7, otherwise: bb8];
+    }
+
+    bb4: {
+        _6 = const false;
+        return;
+    }
+
+    bb5 (cleanup): {
+        resume;
+    }
+
+    bb6 (cleanup): {
+        drop((_2.1: S)) -> [return: bb5, unwind terminate(cleanup)];
+    }
+
+    bb7: {
+        drop((_2.1: S)) -> [return: bb4, unwind continue];
+    }
+
+    bb8: {
+        drop((_2.0: S)) -> [return: bb7, unwind: bb6];
+    }
+
+    bb9 (cleanup): {
+        drop((_2.1: S)) -> [return: bb5, unwind terminate(cleanup)];
+    }
+}

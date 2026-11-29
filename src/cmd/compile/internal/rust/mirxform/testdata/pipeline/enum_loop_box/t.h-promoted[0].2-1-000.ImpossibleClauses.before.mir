@@ -1,0 +1,12 @@
+// MIR for `h::promoted[0]` before ImpossibleClauses
+
+const h::promoted[0]: &i32 = {
+    let mut _0: &i32;
+    let mut _1: i32;
+
+    bb0: {
+        _1 = const 42_i32;
+        _0 = &_1;
+        return;
+    }
+}

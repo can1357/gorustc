@@ -1,0 +1,12 @@
+// MIR for `std::ops::FnPtr::as_ptr` before MentionedItems
+
+fn as_ptr(_1: fn(i32) -> i32) -> NonNull<Code> {
+    let mut _0: std::ptr::NonNull<std::ops::Code>;
+    let mut _2: *const ();
+
+    bb0: {
+        _2 = move _1 as *const () (FnPtrToPtr);
+        _0 = move _2 as std::ptr::NonNull<std::ops::Code> (Transmute);
+        return;
+    }
+}

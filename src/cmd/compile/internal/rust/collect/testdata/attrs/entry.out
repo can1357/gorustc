@@ -1,0 +1,3 @@
+ent_rustc_main: rustc_main
+ent_use: imported main
+ent_nested: nested main

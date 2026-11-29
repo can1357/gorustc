@@ -1,0 +1,440 @@
+#![feature(prelude_import)]
+extern crate std;
+#[prelude_import]
+use std::prelude::rust_2021::*;
+struct Unit;
+#[automatically_derived]
+impl ::core::fmt::Debug for Unit {
+    #[inline]
+    fn fmt(&self, f: &mut ::core::fmt::Formatter) -> ::core::fmt::Result {
+        ::core::fmt::Formatter::write_str(f, "Unit")
+    }
+}
+
+pub struct Tuple(i32, pub String);
+#[automatically_derived]
+impl ::core::fmt::Debug for Tuple {
+    #[inline]
+    fn fmt(&self, f: &mut ::core::fmt::Formatter) -> ::core::fmt::Result {
+        ::core::fmt::Formatter::debug_struct_field2_finish(f, "Tuple",
+            &self.0, &&self.1)
+    }
+}
+
+#[allow(dead_code)]
+struct Named {
+    a: u8,
+    pub(crate) b: Vec<u32>,
+}
+#[automatically_derived]
+#[allow(dead_code)]
+impl ::core::fmt::Debug for Named {
+    #[inline]
+    fn fmt(&self, f: &mut ::core::fmt::Formatter) -> ::core::fmt::Result {
+        ::core::fmt::Formatter::debug_struct_field2_finish(f, "Named a b",
+            &self.a, &&self.b)
+    }
+}
+
+struct Generic<'a, T: Copy + 'a, U> where U: Default {
+    x: &'a T,
+    y: U,
+}
+#[automatically_derived]
+impl<'a, T: ::core::fmt::Debug + Copy + 'a, U: ::core::fmt::Debug>
+    ::core::fmt::Debug for Generic<'a, T, U> where U: Default {
+    #[inline]
+    fn fmt(&self, f: &mut ::core::fmt::Formatter) -> ::core::fmt::Result {
+        ::core::fmt::Formatter::debug_struct_field2_finish(f, "Generic x y",
+            &self.x, &&self.y)
+    }
+}
+
+struct Lifetimes<'a, 'b: 'a> {
+    a: &'a str,
+    b: &'b [u8],
+}
+#[automatically_derived]
+impl<'a, 'b: 'a> ::core::fmt::Debug for Lifetimes<'a, 'b> {
+    #[inline]
+    fn fmt(&self, f: &mut ::core::fmt::Formatter) -> ::core::fmt::Result {
+        ::core::fmt::Formatter::debug_struct_field2_finish(f, "Lifetimes a b",
+            &self.a, &&self.b)
+    }
+}
+
+struct Consts<T, const N : usize = 3> {
+    arr: [T; N],
+}
+#[automatically_derived]
+impl<T: ::core::fmt::Debug, const N : usize> ::core::fmt::Debug for
+    Consts<T, N> {
+    #[inline]
+    fn fmt(&self, f: &mut ::core::fmt::Formatter) -> ::core::fmt::Result {
+        ::core::fmt::Formatter::debug_struct_field1_finish(f, "Consts arr",
+            &&self.arr)
+    }
+}
+
+#[repr(packed)]
+struct Packed {
+    a: u8,
+    b: u32,
+}
+#[automatically_derived]
+impl ::core::fmt::Debug for Packed {
+    #[inline]
+    fn fmt(&self, f: &mut ::core::fmt::Formatter) -> ::core::fmt::Result {
+        ::core::fmt::Formatter::debug_struct_field2_finish(f, "Packed a b",
+            &{ self.a }, &&{ self.b })
+    }
+}
+
+#[repr(C, packed(2))]
+struct PackedGeneric<T: Copy> {
+    a: T,
+    b: u16,
+}
+#[automatically_derived]
+impl<T: ::core::fmt::Debug + ::core::marker::Copy + Copy> ::core::fmt::Debug
+    for PackedGeneric<T> {
+    #[inline]
+    fn fmt(&self, f: &mut ::core::fmt::Formatter) -> ::core::fmt::Result {
+        ::core::fmt::Formatter::debug_struct_field2_finish(f,
+            "PackedGeneric a b", &{ self.a }, &&{ self.b })
+    }
+}
+
+struct Projections<T: Iterator, U> {
+    a: Vec<T>,
+    b: <T as Iterator>::Item,
+    c: T::Item,
+    d: fn(U) -> U,
+    e: for<'x> fn(&'x T::Item),
+    f: Option<Box<dyn Fn(T) -> U>>,
+}
+#[automatically_derived]
+impl<T: ::core::fmt::Debug + Iterator, U: ::core::fmt::Debug>
+    ::core::fmt::Debug for Projections<T, U> where
+    T::Item: ::core::fmt::Debug, for<'x> T::Item: ::core::fmt::Debug {
+    #[inline]
+    fn fmt(&self, f: &mut ::core::fmt::Formatter) -> ::core::fmt::Result {
+        let names: &'static _ = "Projections a b c d e f";
+        let values: &[&dyn ::core::fmt::Debug] =
+            &[&self.a, &self.b, &self.c, &self.d, &self.e, &&self.f];
+        ::core::fmt::Formatter::debug_struct_fields_finish(f, names, values)
+    }
+}
+
+struct Raw {
+    r#type: u8,
+    r#fn: (),
+}
+#[automatically_derived]
+impl ::core::fmt::Debug for Raw {
+    #[inline]
+    fn fmt(&self, f: &mut ::core::fmt::Formatter) -> ::core::fmt::Result {
+        ::core::fmt::Formatter::debug_struct_field2_finish(f, "Raw type fn",
+            &self.r#type, &&self.r#fn)
+    }
+}
+
+struct Scalars(bool, String, char, &'static u8, *const f64, ());
+#[automatically_derived]
+impl ::core::fmt::Debug for Scalars {
+    #[inline]
+    fn fmt(&self, f: &mut ::core::fmt::Formatter) -> ::core::fmt::Result {
+        let values: &[&dyn ::core::fmt::Debug] =
+            &[&self.0, &self.1, &self.2, &self.3, &self.4, &&self.5];
+        ::core::fmt::Formatter::debug_struct_fields_finish(f, "Scalars",
+            values)
+    }
+}
+
+enum Empty {}
+#[automatically_derived]
+impl ::core::fmt::Debug for Empty {
+    #[inline]
+    fn fmt(&self, f: &mut ::core::fmt::Formatter) -> ::core::fmt::Result {
+        match *self {}
+    }
+}
+
+enum Fieldless { A, B, C, }
+#[automatically_derived]
+impl ::core::fmt::Debug for Fieldless {
+    #[inline]
+    fn fmt(&self, f: &mut ::core::fmt::Formatter) -> ::core::fmt::Result {
+        ::core::fmt::Formatter::write_str(f,
+            match self {
+                Fieldless::A => "A",
+                Fieldless::B => "B",
+                Fieldless::C => "C",
+            })
+    }
+}
+
+enum Single { Only(u8), }
+#[automatically_derived]
+impl ::core::fmt::Debug for Single {
+    #[inline]
+    fn fmt(&self, f: &mut ::core::fmt::Formatter) -> ::core::fmt::Result {
+        match self {
+            Self::Only(__self_0) =>
+                ::core::fmt::Formatter::debug_struct_field1_finish(f, "Only",
+                    &__self_0),
+        }
+    }
+}
+
+enum SingleUnit { Alone, }
+#[automatically_derived]
+impl ::core::fmt::Debug for SingleUnit {
+    #[inline]
+    fn fmt(&self, f: &mut ::core::fmt::Formatter) -> ::core::fmt::Result {
+        ::core::fmt::Formatter::write_str(f, "Alone")
+    }
+}
+
+enum Mixed<T> {
+    A,
+    B(T, u8),
+    C {
+        x: T,
+        y: Box<T>,
+    },
+    D,
+}
+#[automatically_derived]
+impl<T: ::core::fmt::Debug> ::core::fmt::Debug for Mixed<T> {
+    #[inline]
+    fn fmt(&self, f: &mut ::core::fmt::Formatter) -> ::core::fmt::Result {
+        match self {
+            Self::A => ::core::fmt::Formatter::write_str(f, "A"),
+            Self::B(__self_0, __self_1) =>
+                ::core::fmt::Formatter::debug_struct_field2_finish(f, "B",
+                    __self_0, &__self_1),
+            Self::C { x: __self_0, y: __self_1 } =>
+                ::core::fmt::Formatter::debug_struct_field2_finish(f, "C x y",
+                    __self_0, &__self_1),
+            Self::D => ::core::fmt::Formatter::write_str(f, "D"),
+        }
+    }
+}
+
+#[repr(u8)]
+enum Discr { A = 1, B = 5, C, }
+#[automatically_derived]
+impl ::core::fmt::Debug for Discr {
+    #[inline]
+    fn fmt(&self, f: &mut ::core::fmt::Formatter) -> ::core::fmt::Result {
+        ::core::fmt::Formatter::write_str(f,
+            match self { Discr::A => "A", Discr::B => "B", Discr::C => "C", })
+    }
+}
+
+enum Shapes { T(), S {}, U, }
+#[automatically_derived]
+impl ::core::fmt::Debug for Shapes {
+    #[inline]
+    fn fmt(&self, f: &mut ::core::fmt::Formatter) -> ::core::fmt::Result {
+        ::core::fmt::Formatter::write_str(f,
+            match self {
+                Shapes::T() => "T",
+                Shapes::S {} => "S",
+                Shapes::U => "U",
+            })
+    }
+}
+
+enum Dataful {
+    A(u8),
+    B,
+    C,
+    D(u16),
+    E {
+        e: u32,
+    },
+}
+#[automatically_derived]
+impl ::core::fmt::Debug for Dataful {
+    #[inline]
+    fn fmt(&self, f: &mut ::core::fmt::Formatter) -> ::core::fmt::Result {
+        match self {
+            Self::A(__self_0) =>
+                ::core::fmt::Formatter::debug_struct_field1_finish(f, "A",
+                    &__self_0),
+            Self::B => ::core::fmt::Formatter::write_str(f, "B"),
+            Self::C => ::core::fmt::Formatter::write_str(f, "C"),
+            Self::D(__self_0) =>
+                ::core::fmt::Formatter::debug_struct_field1_finish(f, "D",
+                    &__self_0),
+            Self::E { e: __self_0 } =>
+                ::core::fmt::Formatter::debug_struct_field1_finish(f, "E e",
+                    &__self_0),
+        }
+    }
+}
+
+enum r#enum { r#struct, r#match(u8), }
+#[automatically_derived]
+impl ::core::fmt::Debug for r#enum {
+    #[inline]
+    fn fmt(&self, f: &mut ::core::fmt::Formatter) -> ::core::fmt::Result {
+        match self {
+            Self::r#struct => ::core::fmt::Formatter::write_str(f, "struct"),
+            Self::r#match(__self_0) =>
+                ::core::fmt::Formatter::debug_struct_field1_finish(f, "match",
+                    &__self_0),
+        }
+    }
+}
+
+#[repr(packed)]
+enum PackedEnum { A, }
+
+fn body() {
+    struct Local<T>(T);
+    #[automatically_derived]
+    impl<T: ::core::fmt::Debug> ::core::fmt::Debug for Local<T> {
+        #[inline]
+        fn fmt(&self, f: &mut ::core::fmt::Formatter) -> ::core::fmt::Result {
+            ::core::fmt::Formatter::debug_struct_field1_finish(f, "Local",
+                &&self.0)
+        }
+    }
+    enum LocalEnum {
+        X {
+            a: u8,
+        },
+        Y,
+    }
+    #[automatically_derived]
+    impl ::core::fmt::Debug for LocalEnum {
+        #[inline]
+        fn fmt(&self, f: &mut ::core::fmt::Formatter) -> ::core::fmt::Result {
+            match self {
+                Self::X { a: __self_0 } =>
+                    ::core::fmt::Formatter::debug_struct_field1_finish(f, "X a",
+                        &__self_0),
+                Self::Y => ::core::fmt::Formatter::write_str(f, "Y"),
+            }
+        }
+    }
+}
+
+struct Many {
+    a: u8,
+    b: u8,
+    c: u8,
+    d: u8,
+    e: u8,
+    f: [u8],
+}
+#[automatically_derived]
+impl ::core::fmt::Debug for Many {
+    #[inline]
+    fn fmt(&self, f: &mut ::core::fmt::Formatter) -> ::core::fmt::Result {
+        let names: &'static _ = "Many a b c d e f";
+        let values: &[&dyn ::core::fmt::Debug] =
+            &[&self.a, &self.b, &self.c, &self.d, &self.e, &&self.f];
+        ::core::fmt::Formatter::debug_struct_fields_finish(f, names, values)
+    }
+}
+
+struct Five(u8, u8, u8, u8, str);
+#[automatically_derived]
+impl ::core::fmt::Debug for Five {
+    #[inline]
+    fn fmt(&self, f: &mut ::core::fmt::Formatter) -> ::core::fmt::Result {
+        ::core::fmt::Formatter::debug_struct_field5_finish(f, "Five", &self.0,
+            &self.1, &self.2, &self.3, &&self.4)
+    }
+}
+
+struct Six(u8, u8, u8, u8, u8, u8);
+#[automatically_derived]
+impl ::core::fmt::Debug for Six {
+    #[inline]
+    fn fmt(&self, f: &mut ::core::fmt::Formatter) -> ::core::fmt::Result {
+        let values: &[&dyn ::core::fmt::Debug] =
+            &[&self.0, &self.1, &self.2, &self.3, &self.4, &&self.5];
+        ::core::fmt::Formatter::debug_struct_fields_finish(f, "Six", values)
+    }
+}
+
+enum Big { Alpha, Beta, Gamma, Delta, Epsilon, }
+#[automatically_derived]
+impl ::core::fmt::Debug for Big {
+    #[inline]
+    fn fmt(&self, f: &mut ::core::fmt::Formatter) -> ::core::fmt::Result {
+        ::core::fmt::Formatter::debug_c_like_enum_write_str(f,
+            "Alpha Beta Gamma Delta Epsilon",
+            match self {
+                Big::Alpha => 0usize,
+                Big::Beta => 6usize,
+                Big::Gamma => 11usize,
+                Big::Delta => 17usize,
+                Big::Epsilon => 23usize,
+            })
+    }
+}
+
+enum BigShapes { A(), B {}, C, D, E, F, }
+#[automatically_derived]
+impl ::core::fmt::Debug for BigShapes {
+    #[inline]
+    fn fmt(&self, f: &mut ::core::fmt::Formatter) -> ::core::fmt::Result {
+        ::core::fmt::Formatter::debug_c_like_enum_write_str(f, "A B C D E F",
+            match self {
+                BigShapes::A() => 0usize,
+                BigShapes::B {} => 2usize,
+                BigShapes::C => 4usize,
+                BigShapes::D => 6usize,
+                BigShapes::E => 8usize,
+                BigShapes::F => 10usize,
+            })
+    }
+}
+
+enum ManyFields {
+    V {
+        a: u8,
+        b: u8,
+        c: u8,
+        d: u8,
+        e: u8,
+        f: u8,
+    },
+    W(u8, u8, u8, u8, u8, u8, u8),
+}
+#[automatically_derived]
+impl ::core::fmt::Debug for ManyFields {
+    #[inline]
+    fn fmt(&self, f: &mut ::core::fmt::Formatter) -> ::core::fmt::Result {
+        match self {
+            Self::V {
+                a: __self_0,
+                b: __self_1,
+                c: __self_2,
+                d: __self_3,
+                e: __self_4,
+                f: __self_5 } => {
+                let names: &'static _ = "V a b c d e f";
+                let values: &[&dyn ::core::fmt::Debug] =
+                    &[__self_0, __self_1, __self_2, __self_3, __self_4,
+                                &__self_5];
+                ::core::fmt::Formatter::debug_struct_fields_finish(f, names,
+                    values)
+            }
+            Self::W(__self_0, __self_1, __self_2, __self_3, __self_4,
+                __self_5, __self_6) => {
+                let values: &[&dyn ::core::fmt::Debug] =
+                    &[__self_0, __self_1, __self_2, __self_3, __self_4,
+                                __self_5, &__self_6];
+                ::core::fmt::Formatter::debug_struct_fields_finish(f, "W",
+                    values)
+            }
+        }
+    }
+}

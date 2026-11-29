@@ -1,0 +1,140 @@
+#![attr = LintCheck([LintCheck {lint_name: LintName { tool: None, name: "incomplete_features" },
+kind: Allow},
+LintCheck {lint_name: LintName { tool: None, name: "unused_mut" },
+kind: Deny}])]
+#![attr = Feature([move_expr#0])]
+extern crate std;
+#[attr = PreludeImport]
+use std::prelude::rust_2024::*;
+
+use std::sync::Arc;
+
+fn main() {
+    let v = Arc::new("Hello, Ferris".to_string());
+    let outer =
+        {
+            let mut __move_expr_0 = v.clone();
+            ||
+                {
+                    let mut __move_expr_0 = __move_expr_0;
+                    || __move_expr_0.len()
+                }
+        };
+
+
+
+    {
+        match (&Arc::strong_count(&v), &2) {
+            (left_val, right_val) => {
+                if !(*left_val == *right_val) {
+                    let kind = ::core::panicking::AssertKind::Eq;
+                    ::core::panicking::assert_failed(kind, &*left_val,
+                        &*right_val, ::core::option::Option::None);
+                }
+            }
+        }
+    };
+    let inner = outer();
+    {
+        match (&Arc::strong_count(&v), &2) {
+            (left_val, right_val) => {
+                if !(*left_val == *right_val) {
+                    let kind = ::core::panicking::AssertKind::Eq;
+                    ::core::panicking::assert_failed(kind, &*left_val,
+                        &*right_val, ::core::option::Option::None);
+                }
+            }
+        }
+    };
+    {
+        match (&inner(), &v.len()) {
+            (left_val, right_val) => {
+                if !(*left_val == *right_val) {
+                    let kind = ::core::panicking::AssertKind::Eq;
+                    ::core::panicking::assert_failed(kind, &*left_val,
+                        &*right_val, ::core::option::Option::None);
+                }
+            }
+        }
+    };
+    {
+        match (&inner(), &v.len()) {
+            (left_val, right_val) => {
+                if !(*left_val == *right_val) {
+                    let kind = ::core::panicking::AssertKind::Eq;
+                    ::core::panicking::assert_failed(kind, &*left_val,
+                        &*right_val, ::core::option::Option::None);
+                }
+            }
+        }
+    };
+    {
+        match (&Arc::strong_count(&v), &2) {
+            (left_val, right_val) => {
+                if !(*left_val == *right_val) {
+                    let kind = ::core::panicking::AssertKind::Eq;
+                    ::core::panicking::assert_failed(kind, &*left_val,
+                        &*right_val, ::core::option::Option::None);
+                }
+            }
+        }
+    };
+    drop(inner);
+    {
+        match (&Arc::strong_count(&v), &1) {
+            (left_val, right_val) => {
+                if !(*left_val == *right_val) {
+                    let kind = ::core::panicking::AssertKind::Eq;
+                    ::core::panicking::assert_failed(kind, &*left_val,
+                        &*right_val, ::core::option::Option::None);
+                }
+            }
+        }
+    };
+    {
+        ::std::io::_print({
+                super let args = (&v,);
+                super let args = [format_argument::new_display(args.0)];
+                unsafe { format_arguments::new(b"\xc0\x01\n\x00", &args) }
+            });
+    };
+    let data =
+        ::alloc::boxed::box_assume_init_into_vec_unsafe(::alloc::intrinsics::write_box_via_move(::alloc::boxed::Box::new_uninit(),
+                [1]));
+    let f =
+        {
+            let mut __move_expr_0 = data;
+            ||
+                {
+                    let mut inner =
+                        {
+                            let mut __move_expr_0 = __move_expr_0;
+                            ||
+                                { let data = &mut __move_expr_0; data.push(2); data.len() }
+                        };
+                    {
+                        match (&inner(), &2) {
+                            (left_val, right_val) => {
+                                if !(*left_val == *right_val) {
+                                    let kind = ::core::panicking::AssertKind::Eq;
+                                    ::core::panicking::assert_failed(kind, &*left_val,
+                                        &*right_val, ::core::option::Option::None);
+                                }
+                            }
+                        }
+                    };
+                    {
+                        match (&inner(), &3) {
+                            (left_val, right_val) => {
+                                if !(*left_val == *right_val) {
+                                    let kind = ::core::panicking::AssertKind::Eq;
+                                    ::core::panicking::assert_failed(kind, &*left_val,
+                                        &*right_val, ::core::option::Option::None);
+                                }
+                            }
+                        }
+                    };
+                }
+        };
+    f();
+}

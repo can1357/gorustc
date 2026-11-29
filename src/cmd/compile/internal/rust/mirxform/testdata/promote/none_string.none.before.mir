@@ -1,0 +1,26 @@
+// MIR for `none` before PromoteTemps
+
+fn none() -> &Option<String> {
+    let mut _0: &std::option::Option<std::string::String>;
+    let _1: &std::option::Option<std::string::String>;
+    let _2: std::option::Option<std::string::String>;
+
+    bb0: {
+        StorageLive(_1);
+        StorageLive(_2);
+        _2 = Option::<String>::None;
+        _1 = &_2;
+        _0 = &(*_1);
+        drop(_2) -> [return: bb1, unwind: bb2];
+    }
+
+    bb1: {
+        StorageDead(_2);
+        StorageDead(_1);
+        return;
+    }
+
+    bb2 (cleanup): {
+        resume;
+    }
+}

@@ -1,0 +1,27 @@
+#![feature(prelude_import)]
+extern crate std;
+#[prelude_import]
+use std::prelude::rust_2021::*;
+struct S {
+    u: u16,
+    #[allow(unused)]
+    x: u32,
+}
+#[automatically_derived]
+impl ::core::clone::Clone for S {
+    #[inline]
+    fn clone(&self) -> Self {
+        S {
+            u: ::core::clone::Clone::clone(&self.u),
+            x: ::core::clone::Clone::clone(&self.x),
+        }
+    }
+}
+#[automatically_derived]
+impl ::core::fmt::Debug for S {
+    #[inline]
+    fn fmt(&self, f: &mut ::core::fmt::Formatter) -> ::core::fmt::Result {
+        ::core::fmt::Formatter::debug_struct_field2_finish(f, "S u x",
+            &self.u, &&self.x)
+    }
+}

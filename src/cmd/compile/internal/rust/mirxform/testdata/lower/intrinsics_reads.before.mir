@@ -1,0 +1,48 @@
+// MIR for `reads` before LowerIntrinsics
+
+fn reads(_1: *const u32, _2: &E) -> (u32, isize) {
+    debug p => _1;
+    debug e => _2;
+    let mut _0: (u32, isize);
+    let _3: u32;
+    let mut _4: *const u32;
+    let mut _6: &E;
+    let mut _7: u32;
+    let mut _8: isize;
+    scope 1 {
+        debug x => _3;
+        let _5: isize;
+        scope 2 {
+            debug d => _5;
+        }
+    }
+
+    bb0: {
+        StorageLive(_3);
+        StorageLive(_4);
+        _4 = copy _1;
+        _3 = read_via_copy::<u32>(move _4) -> [return: bb1, unwind unreachable];
+    }
+
+    bb1: {
+        StorageDead(_4);
+        StorageLive(_5);
+        StorageLive(_6);
+        _6 = &(*_2);
+        _5 = discriminant_value::<E>(move _6) -> [return: bb2, unwind unreachable];
+    }
+
+    bb2: {
+        StorageDead(_6);
+        StorageLive(_7);
+        _7 = copy _3;
+        StorageLive(_8);
+        _8 = copy _5;
+        _0 = (move _7, move _8);
+        StorageDead(_8);
+        StorageDead(_7);
+        StorageDead(_5);
+        StorageDead(_3);
+        return;
+    }
+}

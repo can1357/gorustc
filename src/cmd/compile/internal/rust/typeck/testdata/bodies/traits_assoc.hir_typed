@@ -1,0 +1,68 @@
+// ---- end of prelude ----
+// Traits: associated types and functions, type-relative and qualified
+// paths, default methods, generic bounds, trait objects, autoderef.
+trait Animal {
+    type
+    Food;
+    fn name(&self)
+    -> u32;
+    fn eat(&self, f: Self::Food)
+    -> u32;
+    fn make()
+    -> Self
+    where
+    Self: Sized;
+    fn twice(&self)
+        ->
+            u32 ({ (((self as &Self).name() as u32) * (2 as u32) as u32) } as
+        u32)
+}
+
+struct Dog {
+    age: u32,
+}
+
+impl Animal for Dog {
+    type
+    Food
+    =
+    u8;
+    fn name(&self) -> u32 ({ ((self as &Dog).age as u32) } as u32)
+    fn eat(&self, f: u8)
+        ->
+            u32 ({
+        (((self as &Dog).age as u32) + ((f as u8) as u32 as u32) as u32)
+    } as u32)
+    fn make() -> Dog ({ (Dog { age: (1 as u32) } as Dog) } as Dog)
+}
+
+fn feed<A>(a: &'_ A, food: A::Food) -> u32 where
+    A: Animal ({
+    (((a as &A).eat((food as <A as Animal>::Food)) as u32) +
+        ((a as &A).twice() as u32) as u32)
+} as u32)
+
+fn make_two<A>() -> (A, A) where
+    A: Animal ({
+    ((((A::make as fn() -> A {<A as Animal>::make})() as A),
+        ((<A as Animal>::make as fn() -> A {<A as Animal>::make})() as A)) as
+        (A, A))
+} as (A, A))
+
+fn dynamic(a: &'_ dyn Animal<Food = u8>)
+    -> u32 ({ ((a as &dyn Animal<Food = u8>).name() as u32) } as u32)
+
+fn autoderef(d: &'_ &'_ Dog)
+    ->
+        u32 ({
+    let x = ((d as &&Dog).age as u32);
+    let y = ((d as &&Dog).name() as u32);
+    let z = ((Dog::make as fn() -> Dog {<Dog as Animal>::make})() as Dog);
+    ((((x as u32) + (y as u32) as u32) +
+            ((feed as
+                    for<'a> fn(&'a Dog, <Dog as Animal>::Food) -> u32 {feed::<Dog>})((&(z
+                        as Dog) as &Dog), (3u8 as u8)) as u32) as u32) +
+        ((dynamic as
+                for<'a> fn(&'a (dyn Animal<Food = u8> + 'a)) -> u32 {dynamic})((*(d
+                    as &&Dog) as &Dog)) as u32) as u32)
+} as u32)

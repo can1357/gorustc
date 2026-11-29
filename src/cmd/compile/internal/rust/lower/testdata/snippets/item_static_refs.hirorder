@@ -1,0 +1,6 @@
+	
+::COUNTER	Ty PathSegment Expr
+::NAMES	Ty PathSegment Ty Ty Ty Expr Expr Expr Expr
+::bump	Block Expr Block Expr Expr PathSegment Expr Stmt Expr PathSegment Expr Ty PathSegment
+::std	
+::{use#0}	PathSegment PathSegment PathSegment

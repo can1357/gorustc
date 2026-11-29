@@ -1,0 +1,12 @@
+extern crate std;
+#[attr = PreludeImport]
+use std::prelude::rust_2024::*;
+fn f(mut v:
+        Option<i32>) {
+    loop {
+        if let Some(x) = v {
+            if x > 10 { v = None; } else { v = Some(x + 1); }
+        } else { break; }
+    }
+    loop { if let Some(x) = v && x > 0 { v = None; } else { break; } }
+}

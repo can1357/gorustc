@@ -1,0 +1,10 @@
+// MIR for `shims::{closure#0}` 0 coroutine_closure_by_move
+
+fn shims::{closure#0}(_1: {async closure@src/async_block.rs:55:13: 55:32}, _2: u32) -> {async closure body@src/async_block.rs:55:33: 58:6} {
+    let mut _0: {async closure body@src/async_block.rs:55:33: 58:6};
+
+    bb0: {
+        _0 = {coroutine@src/async_block.rs:55:33: 58:6 (#0)} { x: move _2, y: move (_1.0: u32) };
+        return;
+    }
+}

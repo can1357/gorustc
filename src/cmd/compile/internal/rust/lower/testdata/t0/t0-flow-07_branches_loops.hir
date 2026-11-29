@@ -1,0 +1,77 @@
+#![attr = Feature([no_core#0, lang_items#0])]
+#![attr = NoCore]
+#![attr = NoMain]
+#![attr = LintCheck([LintCheck {lint_name: LintName { tool: None, name: "internal_features" },
+kind: Allow}])]
+#[attr = Lang(PointeeSized)]
+trait PointeeSized { }
+#[attr = Lang(MetaSized)]
+trait MetaSized: PointeeSized { }
+#[attr = Lang(Sized)]
+trait Sized: MetaSized { }
+#[attr = Lang(Copy)]
+trait Copy { }
+impl Copy for i32 { }
+#[attr = Lang(PanicLocation)]
+struct PanicLocation {
+    file: &'static str,
+    line: u32,
+    column: u32,
+}
+#[attr = Lang(LegacyReceiver)]
+trait LegacyReceiver { }
+impl <T> LegacyReceiver for &'_ T where T: PointeeSized { }
+#[attr = Lang(PartialEq)]
+trait PartialEq<R = Self> where R: ?Sized {
+    fn eq(&self, r: &'_ R)
+    -> bool;
+    fn ne(&self, r: &'_ R)
+    -> bool;
+}
+impl PartialEq for i32 {
+    fn eq(&self, r: &'_ i32) -> bool { *self == *r }
+    fn ne(&self, r: &'_ i32) -> bool { *self != *r }
+}
+#[attr = Lang(Add)]
+trait Add<R = Self> {
+    type
+    Output;
+    fn add(self, r: R)
+    -> Self::Output;
+}
+impl Add for i32 {
+    type
+    Output
+    =
+    i32;
+    fn add(self, r: i32) -> i32 { self + r }
+}
+#[attr = Lang(PanicAddOverflow)]
+fn po() -> ! { loop { } }
+#[attr = Link([LinkEntry {kind: Unspecified, name: "c"}])]
+extern "C" {
+    unsafe fn printf(f: *const i8, ...) -> i32;
+}
+#[attr = NoMangle]
+extern "C" fn main()
+    ->
+        i32 {
+    let mut once = true;
+    let mut sum = 0;
+    loop { if once { sum = sum + 10; once = false; } else { break; } }
+    let mut n = 0;
+    let result =
+        loop {
+            n = n + 1;
+            match n {
+                2 => continue,
+                5 => break sum + n,
+                _ => { if n == 3 { sum = sum + 20 } else { sum = sum + 1 } }
+            }
+        };
+    unsafe {
+        printf("flow n=%d sum=%d result=%d\n\u{0}" as *const str as *const i8,
+            n, sum, result);
+    }
+    0
+}

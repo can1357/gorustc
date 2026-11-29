@@ -1,0 +1,23 @@
+// MIR for `scc_assume` before ReorderBasicBlocks
+
+fn scc_assume(_1: i32) -> i32 {
+    debug x => _1;
+    let mut _0: i32;
+    let mut _2: bool;
+
+    bb0: {
+        StorageLive(_2);
+        _2 = Gt(copy _1, const 0_i32);
+        switchInt(move _2) -> [0: bb2, otherwise: bb1];
+    }
+
+    bb1: {
+        unreachable;
+    }
+
+    bb2: {
+        _0 = copy _1;
+        StorageDead(_2);
+        return;
+    }
+}

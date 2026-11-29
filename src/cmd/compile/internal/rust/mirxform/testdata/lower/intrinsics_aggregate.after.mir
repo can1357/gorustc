@@ -1,0 +1,24 @@
+// MIR for `aggregate` after LowerIntrinsics
+
+fn aggregate(_1: *const u16, _2: usize) -> *const [u16] {
+    debug p => _1;
+    debug n => _2;
+    let mut _0: *const [u16];
+    let mut _3: *const u16;
+    let mut _4: usize;
+
+    bb0: {
+        StorageLive(_3);
+        _3 = copy _1;
+        StorageLive(_4);
+        _4 = copy _2;
+        _0 = *const [u16] from (move _3, move _4);
+        goto -> bb1;
+    }
+
+    bb1: {
+        StorageDead(_4);
+        StorageDead(_3);
+        return;
+    }
+}

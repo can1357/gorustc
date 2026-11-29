@@ -1,0 +1,17 @@
+extern crate std;
+#[attr = PreludeImport]
+use std::prelude::rust_2024::*;
+fn f(a: usize, b: usize,
+    s:
+        &'_ [u8]) {
+    let r1 = RangeFull {  };
+    let r2 = RangeFrom { start: a };
+    let r3 = RangeTo { end: b };
+    let r4 = Range { start: a, end: b };
+    let r5 = range_inclusive_new(a, b);
+    let r6 = RangeToInclusive { end: b };
+    let x = &s[RangeFrom { start: 1 }];
+    let y = &s[RangeTo { end: 2 }];
+    let z = &s[range_inclusive_new(a, b)];
+    let w = Range { start: a + 1, end: b - 1 };
+}

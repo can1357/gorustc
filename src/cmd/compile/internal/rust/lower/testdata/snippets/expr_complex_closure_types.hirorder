@@ -1,0 +1,5 @@
+	
+::apply	Param Pat Block Expr Expr PathSegment Expr Expr Param Pat Expr PathSegment Ty Expr WherePredicate Ty PathSegment PathSegment PathSegment Ty PathSegment Ty PathSegment Ty AssocItemConstraint TraitRef Ty Ty Ty PathSegment Ty AssocItemConstraint TraitRef GenericParam Ty PathSegment Ty PathSegment
+::g	Block Expr Expr PathSegment Expr Param Pat Expr Expr Expr PathSegment Expr Expr Expr PathSegment Expr Ty Expr Ty PathSegment
+::std	
+::{use#0}	PathSegment PathSegment PathSegment

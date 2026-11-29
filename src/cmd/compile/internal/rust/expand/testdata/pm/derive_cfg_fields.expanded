@@ -1,0 +1,15 @@
+#![feature(prelude_import)]
+extern crate std;
+#[prelude_import]
+use std::prelude::rust_2021::*;
+extern crate pmtest;
+use pmtest::{ShowInput, record, replace, respan_attr, make, remember, recall};
+struct S<T> {
+    /// doc
+    #[helper]
+    #[helper]
+    u: T,
+    v: u8,
+}
+const SHOW_S: &str =
+    "struct S < T > { # [ doc = \" doc\" ] # [ helper ] # [ helper ] u : T , v : u8 , } ";

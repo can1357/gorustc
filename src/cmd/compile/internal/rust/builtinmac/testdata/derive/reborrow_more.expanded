@@ -1,0 +1,102 @@
+#![feature(prelude_import)]
+#![feature(reborrow)]
+extern crate std;
+#[prelude_import]
+use std::prelude::rust_2021::*;
+use std::marker::{CoerceShared, Reborrow};
+
+struct R<'a, T: ?Sized>(&'a T);
+struct R2<'a, 'b, T, const N : usize>(&'a T, &'b [u8; N]);
+
+pub struct Named<'a> {
+    pub a: &'a mut u8,
+    b: &'a mut u16,
+}
+#[automatically_derived]
+impl<'a> ::core::marker::Reborrow for Named<'a> { }
+
+struct Where<'a, T> where T: Clone + 'a {
+    t: &'a mut T,
+}
+#[automatically_derived]
+impl<'a, T> ::core::marker::Reborrow for Where<'a, T> where T: Clone + 'a { }
+
+struct ConstOnly<const N : usize>([u8; N]);
+#[automatically_derived]
+impl<const N : usize> ::core::marker::Reborrow for ConstOnly<N> { }
+
+struct Bounds<'a, 'b: 'a, T: Iterator<Item = u8> +
+    ?Sized>(&'a mut T, &'b mut ());
+#[automatically_derived]
+impl<'a, 'b: 'a, T: Iterator<Item = u8> + ?Sized> ::core::marker::Reborrow for
+    Bounds<'a, 'b, T> {
+}
+
+#[coerce_shared(R<'a, u8>)]
+struct Fields<'a> {
+    a: &'a mut u8,
+    b: &'a mut u8,
+    c: (),
+}
+#[automatically_derived]
+impl<'a, 'a_> ::core::marker::CoerceShared<R<'a_, u8>> for Fields<'a> where
+    'a: 'a_ {
+}
+
+#[coerce_shared(R<'a, T>)]
+struct WhereShared<'a, T>(&'a mut T) where T: Default;
+#[automatically_derived]
+impl<'a, 'a_, T> ::core::marker::CoerceShared<R<'a_, T>> for
+    WhereShared<'a, T> where T: Default, 'a: 'a_ {
+}
+
+#[coerce_shared(R2<'a, 'b, T, N>)]
+struct ConstShared<'a, 'b, T, const N : usize =
+    4>(&'a mut T, &'b mut [u8; N]);
+#[automatically_derived]
+impl<'a, 'b, 'a_, 'b_, T, const N : usize>
+    ::core::marker::CoerceShared<R2<'a_, 'b_, T, N>> for
+    ConstShared<'a, 'b, T, N> where 'a: 'a_, 'b: 'b_ {
+}
+
+#[coerce_shared(R<'r#a, r#T>)]
+struct RawShared<'a, T>(&'a mut T);
+#[automatically_derived]
+impl<'a, 'a_, T> ::core::marker::CoerceShared<R<'a_, T>> for RawShared<'a, T>
+    where 'a: 'a_ {
+}
+
+#[coerce_shared(R<'b, [T]>)]
+struct Unused<'a, 'b, T>(&'a mut (), &'b mut [T]);
+#[automatically_derived]
+impl<'a, 'b, T> ::core::marker::Reborrow for Unused<'a, 'b, T> { }
+#[automatically_derived]
+impl<'a, 'b, 'b_, T> ::core::marker::CoerceShared<R<'b_, [T]>> for
+    Unused<'a, 'b, T> where 'b: 'b_ {
+}
+
+#[coerce_shared(R<'static, u8>)]
+struct Static<'a>(&'a mut u8);
+#[automatically_derived]
+impl<'a, 'static_> ::core::marker::CoerceShared<R<'static_, u8>> for
+    Static<'a> where 'static: 'static_ {
+}
+
+fn body() {
+    #[coerce_shared(R<'a, T>)]
+    struct LocalShared<'a, T: Copy>(&'a mut T);
+    #[automatically_derived]
+    impl<'a, 'a_, T: Copy> ::core::marker::CoerceShared<R<'a_, T>> for
+        LocalShared<'a, T> where 'a: 'a_ {
+    }
+    #[coerce_shared(R<'a, u8>)]
+    struct LocalBoth<'a> {
+        x: &'a mut u8,
+    }
+    #[automatically_derived]
+    impl<'a> ::core::marker::Reborrow for LocalBoth<'a> { }
+    #[automatically_derived]
+    impl<'a, 'a_> ::core::marker::CoerceShared<R<'a_, u8>> for LocalBoth<'a>
+        where 'a: 'a_ {
+    }
+}

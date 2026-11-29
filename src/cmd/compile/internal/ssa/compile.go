@@ -67,11 +67,17 @@ func Compile(f *Func) {
 		checkFunc(f)
 	}
 	const logMemStats = false
-	for _, p := range passes {
+	for i := range passes {
+		p := &passes[i] // not a copy: f.pass would move it to the heap
 		if !f.Config.optimize && !p.required || p.disabled {
 			continue
 		}
-		f.pass = &p
+		if f.Config.NoLineTable && p.name == "number lines" {
+			// No statement marks; later passes still use the map.
+			f.cachedLineStarts = &xposmap{lastIndex: -1, ignoreUnknown: true}
+			continue
+		}
+		f.pass = p
 		phaseName = p.name
 		if f.Log() {
 			f.Logf("  pass %s begin\n", p.name)
@@ -93,9 +99,16 @@ func Compile(f *Func) {
 			}
 		}
 
-		tStart := time.Now()
+		// Read the clock only when the pass time is reported.
+		timed := f.Log() || f.HTMLWriter != nil || p.time || p.mem
+		var tStart, tEnd time.Time
+		if timed {
+			tStart = time.Now()
+		}
 		p.fn(f)
-		tEnd := time.Now()
+		if timed {
+			tEnd = time.Now()
+		}
 
 		// Need something less crude than "Log the whole intermediate result".
 		if f.Log() || f.HTMLWriter != nil {

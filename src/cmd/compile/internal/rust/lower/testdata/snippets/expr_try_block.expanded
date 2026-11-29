@@ -1,0 +1,7 @@
+#![feature(prelude_import)]
+#![feature(try_blocks)]
+extern crate std;
+#[prelude_import]
+use std::prelude::rust_2021::*;
+// edition: 2021
+fn f(x: Option<i32>) -> Option<i32> { let r: Option<i32> = try { x? + 1 }; r }

@@ -1,0 +1,114 @@
+extern crate std;
+#[attr = PreludeImport]
+use std::prelude::rust_2024::*;
+fn f(x: i32, y: f64, s: &'_ str)
+    ->
+        String {
+    let a =
+        ::alloc::__export::must_use({
+                ::alloc::fmt::format({
+                        super let args = (&x,);
+                        super let args = [format_argument::new_debug(args.0)];
+                        unsafe { format_arguments::new(b"\xc0\x00", &args) }
+                    })
+            });
+    let b =
+        ::alloc::__export::must_use({
+                ::alloc::fmt::format({
+                        super let args = (&x, &x, &y);
+                        super let args =
+                            [format_argument::new_lower_hex(args.0),
+                                    format_argument::new_binary(args.1),
+                                    format_argument::new_display(args.2)];
+                        unsafe {
+                            format_arguments::new(b"\xc1 \x00\x80`\x01 \xc3 \x00\x00i\x08\x00\x01 \xc7 \x00\x008\x08\x00\x03\x00\x00",
+                                &args)
+                        }
+                    })
+            });
+    let c =
+        ::alloc::__export::must_use({
+                ::alloc::fmt::format({
+                        super let args = (&x, &s);
+                        super let args =
+                            [format_argument::new_display(args.0),
+                                    format_argument::new_display(args.1)];
+                        unsafe {
+                            format_arguments::new(b"\xc0\x01 \xc8\x00\x00\x01 \xc0\x00",
+                                &args)
+                        }
+                    })
+            });
+    let d =
+        ::alloc::__export::must_use({
+                ::alloc::fmt::format({
+                        super let args = (&s,);
+                        super let args = [format_argument::new_display(args.0)];
+                        unsafe { format_arguments::new(b"\xc0\x00", &args) }
+                    })
+            });
+    let e =
+        ::alloc::__export::must_use({
+                ::alloc::fmt::format({
+                        super let args = (&x, &y, &s);
+                        super let args =
+                            [format_argument::new_display(args.0),
+                                    format_argument::new_display(args.1),
+                                    format_argument::new_debug(args.2)];
+                        unsafe {
+                            format_arguments::new(b"\xc0\x01 \xc5 \x00\x00p\x02\x00\x01 \xc0\x00",
+                                &args)
+                        }
+                    })
+            });
+    let g =
+        ::alloc::__export::must_use({
+                ::alloc::fmt::format({
+                        super let args = (&x,);
+                        super let args = [format_argument::new_display(args.0)];
+                        unsafe {
+                            format_arguments::new(b"\n{literal} \xc0\x00", &args)
+                        }
+                    })
+            });
+    let h =
+        ::alloc::__export::must_use({
+                ::alloc::fmt::format({
+                        super let args = (&x, &10);
+                        super let args =
+                            [format_argument::new_display(args.0),
+                                    format_argument::from_usize(args.1)];
+                        unsafe {
+                            format_arguments::new(b"\xd3 \x00\x00h\x01\x00\x00", &args)
+                        }
+                    })
+            });
+    let i =
+        ::alloc::__export::must_use({
+                ::alloc::fmt::format({
+                        super let args = (&2, &y);
+                        super let args =
+                            [format_argument::new_display(args.1),
+                                    format_argument::from_usize(args.0)];
+                        unsafe {
+                            format_arguments::new(b"\xe5 \x00\x00p\x01\x00\x00", &args)
+                        }
+                    })
+            });
+    let j =
+        ::alloc::__export::must_use({
+                ::alloc::fmt::format({
+                        super let args = (&x, &s, &s, &y);
+                        super let args =
+                            [format_argument::new_display(args.0),
+                                    format_argument::new_display(args.1),
+                                    format_argument::new_display(args.2),
+                                    format_argument::new_lower_exp(args.3)];
+                        unsafe {
+                            format_arguments::new(b"\xc1 \x00 `\x01 \xc3 \x00\x00\x08\x05\x00\x01 \xc3 \x00\x00H\x05\x00\x01 \xc0\x00",
+                                &args)
+                        }
+                    })
+            });
+    a
+}

@@ -1,0 +1,39 @@
+extern crate std;
+#[attr = PreludeImport]
+use std::prelude::rust_2024::*;
+fn f(x: i32,
+    s:
+        &'_ str) {
+    { ::std::io::_print(format_arguments::from_str("hello\n")); };
+    {
+        ::std::io::_print({
+                super let args = (&x,);
+                super let args = [format_argument::new_display(args.0)];
+                unsafe {
+                    format_arguments::new(b"\x04x = \xc0\x01\n\x00", &args)
+                }
+            });
+    };
+    {
+        ::std::io::_print({
+                super let args = (&x, &s);
+                super let args =
+                    [format_argument::new_display(args.0),
+                            format_argument::new_display(args.1)];
+                unsafe {
+                    format_arguments::new(b"\xc0\x01 \xc0\x01\n\x00", &args)
+                }
+            });
+    };
+    { ::std::io::_print(format_arguments::from_str("no newline")); };
+    {
+        ::std::io::_eprint({
+                super let args = (&x,);
+                super let args = [format_argument::new_display(args.0)];
+                unsafe {
+                    format_arguments::new(b"\x04err \xc0\x01\n\x00", &args)
+                }
+            });
+    };
+    { ::std::io::_print(format_arguments::from_str("\n")); };
+}

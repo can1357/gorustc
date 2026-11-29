@@ -1,0 +1,206 @@
+== Name::only_trait
+typeck Name::only_trait
+  Param@9:19 `&self`: &Self
+  PatBinding@9:19 `&self`: &Self mode=""
+  Block@9:33 `{ 7 }`: u32
+  ExprLit@10:9 `7`: u32
+  ExprBlock@9:33 `{ 7 }`: u32
+  sig TraitItem@9:5 `fn only_trait(&self) -> u32 { 7 }`: fn(&Self) -> u32
+== S::name
+typeck S::name
+  Param@14:17 `&self`: &S
+  PatBinding@14:17 `&self`: &S mode=""
+  Block@14:31 `{ 1 }`: u32
+  ExprLit@15:9 `1`: u32
+  ExprBlock@14:31 `{ 1 }`: u32
+  sig ImplItem@14:5 `pub fn name(&self) -> u32 { 1 }`: fn(&S) -> u32
+== <S as Name>::name
+typeck <S as Name>::name
+  Param@19:13 `&self`: &S
+  PatBinding@19:13 `&self`: &S mode=""
+  Block@19:27 `{ 2 }`: u32
+  ExprLit@20:9 `2`: u32
+  ExprBlock@19:27 `{ 2 }`: u32
+  sig ImplItem@19:5 `fn name(&self) -> u32 { 2 }`: fn(&S) -> u32
+== <&'aS as ByRef>::which
+typeck <&S as ByRef>::which
+  Param@30:14 `&self`: &&S
+  PatBinding@30:14 `&self`: &&S mode=""
+  Block@30:28 `{ 10 }`: u32
+  ExprLit@31:9 `10`: u32
+  ExprBlock@30:28 `{ 10 }`: u32
+  sig ImplItem@30:5 `fn which(&self) -> u32 { 10 }`: fn(&&S) -> u32
+== <&'aS as ByVal>::which
+typeck <&S as ByVal>::which
+  Param@35:14 `self`: &S
+  PatBinding@35:14 `self`: &S mode=""
+  Block@35:27 `{ 20 }`: u32
+  ExprLit@36:9 `20`: u32
+  ExprBlock@35:27 `{ 20 }`: u32
+  sig ImplItem@35:5 `fn which(self) -> u32 { 20 }`: fn(&S) -> u32
+== <S as Mutate>::bump
+typeck <S as Mutate>::bump
+  Param@43:13 `&mut self`: &mut S
+  PatBinding@43:13 `&mut self`: &mut S mode=""
+  Block@43:31 `{ self.n += 1; self.n }`: u32
+  ExprAssignOp@44:9 `self.n += 1`: ()
+  ExprFieldAccess@44:9 `self.n`: u32 field=0
+  ExprPath@44:9 `self`: &mut S
+      adj Deref(Builtin) -> S
+  ExprLit@44:19 `1`: u32
+  ExprFieldAccess@45:9 `self.n`: u32 field=0
+  ExprPath@45:9 `self`: &mut S
+      adj Deref(Builtin) -> S
+  ExprBlock@43:31 `{ self.n += 1; self.n }`: u32
+  sig ImplItem@43:5 `fn bump(&mut self) -> u32 { self.n +=...`: fn(&mut S) -> u32
+== <S as Base>::base
+typeck <S as Base>::base
+  Param@55:13 `&self`: &S
+  PatBinding@55:13 `&self`: &S mode=""
+  Block@55:27 `{ 3 }`: u32
+  ExprLit@56:9 `3`: u32
+  ExprBlock@55:27 `{ 3 }`: u32
+  sig ImplItem@55:5 `fn base(&self) -> u32 { 3 }`: fn(&S) -> u32
+== <S as Derived>::derived
+typeck <S as Derived>::derived
+  Param@60:16 `&self`: &S
+  PatBinding@60:16 `&self`: &S mode=""
+  Block@60:30 `{ 4 }`: u32
+  ExprLit@61:9 `4`: u32
+  ExprBlock@60:30 `{ 4 }`: u32
+  sig ImplItem@60:5 `fn derived(&self) -> u32 { 4 }`: fn(&S) -> u32
+== inherent_wins
+typeck inherent_wins
+  Param@65:22 `s`: S
+  PatBinding@65:22 `s`: S mode=""
+  Block@65:35 `{ s.name() }`: u32
+  ExprMethodCall@66:5 `s.name()`: u32 res=AssocFn(S::name)
+  ExprPath@66:5 `s`: S
+      adj Borrow(Ref(Not)) -> &S
+  ExprBlock@65:35 `{ s.name() }`: u32
+  sig Item@65:1 `pub fn inherent_wins(s: S) -> u32 { s...`: fn(S) -> u32
+== trait_only
+typeck trait_only
+  Param@68:19 `s`: &S
+  PatBinding@68:19 `s`: &S mode=""
+  Block@68:33 `{ s.only_trait() }`: u32
+  ExprMethodCall@69:5 `s.only_trait()`: u32 args=[S] res=AssocFn(Name::only_trait)
+  ExprPath@69:5 `s`: &S
+      adj Deref(Builtin) -> S
+      adj Borrow(Ref(Not)) -> &S
+  ExprBlock@68:33 `{ s.only_trait() }`: u32
+  sig Item@68:1 `pub fn trait_only(s: &S) -> u32 { s.o...`: fn(&S) -> u32
+== by_value_on_ref_wins
+typeck by_value_on_ref_wins
+  Param@71:29 `r`: &S
+  PatBinding@71:29 `r`: &S mode=""
+  Block@71:43 `{ r.which() }`: u32
+  ExprMethodCall@72:5 `r.which()`: u32 args=[&S] res=AssocFn(ByVal::which)
+  ExprPath@72:5 `r`: &S
+      adj Deref(Builtin) -> S
+      adj Borrow(Ref(Not)) -> &S
+  ExprBlock@71:43 `{ r.which() }`: u32
+  sig Item@71:1 `pub fn by_value_on_ref_wins(r: &S) ->...`: fn(&S) -> u32
+== autoref_on_value
+typeck autoref_on_value
+  Param@74:25 `s`: S
+  PatBinding@74:25 `s`: S mode=""
+  Block@74:38 `{ s.which() }`: u32
+  ExprMethodCall@75:5 `s.which()`: u32 args=[&S] res=AssocFn(ByVal::which)
+  ExprPath@75:5 `s`: S
+      adj Borrow(Ref(Not)) -> &S
+  ExprBlock@74:38 `{ s.which() }`: u32
+  sig Item@74:1 `pub fn autoref_on_value(s: S) -> u32 ...`: fn(S) -> u32
+== autoref_twice
+typeck autoref_twice
+  Param@77:22 `r`: &S
+  PatBinding@77:22 `r`: &S mode=""
+  Block@77:36 `{ ByRef::which(&r) }`: u32
+  ExprCall@78:5 `ByRef::which(&r)`: u32
+  ExprPath@78:5 `ByRef::which`: fn(&&S) -> u32 {<&S as ByRef>::which} args=[&S]
+  ExprAddrOf@78:18 `&r`: &&S
+      adj Deref(Builtin) -> &S
+      adj Borrow(Ref(Not)) -> &&S
+  ExprPath@78:19 `r`: &S
+  ExprBlock@77:36 `{ ByRef::which(&r) }`: u32
+  sig Item@77:1 `pub fn autoref_twice(r: &S) -> u32 { ...`: fn(&S) -> u32
+== mut_autoref
+typeck mut_autoref
+  Param@80:20 `mut s`: S
+  PatBinding@80:20 `mut s`: S mode="mut"
+  Block@80:37 `{ s.bump() }`: u32
+  ExprMethodCall@81:5 `s.bump()`: u32 args=[S] res=AssocFn(Mutate::bump)
+  ExprPath@81:5 `s`: S
+      adj Borrow(Ref(Mut { allow_two_phase_borrow: Yes })) -> &mut S
+  ExprBlock@80:37 `{ s.bump() }`: u32
+  sig Item@80:1 `pub fn mut_autoref(mut s: S) -> u32 {...`: fn(S) -> u32
+== two_phase
+typeck two_phase
+  Param@83:18 `mut s`: S
+  PatBinding@83:18 `mut s`: S mode="mut"
+  Param@83:28 `v`: &mut S
+  PatBinding@83:28 `v`: &mut S mode=""
+  Block@83:46 `{ v.bump() + s.bump() }`: u32
+  ExprBinary@84:5 `v.bump() + s.bump()`: u32
+  ExprMethodCall@84:5 `v.bump()`: u32 args=[S] res=AssocFn(Mutate::bump)
+  ExprPath@84:5 `v`: &mut S
+      adj Deref(Builtin) -> S
+      adj Borrow(Ref(Mut { allow_two_phase_borrow: Yes })) -> &mut S
+  ExprMethodCall@84:16 `s.bump()`: u32 args=[S] res=AssocFn(Mutate::bump)
+  ExprPath@84:16 `s`: S
+      adj Borrow(Ref(Mut { allow_two_phase_borrow: Yes })) -> &mut S
+  ExprBlock@83:46 `{ v.bump() + s.bump() }`: u32
+  sig Item@83:1 `pub fn two_phase(mut s: S, v: &mut S)...`: fn(S, &mut S) -> u32
+== on_param
+typeck on_param
+  Param@86:29 `t`: &T
+  PatBinding@86:29 `t`: &T mode=""
+  Block@86:43 `{ t.derived() + t.base() }`: u32
+  ExprBinary@87:5 `t.derived() + t.base()`: u32
+  ExprMethodCall@87:5 `t.derived()`: u32 args=[T] res=AssocFn(Derived::derived)
+  ExprPath@87:5 `t`: &T
+      adj Deref(Builtin) -> T
+      adj Borrow(Ref(Not)) -> &T
+  ExprMethodCall@87:19 `t.base()`: u32 args=[T] res=AssocFn(Base::base)
+  ExprPath@87:19 `t`: &T
+      adj Deref(Builtin) -> T
+      adj Borrow(Ref(Not)) -> &T
+  ExprBlock@86:43 `{ t.derived() + t.base() }`: u32
+  sig Item@86:1 `pub fn on_param<T: Derived>(t: &T) ->...`: fn(&T) -> u32
+== on_param_value
+typeck on_param_value
+  Param@89:32 `t`: T
+  PatBinding@89:32 `t`: T mode=""
+  Block@89:45 `{ t.name() }`: u32
+  ExprMethodCall@90:5 `t.name()`: u32 args=[T] res=AssocFn(Name::name)
+  ExprPath@90:5 `t`: T
+      adj Borrow(Ref(Not)) -> &T
+  ExprBlock@89:45 `{ t.name() }`: u32
+  sig Item@89:1 `pub fn on_param_value<T: Name>(t: T) ...`: fn(T) -> u32
+== on_dyn
+typeck on_dyn
+  Param@92:15 `d`: &dyn Derived
+  PatBinding@92:15 `d`: &dyn Derived mode=""
+  Block@92:39 `{ d.derived() + d.base() }`: u32
+  ExprBinary@93:5 `d.derived() + d.base()`: u32
+  ExprMethodCall@93:5 `d.derived()`: u32 args=[dyn Derived] res=AssocFn(Derived::derived)
+  ExprPath@93:5 `d`: &dyn Derived
+      adj Deref(Builtin) -> dyn Derived
+      adj Borrow(Ref(Not)) -> &dyn Derived
+  ExprMethodCall@93:19 `d.base()`: u32 args=[dyn Derived] res=AssocFn(Base::base)
+  ExprPath@93:19 `d`: &dyn Derived
+      adj Deref(Builtin) -> dyn Derived
+      adj Borrow(Ref(Not)) -> &dyn Derived
+  ExprBlock@92:39 `{ d.derived() + d.base() }`: u32
+  sig Item@92:1 `pub fn on_dyn(d: &dyn Derived) -> u32...`: fn(&dyn Derived) -> u32
+== on_dyn_mut
+typeck on_dyn_mut
+  Param@95:19 `d`: &mut dyn Mutate
+  PatBinding@95:19 `d`: &mut dyn Mutate mode=""
+  Block@95:46 `{ d.bump() }`: u32
+  ExprMethodCall@96:5 `d.bump()`: u32 args=[dyn Mutate] res=AssocFn(Mutate::bump)
+  ExprPath@96:5 `d`: &mut dyn Mutate
+      adj Deref(Builtin) -> dyn Mutate
+      adj Borrow(Ref(Mut { allow_two_phase_borrow: Yes })) -> &mut dyn Mutate
+  ExprBlock@95:46 `{ d.bump() }`: u32
+  sig Item@95:1 `pub fn on_dyn_mut(d: &mut dyn Mutate)...`: fn(&mut dyn Mutate) -> u32

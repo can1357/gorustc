@@ -1,0 +1,6 @@
+	
+::f	Block Expr PathSegment Ty Pat Param Block Expr Expr Expr OpaqueTy PathSegment Ty PathSegment AssocItemConstraint TraitRef Ty
+::g	Param Pat Block Expr PathSegment Ty Pat Param Block Expr Expr PathSegment Expr Expr Expr PathSegment Pat PathSegment Expr Expr PathSegment Expr PathSegment Expr Expr PathSegment Expr Expr PathSegment Expr Expr Block Expr Expr Pat PathSegment Expr PatField PathSegment Pat Expr Arm PathSegment Pat Block Expr Arm Expr Stmt Expr Expr PathSegment Expr Expr Stmt Block Arm PathSegment Expr Expr Expr Expr Ty PathSegment OpaqueTy PathSegment Ty PathSegment AssocItemConstraint TraitRef Ty
+::std	
+::{use#0}	PathSegment PathSegment PathSegment
+::{use#1}	PathSegment PathSegment PathSegment

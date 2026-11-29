@@ -1,0 +1,12 @@
+extern crate std;
+#[attr = PreludeImport]
+use std::prelude::rust_2024::*;
+fn f(x: u8)
+    ->
+        bool {
+    let r = range_inclusive_new(1, x);
+    r.contains(&3) && Range { start: 0, end: x }.len() > 0 &&
+        #[attr = LintCheck([LintCheck {lint_name: LintName { tool: None, name: "non_exhaustive_omitted_patterns" },
+        kind: Allow}])]
+        match x { 1...3 | 7... => true, _ => false, }
+}

@@ -1,0 +1,12 @@
+	
+::Opaque	OpaqueTy PathSegment TraitRef Ty
+::S	Ctor
+::Tr	
+::Tr::It	PathSegment Ty PathSegment AssocItemConstraint TraitRef
+::Tr::it	PathSegment Ty Ty Ty PathSegment Ty PathSegment
+::mk	Block Expr Expr Ty PathSegment
+::std	
+::{impl#0}	PathSegment TraitRef Ty PathSegment
+::{impl#0}::It	OpaqueTy PathSegment Ty PathSegment AssocItemConstraint TraitRef Ty
+::{impl#0}::it	Param Pat Block Expr Expr PathSegment PathSegment PathSegment Expr PathSegment Ty Ty Ty PathSegment Ty PathSegment
+::{use#0}	PathSegment PathSegment PathSegment

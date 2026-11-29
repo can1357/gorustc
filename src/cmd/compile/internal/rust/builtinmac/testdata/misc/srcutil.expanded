@@ -1,0 +1,47 @@
+#![feature(prelude_import)]
+// edition:2021
+#![feature(concat_bytes)]
+extern crate std;
+#[prelude_import]
+use std::prelude::rust_2021::*;
+pub fn strings() {
+    let _a = "a1-22.5-0.5e3truefalsec\nx\"yraw\\n";
+    let _b = "";
+    let _c = "a + bnested9";
+    let _d =
+        "x + y * (z - 1) [a, b] { c; } #[attr] fn f<\'a>(x: &\'a u8) -> ! {}";
+    let _e = "a::b::<c> ! $ # == != <= .. ..= ... ::";
+    let _f = b"abc\x01\x02\xff\x07\x07\x07\x00\xff";
+    let _g = "";
+    let _h = "\u{e9}\u{fc}\u{1f600}";
+}
+
+pub fn locations() -> u32 {
+    let _f = "misc/srcutil.rs";
+    let _m = "t";
+    17u32 + 15u32 + 18u32
+}
+
+pub mod inner {
+    pub fn f() -> &'static str { "t::inner" }
+    pub mod deeper {
+        pub fn g() -> &'static str { "t::inner::deeper" }
+    }
+}
+
+pub fn env() {
+    let _a = "hello\n\"x\"";
+    let _b = "hello\n\"x\"";
+    let _c = ::core::option::Option::Some("hello\n\"x\"");
+    let _d = ::core::option::Option::None::<&'static str>;
+    let _e = "hello\n\"x\"";
+}
+
+pub fn includes() {
+    let _s =
+        "hello \"world\"\n\tline2 \\ ok\n";
+    let _b = b"hello \"world\"\n\tline2 \\ ok\n";
+}
+pub fn cfgs() -> bool {
+    true && !false && true && true && true && !false && true
+}

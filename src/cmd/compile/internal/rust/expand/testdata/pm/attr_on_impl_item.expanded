@@ -1,0 +1,11 @@
+#![feature(prelude_import)]
+extern crate std;
+#[prelude_import]
+use std::prelude::rust_2021::*;
+extern crate pmtest;
+use pmtest::{ShowInput, record, replace, respan_attr, make, remember, recall};
+struct S;
+impl S {
+    fn g() {}
+    const R2: &str = "R2  | fn g ( ) { } ";
+}

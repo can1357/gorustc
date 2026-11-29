@@ -1,0 +1,44 @@
+// MIR for `g2_transmute2` before GVN
+
+fn g2_transmute2(_1: u32) -> i32 {
+    debug x => _1;
+    let mut _0: i32;
+    let _2: i32;
+    let mut _3: u32;
+    let mut _5: i32;
+    let mut _7: u32;
+    scope 1 {
+        debug a => _2;
+        let _4: u32;
+        scope 2 {
+            debug b => _4;
+            let _6: i32;
+            scope 3 {
+                debug c => _6;
+            }
+        }
+    }
+
+    bb0: {
+        StorageLive(_2);
+        StorageLive(_3);
+        _3 = copy _1;
+        _2 = move _3 as i32 (IntToInt);
+        StorageDead(_3);
+        StorageLive(_4);
+        StorageLive(_5);
+        _5 = copy _2;
+        _4 = move _5 as u32 (IntToInt);
+        StorageDead(_5);
+        StorageLive(_6);
+        StorageLive(_7);
+        _7 = copy _4;
+        _6 = move _7 as i32 (IntToInt);
+        StorageDead(_7);
+        _0 = copy _6;
+        StorageDead(_6);
+        StorageDead(_4);
+        StorageDead(_2);
+        return;
+    }
+}

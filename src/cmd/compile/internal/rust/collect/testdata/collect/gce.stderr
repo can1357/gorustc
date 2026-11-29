@@ -1,0 +1,283 @@
+warning: `feature(generic_const_exprs)` is not supported with the next-generation trait solver
+ --> a.rs:1:12
+  |
+1 | #![feature(generic_const_exprs)]
+  |            ^^^^^^^^^^^^^^^^^^^
+  |
+  = note: `-Znext-solver=globally` is currently enabled by default for testing
+  = note: reverted the setting to `-Znext-solver=coherence` for this crate
+  = note: the currently stable trait solver will be used for this crate
+  = note: see issues #160895 <https://github.com/rust-lang/rust/issues/160895> for more information
+
+error: rustc_dump_clauses
+   --> a.rs:127:1
+    |
+127 | pub fn plus<const N: usize>(a: [u8; N + 1]) -> [u8; N * 2] { gce_loop() }
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: Binder { value: ConstArgHasType(N/#0, usize), bound_vars: [] }
+    = note: Binder { value: ConstEvaluatable(AliasConst(No, Alias { kind: Anon { def_id: DefId(0:96 ~ a[e920]::plus::{constant#0}) }, args: [N/#0], .. })), bound_vars: [] }
+    = note: Binder { value: ConstEvaluatable(AliasConst(No, Alias { kind: Anon { def_id: DefId(0:97 ~ a[e920]::plus::{constant#1}) }, args: [N/#0], .. })), bound_vars: [] }
+
+error: rustc_dump_clauses
+   --> a.rs:130:1
+    |
+130 | / pub fn halve<T: Gce, const N: usize>(t: T)
+131 | | where
+132 | |     [(); N / 2]:,
+    | |_________________^
+    |
+    = note: Binder { value: TraitClause(<T as Sized>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: ConstArgHasType(N/#1, usize), bound_vars: [] }
+    = note: Binder { value: TraitClause(<T as Gce>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: WellFormed(Term::Ty([(); AliasConst(No, Alias { kind: Anon { def_id: DefId(0:101 ~ a[e920]::halve::{constant#0}) }, args: [T/#0, N/#1], .. })])), bound_vars: [] }
+    = note: Binder { value: ConstEvaluatable(AliasConst(No, Alias { kind: Anon { def_id: DefId(0:101 ~ a[e920]::halve::{constant#0}) }, args: [T/#0, N/#1], .. })), bound_vars: [] }
+
+error: rustc_dump_clauses
+   --> a.rs:137:1
+    |
+137 | pub struct Arr<T, const N: usize>
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: Binder { value: TraitClause(<T as Sized>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: ConstArgHasType(N/#1, usize), bound_vars: [] }
+    = note: Binder { value: WellFormed(Term::Ty([T/#0; AliasConst(No, Alias { kind: Anon { def_id: DefId(0:105 ~ a[e920]::Arr::{constant#0}) }, args: [T/#0, N/#1], .. })])), bound_vars: [] }
+    = note: Binder { value: ConstEvaluatable(AliasConst(No, Alias { kind: Anon { def_id: DefId(0:105 ~ a[e920]::Arr::{constant#0}) }, args: [T/#0, N/#1], .. })), bound_vars: [] }
+
+error: rustc_dump_clauses
+   --> a.rs:154:1
+    |
+154 | impl<const N: usize> Tr<{ N + 1 }> for Wrap<N> {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: Binder { value: ConstArgHasType(N/#0, usize), bound_vars: [] }
+    = note: Binder { value: ConstEvaluatable(AliasConst(No, Alias { kind: Anon { def_id: DefId(0:117 ~ a[e920]::{impl#9}::{constant#0}) }, args: [N/#0], .. })), bound_vars: [] }
+
+error: rustc_dump_clauses
+   --> a.rs:163:1
+    |
+163 | pub struct Dflt<T: Gce, const N: usize, const M: usize = { N + 1 }>(T);
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: Binder { value: TraitClause(<T as Sized>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: ConstArgHasType(N/#1, usize), bound_vars: [] }
+    = note: Binder { value: ConstArgHasType(M/#2, usize), bound_vars: [] }
+    = note: Binder { value: TraitClause(<T as Gce>, polarity:Positive), bound_vars: [] }
+
+error: rustc_dump_clauses
+   --> a.rs:168:1
+    |
+168 | / pub fn use_dflt<const N: usize>(d: Dflt<u8, N>)
+169 | | where
+170 | |     [(); N + 1]:,
+    | |_________________^
+    |
+    = note: Binder { value: ConstArgHasType(N/#0, usize), bound_vars: [] }
+    = note: Binder { value: WellFormed(Term::Ty([(); AliasConst(No, Alias { kind: Anon { def_id: DefId(0:129 ~ a[e920]::use_dflt::{constant#0}) }, args: [N/#0], .. })])), bound_vars: [] }
+    = note: Binder { value: ConstEvaluatable(AliasConst(No, Alias { kind: Anon { def_id: DefId(0:129 ~ a[e920]::use_dflt::{constant#0}) }, args: [N/#0], .. })), bound_vars: [] }
+
+error: rustc_dump_clauses
+   --> a.rs:148:5
+    |
+148 |     fn get(&self) -> [u8; N * 2];
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: Binder { value: TraitClause(<Self as MetaSized>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: ConstArgHasType(N/#1, usize), bound_vars: [] }
+    = note: Binder { value: TraitClause(<Self as Tr<N>>, polarity:Positive), bound_vars: [] }
+    = note: Binder { value: ConstEvaluatable(AliasConst(No, Alias { kind: Anon { def_id: DefId(0:114 ~ a[e920]::Tr::get::{constant#0}) }, args: [Self/#0, N/#1], .. })), bound_vars: [] }
+
+error: rustc_dump_clauses
+   --> a.rs:156:5
+    |
+156 |     fn get(&self) -> [u8; { N + 1 } * 2] { gce_loop() }
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: Binder { value: ConstArgHasType(N/#0, usize), bound_vars: [] }
+    = note: Binder { value: ConstEvaluatable(AliasConst(No, Alias { kind: Anon { def_id: DefId(0:117 ~ a[e920]::{impl#9}::{constant#0}) }, args: [N/#0], .. })), bound_vars: [] }
+    = note: Binder { value: ConstEvaluatable(AliasConst(No, Alias { kind: Anon { def_id: DefId(0:119 ~ a[e920]::{impl#9}::get::{constant#0}) }, args: [N/#0], .. })), bound_vars: [] }
+
+error: rustc_dump_generics: DefId(0:94 ~ a[e920]::plus)
+   --> a.rs:127:1
+    |
+127 | pub fn plus<const N: usize>(a: [u8; N + 1]) -> [u8; N * 2] { gce_loop() }
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+note: Generics {
+          parent: None,
+          parent_count: 0,
+          own_params: [
+              GenericParamDef {
+                  name: "N",
+                  def_id: DefId(0:95 ~ a[e920]::plus::N),
+                  index: 0,
+                  pure_wrt_drop: false,
+                  kind: Const {
+                      has_default: false,
+                      arg_pos: None,
+                  },
+              },
+          ],
+          param_def_id_to_index: [
+              (
+                  DefId(0:95 ~ a[e920]::plus::N),
+                  0,
+              ),
+          ],
+          has_self: false,
+          has_late_bound_regions: None,
+      }
+   --> a.rs:127:1
+    |
+127 | pub fn plus<const N: usize>(a: [u8; N + 1]) -> [u8; N * 2] { gce_loop() }
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: rustc_dump_generics: DefId(0:115 ~ a[e920]::{impl#9})
+   --> a.rs:154:1
+    |
+154 | impl<const N: usize> Tr<{ N + 1 }> for Wrap<N> {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+note: Generics {
+          parent: None,
+          parent_count: 0,
+          own_params: [
+              GenericParamDef {
+                  name: "N",
+                  def_id: DefId(0:116 ~ a[e920]::{impl#9}::N),
+                  index: 0,
+                  pure_wrt_drop: false,
+                  kind: Const {
+                      has_default: false,
+                      arg_pos: None,
+                  },
+              },
+          ],
+          param_def_id_to_index: [
+              (
+                  DefId(0:116 ~ a[e920]::{impl#9}::N),
+                  0,
+              ),
+          ],
+          has_self: false,
+          has_late_bound_regions: None,
+      }
+   --> a.rs:154:1
+    |
+154 | impl<const N: usize> Tr<{ N + 1 }> for Wrap<N> {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: rustc_dump_generics: DefId(0:120 ~ a[e920]::Dflt)
+   --> a.rs:163:1
+    |
+163 | pub struct Dflt<T: Gce, const N: usize, const M: usize = { N + 1 }>(T);
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+note: Generics {
+          parent: None,
+          parent_count: 0,
+          own_params: [
+              GenericParamDef {
+                  name: "T",
+                  def_id: DefId(0:122 ~ a[e920]::Dflt::T),
+                  index: 0,
+                  pure_wrt_drop: false,
+                  kind: Type {
+                      has_default: false,
+                      synthetic: false,
+                  },
+              },
+              GenericParamDef {
+                  name: "N",
+                  def_id: DefId(0:123 ~ a[e920]::Dflt::N),
+                  index: 1,
+                  pure_wrt_drop: false,
+                  kind: Const {
+                      has_default: false,
+                      arg_pos: None,
+                  },
+              },
+              GenericParamDef {
+                  name: "M",
+                  def_id: DefId(0:124 ~ a[e920]::Dflt::M),
+                  index: 2,
+                  pure_wrt_drop: false,
+                  kind: Const {
+                      has_default: true,
+                      arg_pos: None,
+                  },
+              },
+          ],
+          param_def_id_to_index: [
+              (
+                  DefId(0:122 ~ a[e920]::Dflt::T),
+                  0,
+              ),
+              (
+                  DefId(0:123 ~ a[e920]::Dflt::N),
+                  1,
+              ),
+              (
+                  DefId(0:124 ~ a[e920]::Dflt::M),
+                  2,
+              ),
+          ],
+          has_self: false,
+          has_late_bound_regions: None,
+      }
+   --> a.rs:163:1
+    |
+163 | pub struct Dflt<T: Gce, const N: usize, const M: usize = { N + 1 }>(T);
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused variable: `rhs`
+   --> a.rs:111:18
+    |
+111 |     fn add(self, rhs: usize) -> usize { gce_loop() }
+    |                  ^^^ help: if this is intentional, prefix it with an underscore: `_rhs`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `rhs`
+   --> a.rs:115:18
+    |
+115 |     fn mul(self, rhs: usize) -> usize { gce_loop() }
+    |                  ^^^ help: if this is intentional, prefix it with an underscore: `_rhs`
+
+warning: unused variable: `rhs`
+   --> a.rs:119:18
+    |
+119 |     fn div(self, rhs: usize) -> usize { gce_loop() }
+    |                  ^^^ help: if this is intentional, prefix it with an underscore: `_rhs`
+
+warning: function cannot return without recursing
+   --> a.rs:121:1
+    |
+121 | pub fn gce_loop<T>() -> T { gce_loop() }
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^   ---------- recursive call site
+    | |
+    | cannot return without recursing
+    |
+    = help: a `loop` may express intention better if this is on purpose
+    = note: `#[warn(unconditional_recursion)]` on by default
+
+warning: unused variable: `a`
+   --> a.rs:127:29
+    |
+127 | pub fn plus<const N: usize>(a: [u8; N + 1]) -> [u8; N * 2] { gce_loop() }
+    |                             ^ help: if this is intentional, prefix it with an underscore: `_a`
+
+warning: unused variable: `t`
+   --> a.rs:130:38
+    |
+130 | pub fn halve<T: Gce, const N: usize>(t: T)
+    |                                      ^ help: if this is intentional, prefix it with an underscore: `_t`
+
+warning: unused variable: `d`
+   --> a.rs:168:33
+    |
+168 | pub fn use_dflt<const N: usize>(d: Dflt<u8, N>)
+    |                                 ^ help: if this is intentional, prefix it with an underscore: `_d`
+
+error: aborting due to 11 previous errors; 8 warnings emitted
+

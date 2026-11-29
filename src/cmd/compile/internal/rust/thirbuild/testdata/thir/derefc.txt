@@ -1,0 +1,173 @@
+DefId(derefc):
+params: [
+    Param {
+        ty: &W
+        ty_span: None
+        self_kind: None
+        hir_id: Some(HirId(0:43.7))
+        param: Some( 
+            Pat {
+                ty: &W
+                span: 65539..65540
+                kind: PatKind {
+                    Binding {
+                        name: "w"
+                        mode: BindingMode(No, Not)
+                        var: LocalVarId(HirId(0:43.1))
+                        ty: &W
+                        is_primary: true
+                        is_shorthand: false
+                        subpattern: None
+                    }
+                }
+            }
+        )
+    }
+]
+body:
+    Expr {
+        ty: i32
+        temp_scope_id: 9
+        span: 65539..65540
+        kind: 
+            Scope {
+                region_scope: Node(9)
+                hir_id: HirId(0:43.9)
+                value:
+                    Expr {
+                        ty: i32
+                        temp_scope_id: 9
+                        span: 65539..65540
+                        kind: 
+                            Block {
+                                targeted_by_break: false
+                                span: 65539..65540
+                                region_scope: Node(8)
+                                safety_mode: Safe
+                                stmts: []
+                                expr:
+                                    Expr {
+                                        ty: i32
+                                        temp_scope_id: 6
+                                        span: 65539..65540
+                                        kind: 
+                                            Scope {
+                                                region_scope: Node(6)
+                                                hir_id: HirId(0:43.6)
+                                                value:
+                                                    Expr {
+                                                        ty: i32
+                                                        temp_scope_id: 6
+                                                        span: 65539..65540
+                                                        kind: 
+                                                            Call {
+                                                                ty: fn-item takes
+                                                                from_hir_call: true
+                                                                fn_span: 65539..65540
+                                                                fun:
+                                                                    Expr {
+                                                                        ty: fn-item takes
+                                                                        temp_scope_id: 4
+                                                                        span: 65539..65540
+                                                                        kind: 
+                                                                            Scope {
+                                                                                region_scope: Node(4)
+                                                                                hir_id: HirId(0:43.4)
+                                                                                value:
+                                                                                    Expr {
+                                                                                        ty: fn-item takes
+                                                                                        temp_scope_id: 4
+                                                                                        span: 65539..65540
+                                                                                        kind: 
+                                                                                            ZstLiteral(user_ty: None)
+                                                                                    }
+                                                                            }
+                                                                    }
+                                                                args: [
+                                                                    Expr {
+                                                                        ty: &i32
+                                                                        temp_scope_id: 2
+                                                                        span: 65539..65540
+                                                                        kind: 
+                                                                            Scope {
+                                                                                region_scope: Node(2)
+                                                                                hir_id: HirId(0:43.2)
+                                                                                value:
+                                                                                    Expr {
+                                                                                        ty: &i32
+                                                                                        temp_scope_id: 2
+                                                                                        span: 65539..65540
+                                                                                        kind: 
+                                                                                            Borrow (
+                                                                                                borrow_kind: Shared
+                                                                                                arg:
+                                                                                                    Expr {
+                                                                                                        ty: i32
+                                                                                                        temp_scope_id: 2
+                                                                                                        span: 65539..65540
+                                                                                                        kind: 
+                                                                                                            Deref {
+                                                                                                                Expr {
+                                                                                                                    ty: &i32
+                                                                                                                    temp_scope_id: 2
+                                                                                                                    span: 65539..65540
+                                                                                                                    kind: 
+                                                                                                                        Call {
+                                                                                                                            ty: fn-item deref<W>
+                                                                                                                            from_hir_call: false
+                                                                                                                            fn_span: 65539..65540
+                                                                                                                            fun:
+                                                                                                                                Expr {
+                                                                                                                                    ty: fn-item deref<W>
+                                                                                                                                    temp_scope_id: 2
+                                                                                                                                    span: 65539..65540
+                                                                                                                                    kind: 
+                                                                                                                                        ZstLiteral(user_ty: None)
+                                                                                                                                }
+                                                                                                                            args: [
+                                                                                                                                Expr {
+                                                                                                                                    ty: &W
+                                                                                                                                    temp_scope_id: 2
+                                                                                                                                    span: 65539..65540
+                                                                                                                                    kind: 
+                                                                                                                                        Borrow (
+                                                                                                                                            borrow_kind: Shared
+                                                                                                                                            arg:
+                                                                                                                                                Expr {
+                                                                                                                                                    ty: W
+                                                                                                                                                    temp_scope_id: 2
+                                                                                                                                                    span: 65539..65540
+                                                                                                                                                    kind: 
+                                                                                                                                                        Deref {
+                                                                                                                                                            Expr {
+                                                                                                                                                                ty: &W
+                                                                                                                                                                temp_scope_id: 2
+                                                                                                                                                                span: 65539..65540
+                                                                                                                                                                kind: 
+                                                                                                                                                                    VarRef {
+                                                                                                                                                                        id: LocalVarId(HirId(0:43.1))
+                                                                                                                                                                    }
+                                                                                                                                                            }
+                                                                                                                                                        }
+                                                                                                                                                }
+                                                                                                                                        )
+                                                                                                                                }
+                                                                                                                            ]
+                                                                                                                        }
+                                                                                                                }
+                                                                                                            }
+                                                                                                    }
+                                                                                            )
+                                                                                    }
+                                                                            }
+                                                                    }
+                                                                ]
+                                                            }
+                                                    }
+                                            }
+                                    }
+                            }
+                    }
+            }
+    }
+

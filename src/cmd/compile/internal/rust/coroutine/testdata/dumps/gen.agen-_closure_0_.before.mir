@@ -1,0 +1,482 @@
+// MIR for `agen::{closure#0}` before StateTransform
+
+fn agen::{closure#0}(_1: {async gen block@src/gen.rs:24:21: 24:35}, _2: std::future::ResumeTy) -> ()
+yields Poll<Option<u32>>
+ {
+    debug _task_context => _2;
+    debug n => (_1.0: u32);
+    let mut _0: ();
+    let _3: ();
+    let mut _4: {async fn body of noop()};
+    let mut _5: {async fn body of noop()};
+    let mut _6: {async fn body of noop()};
+    let mut _7: ();
+    let _8: ();
+    let mut _9: std::task::Poll<()>;
+    let mut _10: std::pin::Pin<&mut {async fn body of noop()}>;
+    let mut _11: &mut {async fn body of noop()};
+    let mut _12: &mut {async fn body of noop()};
+    let mut _13: &mut std::task::Context<'_>;
+    let mut _14: &mut std::task::Context<'_>;
+    let mut _15: std::future::ResumeTy;
+    let mut _16: isize;
+    let mut _18: !;
+    let mut _19: std::future::ResumeTy;
+    let mut _20: std::future::ResumeTy;
+    let mut _21: std::task::Poll<std::option::Option<u32>>;
+    let mut _22: u32;
+    let _23: ();
+    let mut _24: {async fn body of noop()};
+    let mut _25: {async fn body of noop()};
+    let mut _26: {async fn body of noop()};
+    let _27: ();
+    let mut _28: std::task::Poll<()>;
+    let mut _29: std::pin::Pin<&mut {async fn body of noop()}>;
+    let mut _30: &mut {async fn body of noop()};
+    let mut _31: &mut {async fn body of noop()};
+    let mut _32: &mut std::task::Context<'_>;
+    let mut _33: &mut std::task::Context<'_>;
+    let mut _34: std::future::ResumeTy;
+    let mut _35: isize;
+    let mut _37: !;
+    let mut _38: std::future::ResumeTy;
+    let mut _39: std::future::ResumeTy;
+    let mut _40: std::task::Poll<std::option::Option<u32>>;
+    let mut _41: u32;
+    let mut _42: u32;
+    let mut _43: (u32, bool);
+    scope 1 {
+        debug __awaitee => _6;
+        let _17: ();
+        scope 2 {
+            debug result => _17;
+        }
+    }
+    scope 3 {
+        debug __awaitee => _26;
+        let _36: ();
+        scope 4 {
+            debug result => _36;
+        }
+    }
+
+    bb0: {
+        StorageLive(_3);
+        StorageLive(_4);
+        StorageLive(_5);
+        _5 = noop() -> [return: bb1, unwind: bb57];
+    }
+
+    bb1: {
+        _4 = <{async fn body of noop()} as IntoFuture>::into_future(move _5) -> [return: bb2, unwind: bb56];
+    }
+
+    bb2: {
+        StorageDead(_5);
+        PlaceMention(_4);
+        StorageLive(_6);
+        _6 = move _4;
+        goto -> bb3;
+    }
+
+    bb3: {
+        StorageLive(_8);
+        StorageLive(_9);
+        StorageLive(_10);
+        StorageLive(_11);
+        StorageLive(_12);
+        _12 = &mut _6;
+        _11 = &mut (*_12);
+        _10 = Pin::<&mut {async fn body of noop()}>::new_unchecked(move _11) -> [return: bb4, unwind: bb53];
+    }
+
+    bb4: {
+        StorageDead(_11);
+        StorageLive(_13);
+        StorageLive(_14);
+        StorageLive(_15);
+        _15 = copy _2;
+        _14 = std::future::get_context::<'_, '_>(move _15) -> [return: bb5, unwind: bb51];
+    }
+
+    bb5: {
+        _13 = &mut (*_14);
+        StorageDead(_15);
+        _9 = <{async fn body of noop()} as Future>::poll(move _10, move _13) -> [return: bb6, unwind: bb52];
+    }
+
+    bb6: {
+        StorageDead(_14);
+        StorageDead(_13);
+        StorageDead(_12);
+        StorageDead(_10);
+        PlaceMention(_9);
+        _16 = discriminant(_9);
+        switchInt(move _16) -> [0: bb9, 1: bb8, otherwise: bb7];
+    }
+
+    bb7: {
+        unreachable;
+    }
+
+    bb8: {
+        _8 = const ();
+        StorageDead(_9);
+        StorageDead(_8);
+        StorageLive(_19);
+        _19 = yield(const std::async_iter::async_iter::<impl std::task::Poll<std::option::Option<u32>>>::PENDING) -> [resume: bb10, drop: bb35];
+    }
+
+    bb9: {
+        StorageLive(_17);
+        _17 = copy ((_9 as Ready).0: ());
+        _3 = copy _17;
+        StorageDead(_17);
+        StorageDead(_9);
+        StorageDead(_8);
+        drop(_6) -> [return: bb11, unwind: bb55];
+    }
+
+    bb10: {
+        _2 = move _19;
+        StorageDead(_19);
+        _7 = const ();
+        goto -> bb3;
+    }
+
+    bb11: {
+        StorageDead(_6);
+        goto -> bb12;
+    }
+
+    bb12: {
+        StorageDead(_4);
+        StorageDead(_3);
+        StorageLive(_20);
+        StorageLive(_21);
+        StorageLive(_22);
+        _22 = copy (_1.0: u32);
+        _21 = async_iter::async_iter::<impl Poll<Option<u32>>>::async_gen_ready(move _22) -> [return: bb13, unwind: bb50];
+    }
+
+    bb13: {
+        StorageDead(_22);
+        _20 = yield(move _21) -> [resume: bb14, drop: bb34];
+    }
+
+    bb14: {
+        StorageDead(_21);
+        _2 = move _20;
+        StorageDead(_20);
+        StorageLive(_23);
+        StorageLive(_24);
+        StorageLive(_25);
+        _25 = noop() -> [return: bb15, unwind: bb48];
+    }
+
+    bb15: {
+        _24 = <{async fn body of noop()} as IntoFuture>::into_future(move _25) -> [return: bb16, unwind: bb47];
+    }
+
+    bb16: {
+        StorageDead(_25);
+        PlaceMention(_24);
+        StorageLive(_26);
+        _26 = move _24;
+        goto -> bb17;
+    }
+
+    bb17: {
+        StorageLive(_27);
+        StorageLive(_28);
+        StorageLive(_29);
+        StorageLive(_30);
+        StorageLive(_31);
+        _31 = &mut _26;
+        _30 = &mut (*_31);
+        _29 = Pin::<&mut {async fn body of noop()}>::new_unchecked(move _30) -> [return: bb18, unwind: bb44];
+    }
+
+    bb18: {
+        StorageDead(_30);
+        StorageLive(_32);
+        StorageLive(_33);
+        StorageLive(_34);
+        _34 = copy _2;
+        _33 = std::future::get_context::<'_, '_>(move _34) -> [return: bb19, unwind: bb42];
+    }
+
+    bb19: {
+        _32 = &mut (*_33);
+        StorageDead(_34);
+        _28 = <{async fn body of noop()} as Future>::poll(move _29, move _32) -> [return: bb20, unwind: bb43];
+    }
+
+    bb20: {
+        StorageDead(_33);
+        StorageDead(_32);
+        StorageDead(_31);
+        StorageDead(_29);
+        PlaceMention(_28);
+        _35 = discriminant(_28);
+        switchInt(move _35) -> [0: bb22, 1: bb21, otherwise: bb7];
+    }
+
+    bb21: {
+        _27 = const ();
+        StorageDead(_28);
+        StorageDead(_27);
+        StorageLive(_38);
+        _38 = yield(const std::async_iter::async_iter::<impl std::task::Poll<std::option::Option<u32>>>::PENDING) -> [resume: bb23, drop: bb31];
+    }
+
+    bb22: {
+        StorageLive(_36);
+        _36 = copy ((_28 as Ready).0: ());
+        _23 = copy _36;
+        StorageDead(_36);
+        StorageDead(_28);
+        StorageDead(_27);
+        drop(_26) -> [return: bb24, unwind: bb46];
+    }
+
+    bb23: {
+        _2 = move _38;
+        StorageDead(_38);
+        _7 = const ();
+        goto -> bb17;
+    }
+
+    bb24: {
+        StorageDead(_26);
+        goto -> bb25;
+    }
+
+    bb25: {
+        StorageDead(_24);
+        StorageDead(_23);
+        StorageLive(_39);
+        StorageLive(_40);
+        StorageLive(_41);
+        StorageLive(_42);
+        _42 = copy (_1.0: u32);
+        _43 = AddWithOverflow(copy _42, const 1_u32);
+        assert(!move (_43.1: bool), "attempt to compute `{} + {}`, which would overflow", move _42, const 1_u32) -> [success: bb26, unwind: bb40];
+    }
+
+    bb26: {
+        _41 = move (_43.0: u32);
+        StorageDead(_42);
+        _40 = async_iter::async_iter::<impl Poll<Option<u32>>>::async_gen_ready(move _41) -> [return: bb27, unwind: bb41];
+    }
+
+    bb27: {
+        StorageDead(_41);
+        _39 = yield(move _40) -> [resume: bb28, drop: bb30];
+    }
+
+    bb28: {
+        StorageDead(_40);
+        _2 = move _39;
+        StorageDead(_39);
+        _0 = const ();
+        drop(_1) -> [return: bb29, unwind: bb60];
+    }
+
+    bb29: {
+        return;
+    }
+
+    bb30: {
+        StorageDead(_40);
+        StorageDead(_39);
+        goto -> bb38;
+    }
+
+    bb31: {
+        StorageDead(_38);
+        drop(_26) -> [return: bb32, unwind: bb61];
+    }
+
+    bb32: {
+        StorageDead(_26);
+        goto -> bb33;
+    }
+
+    bb33: {
+        StorageDead(_24);
+        StorageDead(_23);
+        goto -> bb38;
+    }
+
+    bb34: {
+        StorageDead(_21);
+        StorageDead(_20);
+        goto -> bb38;
+    }
+
+    bb35: {
+        StorageDead(_19);
+        drop(_6) -> [return: bb36, unwind: bb63];
+    }
+
+    bb36: {
+        StorageDead(_6);
+        goto -> bb37;
+    }
+
+    bb37: {
+        StorageDead(_4);
+        StorageDead(_3);
+        goto -> bb38;
+    }
+
+    bb38: {
+        drop(_1) -> [return: bb39, unwind: bb60];
+    }
+
+    bb39: {
+        coroutine_drop;
+    }
+
+    bb40 (cleanup): {
+        StorageDead(_42);
+        goto -> bb41;
+    }
+
+    bb41 (cleanup): {
+        StorageDead(_41);
+        StorageDead(_40);
+        StorageDead(_39);
+        goto -> bb59;
+    }
+
+    bb42 (cleanup): {
+        StorageDead(_34);
+        goto -> bb43;
+    }
+
+    bb43 (cleanup): {
+        StorageDead(_33);
+        StorageDead(_32);
+        goto -> bb45;
+    }
+
+    bb44 (cleanup): {
+        StorageDead(_30);
+        goto -> bb45;
+    }
+
+    bb45 (cleanup): {
+        StorageDead(_31);
+        StorageDead(_29);
+        StorageDead(_28);
+        StorageDead(_27);
+        drop(_26) -> [return: bb46, unwind terminate(cleanup)];
+    }
+
+    bb46 (cleanup): {
+        StorageDead(_26);
+        goto -> bb49;
+    }
+
+    bb47 (cleanup): {
+        goto -> bb48;
+    }
+
+    bb48 (cleanup): {
+        StorageDead(_25);
+        goto -> bb49;
+    }
+
+    bb49 (cleanup): {
+        StorageDead(_24);
+        StorageDead(_23);
+        goto -> bb59;
+    }
+
+    bb50 (cleanup): {
+        StorageDead(_22);
+        StorageDead(_21);
+        StorageDead(_20);
+        goto -> bb59;
+    }
+
+    bb51 (cleanup): {
+        StorageDead(_15);
+        goto -> bb52;
+    }
+
+    bb52 (cleanup): {
+        StorageDead(_14);
+        StorageDead(_13);
+        goto -> bb54;
+    }
+
+    bb53 (cleanup): {
+        StorageDead(_11);
+        goto -> bb54;
+    }
+
+    bb54 (cleanup): {
+        StorageDead(_12);
+        StorageDead(_10);
+        StorageDead(_9);
+        StorageDead(_8);
+        drop(_6) -> [return: bb55, unwind terminate(cleanup)];
+    }
+
+    bb55 (cleanup): {
+        StorageDead(_6);
+        goto -> bb58;
+    }
+
+    bb56 (cleanup): {
+        goto -> bb57;
+    }
+
+    bb57 (cleanup): {
+        StorageDead(_5);
+        goto -> bb58;
+    }
+
+    bb58 (cleanup): {
+        StorageDead(_4);
+        StorageDead(_3);
+        goto -> bb59;
+    }
+
+    bb59 (cleanup): {
+        drop(_1) -> [return: bb60, unwind terminate(cleanup)];
+    }
+
+    bb60 (cleanup): {
+        resume;
+    }
+
+    bb61 (cleanup): {
+        StorageDead(_26);
+        goto -> bb62;
+    }
+
+    bb62 (cleanup): {
+        StorageDead(_24);
+        StorageDead(_23);
+        goto -> bb65;
+    }
+
+    bb63 (cleanup): {
+        StorageDead(_6);
+        goto -> bb64;
+    }
+
+    bb64 (cleanup): {
+        StorageDead(_4);
+        StorageDead(_3);
+        goto -> bb65;
+    }
+
+    bb65 (cleanup): {
+        drop(_1) -> [return: bb60, unwind terminate(cleanup)];
+    }
+}

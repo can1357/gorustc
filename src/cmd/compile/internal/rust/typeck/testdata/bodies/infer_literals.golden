@@ -1,0 +1,169 @@
+== take_u64
+typeck take_u64
+  Param@6:13 `x`: u64
+  PatBinding@6:13 `x`: u64 mode=""
+  Block@6:28 `{ x }`: u64
+  ExprPath@6:30 `x`: u64
+  ExprBlock@6:28 `{ x }`: u64
+  sig Item@6:1 `fn take_u64(x: u64) -> u64 { x }`: fn(u64) -> u64
+== default_int_float
+typeck default_int_float
+  Block@8:28 `{ let a = 1; let b = 2.0; let c = (a,...`: ()
+  ExprLit@9:13 `1`: i32
+  LetStmt@9:5 `let a = 1;`: i32
+  PatBinding@9:9 `a`: i32 mode=""
+  ExprLit@10:13 `2.0`: f64
+  LetStmt@10:5 `let b = 2.0;`: f64
+  PatBinding@10:9 `b`: f64 mode=""
+  ExprTup@11:13 `(a, b)`: (i32, f64)
+  ExprPath@11:14 `a`: i32
+  ExprPath@11:17 `b`: f64
+  LetStmt@11:5 `let c = (a, b);`: (i32, f64)
+  PatBinding@11:9 `c`: (i32, f64) mode=""
+  ExprBlock@8:28 `{ let a = 1; let b = 2.0; let c = (a,...`: ()
+  sig Item@8:1 `pub fn default_int_float() { let a = ...`: fn()
+== unified_by_later_use
+typeck unified_by_later_use
+  Block@14:31 `{ let a = 1; let b = 3; let c: u8 = a...`: ()
+  ExprLit@15:13 `1`: u8
+  LetStmt@15:5 `let a = 1;`: u8
+  PatBinding@15:9 `a`: u8 mode=""
+  ExprLit@16:13 `3`: u64
+  LetStmt@16:5 `let b = 3;`: u64
+  PatBinding@16:9 `b`: u64 mode=""
+  Ty@17:12 `u8`: u8
+  ExprPath@17:17 `a`: u8
+  LetStmt@17:5 `let c: u8 = a;`: u8
+  PatBinding@17:9 `c`: u8 mode=""
+  ExprBinary@18:13 `b + 1`: u64
+  ExprPath@18:13 `b`: u64
+  ExprLit@18:17 `1`: u64
+  LetStmt@18:5 `let d = b + 1;`: u64
+  PatBinding@18:9 `d`: u64 mode=""
+  ExprCall@19:13 `take_u64(d)`: u64
+  ExprPath@19:13 `take_u64`: fn(u64) -> u64 {take_u64}
+  ExprPath@19:22 `d`: u64
+  LetStmt@19:5 `let e = take_u64(d);`: u64
+  PatBinding@19:9 `e`: u64 mode=""
+  ExprBlock@14:31 `{ let a = 1; let b = 3; let c: u8 = a...`: ()
+  sig Item@14:1 `pub fn unified_by_later_use() { let a...`: fn()
+== suffixes_and_neg
+typeck suffixes_and_neg
+  Block@22:27 `{ let a = 1i64; let b = -5; let c = -...`: ()
+  ExprLit@23:13 `1i64`: i64
+  LetStmt@23:5 `let a = 1i64;`: i64
+  PatBinding@23:9 `a`: i64 mode=""
+  ExprUnary@24:13 `-5`: i32
+  ExprLit@24:14 `5`: i32
+  LetStmt@24:5 `let b = -5;`: i32
+  PatBinding@24:9 `b`: i32 mode=""
+  ExprUnary@25:13 `-2.5f32`: f32
+  ExprLit@25:14 `2.5f32`: f32
+  LetStmt@25:5 `let c = -2.5f32;`: f32
+  PatBinding@25:9 `c`: f32 mode=""
+  ExprLit@26:13 `7usize`: usize
+  LetStmt@26:5 `let d = 7usize;`: usize
+  PatBinding@26:9 `d`: usize mode=""
+  ExprUnary@27:13 `-a`: i64
+  ExprPath@27:14 `a`: i64
+  LetStmt@27:5 `let e = -a;`: i64
+  PatBinding@27:9 `e`: i64 mode=""
+  ExprBlock@22:27 `{ let a = 1i64; let b = -5; let c = -...`: ()
+  sig Item@22:1 `pub fn suffixes_and_neg() { let a = 1...`: fn()
+== literal_casts
+typeck literal_casts
+  Block@30:24 `{ let a = 1 as u8; let b = 200 as u8;...`: ()
+  ExprCast@31:13 `1 as u8`: u8
+  ExprLit@31:13 `1`: u8
+  Ty@31:18 `u8`: u8
+  LetStmt@31:5 `let a = 1 as u8;`: u8
+  PatBinding@31:9 `a`: u8 mode=""
+  ExprCast@32:13 `200 as u8`: u8
+  ExprLit@32:13 `200`: u8
+  Ty@32:20 `u8`: u8
+  LetStmt@32:5 `let b = 200 as u8;`: u8
+  PatBinding@32:9 `b`: u8 mode=""
+  ExprCast@33:13 `2.5 as i32`: i32
+  ExprLit@33:13 `2.5`: f64
+  Ty@33:20 `i32`: i32
+  LetStmt@33:5 `let c = 2.5 as i32;`: i32
+  PatBinding@33:9 `c`: i32 mode=""
+  ExprCast@34:13 `-1 as i64`: i64
+  ExprUnary@34:13 `-1`: i64
+  ExprLit@34:14 `1`: i64
+  Ty@34:19 `i64`: i64
+  LetStmt@34:5 `let d = -1 as i64;`: i64
+  PatBinding@34:9 `d`: i64 mode=""
+  ExprBlock@30:24 `{ let a = 1 as u8; let b = 200 as u8;...`: ()
+  sig Item@30:1 `pub fn literal_casts() { let a = 1 as...`: fn()
+  coercion-cast ExprLit@31:13 `1`
+  coercion-cast ExprLit@32:13 `200`
+  coercion-cast ExprUnary@34:13 `-1`
+== expected_from_fields_and_args
+typeck expected_from_fields_and_args
+  Block@37:45 `{ let x = take_u64(5); P { a: 1, b: 2...`: P
+  ExprCall@38:13 `take_u64(5)`: u64
+  ExprPath@38:13 `take_u64`: fn(u64) -> u64 {take_u64}
+  ExprLit@38:22 `5`: u64
+  LetStmt@38:5 `let x = take_u64(5);`: u64
+  PatBinding@38:9 `x`: u64 mode=""
+  ExprStruct@39:5 `P { a: 1, b: 2.0 }`: P
+  ExprLit@39:12 `1`: u16
+  ExprLit@39:18 `2.0`: f32
+  ExprBlock@37:45 `{ let x = take_u64(5); P { a: 1, b: 2...`: P
+  ExprField@39:9 `a: 1`: field=0
+  ExprField@39:15 `b: 2.0`: field=1
+  sig Item@37:1 `pub fn expected_from_fields_and_args(...`: fn() -> P
+== into_f32
+typeck into_f32
+  Param@47:16 `x`: T
+  PatBinding@47:16 `x`: T mode=""
+  Block@47:48 `{ From::from(x) }`: f32
+  ExprCall@47:50 `From::from(x)`: f32
+  ExprPath@47:50 `From::from`: fn(T) -> f32 {<f32 as From<T>>::from} args=[f32, T]
+  ExprPath@47:61 `x`: T
+  ExprBlock@47:48 `{ From::from(x) }`: f32
+  sig Item@47:1 `fn into_f32<T>(x: T) -> f32 where f32...`: fn(T) -> f32
+== <f32 as From<f32>>::from
+typeck <f32 as From<f32>>::from
+  Param@49:34 `v`: f32
+  PatBinding@49:34 `v`: f32 mode=""
+  Block@49:49 `{ v }`: f32
+  ExprPath@49:51 `v`: f32
+  ExprBlock@49:49 `{ v }`: f32
+  sig ImplItem@49:26 `fn from(v: f32) -> f32 { v }`: fn(f32) -> f32
+== <f32 as From<f64>>::from
+typeck <f32 as From<f64>>::from
+  Param@50:34 `v`: f64
+  PatBinding@50:34 `v`: f64 mode=""
+  Block@50:49 `{ v as f32 }`: f32
+  ExprCast@50:51 `v as f32`: f32
+  ExprPath@50:51 `v`: f64
+  Ty@50:56 `f32`: f32
+  ExprBlock@50:49 `{ v as f32 }`: f32
+  sig ImplItem@50:26 `fn from(v: f64) -> f32 { v as f32 }`: fn(f64) -> f32
+== float_into_f32
+typeck float_into_f32
+  Block@52:32 `{ into_f32(1.0) }`: f32
+  ExprCall@53:5 `into_f32(1.0)`: f32
+  ExprPath@53:5 `into_f32`: fn(f32) -> f32 {into_f32::<f32>} args=[f32]
+  ExprLit@53:14 `1.0`: f32
+  ExprBlock@52:32 `{ into_f32(1.0) }`: f32
+  sig Item@52:1 `pub fn float_into_f32() -> f32 { into...`: fn() -> f32
+== int_var_in_array_index
+typeck int_var_in_array_index
+  Block@56:40 `{ let arr = [1, 2, 3]; let i = 1; arr...`: i32
+  ExprArray@57:15 `[1, 2, 3]`: [i32; 3]
+  ExprLit@57:16 `1`: i32
+  ExprLit@57:19 `2`: i32
+  ExprLit@57:22 `3`: i32
+  LetStmt@57:5 `let arr = [1, 2, 3];`: [i32; 3]
+  PatBinding@57:9 `arr`: [i32; 3] mode=""
+  ExprLit@58:13 `1`: usize
+  LetStmt@58:5 `let i = 1;`: usize
+  PatBinding@58:9 `i`: usize mode=""
+  ExprIndex@59:5 `arr[i]`: i32
+  ExprPath@59:5 `arr`: [i32; 3]
+  ExprPath@59:9 `i`: usize
+  ExprBlock@56:40 `{ let arr = [1, 2, 3]; let i = 1; arr...`: i32
+  sig Item@56:1 `pub fn int_var_in_array_index() -> i3...`: fn() -> i32

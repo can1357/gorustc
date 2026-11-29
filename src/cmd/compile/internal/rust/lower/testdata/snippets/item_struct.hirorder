@@ -1,0 +1,11 @@
+	
+::A	Ctor
+::B	Ctor Ty PathSegment FieldDef Ty PathSegment FieldDef
+::C	Ty PathSegment FieldDef Ty PathSegment FieldDef Ty PathSegment Ty PathSegment FieldDef
+::D	GenericParam Ty PathSegment FieldDef
+::E	PathSegment TraitRef WherePredicate PathSegment Ty WherePredicate Ty PathSegment PathSegment TraitRef GenericParam Ty PathSegment GenericParam Ty PathSegment FieldDef Ty PathSegment FieldDef
+::F	WherePredicate Ty PathSegment PathSegment TraitRef GenericParam Ctor Ty PathSegment FieldDef
+::G	Ty PathSegment GenericParam Ty PathSegment PathSegment ConstArg Ty FieldDef
+::H	
+::std	
+::{use#0}	PathSegment PathSegment PathSegment

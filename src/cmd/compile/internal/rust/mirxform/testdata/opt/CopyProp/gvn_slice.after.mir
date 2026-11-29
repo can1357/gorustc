@@ -1,0 +1,22 @@
+// MIR for `gvn_slice` after CopyProp
+
+fn gvn_slice(_1: &[u8]) -> usize {
+    debug s => _1;
+    let mut _0: usize;
+    let _2: usize;
+    scope 1 {
+        debug a => _2;
+        let _3: usize;
+        scope 2 {
+            debug b => _2;
+        }
+    }
+
+    bb0: {
+        StorageLive(_2);
+        _2 = PtrMetadata(copy _1);
+        _0 = Add(copy _2, copy _2);
+        StorageDead(_2);
+        return;
+    }
+}

@@ -1,0 +1,24 @@
+#![feature(prelude_import)]
+// edition:2024
+#![feature(pattern_types, pattern_type_macro, type_alias_impl_trait,
+iter_macro, gen_blocks, yield_expr)]
+extern crate std;
+#[prelude_import]
+use std::prelude::rust_2024::*;
+use std::pat::pattern_type;
+
+pub type NonZero = u32 is const 1..;
+pub type Small = i8 is const -10..=const 10;
+pub type Either = u8 is const 0..=const 3 | const 10..;
+pub type Paren = u16 is ..=const 7;
+
+
+
+
+pub fn from_include() -> u8 { 7 }
+pub struct Inc(u8);
+pub fn incl() -> i32 { 1 + 2 * 3 }
+pub type Opaque = impl Sized;
+#[define_opaque(Opaque)]
+pub fn make() -> Opaque { 1u8 }
+pub fn gen_it() { let _g = gen || { yield 1; yield 2; }; }

@@ -1,0 +1,10 @@
+// MIR for `is_ub` after InstSimplify-before-inline
+
+fn is_ub() -> bool {
+    let mut _0: bool;
+
+    bb0: {
+        _0 = const false;
+        return;
+    }
+}

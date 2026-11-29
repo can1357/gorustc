@@ -1,0 +1,81 @@
+fn while_let(_1: Opt) -> i32 {
+debug o => _1;
+debug s => _2;
+debug v => _6;
+let _10: ();
+let _3: ();
+let _6: i32;
+let mut _0: i32;
+let mut _11: !;
+let mut _2: i32;
+let mut _4: ();
+let mut _5: isize;
+let mut _7: i32;
+let mut _8: Opt;
+let mut _9: !;
+bb0: {
+StorageLive(_2);
+_2 = const 0_i32;
+StorageLive(_3);
+goto -> bb1;
+}
+bb1: {
+goto -> bb2;
+}
+bb2: {
+_5 = discriminant(_1);
+switchInt(move _5) -> [1: bb4, otherwise: bb3];
+}
+bb3: {
+goto -> bb7;
+}
+bb4: {
+goto -> bb6;
+}
+bb5: {
+goto -> bb3;
+}
+bb6: {
+StorageLive(_6);
+_6 = copy ((_1 as Some).0: i32);
+StorageLive(_7);
+_7 = copy _6;
+_2 = BitXor(copy _2, move _7);
+StorageDead(_7);
+StorageLive(_8);
+_8 = None;
+_1 = move _8;
+StorageDead(_8);
+_4 = const ();
+StorageDead(_6);
+goto -> bb11;
+}
+bb7: {
+StorageLive(_10);
+_3 = const ();
+goto -> bb12;
+}
+bb8: {
+unreachable;
+}
+bb9: {
+StorageDead(_10);
+unreachable;
+}
+bb10: {
+goto -> bb11;
+}
+bb11: {
+goto -> bb1;
+}
+bb12: {
+StorageDead(_10);
+StorageDead(_3);
+_0 = copy _2;
+StorageDead(_2);
+return;
+}
+bb13 (cleanup): {
+resume;
+}
+}

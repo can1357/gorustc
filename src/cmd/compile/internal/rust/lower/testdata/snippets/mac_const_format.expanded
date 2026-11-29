@@ -1,0 +1,8 @@
+#![feature(prelude_import)]
+extern crate std;
+#[prelude_import]
+use std::prelude::rust_2024::*;
+fn f() {
+    let args = format_args!("{0}", 1);
+    let _ = std::fmt::format(format_args!("x{0}y", 2));
+}

@@ -1,0 +1,48 @@
+// MIR for `up` before ReorderBasicBlocks
+
+fn up(_1: u8, _2: Option<Void>) -> i32 {
+    debug x => _1;
+    debug v => const Option::<Void>::None;
+    let mut _0: i32;
+    let mut _3: isize;
+    let mut _4: isize;
+    let mut _5: bool;
+    let mut _6: bool;
+    scope 1 {
+        debug n => const ZeroSized: Void;
+    }
+    scope 2 {
+        debug n => const ZeroSized: Void;
+    }
+
+    bb0: {
+        switchInt(copy _1) -> [0: bb4, 1: bb3, 2: bb2, otherwise: bb1];
+    }
+
+    bb1: {
+        _0 = const 4_i32;
+        goto -> bb5;
+    }
+
+    bb2: {
+        _4 = discriminant(_2);
+        _5 = Eq(copy _4, const 0_isize);
+        assume(move _5);
+        _0 = f3() -> [return: bb5, unwind continue];
+    }
+
+    bb3: {
+        _3 = discriminant(_2);
+        _6 = Eq(copy _3, const 0_isize);
+        assume(move _6);
+        _0 = f2() -> [return: bb5, unwind continue];
+    }
+
+    bb4: {
+        _0 = f1() -> [return: bb5, unwind continue];
+    }
+
+    bb5: {
+        return;
+    }
+}

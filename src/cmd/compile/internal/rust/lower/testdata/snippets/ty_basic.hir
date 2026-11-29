@@ -1,0 +1,7 @@
+extern crate std;
+#[attr = PreludeImport]
+use std::prelude::rust_2024::*;
+fn f(a: &'_ i32, b: &'_ mut u8, c: *const i8, d: *mut u16, e: [u8; 4],
+    g: &'_ [u32], h: (i32, f64), i: (), j: (u8,)) { }
+fn g() -> ! { loop { } }
+fn h(x: Option<Vec<Box<i32>>>, y: Result<&'_ str, String>) { }

@@ -1,0 +1,84 @@
+== apply
+typeck apply
+  Param@2:14 `f`: impl Fn(i32) -> i32
+  PatBinding@2:14 `f`: impl Fn(i32) -> i32 mode=""
+  Param@2:38 `x`: i32
+  PatBinding@2:38 `x`: i32 mode=""
+  Block@2:53 `{ f(x) }`: i32
+  ExprCall@3:5 `f(x)`: i32 args=[impl Fn(i32) -> i32, (i32,)] res=AssocFn(Fn::call)
+  ExprPath@3:5 `f`: impl Fn(i32) -> i32
+      adj Borrow(Ref(Not)) -> &impl Fn(i32) -> i32
+  ExprPath@3:7 `x`: i32
+  ExprBlock@2:53 `{ f(x) }`: i32
+  sig Item@2:1 `pub fn apply(f: impl Fn(i32) -> i32, ...`: fn(impl Fn(i32) -> i32, i32) -> i32
+== apply_mut
+typeck apply_mut
+  Param@6:32 `mut f`: F
+  PatBinding@6:32 `mut f`: F mode="mut"
+  Block@6:42 `{ f(1); f(2); }`: ()
+  ExprCall@7:5 `f(1)`: () args=[F, (u8,)] res=AssocFn(FnMut::call_mut)
+  ExprPath@7:5 `f`: F
+      adj Borrow(Ref(Mut { allow_two_phase_borrow: No })) -> &mut F
+  ExprLit@7:7 `1`: u8
+  ExprCall@8:5 `f(2)`: () args=[F, (u8,)] res=AssocFn(FnMut::call_mut)
+  ExprPath@8:5 `f`: F
+      adj Borrow(Ref(Mut { allow_two_phase_borrow: No })) -> &mut F
+  ExprLit@8:7 `2`: u8
+  ExprBlock@6:42 `{ f(1); f(2); }`: ()
+  sig Item@6:1 `pub fn apply_mut<F: FnMut(u8)>(mut f:...`: fn(F)
+== closures
+typeck closures
+  Block@11:26 `{ let k = 10; let r = apply(|v| v + k...`: i32
+  ExprLit@12:13 `10`: i32
+  LetStmt@12:5 `let k = 10;`: i32
+  PatBinding@12:9 `k`: i32 mode=""
+  ExprCall@13:13 `apply(|v| v + k, 5)`: i32
+  ExprPath@13:13 `apply`: fn({closure@t.rs:13:19: 13:22}, i32) -> i32 {apply::<{closure@t.rs:13:19: 13:22}>} args=[{closure@t.rs:13:19: 13:22}]
+  Closure@13:19 `|v| v + k`: {closure@t.rs:13:19: 13:22}
+  Param@13:20 `v`: i32
+  PatBinding@13:20 `v`: i32 mode=""
+  ExprBinary@13:23 `v + k`: i32
+  ExprPath@13:23 `v`: i32
+  ExprPath@13:27 `k`: i32
+  Ty@13:20 `v`: i32
+  ExprLit@13:30 `5`: i32
+  LetStmt@13:5 `let r = apply(|v| v + k, 5);`: i32
+  PatBinding@13:9 `r`: i32 mode=""
+  ExprLit@14:21 `0u8`: u8
+  LetStmt@14:5 `let mut total = 0u8;`: u8
+  PatBinding@14:9 `mut total`: u8 mode="mut"
+  ExprCall@15:5 `apply_mut(|b| total += b)`: ()
+  ExprPath@15:5 `apply_mut`: fn({closure@t.rs:15:15: 15:18}) {apply_mut::<{closure@t.rs:15:15: 15:18}>} args=[{closure@t.rs:15:15: 15:18}]
+  Closure@15:15 `|b| total += b`: {closure@t.rs:15:15: 15:18}
+  Param@15:16 `b`: u8
+  PatBinding@15:16 `b`: u8 mode=""
+  ExprAssignOp@15:19 `total += b`: ()
+  ExprPath@15:19 `total`: u8
+  ExprPath@15:28 `b`: u8
+  Ty@15:16 `b`: u8
+  Closure@16:15 `|a: i32, b: i32| a + b`: {closure@t.rs:16:15: 16:31}
+  Param@16:16 `a`: i32
+  PatBinding@16:16 `a`: i32 mode=""
+  Param@16:24 `b`: i32
+  PatBinding@16:24 `b`: i32 mode=""
+  ExprBinary@16:32 `a + b`: i32
+  ExprPath@16:32 `a`: i32
+  ExprPath@16:36 `b`: i32
+  Ty@16:19 `i32`: i32
+  Ty@16:27 `i32`: i32
+  LetStmt@16:5 `let add = |a: i32, b: i32| a + b;`: {closure@t.rs:16:15: 16:31}
+  PatBinding@16:9 `add`: {closure@t.rs:16:15: 16:31} mode=""
+  ExprCall@17:5 `add(r, 1)`: i32 args=[{closure@t.rs:16:15: 16:31}, (i32, i32)] res=AssocFn(Fn::call)
+  ExprPath@17:5 `add`: {closure@t.rs:16:15: 16:31}
+      adj Borrow(Ref(Not)) -> &{closure@t.rs:16:15: 16:31}
+  ExprPath@17:9 `r`: i32
+  ExprLit@17:12 `1`: i32
+  ExprBlock@11:26 `{ let k = 10; let r = apply(|v| v + k...`: i32
+  sig Item@11:1 `pub fn closures() -> i32 { let k = 10...`: fn() -> i32
+  sig Closure@13:19 `|v| v + k`: extern "rust-call" fn(i32) -> i32
+  sig Closure@15:15 `|b| total += b`: extern "rust-call" fn(u8)
+  sig Closure@16:15 `|a: i32, b: i32| a + b`: extern "rust-call" fn(i32, i32) -> i32
+  captures closures::{closure#0}:
+    k ByRef(Immutable) mut=false ty=i32
+  captures closures::{closure#1}:
+    total ByRef(Mutable) mut=true ty=u8

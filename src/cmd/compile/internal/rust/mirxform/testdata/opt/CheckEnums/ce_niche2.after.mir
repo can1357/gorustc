@@ -1,0 +1,31 @@
+// MIR for `ce_niche2` after CheckEnums
+
+fn ce_niche2(_1: u64) -> N2 {
+    debug x => _1;
+    let mut _0: N2;
+    let mut _2: u64;
+    let mut _3: [std::mem::MaybeUninit<u8>; 8];
+    let mut _4: u8;
+    let mut _5: u128;
+    let mut _6: u128;
+
+    bb0: {
+        StorageLive(_2);
+        _2 = copy _1;
+        _3 = copy _2 as [std::mem::MaybeUninit<u8>; 8] (Transmute);
+        _4 = copy _3[0..1] as u8 (Transmute);
+        _5 = copy _4 as u128 (IntToInt);
+        _6 = BitAnd(copy _5, const 255_u128);
+        switchInt(copy _6) -> [0: bb1, 1: bb1, otherwise: bb2];
+    }
+
+    bb1: {
+        _0 = move _2 as N2 (Transmute);
+        StorageDead(_2);
+        return;
+    }
+
+    bb2: {
+        assert(const false, "trying to construct an enum from an invalid value {}", copy _6) -> [success: bb1, unwind unreachable];
+    }
+}

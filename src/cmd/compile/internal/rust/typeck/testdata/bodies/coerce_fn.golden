@@ -1,0 +1,147 @@
+== add1
+typeck add1
+  Param@3:13 `x`: i32
+  PatBinding@3:13 `x`: i32 mode=""
+  Block@3:28 `{ x + 1 }`: i32
+  ExprBinary@4:5 `x + 1`: i32
+  ExprPath@4:5 `x`: i32
+  ExprLit@4:9 `1`: i32
+  ExprBlock@3:28 `{ x + 1 }`: i32
+  sig Item@3:1 `pub fn add1(x: i32) -> i32 { x + 1 }`: fn(i32) -> i32
+== generic_id
+typeck generic_id
+  Param@6:22 `x`: T
+  PatBinding@6:22 `x`: T mode=""
+  Block@6:33 `{ x }`: T
+  ExprPath@7:5 `x`: T
+  ExprBlock@6:33 `{ x }`: T
+  sig Item@6:1 `pub fn generic_id<T>(x: T) -> T { x }`: fn(T) -> T
+== danger
+typeck danger
+  Param@9:22 `x`: i32
+  PatBinding@9:22 `x`: i32 mode=""
+  Block@9:37 `{ x }`: i32
+  ExprPath@10:5 `x`: i32
+  ExprBlock@9:37 `{ x }`: i32
+  sig Item@9:1 `pub unsafe fn danger(x: i32) -> i32 {...`: unsafe fn(i32) -> i32
+== reify
+typeck reify
+  Block@13:23 `{ let f: fn(i32) -> i32 = add1; f(1) }`: i32
+  Ty@14:12 `fn(i32) -> i32`: fn(i32) -> i32
+  Ty@14:15 `i32`: i32
+  Ty@14:23 `i32`: i32
+  ExprPath@14:29 `add1`: fn(i32) -> i32 {add1}
+      adj Pointer(ReifyFnPointer(Safe)) -> fn(i32) -> i32
+  LetStmt@14:5 `let f: fn(i32) -> i32 = add1;`: fn(i32) -> i32
+  PatBinding@14:9 `f`: fn(i32) -> i32 mode=""
+  ExprCall@15:5 `f(1)`: i32
+  ExprPath@15:5 `f`: fn(i32) -> i32
+  ExprLit@15:7 `1`: i32
+  ExprBlock@13:23 `{ let f: fn(i32) -> i32 = add1; f(1) }`: i32
+  sig Item@13:1 `pub fn reify() -> i32 { let f: fn(i32...`: fn() -> i32
+== reify_generic
+typeck reify_generic
+  Block@18:30 `{ let f: fn(u8) -> u8 = generic_id; f...`: u8
+  Ty@19:12 `fn(u8) -> u8`: fn(u8) -> u8
+  Ty@19:15 `u8`: u8
+  Ty@19:22 `u8`: u8
+  ExprPath@19:27 `generic_id`: fn(u8) -> u8 {generic_id::<u8>} args=[u8]
+      adj Pointer(ReifyFnPointer(Safe)) -> fn(u8) -> u8
+  LetStmt@19:5 `let f: fn(u8) -> u8 = generic_id;`: fn(u8) -> u8
+  PatBinding@19:9 `f`: fn(u8) -> u8 mode=""
+  ExprCall@20:5 `f(2)`: u8
+  ExprPath@20:5 `f`: fn(u8) -> u8
+  ExprLit@20:7 `2`: u8
+  ExprBlock@18:30 `{ let f: fn(u8) -> u8 = generic_id; f...`: u8
+  sig Item@18:1 `pub fn reify_generic() -> u8 { let f:...`: fn() -> u8
+== reify_unsafe_target
+typeck reify_unsafe_target
+  Block@23:55 `{ add1 }`: unsafe fn(i32) -> i32
+  ExprPath@24:5 `add1`: fn(i32) -> i32 {add1}
+      adj Pointer(ReifyFnPointer(Unsafe)) -> unsafe fn(i32) -> i32
+  ExprBlock@23:55 `{ add1 }`: unsafe fn(i32) -> i32
+  sig Item@23:1 `pub fn reify_unsafe_target() -> unsaf...`: fn() -> unsafe fn(i32) -> i32
+== unsafe_item
+typeck unsafe_item
+  Param@27:20 `p`: unsafe fn(i32) -> i32
+  PatBinding@27:20 `p`: unsafe fn(i32) -> i32 mode=""
+  Block@27:71 `{ let q: unsafe fn(i32) -> i32 = dang...`: unsafe fn(i32) -> i32
+  Ty@28:12 `unsafe fn(i32) -> i32`: unsafe fn(i32) -> i32
+  Ty@28:22 `i32`: i32
+  Ty@28:30 `i32`: i32
+  ExprPath@28:36 `danger`: unsafe fn(i32) -> i32 {danger}
+      adj Pointer(ReifyFnPointer(Unsafe)) -> unsafe fn(i32) -> i32
+  LetStmt@28:5 `let q: unsafe fn(i32) -> i32 = danger;`: unsafe fn(i32) -> i32
+  PatBinding@28:9 `q`: unsafe fn(i32) -> i32 mode=""
+  ExprPath@29:5 `p`: unsafe fn(i32) -> i32
+  ExprBlock@27:71 `{ let q: unsafe fn(i32) -> i32 = dang...`: unsafe fn(i32) -> i32
+  sig Item@27:1 `pub fn unsafe_item(p: unsafe fn(i32) ...`: fn(unsafe fn(i32) -> i32) -> unsafe fn(i32) -> i32
+== closure_to_fn
+typeck closure_to_fn
+  Block@32:31 `{ let f: fn(i32) -> i32 = |x| x * 2; ...`: i32
+  Ty@33:12 `fn(i32) -> i32`: fn(i32) -> i32
+  Ty@33:15 `i32`: i32
+  Ty@33:23 `i32`: i32
+  Closure@33:29 `|x| x * 2`: {closure@t.rs:33:29: 33:32}
+      adj Pointer(ClosureFnPointer(Safe)) -> fn(i32) -> i32
+  Param@33:30 `x`: i32
+  PatBinding@33:30 `x`: i32 mode=""
+  ExprBinary@33:33 `x * 2`: i32
+  ExprPath@33:33 `x`: i32
+  ExprLit@33:37 `2`: i32
+  Ty@33:30 `x`: i32
+  LetStmt@33:5 `let f: fn(i32) -> i32 = |x| x * 2;`: fn(i32) -> i32
+  PatBinding@33:9 `f`: fn(i32) -> i32 mode=""
+  ExprCall@34:5 `f(3)`: i32
+  ExprPath@34:5 `f`: fn(i32) -> i32
+  ExprLit@34:7 `3`: i32
+  ExprBlock@32:31 `{ let f: fn(i32) -> i32 = |x| x * 2; ...`: i32
+  sig Item@32:1 `pub fn closure_to_fn() -> i32 { let f...`: fn() -> i32
+  sig Closure@33:29 `|x| x * 2`: extern "rust-call" fn(i32) -> i32
+== closure_to_unsafe_fn
+typeck closure_to_unsafe_fn
+  Block@37:52 `{ || 7 }`: unsafe fn() -> u8
+  Closure@38:5 `|| 7`: {closure@t.rs:38:5: 38:7}
+      adj Pointer(ClosureFnPointer(Unsafe)) -> unsafe fn() -> u8
+  ExprLit@38:8 `7`: u8
+  ExprBlock@37:52 `{ || 7 }`: unsafe fn() -> u8
+  sig Item@37:1 `pub fn closure_to_unsafe_fn() -> unsa...`: fn() -> unsafe fn() -> u8
+  sig Closure@38:5 `|| 7`: extern "rust-call" fn() -> u8
+== fnptr_to_unsafe
+typeck fnptr_to_unsafe
+  Param@41:24 `f`: fn(i32) -> i32
+  PatBinding@41:24 `f`: fn(i32) -> i32 mode=""
+  Block@41:68 `{ f }`: unsafe fn(i32) -> i32
+  ExprPath@42:5 `f`: fn(i32) -> i32
+      adj Pointer(UnsafeFnPointer) -> unsafe fn(i32) -> i32
+  ExprBlock@41:68 `{ f }`: unsafe fn(i32) -> i32
+  sig Item@41:1 `pub fn fnptr_to_unsafe(f: fn(i32) -> ...`: fn(fn(i32) -> i32) -> unsafe fn(i32) -> i32
+== pass_fn
+typeck pass_fn
+  Param@45:16 `f`: fn(i32) -> i32
+  PatBinding@45:16 `f`: fn(i32) -> i32 mode=""
+  Block@45:42 `{ f(0) }`: i32
+  ExprCall@46:5 `f(0)`: i32
+  ExprPath@46:5 `f`: fn(i32) -> i32
+  ExprLit@46:7 `0`: i32
+  ExprBlock@45:42 `{ f(0) }`: i32
+  sig Item@45:1 `pub fn pass_fn(f: fn(i32) -> i32) -> ...`: fn(fn(i32) -> i32) -> i32
+== pass_item
+typeck pass_item
+  Block@48:27 `{ pass_fn(add1) + pass_fn(|y| y) }`: i32
+  ExprBinary@49:5 `pass_fn(add1) + pass_fn(|y| y)`: i32
+  ExprCall@49:5 `pass_fn(add1)`: i32
+  ExprPath@49:5 `pass_fn`: fn(fn(i32) -> i32) -> i32 {pass_fn}
+  ExprPath@49:13 `add1`: fn(i32) -> i32 {add1}
+      adj Pointer(ReifyFnPointer(Safe)) -> fn(i32) -> i32
+  ExprCall@49:21 `pass_fn(|y| y)`: i32
+  ExprPath@49:21 `pass_fn`: fn(fn(i32) -> i32) -> i32 {pass_fn}
+  Closure@49:29 `|y| y`: {closure@t.rs:49:29: 49:32}
+      adj Pointer(ClosureFnPointer(Safe)) -> fn(i32) -> i32
+  Param@49:30 `y`: i32
+  PatBinding@49:30 `y`: i32 mode=""
+  ExprPath@49:33 `y`: i32
+  Ty@49:30 `y`: i32
+  ExprBlock@48:27 `{ pass_fn(add1) + pass_fn(|y| y) }`: i32
+  sig Item@48:1 `pub fn pass_item() -> i32 { pass_fn(a...`: fn() -> i32
+  sig Closure@49:29 `|y| y`: extern "rust-call" fn(i32) -> i32

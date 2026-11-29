@@ -1,0 +1,933 @@
+== 589:1
+> expanding `bitflags! { /// Some flags.
+| #[derive(Default)] struct Flags: u32
+| {
+|     const A = 0b00000001; #[doc = "b flag"] const B = 0b00000010; const C =
+|     0b00000100; const ABC = Self::A.bits | Self::B.bits | Self::C.bits;
+| } }`
+> to `#[doc = r" Some flags."] #[derive(Default)]
+| #[derive(Copy, PartialEq, Eq, Clone, PartialOrd, Ord, Hash)]  struct Flags
+| { bits : u32, } __impl_bitflags!
+| {
+|     Flags : u32
+|     {
+|         A = 0b00000001; #[doc = "b flag"] B = 0b00000010; C = 0b00000100; ABC
+|         = Self::A.bits | Self::B.bits | Self::C.bits;
+|     }
+| } bitflags! {}`
+> expanding `__impl_bitflags! { Flags : u32
+| {
+|     A = 0b00000001; #[doc = "b flag"] B = 0b00000010; C = 0b00000100; ABC =
+|     Self::A.bits | Self::B.bits | Self::C.bits;
+| } }`
+> to `impl $crate :: _core :: fmt :: Debug for Flags
+| {
+|     fn fmt(& self, f : & mut $crate :: _core :: fmt :: Formatter) -> $crate ::
+|     _core :: fmt :: Result
+|     {
+|         #[allow(non_snake_case)] trait __BitFlags
+|         {
+|             #[inline] fn A (& self) -> bool { false } #[inline] fn B (& self)
+|             -> bool { false } #[inline] fn C (& self) -> bool { false }
+|             #[inline] fn ABC (& self) -> bool { false }
+|         } #[allow(non_snake_case)] impl __BitFlags for Flags
+|         {
+|             __impl_bitflags!
+|             {
+|                 #[allow(deprecated)] #[inline] fn A (& self) -> bool
+|                 {
+|                     if Self :: A.bits == 0 && self.bits != 0 { false } else
+|                     { self.bits & Self :: A.bits == Self :: A.bits }
+|                 }
+|             } __impl_bitflags!
+|             {
+|                 #[allow(deprecated)] #[inline] ? #[doc = "b flag"] fn B
+|                 (& self) -> bool
+|                 {
+|                     if Self :: B.bits == 0 && self.bits != 0 { false } else
+|                     { self.bits & Self :: B.bits == Self :: B.bits }
+|                 }
+|             } __impl_bitflags!
+|             {
+|                 #[allow(deprecated)] #[inline] fn C (& self) -> bool
+|                 {
+|                     if Self :: C.bits == 0 && self.bits != 0 { false } else
+|                     { self.bits & Self :: C.bits == Self :: C.bits }
+|                 }
+|             } __impl_bitflags!
+|             {
+|                 #[allow(deprecated)] #[inline] fn ABC (& self) -> bool
+|                 {
+|                     if Self :: ABC.bits == 0 && self.bits != 0 { false } else
+|                     { self.bits & Self :: ABC.bits == Self :: ABC.bits }
+|                 }
+|             }
+|         } let mut first = true; if < Self as __BitFlags > :: A (self)
+|         {
+|             if ! first { f.write_str(" | ")? ; } first = false;
+|             f.write_str($crate :: _core :: stringify! (A))? ;
+|         } if < Self as __BitFlags > :: B (self)
+|         {
+|             if ! first { f.write_str(" | ")? ; } first = false;
+|             f.write_str($crate :: _core :: stringify! (B))? ;
+|         } if < Self as __BitFlags > :: C (self)
+|         {
+|             if ! first { f.write_str(" | ")? ; } first = false;
+|             f.write_str($crate :: _core :: stringify! (C))? ;
+|         } if < Self as __BitFlags > :: ABC (self)
+|         {
+|             if ! first { f.write_str(" | ")? ; } first = false;
+|             f.write_str($crate :: _core :: stringify! (ABC))? ;
+|         } let extra_bits = self.bits & ! Self :: all().bits(); if extra_bits
+|         != 0
+|         {
+|             if ! first { f.write_str(" | ")? ; } first = false;
+|             f.write_str("0x")? ; $crate :: _core :: fmt :: LowerHex ::
+|             fmt(& extra_bits, f)? ;
+|         } if first { f.write_str("(empty)")? ; } Ok(())
+|     }
+| } impl $crate :: _core :: fmt :: Binary for Flags
+| {
+|     fn fmt(& self, f : & mut $crate :: _core :: fmt :: Formatter) -> $crate ::
+|     _core :: fmt :: Result
+|     { $crate :: _core :: fmt :: Binary :: fmt(& self.bits, f) }
+| } impl $crate :: _core :: fmt :: Octal for Flags
+| {
+|     fn fmt(& self, f : & mut $crate :: _core :: fmt :: Formatter) -> $crate ::
+|     _core :: fmt :: Result
+|     { $crate :: _core :: fmt :: Octal :: fmt(& self.bits, f) }
+| } impl $crate :: _core :: fmt :: LowerHex for Flags
+| {
+|     fn fmt(& self, f : & mut $crate :: _core :: fmt :: Formatter) -> $crate ::
+|     _core :: fmt :: Result
+|     { $crate :: _core :: fmt :: LowerHex :: fmt(& self.bits, f) }
+| } impl $crate :: _core :: fmt :: UpperHex for Flags
+| {
+|     fn fmt(& self, f : & mut $crate :: _core :: fmt :: Formatter) -> $crate ::
+|     _core :: fmt :: Result
+|     { $crate :: _core :: fmt :: UpperHex :: fmt(& self.bits, f) }
+| } #[allow(dead_code)] impl Flags
+| {
+|     pub const A : Self = Self { bits : 0b00000001 }; #[doc = "b flag"] pub
+|     const B : Self = Self { bits : 0b00000010 }; pub const C : Self = Self
+|     { bits : 0b00000100 }; pub const ABC : Self = Self
+|     { bits : Self::A.bits | Self::B.bits | Self::C.bits };
+|     /// Returns an empty set of flags.
+|     #[inline] pub const fn empty() -> Self { Self { bits : 0 } }
+|     /// Returns the set containing all flags.
+|     #[inline] pub const fn all() -> Self
+|     {
+|         __impl_all_bitflags!
+|         {
+|             Flags : u32
+|             {
+|                 A = 0b00000001; #[doc = "b flag"] B = 0b00000010; C =
+|                 0b00000100; ABC = Self::A.bits | Self::B.bits | Self::C.bits;
+|             }
+|         }
+|     } /// Returns the raw value of the flags currently stored.
+|     #[inline] pub const fn bits(& self) -> u32 { self.bits }
+|     /// Convert from underlying bit representation, unless that
+|     /// representation contains bits that do not correspond to a flag.
+|     #[inline] pub const fn from_bits(bits : u32) -> $crate :: _core :: option
+|     :: Option < Self >
+|     {
+|         if (bits & ! Self :: all().bits()) == 0
+|         { $crate :: _core :: option :: Option :: Some(Self { bits }) } else
+|         { $crate :: _core :: option :: Option :: None }
+|     } /// Convert from underlying bit representation, dropping any bits
+|     /// that do not correspond to flags.
+|     #[inline] pub const fn from_bits_truncate(bits : u32) -> Self
+|     { Self { bits : bits & Self :: all().bits } }
+|     /// Convert from underlying bit representation, preserving all
+|     /// bits (even those not corresponding to a defined flag).
+|     ///
+|     /// # Safety
+|     ///
+|     /// The caller of the `bitflags!` macro can chose to allow or
+|     /// disallow extra bits for their bitflags type.
+|     ///
+|     /// The caller of `from_bits_unchecked()` has to ensure that
+|     /// all bits correspond to a defined flag or that extra bits
+|     /// are valid for this bitflags type.
+|     #[inline] pub const unsafe fn from_bits_unchecked(bits : u32) -> Self
+|     { Self { bits } } /// Returns `true` if no flags are currently stored.
+|     #[inline] pub const fn is_empty(& self) -> bool
+|     { self.bits() == Self :: empty().bits() }
+|     /// Returns `true` if all flags are currently set.
+|     #[inline] pub const fn is_all(& self) -> bool
+|     { Self :: all().bits | self.bits == self.bits }
+|     /// Returns `true` if there are flags common to both `self` and `other`.
+|     #[inline] pub const fn intersects(& self, other : Self) -> bool
+|     { ! (Self { bits : self.bits & other.bits }).is_empty() }
+|     /// Returns `true` if all of the flags in `other` are contained within `self`.
+|     #[inline] pub const fn contains(& self, other : Self) -> bool
+|     { (self.bits & other.bits) == other.bits }
+|     /// Inserts the specified flags in-place.
+|     #[inline] pub fn insert(& mut self, other : Self)
+|     { self.bits |= other.bits; } /// Removes the specified flags in-place.
+|     #[inline] pub fn remove(& mut self, other : Self)
+|     { self.bits &= ! other.bits; } /// Toggles the specified flags in-place.
+|     #[inline] pub fn toggle(& mut self, other : Self)
+|     { self.bits ^= other.bits; }
+|     /// Inserts or removes the specified flags depending on the passed value.
+|     #[inline] pub fn set(& mut self, other : Self, value : bool)
+|     { if value { self.insert(other); } else { self.remove(other); } }
+|     /// Returns the intersection between the flags in `self` and
+|     /// `other`.
+|     ///
+|     /// Specifically, the returned set contains only the flags which are
+|     /// present in *both* `self` *and* `other`.
+|     ///
+|     /// This is equivalent to using the `&` operator (e.g.
+|     /// [`ops::BitAnd`]), as in `flags & other`.
+|     ///
+|     /// [`ops::BitAnd`]: https://doc.rust-lang.org/std/ops/trait.BitAnd.html
+|     #[inline] #[must_use] pub const fn intersection(self, other : Self) ->
+|     Self { Self { bits : self.bits & other.bits } }
+|     /// Returns the union of between the flags in `self` and `other`.
+|     ///
+|     /// Specifically, the returned set contains all flags which are
+|     /// present in *either* `self` *or* `other`, including any which are
+|     /// present in both (see [`Self::symmetric_difference`] if that
+|     /// is undesirable).
+|     ///
+|     /// This is equivalent to using the `|` operator (e.g.
+|     /// [`ops::BitOr`]), as in `flags | other`.
+|     ///
+|     /// [`ops::BitOr`]: https://doc.rust-lang.org/std/ops/trait.BitOr.html
+|     #[inline] #[must_use] pub const fn union(self, other : Self) -> Self
+|     { Self { bits : self.bits | other.bits } }
+|     /// Returns the difference between the flags in `self` and `other`.
+|     ///
+|     /// Specifically, the returned set contains all flags present in
+|     /// `self`, except for the ones present in `other`.
+|     ///
+|     /// It is also conceptually equivalent to the "bit-clear" operation:
+|     /// `flags & !other` (and this syntax is also supported).
+|     ///
+|     /// This is equivalent to using the `-` operator (e.g.
+|     /// [`ops::Sub`]), as in `flags - other`.
+|     ///
+|     /// [`ops::Sub`]: https://doc.rust-lang.org/std/ops/trait.Sub.html
+|     #[inline] #[must_use] pub const fn difference(self, other : Self) -> Self
+|     { Self { bits : self.bits & ! other.bits } }
+|     /// Returns the [symmetric difference][sym-diff] between the flags
+|     /// in `self` and `other`.
+|     ///
+|     /// Specifically, the returned set contains the flags present which
+|     /// are present in `self` or `other`, but that are not present in
+|     /// both. Equivalently, it contains the flags present in *exactly
+|     /// one* of the sets `self` and `other`.
+|     ///
+|     /// This is equivalent to using the `^` operator (e.g.
+|     /// [`ops::BitXor`]), as in `flags ^ other`.
+|     ///
+|     /// [sym-diff]: https://en.wikipedia.org/wiki/Symmetric_difference
+|     /// [`ops::BitXor`]: https://doc.rust-lang.org/std/ops/trait.BitXor.html
+|     #[inline] #[must_use] pub const fn
+|     symmetric_difference(self, other : Self) -> Self
+|     { Self { bits : self.bits ^ other.bits } }
+|     /// Returns the complement of this set of flags.
+|     ///
+|     /// Specifically, the returned set contains all the flags which are
+|     /// not set in `self`, but which are allowed for this type.
+|     ///
+|     /// Alternatively, it can be thought of as the set difference
+|     /// between [`Self::all()`] and `self` (e.g. `Self::all() - self`)
+|     ///
+|     /// This is equivalent to using the `!` operator (e.g.
+|     /// [`ops::Not`]), as in `!flags`.
+|     ///
+|     /// [`Self::all()`]: Self::all
+|     /// [`ops::Not`]: https://doc.rust-lang.org/std/ops/trait.Not.html
+|     #[inline] #[must_use] pub const fn complement(self) -> Self
+|     { Self :: from_bits_truncate(! self.bits) }
+| } impl $crate :: _core :: ops :: BitOr for Flags
+| {
+|     type Output = Self; /// Returns the union of the two sets of flags.
+|     #[inline] fn bitor(self, other : Flags) -> Self
+|     { Self { bits : self.bits | other.bits } }
+| } impl $crate :: _core :: ops :: BitOrAssign for Flags
+| {
+|     /// Adds the set of flags.
+|     #[inline] fn bitor_assign(& mut self, other : Self)
+|     { self.bits |= other.bits; }
+| } impl $crate :: _core :: ops :: BitXor for Flags
+| {
+|     type Output = Self;
+|     /// Returns the left flags, but with all the right flags toggled.
+|     #[inline] fn bitxor(self, other : Self) -> Self
+|     { Self { bits : self.bits ^ other.bits } }
+| } impl $crate :: _core :: ops :: BitXorAssign for Flags
+| {
+|     /// Toggles the set of flags.
+|     #[inline] fn bitxor_assign(& mut self, other : Self)
+|     { self.bits ^= other.bits; }
+| } impl $crate :: _core :: ops :: BitAnd for Flags
+| {
+|     type Output = Self;
+|     /// Returns the intersection between the two sets of flags.
+|     #[inline] fn bitand(self, other : Self) -> Self
+|     { Self { bits : self.bits & other.bits } }
+| } impl $crate :: _core :: ops :: BitAndAssign for Flags
+| {
+|     /// Disables all flags disabled in the set.
+|     #[inline] fn bitand_assign(& mut self, other : Self)
+|     { self.bits &= other.bits; }
+| } impl $crate :: _core :: ops :: Sub for Flags
+| {
+|     type Output = Self;
+|     /// Returns the set difference of the two sets of flags.
+|     #[inline] fn sub(self, other : Self) -> Self
+|     { Self { bits : self.bits & ! other.bits } }
+| } impl $crate :: _core :: ops :: SubAssign for Flags
+| {
+|     /// Disables all flags enabled in the set.
+|     #[inline] fn sub_assign(& mut self, other : Self)
+|     { self.bits &= ! other.bits; }
+| } impl $crate :: _core :: ops :: Not for Flags
+| {
+|     type Output = Self; /// Returns the complement of this set of flags.
+|     #[inline] fn not(self) -> Self
+|     { Self { bits : ! self.bits } & Self :: all() }
+| } impl $crate :: _core :: iter :: Extend < Flags > for Flags
+| {
+|     fn extend < T : $crate :: _core :: iter :: IntoIterator < Item = Self >>
+|     (& mut self, iterator : T) { for item in iterator { self.insert(item) } }
+| } impl $crate :: _core :: iter :: FromIterator < Flags > for Flags
+| {
+|     fn from_iter < T : $crate :: _core :: iter :: IntoIterator < Item = Self
+|     >> (iterator : T) -> Self
+|     { let mut result = Self :: empty(); result.extend(iterator); result }
+| }`
+> expanding `__impl_bitflags! { #[allow(deprecated)] #[inline] fn A (& self) -> bool
+| {
+|     if Self :: A.bits == 0 && self.bits != 0 { false } else
+|     { self.bits & Self :: A.bits == Self :: A.bits }
+| } }`
+> to `#[allow(deprecated)] #[inline] fn A (& self) -> bool
+| {
+|     if Self :: A.bits == 0 && self.bits != 0 { false } else
+|     { self.bits & Self :: A.bits == Self :: A.bits }
+| }`
+> expanding `__impl_bitflags! { #[allow(deprecated)] #[inline] ? #[doc = "b flag"] fn B (& self) -> bool
+| {
+|     if Self :: B.bits == 0 && self.bits != 0 { false } else
+|     { self.bits & Self :: B.bits == Self :: B.bits }
+| } }`
+> to `__impl_bitflags!
+| {
+|     #[allow(deprecated)] #[inline] fn B (& self) -> bool
+|     {
+|         if Self :: B.bits == 0 && self.bits != 0 { false } else
+|         { self.bits & Self :: B.bits == Self :: B.bits }
+|     }
+| }`
+> expanding `__impl_bitflags! { #[allow(deprecated)] #[inline] fn B (& self) -> bool
+| {
+|     if Self :: B.bits == 0 && self.bits != 0 { false } else
+|     { self.bits & Self :: B.bits == Self :: B.bits }
+| } }`
+> to `#[allow(deprecated)] #[inline] fn B (& self) -> bool
+| {
+|     if Self :: B.bits == 0 && self.bits != 0 { false } else
+|     { self.bits & Self :: B.bits == Self :: B.bits }
+| }`
+> expanding `__impl_bitflags! { #[allow(deprecated)] #[inline] fn C (& self) -> bool
+| {
+|     if Self :: C.bits == 0 && self.bits != 0 { false } else
+|     { self.bits & Self :: C.bits == Self :: C.bits }
+| } }`
+> to `#[allow(deprecated)] #[inline] fn C (& self) -> bool
+| {
+|     if Self :: C.bits == 0 && self.bits != 0 { false } else
+|     { self.bits & Self :: C.bits == Self :: C.bits }
+| }`
+> expanding `__impl_bitflags! { #[allow(deprecated)] #[inline] fn ABC (& self) -> bool
+| {
+|     if Self :: ABC.bits == 0 && self.bits != 0 { false } else
+|     { self.bits & Self :: ABC.bits == Self :: ABC.bits }
+| } }`
+> to `#[allow(deprecated)] #[inline] fn ABC (& self) -> bool
+| {
+|     if Self :: ABC.bits == 0 && self.bits != 0 { false } else
+|     { self.bits & Self :: ABC.bits == Self :: ABC.bits }
+| }`
+> expanding `__impl_all_bitflags! { Flags : u32
+| {
+|     A = 0b00000001; #[doc = "b flag"] B = 0b00000010; C = 0b00000100; ABC =
+|     Self::A.bits | Self::B.bits | Self::C.bits;
+| } }`
+> to `#[allow(non_snake_case)] trait __BitFlags
+| {
+|     const A : u32 = 0; const B : u32 = 0; const C : u32 = 0; const ABC : u32 =
+|     0;
+| } #[allow(non_snake_case)] impl __BitFlags for Flags
+| {
+|     __impl_bitflags! { #[allow(deprecated)] const A : u32 = Self :: A.bits; }
+|     __impl_bitflags!
+|     {
+|         #[allow(deprecated)] ? #[doc = "b flag"] const B : u32 = Self ::
+|         B.bits;
+|     } __impl_bitflags!
+|     { #[allow(deprecated)] const C : u32 = Self :: C.bits; } __impl_bitflags!
+|     { #[allow(deprecated)] const ABC : u32 = Self :: ABC.bits; }
+| } Self
+| {
+|     bits : < Self as __BitFlags > :: A | < Self as __BitFlags > :: B | < Self
+|     as __BitFlags > :: C | < Self as __BitFlags > :: ABC
+| }`
+> expanding `__impl_bitflags! { #[allow(deprecated)] const A : u32 = Self :: A.bits; }`
+> to `#[allow(deprecated)] const A : u32 = Self :: A.bits;`
+> expanding `__impl_bitflags! { #[allow(deprecated)] ? #[doc = "b flag"] const B : u32 = Self :: B.bits; }`
+> to `__impl_bitflags! { #[allow(deprecated)] const B : u32 = Self :: B.bits; }`
+> expanding `__impl_bitflags! { #[allow(deprecated)] const B : u32 = Self :: B.bits; }`
+> to `#[allow(deprecated)] const B : u32 = Self :: B.bits;`
+> expanding `__impl_bitflags! { #[allow(deprecated)] const C : u32 = Self :: C.bits; }`
+> to `#[allow(deprecated)] const C : u32 = Self :: C.bits;`
+> expanding `__impl_bitflags! { #[allow(deprecated)] const ABC : u32 = Self :: ABC.bits; }`
+> to `#[allow(deprecated)] const ABC : u32 = Self :: ABC.bits;`
+> expanding `bitflags! {  }`
+> to ``
+== 601:1
+> expanding `bitflags! { pub struct Small: u8 { const X = 1; } struct Other: u64
+| { const Y = 1 << 40; const Z = 2; } }`
+> to `#[derive(Copy, PartialEq, Eq, Clone, PartialOrd, Ord, Hash)] pub struct Small
+| { bits : u8, } __impl_bitflags! { Small : u8 { X = 1; } } bitflags!
+| { struct Other: u64 { const Y = 1 << 40; const Z = 2; } }`
+> expanding `__impl_bitflags! { Small : u8 { X = 1; } }`
+> to `impl $crate :: _core :: fmt :: Debug for Small
+| {
+|     fn fmt(& self, f : & mut $crate :: _core :: fmt :: Formatter) -> $crate ::
+|     _core :: fmt :: Result
+|     {
+|         #[allow(non_snake_case)] trait __BitFlags
+|         { #[inline] fn X (& self) -> bool { false } } #[allow(non_snake_case)]
+|         impl __BitFlags for Small
+|         {
+|             __impl_bitflags!
+|             {
+|                 #[allow(deprecated)] #[inline] fn X (& self) -> bool
+|                 {
+|                     if Self :: X.bits == 0 && self.bits != 0 { false } else
+|                     { self.bits & Self :: X.bits == Self :: X.bits }
+|                 }
+|             }
+|         } let mut first = true; if < Self as __BitFlags > :: X (self)
+|         {
+|             if ! first { f.write_str(" | ")? ; } first = false;
+|             f.write_str($crate :: _core :: stringify! (X))? ;
+|         } let extra_bits = self.bits & ! Self :: all().bits(); if extra_bits
+|         != 0
+|         {
+|             if ! first { f.write_str(" | ")? ; } first = false;
+|             f.write_str("0x")? ; $crate :: _core :: fmt :: LowerHex ::
+|             fmt(& extra_bits, f)? ;
+|         } if first { f.write_str("(empty)")? ; } Ok(())
+|     }
+| } impl $crate :: _core :: fmt :: Binary for Small
+| {
+|     fn fmt(& self, f : & mut $crate :: _core :: fmt :: Formatter) -> $crate ::
+|     _core :: fmt :: Result
+|     { $crate :: _core :: fmt :: Binary :: fmt(& self.bits, f) }
+| } impl $crate :: _core :: fmt :: Octal for Small
+| {
+|     fn fmt(& self, f : & mut $crate :: _core :: fmt :: Formatter) -> $crate ::
+|     _core :: fmt :: Result
+|     { $crate :: _core :: fmt :: Octal :: fmt(& self.bits, f) }
+| } impl $crate :: _core :: fmt :: LowerHex for Small
+| {
+|     fn fmt(& self, f : & mut $crate :: _core :: fmt :: Formatter) -> $crate ::
+|     _core :: fmt :: Result
+|     { $crate :: _core :: fmt :: LowerHex :: fmt(& self.bits, f) }
+| } impl $crate :: _core :: fmt :: UpperHex for Small
+| {
+|     fn fmt(& self, f : & mut $crate :: _core :: fmt :: Formatter) -> $crate ::
+|     _core :: fmt :: Result
+|     { $crate :: _core :: fmt :: UpperHex :: fmt(& self.bits, f) }
+| } #[allow(dead_code)] impl Small
+| {
+|     pub const X : Self = Self { bits : 1 }; /// Returns an empty set of flags.
+|     #[inline] pub const fn empty() -> Self { Self { bits : 0 } }
+|     /// Returns the set containing all flags.
+|     #[inline] pub const fn all() -> Self
+|     { __impl_all_bitflags! { Small : u8 { X = 1; } } }
+|     /// Returns the raw value of the flags currently stored.
+|     #[inline] pub const fn bits(& self) -> u8 { self.bits }
+|     /// Convert from underlying bit representation, unless that
+|     /// representation contains bits that do not correspond to a flag.
+|     #[inline] pub const fn from_bits(bits : u8) -> $crate :: _core :: option
+|     :: Option < Self >
+|     {
+|         if (bits & ! Self :: all().bits()) == 0
+|         { $crate :: _core :: option :: Option :: Some(Self { bits }) } else
+|         { $crate :: _core :: option :: Option :: None }
+|     } /// Convert from underlying bit representation, dropping any bits
+|     /// that do not correspond to flags.
+|     #[inline] pub const fn from_bits_truncate(bits : u8) -> Self
+|     { Self { bits : bits & Self :: all().bits } }
+|     /// Convert from underlying bit representation, preserving all
+|     /// bits (even those not corresponding to a defined flag).
+|     ///
+|     /// # Safety
+|     ///
+|     /// The caller of the `bitflags!` macro can chose to allow or
+|     /// disallow extra bits for their bitflags type.
+|     ///
+|     /// The caller of `from_bits_unchecked()` has to ensure that
+|     /// all bits correspond to a defined flag or that extra bits
+|     /// are valid for this bitflags type.
+|     #[inline] pub const unsafe fn from_bits_unchecked(bits : u8) -> Self
+|     { Self { bits } } /// Returns `true` if no flags are currently stored.
+|     #[inline] pub const fn is_empty(& self) -> bool
+|     { self.bits() == Self :: empty().bits() }
+|     /// Returns `true` if all flags are currently set.
+|     #[inline] pub const fn is_all(& self) -> bool
+|     { Self :: all().bits | self.bits == self.bits }
+|     /// Returns `true` if there are flags common to both `self` and `other`.
+|     #[inline] pub const fn intersects(& self, other : Self) -> bool
+|     { ! (Self { bits : self.bits & other.bits }).is_empty() }
+|     /// Returns `true` if all of the flags in `other` are contained within `self`.
+|     #[inline] pub const fn contains(& self, other : Self) -> bool
+|     { (self.bits & other.bits) == other.bits }
+|     /// Inserts the specified flags in-place.
+|     #[inline] pub fn insert(& mut self, other : Self)
+|     { self.bits |= other.bits; } /// Removes the specified flags in-place.
+|     #[inline] pub fn remove(& mut self, other : Self)
+|     { self.bits &= ! other.bits; } /// Toggles the specified flags in-place.
+|     #[inline] pub fn toggle(& mut self, other : Self)
+|     { self.bits ^= other.bits; }
+|     /// Inserts or removes the specified flags depending on the passed value.
+|     #[inline] pub fn set(& mut self, other : Self, value : bool)
+|     { if value { self.insert(other); } else { self.remove(other); } }
+|     /// Returns the intersection between the flags in `self` and
+|     /// `other`.
+|     ///
+|     /// Specifically, the returned set contains only the flags which are
+|     /// present in *both* `self` *and* `other`.
+|     ///
+|     /// This is equivalent to using the `&` operator (e.g.
+|     /// [`ops::BitAnd`]), as in `flags & other`.
+|     ///
+|     /// [`ops::BitAnd`]: https://doc.rust-lang.org/std/ops/trait.BitAnd.html
+|     #[inline] #[must_use] pub const fn intersection(self, other : Self) ->
+|     Self { Self { bits : self.bits & other.bits } }
+|     /// Returns the union of between the flags in `self` and `other`.
+|     ///
+|     /// Specifically, the returned set contains all flags which are
+|     /// present in *either* `self` *or* `other`, including any which are
+|     /// present in both (see [`Self::symmetric_difference`] if that
+|     /// is undesirable).
+|     ///
+|     /// This is equivalent to using the `|` operator (e.g.
+|     /// [`ops::BitOr`]), as in `flags | other`.
+|     ///
+|     /// [`ops::BitOr`]: https://doc.rust-lang.org/std/ops/trait.BitOr.html
+|     #[inline] #[must_use] pub const fn union(self, other : Self) -> Self
+|     { Self { bits : self.bits | other.bits } }
+|     /// Returns the difference between the flags in `self` and `other`.
+|     ///
+|     /// Specifically, the returned set contains all flags present in
+|     /// `self`, except for the ones present in `other`.
+|     ///
+|     /// It is also conceptually equivalent to the "bit-clear" operation:
+|     /// `flags & !other` (and this syntax is also supported).
+|     ///
+|     /// This is equivalent to using the `-` operator (e.g.
+|     /// [`ops::Sub`]), as in `flags - other`.
+|     ///
+|     /// [`ops::Sub`]: https://doc.rust-lang.org/std/ops/trait.Sub.html
+|     #[inline] #[must_use] pub const fn difference(self, other : Self) -> Self
+|     { Self { bits : self.bits & ! other.bits } }
+|     /// Returns the [symmetric difference][sym-diff] between the flags
+|     /// in `self` and `other`.
+|     ///
+|     /// Specifically, the returned set contains the flags present which
+|     /// are present in `self` or `other`, but that are not present in
+|     /// both. Equivalently, it contains the flags present in *exactly
+|     /// one* of the sets `self` and `other`.
+|     ///
+|     /// This is equivalent to using the `^` operator (e.g.
+|     /// [`ops::BitXor`]), as in `flags ^ other`.
+|     ///
+|     /// [sym-diff]: https://en.wikipedia.org/wiki/Symmetric_difference
+|     /// [`ops::BitXor`]: https://doc.rust-lang.org/std/ops/trait.BitXor.html
+|     #[inline] #[must_use] pub const fn
+|     symmetric_difference(self, other : Self) -> Self
+|     { Self { bits : self.bits ^ other.bits } }
+|     /// Returns the complement of this set of flags.
+|     ///
+|     /// Specifically, the returned set contains all the flags which are
+|     /// not set in `self`, but which are allowed for this type.
+|     ///
+|     /// Alternatively, it can be thought of as the set difference
+|     /// between [`Self::all()`] and `self` (e.g. `Self::all() - self`)
+|     ///
+|     /// This is equivalent to using the `!` operator (e.g.
+|     /// [`ops::Not`]), as in `!flags`.
+|     ///
+|     /// [`Self::all()`]: Self::all
+|     /// [`ops::Not`]: https://doc.rust-lang.org/std/ops/trait.Not.html
+|     #[inline] #[must_use] pub const fn complement(self) -> Self
+|     { Self :: from_bits_truncate(! self.bits) }
+| } impl $crate :: _core :: ops :: BitOr for Small
+| {
+|     type Output = Self; /// Returns the union of the two sets of flags.
+|     #[inline] fn bitor(self, other : Small) -> Self
+|     { Self { bits : self.bits | other.bits } }
+| } impl $crate :: _core :: ops :: BitOrAssign for Small
+| {
+|     /// Adds the set of flags.
+|     #[inline] fn bitor_assign(& mut self, other : Self)
+|     { self.bits |= other.bits; }
+| } impl $crate :: _core :: ops :: BitXor for Small
+| {
+|     type Output = Self;
+|     /// Returns the left flags, but with all the right flags toggled.
+|     #[inline] fn bitxor(self, other : Self) -> Self
+|     { Self { bits : self.bits ^ other.bits } }
+| } impl $crate :: _core :: ops :: BitXorAssign for Small
+| {
+|     /// Toggles the set of flags.
+|     #[inline] fn bitxor_assign(& mut self, other : Self)
+|     { self.bits ^= other.bits; }
+| } impl $crate :: _core :: ops :: BitAnd for Small
+| {
+|     type Output = Self;
+|     /// Returns the intersection between the two sets of flags.
+|     #[inline] fn bitand(self, other : Self) -> Self
+|     { Self { bits : self.bits & other.bits } }
+| } impl $crate :: _core :: ops :: BitAndAssign for Small
+| {
+|     /// Disables all flags disabled in the set.
+|     #[inline] fn bitand_assign(& mut self, other : Self)
+|     { self.bits &= other.bits; }
+| } impl $crate :: _core :: ops :: Sub for Small
+| {
+|     type Output = Self;
+|     /// Returns the set difference of the two sets of flags.
+|     #[inline] fn sub(self, other : Self) -> Self
+|     { Self { bits : self.bits & ! other.bits } }
+| } impl $crate :: _core :: ops :: SubAssign for Small
+| {
+|     /// Disables all flags enabled in the set.
+|     #[inline] fn sub_assign(& mut self, other : Self)
+|     { self.bits &= ! other.bits; }
+| } impl $crate :: _core :: ops :: Not for Small
+| {
+|     type Output = Self; /// Returns the complement of this set of flags.
+|     #[inline] fn not(self) -> Self
+|     { Self { bits : ! self.bits } & Self :: all() }
+| } impl $crate :: _core :: iter :: Extend < Small > for Small
+| {
+|     fn extend < T : $crate :: _core :: iter :: IntoIterator < Item = Self >>
+|     (& mut self, iterator : T) { for item in iterator { self.insert(item) } }
+| } impl $crate :: _core :: iter :: FromIterator < Small > for Small
+| {
+|     fn from_iter < T : $crate :: _core :: iter :: IntoIterator < Item = Self
+|     >> (iterator : T) -> Self
+|     { let mut result = Self :: empty(); result.extend(iterator); result }
+| }`
+> expanding `__impl_bitflags! { #[allow(deprecated)] #[inline] fn X (& self) -> bool
+| {
+|     if Self :: X.bits == 0 && self.bits != 0 { false } else
+|     { self.bits & Self :: X.bits == Self :: X.bits }
+| } }`
+> to `#[allow(deprecated)] #[inline] fn X (& self) -> bool
+| {
+|     if Self :: X.bits == 0 && self.bits != 0 { false } else
+|     { self.bits & Self :: X.bits == Self :: X.bits }
+| }`
+> expanding `__impl_all_bitflags! { Small : u8 { X = 1; } }`
+> to `#[allow(non_snake_case)] trait __BitFlags { const X : u8 = 0; }
+| #[allow(non_snake_case)] impl __BitFlags for Small
+| { __impl_bitflags! { #[allow(deprecated)] const X : u8 = Self :: X.bits; } }
+| Self { bits : < Self as __BitFlags > :: X }`
+> expanding `__impl_bitflags! { #[allow(deprecated)] const X : u8 = Self :: X.bits; }`
+> to `#[allow(deprecated)] const X : u8 = Self :: X.bits;`
+> expanding `bitflags! { struct Other: u64 { const Y = 1 << 40; const Z = 2; } }`
+> to `#[derive(Copy, PartialEq, Eq, Clone, PartialOrd, Ord, Hash)]  struct Other
+| { bits : u64, } __impl_bitflags! { Other : u64 { Y = 1 << 40; Z = 2; } }
+| bitflags! {}`
+> expanding `__impl_bitflags! { Other : u64 { Y = 1 << 40; Z = 2; } }`
+> to `impl $crate :: _core :: fmt :: Debug for Other
+| {
+|     fn fmt(& self, f : & mut $crate :: _core :: fmt :: Formatter) -> $crate ::
+|     _core :: fmt :: Result
+|     {
+|         #[allow(non_snake_case)] trait __BitFlags
+|         {
+|             #[inline] fn Y (& self) -> bool { false } #[inline] fn Z (& self)
+|             -> bool { false }
+|         } #[allow(non_snake_case)] impl __BitFlags for Other
+|         {
+|             __impl_bitflags!
+|             {
+|                 #[allow(deprecated)] #[inline] fn Y (& self) -> bool
+|                 {
+|                     if Self :: Y.bits == 0 && self.bits != 0 { false } else
+|                     { self.bits & Self :: Y.bits == Self :: Y.bits }
+|                 }
+|             } __impl_bitflags!
+|             {
+|                 #[allow(deprecated)] #[inline] fn Z (& self) -> bool
+|                 {
+|                     if Self :: Z.bits == 0 && self.bits != 0 { false } else
+|                     { self.bits & Self :: Z.bits == Self :: Z.bits }
+|                 }
+|             }
+|         } let mut first = true; if < Self as __BitFlags > :: Y (self)
+|         {
+|             if ! first { f.write_str(" | ")? ; } first = false;
+|             f.write_str($crate :: _core :: stringify! (Y))? ;
+|         } if < Self as __BitFlags > :: Z (self)
+|         {
+|             if ! first { f.write_str(" | ")? ; } first = false;
+|             f.write_str($crate :: _core :: stringify! (Z))? ;
+|         } let extra_bits = self.bits & ! Self :: all().bits(); if extra_bits
+|         != 0
+|         {
+|             if ! first { f.write_str(" | ")? ; } first = false;
+|             f.write_str("0x")? ; $crate :: _core :: fmt :: LowerHex ::
+|             fmt(& extra_bits, f)? ;
+|         } if first { f.write_str("(empty)")? ; } Ok(())
+|     }
+| } impl $crate :: _core :: fmt :: Binary for Other
+| {
+|     fn fmt(& self, f : & mut $crate :: _core :: fmt :: Formatter) -> $crate ::
+|     _core :: fmt :: Result
+|     { $crate :: _core :: fmt :: Binary :: fmt(& self.bits, f) }
+| } impl $crate :: _core :: fmt :: Octal for Other
+| {
+|     fn fmt(& self, f : & mut $crate :: _core :: fmt :: Formatter) -> $crate ::
+|     _core :: fmt :: Result
+|     { $crate :: _core :: fmt :: Octal :: fmt(& self.bits, f) }
+| } impl $crate :: _core :: fmt :: LowerHex for Other
+| {
+|     fn fmt(& self, f : & mut $crate :: _core :: fmt :: Formatter) -> $crate ::
+|     _core :: fmt :: Result
+|     { $crate :: _core :: fmt :: LowerHex :: fmt(& self.bits, f) }
+| } impl $crate :: _core :: fmt :: UpperHex for Other
+| {
+|     fn fmt(& self, f : & mut $crate :: _core :: fmt :: Formatter) -> $crate ::
+|     _core :: fmt :: Result
+|     { $crate :: _core :: fmt :: UpperHex :: fmt(& self.bits, f) }
+| } #[allow(dead_code)] impl Other
+| {
+|     pub const Y : Self = Self { bits : 1 << 40 }; pub const Z : Self = Self
+|     { bits : 2 }; /// Returns an empty set of flags.
+|     #[inline] pub const fn empty() -> Self { Self { bits : 0 } }
+|     /// Returns the set containing all flags.
+|     #[inline] pub const fn all() -> Self
+|     { __impl_all_bitflags! { Other : u64 { Y = 1 << 40; Z = 2; } } }
+|     /// Returns the raw value of the flags currently stored.
+|     #[inline] pub const fn bits(& self) -> u64 { self.bits }
+|     /// Convert from underlying bit representation, unless that
+|     /// representation contains bits that do not correspond to a flag.
+|     #[inline] pub const fn from_bits(bits : u64) -> $crate :: _core :: option
+|     :: Option < Self >
+|     {
+|         if (bits & ! Self :: all().bits()) == 0
+|         { $crate :: _core :: option :: Option :: Some(Self { bits }) } else
+|         { $crate :: _core :: option :: Option :: None }
+|     } /// Convert from underlying bit representation, dropping any bits
+|     /// that do not correspond to flags.
+|     #[inline] pub const fn from_bits_truncate(bits : u64) -> Self
+|     { Self { bits : bits & Self :: all().bits } }
+|     /// Convert from underlying bit representation, preserving all
+|     /// bits (even those not corresponding to a defined flag).
+|     ///
+|     /// # Safety
+|     ///
+|     /// The caller of the `bitflags!` macro can chose to allow or
+|     /// disallow extra bits for their bitflags type.
+|     ///
+|     /// The caller of `from_bits_unchecked()` has to ensure that
+|     /// all bits correspond to a defined flag or that extra bits
+|     /// are valid for this bitflags type.
+|     #[inline] pub const unsafe fn from_bits_unchecked(bits : u64) -> Self
+|     { Self { bits } } /// Returns `true` if no flags are currently stored.
+|     #[inline] pub const fn is_empty(& self) -> bool
+|     { self.bits() == Self :: empty().bits() }
+|     /// Returns `true` if all flags are currently set.
+|     #[inline] pub const fn is_all(& self) -> bool
+|     { Self :: all().bits | self.bits == self.bits }
+|     /// Returns `true` if there are flags common to both `self` and `other`.
+|     #[inline] pub const fn intersects(& self, other : Self) -> bool
+|     { ! (Self { bits : self.bits & other.bits }).is_empty() }
+|     /// Returns `true` if all of the flags in `other` are contained within `self`.
+|     #[inline] pub const fn contains(& self, other : Self) -> bool
+|     { (self.bits & other.bits) == other.bits }
+|     /// Inserts the specified flags in-place.
+|     #[inline] pub fn insert(& mut self, other : Self)
+|     { self.bits |= other.bits; } /// Removes the specified flags in-place.
+|     #[inline] pub fn remove(& mut self, other : Self)
+|     { self.bits &= ! other.bits; } /// Toggles the specified flags in-place.
+|     #[inline] pub fn toggle(& mut self, other : Self)
+|     { self.bits ^= other.bits; }
+|     /// Inserts or removes the specified flags depending on the passed value.
+|     #[inline] pub fn set(& mut self, other : Self, value : bool)
+|     { if value { self.insert(other); } else { self.remove(other); } }
+|     /// Returns the intersection between the flags in `self` and
+|     /// `other`.
+|     ///
+|     /// Specifically, the returned set contains only the flags which are
+|     /// present in *both* `self` *and* `other`.
+|     ///
+|     /// This is equivalent to using the `&` operator (e.g.
+|     /// [`ops::BitAnd`]), as in `flags & other`.
+|     ///
+|     /// [`ops::BitAnd`]: https://doc.rust-lang.org/std/ops/trait.BitAnd.html
+|     #[inline] #[must_use] pub const fn intersection(self, other : Self) ->
+|     Self { Self { bits : self.bits & other.bits } }
+|     /// Returns the union of between the flags in `self` and `other`.
+|     ///
+|     /// Specifically, the returned set contains all flags which are
+|     /// present in *either* `self` *or* `other`, including any which are
+|     /// present in both (see [`Self::symmetric_difference`] if that
+|     /// is undesirable).
+|     ///
+|     /// This is equivalent to using the `|` operator (e.g.
+|     /// [`ops::BitOr`]), as in `flags | other`.
+|     ///
+|     /// [`ops::BitOr`]: https://doc.rust-lang.org/std/ops/trait.BitOr.html
+|     #[inline] #[must_use] pub const fn union(self, other : Self) -> Self
+|     { Self { bits : self.bits | other.bits } }
+|     /// Returns the difference between the flags in `self` and `other`.
+|     ///
+|     /// Specifically, the returned set contains all flags present in
+|     /// `self`, except for the ones present in `other`.
+|     ///
+|     /// It is also conceptually equivalent to the "bit-clear" operation:
+|     /// `flags & !other` (and this syntax is also supported).
+|     ///
+|     /// This is equivalent to using the `-` operator (e.g.
+|     /// [`ops::Sub`]), as in `flags - other`.
+|     ///
+|     /// [`ops::Sub`]: https://doc.rust-lang.org/std/ops/trait.Sub.html
+|     #[inline] #[must_use] pub const fn difference(self, other : Self) -> Self
+|     { Self { bits : self.bits & ! other.bits } }
+|     /// Returns the [symmetric difference][sym-diff] between the flags
+|     /// in `self` and `other`.
+|     ///
+|     /// Specifically, the returned set contains the flags present which
+|     /// are present in `self` or `other`, but that are not present in
+|     /// both. Equivalently, it contains the flags present in *exactly
+|     /// one* of the sets `self` and `other`.
+|     ///
+|     /// This is equivalent to using the `^` operator (e.g.
+|     /// [`ops::BitXor`]), as in `flags ^ other`.
+|     ///
+|     /// [sym-diff]: https://en.wikipedia.org/wiki/Symmetric_difference
+|     /// [`ops::BitXor`]: https://doc.rust-lang.org/std/ops/trait.BitXor.html
+|     #[inline] #[must_use] pub const fn
+|     symmetric_difference(self, other : Self) -> Self
+|     { Self { bits : self.bits ^ other.bits } }
+|     /// Returns the complement of this set of flags.
+|     ///
+|     /// Specifically, the returned set contains all the flags which are
+|     /// not set in `self`, but which are allowed for this type.
+|     ///
+|     /// Alternatively, it can be thought of as the set difference
+|     /// between [`Self::all()`] and `self` (e.g. `Self::all() - self`)
+|     ///
+|     /// This is equivalent to using the `!` operator (e.g.
+|     /// [`ops::Not`]), as in `!flags`.
+|     ///
+|     /// [`Self::all()`]: Self::all
+|     /// [`ops::Not`]: https://doc.rust-lang.org/std/ops/trait.Not.html
+|     #[inline] #[must_use] pub const fn complement(self) -> Self
+|     { Self :: from_bits_truncate(! self.bits) }
+| } impl $crate :: _core :: ops :: BitOr for Other
+| {
+|     type Output = Self; /// Returns the union of the two sets of flags.
+|     #[inline] fn bitor(self, other : Other) -> Self
+|     { Self { bits : self.bits | other.bits } }
+| } impl $crate :: _core :: ops :: BitOrAssign for Other
+| {
+|     /// Adds the set of flags.
+|     #[inline] fn bitor_assign(& mut self, other : Self)
+|     { self.bits |= other.bits; }
+| } impl $crate :: _core :: ops :: BitXor for Other
+| {
+|     type Output = Self;
+|     /// Returns the left flags, but with all the right flags toggled.
+|     #[inline] fn bitxor(self, other : Self) -> Self
+|     { Self { bits : self.bits ^ other.bits } }
+| } impl $crate :: _core :: ops :: BitXorAssign for Other
+| {
+|     /// Toggles the set of flags.
+|     #[inline] fn bitxor_assign(& mut self, other : Self)
+|     { self.bits ^= other.bits; }
+| } impl $crate :: _core :: ops :: BitAnd for Other
+| {
+|     type Output = Self;
+|     /// Returns the intersection between the two sets of flags.
+|     #[inline] fn bitand(self, other : Self) -> Self
+|     { Self { bits : self.bits & other.bits } }
+| } impl $crate :: _core :: ops :: BitAndAssign for Other
+| {
+|     /// Disables all flags disabled in the set.
+|     #[inline] fn bitand_assign(& mut self, other : Self)
+|     { self.bits &= other.bits; }
+| } impl $crate :: _core :: ops :: Sub for Other
+| {
+|     type Output = Self;
+|     /// Returns the set difference of the two sets of flags.
+|     #[inline] fn sub(self, other : Self) -> Self
+|     { Self { bits : self.bits & ! other.bits } }
+| } impl $crate :: _core :: ops :: SubAssign for Other
+| {
+|     /// Disables all flags enabled in the set.
+|     #[inline] fn sub_assign(& mut self, other : Self)
+|     { self.bits &= ! other.bits; }
+| } impl $crate :: _core :: ops :: Not for Other
+| {
+|     type Output = Self; /// Returns the complement of this set of flags.
+|     #[inline] fn not(self) -> Self
+|     { Self { bits : ! self.bits } & Self :: all() }
+| } impl $crate :: _core :: iter :: Extend < Other > for Other
+| {
+|     fn extend < T : $crate :: _core :: iter :: IntoIterator < Item = Self >>
+|     (& mut self, iterator : T) { for item in iterator { self.insert(item) } }
+| } impl $crate :: _core :: iter :: FromIterator < Other > for Other
+| {
+|     fn from_iter < T : $crate :: _core :: iter :: IntoIterator < Item = Self
+|     >> (iterator : T) -> Self
+|     { let mut result = Self :: empty(); result.extend(iterator); result }
+| }`
+> expanding `__impl_bitflags! { #[allow(deprecated)] #[inline] fn Y (& self) -> bool
+| {
+|     if Self :: Y.bits == 0 && self.bits != 0 { false } else
+|     { self.bits & Self :: Y.bits == Self :: Y.bits }
+| } }`
+> to `#[allow(deprecated)] #[inline] fn Y (& self) -> bool
+| {
+|     if Self :: Y.bits == 0 && self.bits != 0 { false } else
+|     { self.bits & Self :: Y.bits == Self :: Y.bits }
+| }`
+> expanding `__impl_bitflags! { #[allow(deprecated)] #[inline] fn Z (& self) -> bool
+| {
+|     if Self :: Z.bits == 0 && self.bits != 0 { false } else
+|     { self.bits & Self :: Z.bits == Self :: Z.bits }
+| } }`
+> to `#[allow(deprecated)] #[inline] fn Z (& self) -> bool
+| {
+|     if Self :: Z.bits == 0 && self.bits != 0 { false } else
+|     { self.bits & Self :: Z.bits == Self :: Z.bits }
+| }`
+> expanding `__impl_all_bitflags! { Other : u64 { Y = 1 << 40; Z = 2; } }`
+> to `#[allow(non_snake_case)] trait __BitFlags
+| { const Y : u64 = 0; const Z : u64 = 0; } #[allow(non_snake_case)] impl
+| __BitFlags for Other
+| {
+|     __impl_bitflags! { #[allow(deprecated)] const Y : u64 = Self :: Y.bits; }
+|     __impl_bitflags! { #[allow(deprecated)] const Z : u64 = Self :: Z.bits; }
+| } Self { bits : < Self as __BitFlags > :: Y | < Self as __BitFlags > :: Z }`
+> expanding `__impl_bitflags! { #[allow(deprecated)] const Y : u64 = Self :: Y.bits; }`
+> to `#[allow(deprecated)] const Y : u64 = Self :: Y.bits;`
+> expanding `__impl_bitflags! { #[allow(deprecated)] const Z : u64 = Self :: Z.bits; }`
+> to `#[allow(deprecated)] const Z : u64 = Self :: Z.bits;`
+> expanding `bitflags! {  }`
+> to ``

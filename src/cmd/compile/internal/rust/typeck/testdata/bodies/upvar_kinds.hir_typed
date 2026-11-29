@@ -1,0 +1,75 @@
+// ---- end of prelude ----
+// Capture kinds (by ref, by mut ref, by value) and closure kind inference,
+// including calls of local closures resolved after upvar analysis.
+struct Tok {
+    n: i32,
+}
+
+fn take<T>(_t: T) ({ } as ())
+
+fn by_ref()
+    ->
+        i32 ({
+    let a = (1 as i32);
+    let c =
+        (|| ((a as i32) + (1 as i32) as i32) as
+            {closure@t.rs:2580:13: 2580:15});
+    ((c as {closure@t.rs:2580:13: 2580:15})() as i32)
+} as i32)
+
+fn by_mut_ref()
+    ->
+        i32 ({
+    let mut n = (0 as i32);
+    let mut inc =
+        (|| ((n as i32) += (1 as i32) as ()) as
+            {closure@t.rs:2586:19: 2586:21});
+    ((inc as {closure@t.rs:2586:19: 2586:21})() as ());
+    ((inc as {closure@t.rs:2586:19: 2586:21})() as ());
+    (n as i32)
+} as i32)
+
+fn by_value_consume() ({
+    let t = (Tok { n: (1 as i32) } as Tok);
+    let c =
+        (|| ((take as fn(Tok) {take::<Tok>})((t as Tok)) as ()) as
+            {closure@t.rs:2594:13: 2594:15});
+    ((c as {closure@t.rs:2594:13: 2594:15})() as ());
+} as ())
+
+fn move_copy()
+    ->
+        i32 ({
+    let a = (5 as i32);
+    let c =
+        (move || ((a as i32) * (2 as i32) as i32) as
+            {closure@t.rs:2600:13: 2600:20});
+    (((c as {closure@t.rs:2600:13: 2600:20})() as i32) + (a as i32) as i32)
+} as i32)
+
+fn move_non_copy() ({
+    let t = (Tok { n: (3 as i32) } as Tok);
+    let c =
+        (move || ({ let _r = (&(t as Tok) as &Tok); } as ()) as
+            {closure@t.rs:2606:13: 2606:20});
+    ((c as {closure@t.rs:2606:13: 2606:20})() as ());
+} as ())
+
+fn kind_fnmut_assign_field()
+    ->
+        i32 ({
+    let mut t = (Tok { n: (0 as i32) } as Tok);
+    let mut set =
+        (|v: i32| (((t as Tok).n as i32) = (v as i32) as ()) as
+            {closure@t.rs:2614:19: 2614:27});
+    ((set as {closure@t.rs:2614:19: 2614:27})((4 as i32)) as ());
+    ((t as Tok).n as i32)
+} as i32)
+
+fn copy_field_read()
+    ->
+        i32 ({
+    let t = (Tok { n: (9 as i32) } as Tok);
+    let get = (|| ((t as Tok).n as i32) as {closure@t.rs:2621:15: 2621:17});
+    ((get as {closure@t.rs:2621:15: 2621:17})() as i32)
+} as i32)

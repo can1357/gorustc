@@ -1,0 +1,7 @@
+#![feature(prelude_import)]
+extern crate std;
+#[prelude_import]
+use std::prelude::rust_2021::*;
+macro_rules! e { () => { g(); } }
+fn g() {}
+fn f() { g(); ; }

@@ -1,0 +1,62 @@
+// MIR for `cond_drop` before ElaborateDrops
+
+fn cond_drop(_1: bool) -> () {
+    debug c => _1;
+    let mut _0: ();
+    let _2: S;
+    let mut _3: bool;
+    let _4: ();
+    let mut _5: S;
+    scope 1 {
+        debug a => _2;
+    }
+
+    bb0: {
+        StorageLive(_2);
+        _2 = S(const 1_i32);
+        StorageLive(_3);
+        _3 = copy _1;
+        switchInt(move _3) -> [0: bb3, otherwise: bb1];
+    }
+
+    bb1: {
+        StorageLive(_4);
+        StorageLive(_5);
+        _5 = move _2;
+        _4 = std::mem::drop::<S>(move _5) -> [return: bb2, unwind: bb6];
+    }
+
+    bb2: {
+        StorageDead(_5);
+        StorageDead(_4);
+        _0 = const ();
+        goto -> bb4;
+    }
+
+    bb3: {
+        _0 = const ();
+        goto -> bb4;
+    }
+
+    bb4: {
+        StorageDead(_3);
+        drop(_2) -> [return: bb5, unwind: bb8];
+    }
+
+    bb5: {
+        StorageDead(_2);
+        return;
+    }
+
+    bb6 (cleanup): {
+        drop(_5) -> [return: bb7, unwind terminate(cleanup)];
+    }
+
+    bb7 (cleanup): {
+        drop(_2) -> [return: bb8, unwind terminate(cleanup)];
+    }
+
+    bb8 (cleanup): {
+        resume;
+    }
+}

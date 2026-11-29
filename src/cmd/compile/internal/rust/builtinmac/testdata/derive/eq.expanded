@@ -1,0 +1,315 @@
+#![feature(prelude_import)]
+extern crate std;
+#[prelude_import]
+use std::prelude::rust_2021::*;
+struct Unit;
+#[automatically_derived]
+impl ::core::cmp::Eq for Unit { }
+
+pub struct Tuple(i32, pub String);
+#[automatically_derived]
+impl ::core::cmp::Eq for Tuple {
+    #[inline]
+    #[doc(hidden)]
+    #[coverage(off)]
+    fn assert_fields_are_eq(&self) {
+        let _: ::core::cmp::AssertParamIsEq<i32>;
+        let _: ::core::cmp::AssertParamIsEq<String>;
+    }
+}
+
+#[allow(dead_code)]
+struct Named {
+    a: u8,
+    pub(crate) b: Vec<u32>,
+}
+#[automatically_derived]
+#[allow(dead_code)]
+impl ::core::cmp::Eq for Named {
+    #[inline]
+    #[doc(hidden)]
+    #[coverage(off)]
+    fn assert_fields_are_eq(&self) {
+        let _: ::core::cmp::AssertParamIsEq<u8>;
+        let _: ::core::cmp::AssertParamIsEq<Vec<u32>>;
+    }
+}
+
+struct Generic<'a, T: Copy + 'a, U> where U: Default {
+    x: &'a T,
+    y: U,
+}
+#[automatically_derived]
+impl<'a, T: ::core::cmp::Eq + Copy + 'a, U: ::core::cmp::Eq> ::core::cmp::Eq
+    for Generic<'a, T, U> where U: Default {
+    #[inline]
+    #[doc(hidden)]
+    #[coverage(off)]
+    fn assert_fields_are_eq(&self) {
+        let _: ::core::cmp::AssertParamIsEq<&'a T>;
+        let _: ::core::cmp::AssertParamIsEq<U>;
+    }
+}
+
+struct Lifetimes<'a, 'b: 'a> {
+    a: &'a str,
+    b: &'b [u8],
+}
+#[automatically_derived]
+impl<'a, 'b: 'a> ::core::cmp::Eq for Lifetimes<'a, 'b> {
+    #[inline]
+    #[doc(hidden)]
+    #[coverage(off)]
+    fn assert_fields_are_eq(&self) {
+        let _: ::core::cmp::AssertParamIsEq<&'a str>;
+        let _: ::core::cmp::AssertParamIsEq<&'b [u8]>;
+    }
+}
+
+struct Consts<T, const N : usize = 3> {
+    arr: [T; N],
+}
+#[automatically_derived]
+impl<T: ::core::cmp::Eq, const N : usize> ::core::cmp::Eq for Consts<T, N> {
+    #[inline]
+    #[doc(hidden)]
+    #[coverage(off)]
+    fn assert_fields_are_eq(&self) {
+        let _: ::core::cmp::AssertParamIsEq<[T; N]>;
+    }
+}
+
+#[repr(packed)]
+struct Packed {
+    a: u8,
+    b: u32,
+}
+#[automatically_derived]
+impl ::core::cmp::Eq for Packed {
+    #[inline]
+    #[doc(hidden)]
+    #[coverage(off)]
+    fn assert_fields_are_eq(&self) {
+        let _: ::core::cmp::AssertParamIsEq<u8>;
+        let _: ::core::cmp::AssertParamIsEq<u32>;
+    }
+}
+
+#[repr(C, packed(2))]
+struct PackedGeneric<T: Copy> {
+    a: T,
+    b: u16,
+}
+#[automatically_derived]
+impl<T: ::core::cmp::Eq + ::core::marker::Copy + Copy> ::core::cmp::Eq for
+    PackedGeneric<T> {
+    #[inline]
+    #[doc(hidden)]
+    #[coverage(off)]
+    fn assert_fields_are_eq(&self) {
+        let _: ::core::cmp::AssertParamIsEq<T>;
+        let _: ::core::cmp::AssertParamIsEq<u16>;
+    }
+}
+
+struct Projections<T: Iterator, U> {
+    a: Vec<T>,
+    b: <T as Iterator>::Item,
+    c: T::Item,
+    d: fn(U) -> U,
+    e: for<'x> fn(&'x T::Item),
+    f: Option<Box<dyn Fn(T) -> U>>,
+}
+#[automatically_derived]
+impl<T: ::core::cmp::Eq + Iterator, U: ::core::cmp::Eq> ::core::cmp::Eq for
+    Projections<T, U> where T::Item: ::core::cmp::Eq,
+    for<'x> T::Item: ::core::cmp::Eq {
+    #[inline]
+    #[doc(hidden)]
+    #[coverage(off)]
+    fn assert_fields_are_eq(&self) {
+        let _: ::core::cmp::AssertParamIsEq<Vec<T>>;
+        let _: ::core::cmp::AssertParamIsEq<<T as Iterator>::Item>;
+        let _: ::core::cmp::AssertParamIsEq<T::Item>;
+        let _: ::core::cmp::AssertParamIsEq<fn(U) -> U>;
+        let _: ::core::cmp::AssertParamIsEq<for<'x> fn(&'x T::Item)>;
+        let _: ::core::cmp::AssertParamIsEq<Option<Box<dyn Fn(T) -> U>>>;
+    }
+}
+
+struct Raw {
+    r#type: u8,
+    r#fn: (),
+}
+#[automatically_derived]
+impl ::core::cmp::Eq for Raw {
+    #[inline]
+    #[doc(hidden)]
+    #[coverage(off)]
+    fn assert_fields_are_eq(&self) {
+        let _: ::core::cmp::AssertParamIsEq<u8>;
+        let _: ::core::cmp::AssertParamIsEq<()>;
+    }
+}
+
+struct Scalars(bool, String, char, &'static u8, *const f64, ());
+#[automatically_derived]
+impl ::core::cmp::Eq for Scalars {
+    #[inline]
+    #[doc(hidden)]
+    #[coverage(off)]
+    fn assert_fields_are_eq(&self) {
+        let _: ::core::cmp::AssertParamIsEq<bool>;
+        let _: ::core::cmp::AssertParamIsEq<String>;
+        let _: ::core::cmp::AssertParamIsEq<char>;
+        let _: ::core::cmp::AssertParamIsEq<&'static u8>;
+        let _: ::core::cmp::AssertParamIsEq<*const f64>;
+        let _: ::core::cmp::AssertParamIsEq<()>;
+    }
+}
+
+enum Empty {}
+#[automatically_derived]
+impl ::core::cmp::Eq for Empty { }
+
+enum Fieldless { A, B, C, }
+#[automatically_derived]
+impl ::core::cmp::Eq for Fieldless { }
+
+enum Single { Only(u8), }
+#[automatically_derived]
+impl ::core::cmp::Eq for Single {
+    #[inline]
+    #[doc(hidden)]
+    #[coverage(off)]
+    fn assert_fields_are_eq(&self) {
+        let _: ::core::cmp::AssertParamIsEq<u8>;
+    }
+}
+
+enum SingleUnit { Alone, }
+#[automatically_derived]
+impl ::core::cmp::Eq for SingleUnit { }
+
+enum Mixed<T> {
+    A,
+    B(T, u8),
+    C {
+        x: T,
+        y: Box<T>,
+    },
+    D,
+}
+#[automatically_derived]
+impl<T: ::core::cmp::Eq> ::core::cmp::Eq for Mixed<T> {
+    #[inline]
+    #[doc(hidden)]
+    #[coverage(off)]
+    fn assert_fields_are_eq(&self) {
+        let _: ::core::cmp::AssertParamIsEq<T>;
+        let _: ::core::cmp::AssertParamIsEq<u8>;
+        let _: ::core::cmp::AssertParamIsEq<Box<T>>;
+    }
+}
+
+#[repr(u8)]
+enum Discr { A = 1, B = 5, C, }
+#[automatically_derived]
+impl ::core::cmp::Eq for Discr { }
+
+enum Shapes { T(), S {}, U, }
+#[automatically_derived]
+impl ::core::cmp::Eq for Shapes { }
+
+enum Dataful {
+    A(u8),
+    B,
+    C,
+    D(u16),
+    E {
+        e: u32,
+    },
+}
+#[automatically_derived]
+impl ::core::cmp::Eq for Dataful {
+    #[inline]
+    #[doc(hidden)]
+    #[coverage(off)]
+    fn assert_fields_are_eq(&self) {
+        let _: ::core::cmp::AssertParamIsEq<u8>;
+        let _: ::core::cmp::AssertParamIsEq<u16>;
+        let _: ::core::cmp::AssertParamIsEq<u32>;
+    }
+}
+
+enum r#enum { r#struct, r#match(u8), }
+#[automatically_derived]
+impl ::core::cmp::Eq for r#enum {
+    #[inline]
+    #[doc(hidden)]
+    #[coverage(off)]
+    fn assert_fields_are_eq(&self) {
+        let _: ::core::cmp::AssertParamIsEq<u8>;
+    }
+}
+
+#[repr(packed)]
+enum PackedEnum { A, }
+
+fn body() {
+    struct Local<T>(T);
+    #[automatically_derived]
+    impl<T: ::core::cmp::Eq> ::core::cmp::Eq for Local<T> {
+        #[inline]
+        #[doc(hidden)]
+        #[coverage(off)]
+        fn assert_fields_are_eq(&self) {
+            let _: ::core::cmp::AssertParamIsEq<T>;
+        }
+    }
+    enum LocalEnum {
+        X {
+            a: u8,
+        },
+        Y,
+    }
+    #[automatically_derived]
+    impl ::core::cmp::Eq for LocalEnum {
+        #[inline]
+        #[doc(hidden)]
+        #[coverage(off)]
+        fn assert_fields_are_eq(&self) {
+            let _: ::core::cmp::AssertParamIsEq<u8>;
+        }
+    }
+}
+
+union Un {
+    a: u32,
+    b: f32,
+}
+#[automatically_derived]
+impl ::core::cmp::Eq for Un {
+    #[inline]
+    #[doc(hidden)]
+    #[coverage(off)]
+    fn assert_fields_are_eq(&self) {
+        let _: ::core::cmp::AssertParamIsEq<u32>;
+        let _: ::core::cmp::AssertParamIsEq<f32>;
+    }
+}
+
+union GenUn<T: Copy> {
+    a: T,
+    b: u8,
+}
+#[automatically_derived]
+impl<T: ::core::cmp::Eq + Copy> ::core::cmp::Eq for GenUn<T> {
+    #[inline]
+    #[doc(hidden)]
+    #[coverage(off)]
+    fn assert_fields_are_eq(&self) {
+        let _: ::core::cmp::AssertParamIsEq<T>;
+        let _: ::core::cmp::AssertParamIsEq<u8>;
+    }
+}

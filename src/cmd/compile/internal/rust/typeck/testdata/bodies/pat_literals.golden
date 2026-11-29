@@ -1,0 +1,184 @@
+== ints
+typeck ints
+  Param@4:13 `x`: i32
+  PatBinding@4:13 `x`: i32 mode=""
+  Block@4:27 `{ match x { -1 => 0, 0 => 1, 1..=9 =>...`: u8
+  ExprMatch@5:5 `match x { -1 => 0, 0 => 1, 1..=9 => 2...`: u8
+  ExprPath@5:11 `x`: i32
+  PatExpr@6:9 `-1`: i32
+  PatExpr@6:9 `-1`: i32
+  ExprLit@6:15 `0`: u8
+  PatExpr@7:9 `0`: i32
+  PatExpr@7:9 `0`: i32
+  ExprLit@7:14 `1`: u8
+  PatRange@8:9 `1..=9`: i32
+  PatExpr@8:9 `1`: i32
+  PatExpr@8:13 `9`: i32
+  ExprLit@8:18 `2`: u8
+  PatRange@9:9 `10..20`: i32
+  PatExpr@9:9 `10`: i32
+  PatExpr@9:13 `20`: i32
+  ExprLit@9:19 `3`: u8
+  PatRange@10:9 `20..`: i32
+  PatExpr@10:9 `20`: i32
+  ExprLit@10:17 `4`: u8
+  PatWild@11:9 `_`: i32
+  ExprLit@11:14 `5`: u8
+  ExprBlock@4:27 `{ match x { -1 => 0, 0 => 1, 1..=9 =>...`: u8
+  sig Item@4:1 `pub fn ints(x: i32) -> u8 { match x {...`: fn(i32) -> u8
+== chars
+typeck chars
+  Param@15:14 `c`: char
+  PatBinding@15:14 `c`: char mode=""
+  Block@15:29 `{ match c { 'a'..='z' => 0, 'A'..'Z' ...`: u8
+  ExprMatch@16:5 `match c { 'a'..='z' => 0, 'A'..'Z' =>...`: u8
+  ExprPath@16:11 `c`: char
+  PatRange@17:9 `'a'..='z'`: char
+  PatExpr@17:9 `'a'`: char
+  PatExpr@17:15 `'z'`: char
+  ExprLit@17:22 `0`: u8
+  PatRange@18:9 `'A'..'Z'`: char
+  PatExpr@18:9 `'A'`: char
+  PatExpr@18:14 `'Z'`: char
+  ExprLit@18:21 `1`: u8
+  PatExpr@19:9 `'_'`: char
+  PatExpr@19:9 `'_'`: char
+  ExprLit@19:16 `2`: u8
+  PatRange@20:9 `..='9'`: char
+  PatExpr@20:12 `'9'`: char
+  ExprLit@20:19 `3`: u8
+  PatWild@21:9 `_`: char
+  ExprLit@21:14 `4`: u8
+  ExprBlock@15:29 `{ match c { 'a'..='z' => 0, 'A'..'Z' ...`: u8
+  sig Item@15:1 `pub fn chars(c: char) -> u8 { match c...`: fn(char) -> u8
+== through_ref
+typeck through_ref
+  Param@25:20 `r`: &u8
+  PatBinding@25:20 `r`: &u8 mode=""
+  Block@25:36 `{ match r { 0 | 1 => true, 2..=5 => t...`: bool
+  ExprMatch@26:5 `match r { 0 | 1 => true, 2..=5 => tru...`: bool
+  ExprPath@26:11 `r`: &u8
+  PatOr@27:9 `0 | 1`: &u8
+  PatExpr@27:9 `0`: u8
+      patadj BuiltinDeref from &u8
+  PatExpr@27:9 `0`: u8
+  PatExpr@27:13 `1`: u8
+      patadj BuiltinDeref from &u8
+  PatExpr@27:13 `1`: u8
+  ExprLit@27:18 `true`: bool
+  PatRange@28:9 `2..=5`: u8
+      patadj BuiltinDeref from &u8
+  PatExpr@28:9 `2`: u8
+  PatExpr@28:13 `5`: u8
+  ExprLit@28:18 `true`: bool
+  PatWild@29:9 `_`: &u8
+  ExprLit@29:14 `false`: bool
+  ExprBlock@25:36 `{ match r { 0 | 1 => true, 2..=5 => t...`: bool
+  sig Item@25:1 `pub fn through_ref(r: &u8) -> bool { ...`: fn(&u8) -> bool
+== floats
+typeck floats
+  Param@33:15 `f`: f64
+  PatBinding@33:15 `f`: f64 mode=""
+  Block@33:31 `{ match f { 0.0 => true, 1.5..=2.5 =>...`: bool
+  ExprMatch@34:5 `match f { 0.0 => true, 1.5..=2.5 => t...`: bool
+  ExprPath@34:11 `f`: f64
+  PatExpr@35:9 `0.0`: f64
+  PatExpr@35:9 `0.0`: f64
+  ExprLit@35:16 `true`: bool
+  PatRange@36:9 `1.5..=2.5`: f64
+  PatExpr@36:9 `1.5`: f64
+  PatExpr@36:15 `2.5`: f64
+  ExprLit@36:22 `true`: bool
+  PatWild@37:9 `_`: f64
+  ExprLit@37:14 `false`: bool
+  ExprBlock@33:31 `{ match f { 0.0 => true, 1.5..=2.5 =>...`: bool
+  sig Item@33:1 `pub fn floats(f: f64) -> bool { match...`: fn(f64) -> bool
+== bools
+typeck bools
+  Param@41:14 `b`: (bool, bool)
+  PatBinding@41:14 `b`: (bool, bool) mode=""
+  Block@41:37 `{ match b { (true, false) => 1, (fals...`: u8
+  ExprMatch@42:5 `match b { (true, false) => 1, (false,...`: u8
+  ExprPath@42:11 `b`: (bool, bool)
+  PatTuple@43:9 `(true, false)`: (bool, bool)
+  PatExpr@43:10 `true`: bool
+  PatExpr@43:10 `true`: bool
+  PatExpr@43:16 `false`: bool
+  PatExpr@43:16 `false`: bool
+  ExprLit@43:26 `1`: u8
+  PatTuple@44:9 `(false, true)`: (bool, bool)
+  PatExpr@44:10 `false`: bool
+  PatExpr@44:10 `false`: bool
+  PatExpr@44:17 `true`: bool
+  PatExpr@44:17 `true`: bool
+  ExprLit@44:26 `2`: u8
+  PatWild@45:9 `_`: (bool, bool)
+  ExprLit@45:14 `0`: u8
+  ExprBlock@41:37 `{ match b { (true, false) => 1, (fals...`: u8
+  sig Item@41:1 `pub fn bools(b: (bool, bool)) -> u8 {...`: fn((bool, bool)) -> u8
+== strs
+typeck strs
+  Param@49:13 `s`: &str
+  PatBinding@49:13 `s`: &str mode=""
+  Block@49:28 `{ match s { "a" => 1, "bc" => 2, _ =>...`: u8
+  ExprMatch@50:5 `match s { "a" => 1, "bc" => 2, _ => 0, }`: u8
+  ExprPath@50:11 `s`: &str
+  PatExpr@51:9 `"a"`: &str
+  PatExpr@51:9 `"a"`: &str
+  ExprLit@51:16 `1`: u8
+  PatExpr@52:9 `"bc"`: &str
+  PatExpr@52:9 `"bc"`: &str
+  ExprLit@52:17 `2`: u8
+  PatWild@53:9 `_`: &str
+  ExprLit@53:14 `0`: u8
+  ExprBlock@49:28 `{ match s { "a" => 1, "bc" => 2, _ =>...`: u8
+  sig Item@49:1 `pub fn strs(s: &str) -> u8 { match s ...`: fn(&str) -> u8
+== byte_array
+typeck byte_array
+  Param@57:19 `b`: &[u8; 2]
+  PatBinding@57:19 `b`: &[u8; 2] mode=""
+  Block@57:40 `{ match b { b"ok" => true, _ => false...`: bool
+  ExprMatch@58:5 `match b { b"ok" => true, _ => false, }`: bool
+  ExprPath@58:11 `b`: &[u8; 2]
+  PatExpr@59:9 `b"ok"`: &[u8; 2]
+  PatExpr@59:9 `b"ok"`: &[u8; 2]
+  ExprLit@59:18 `true`: bool
+  PatWild@60:9 `_`: &[u8; 2]
+  ExprLit@60:14 `false`: bool
+  ExprBlock@57:40 `{ match b { b"ok" => true, _ => false...`: bool
+  sig Item@57:1 `pub fn byte_array(b: &[u8; 2]) -> boo...`: fn(&[u8; 2]) -> bool
+== byte_array::{constant}@57:28
+typeck byte_array::{constant#0}
+  AnonConst@57:28 `2`: usize
+  ExprLit@57:28 `2`: usize
+== byte_slice
+typeck byte_slice
+  Param@64:19 `b`: &[u8]
+  PatBinding@64:19 `b`: &[u8] mode=""
+  Block@64:35 `{ match b { b"" => 0, b"xy" => 2, _ =...`: u8
+  ExprMatch@65:5 `match b { b"" => 0, b"xy" => 2, _ => ...`: u8
+  ExprPath@65:11 `b`: &[u8]
+  PatExpr@66:9 `b""`: &[u8]
+  PatExpr@66:9 `b""`: &[u8; 0]
+  ExprLit@66:16 `0`: u8
+  PatExpr@67:9 `b"xy"`: &[u8]
+  PatExpr@67:9 `b"xy"`: &[u8; 2]
+  ExprLit@67:18 `2`: u8
+  PatWild@68:9 `_`: &[u8]
+  ExprLit@68:14 `1`: u8
+  ExprBlock@64:35 `{ match b { b"" => 0, b"xy" => 2, _ =...`: u8
+  sig Item@64:1 `pub fn byte_slice(b: &[u8]) -> u8 { m...`: fn(&[u8]) -> u8
+== suffixed
+typeck suffixed
+  Param@72:17 `x`: u64
+  PatBinding@72:17 `x`: u64 mode=""
+  Block@72:33 `{ match x { 3u64 => true, _ => false,...`: bool
+  ExprMatch@73:5 `match x { 3u64 => true, _ => false, }`: bool
+  ExprPath@73:11 `x`: u64
+  PatExpr@74:9 `3u64`: u64
+  PatExpr@74:9 `3u64`: u64
+  ExprLit@74:17 `true`: bool
+  PatWild@75:9 `_`: u64
+  ExprLit@75:14 `false`: bool
+  ExprBlock@72:33 `{ match x { 3u64 => true, _ => false,...`: bool
+  sig Item@72:1 `pub fn suffixed(x: u64) -> bool { mat...`: fn(u64) -> bool

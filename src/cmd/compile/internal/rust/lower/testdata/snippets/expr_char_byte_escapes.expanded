@@ -1,0 +1,6 @@
+#![feature(prelude_import)]
+extern crate std;
+#[prelude_import]
+use std::prelude::rust_2024::*;
+fn f() -> (char, u8, &'static [u8]) { ('\'', b'\'', b"\"\\") }
+fn g() -> &'static str { "\u{0}\u{7f}\u{ff}\u{10ffff}" }

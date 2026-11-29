@@ -1,0 +1,25 @@
+// MIR for `gvn_str` after SingleUseConsts
+
+fn gvn_str() -> u8 {
+    let mut _0: u8;
+    let _1: &[u8; 3];
+    scope 1 {
+        debug s => const b"abc";
+    }
+
+    bb0: {
+        StorageLive(_1);
+        nop;
+        assert(const true, "index out of bounds: the length is {} but the index is {}", const 3_usize, const 1_usize) -> [success: bb1, unwind unreachable];
+    }
+
+    bb1: {
+        _0 = const 98_u8;
+        StorageDead(_1);
+        return;
+    }
+}
+
+alloc1 (size: 3, align: 1) {
+    61 62 63                                        │ abc
+}

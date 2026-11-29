@@ -1,0 +1,10 @@
+#![feature(prelude_import)]
+extern crate std;
+#[prelude_import]
+use std::prelude::rust_2021::*;
+macro_rules! fi { () => { fn puts(s: *const u8) -> i32; static X: u8; } }
+unsafe extern "C" {
+    fn puts(s: *const u8)
+    -> i32;
+    static X: u8;
+}

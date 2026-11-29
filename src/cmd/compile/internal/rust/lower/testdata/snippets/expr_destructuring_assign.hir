@@ -1,0 +1,20 @@
+extern crate std;
+#[attr = PreludeImport]
+use std::prelude::rust_2024::*;
+struct S {
+    a: i32,
+    b: i32,
+}
+struct T(i32, i32);
+fn f(mut a: i32, mut b: i32, s: S, t: T,
+    arr:
+        [i32; 3]) {
+    { let (lhs, lhs) = (b, a); a = lhs; b = lhs; };
+    { let [lhs, lhs, _] = arr; a = lhs; b = lhs; };
+    { let S {  lhs,  lhs } = s; a = lhs; b = lhs; };
+    { let T(lhs, lhs) = t; a = lhs; b = lhs; };
+    { let (lhs, ..) = (1, 2, 3); a = lhs; };
+    { let [lhs, .., lhs] = arr; a = lhs; b = lhs; };
+    { let _ = a; };
+    { let (lhs, (lhs, _)) = (1, (2, 3)); a = lhs; b = lhs; };
+}

@@ -1,0 +1,50 @@
+extern crate std;
+#[attr = PreludeImport]
+use std::prelude::rust_2024::*;
+async fn a()
+    ->
+        /*impl Trait*/ |mut _task_context: ResumeTy|
+    { { let _t = { Some(1) }; _t } }
+async fn b()
+    ->
+        /*impl Trait*/ |mut _task_context: ResumeTy|
+    {
+        {
+            let _t =
+                {
+                    let x =
+                        match branch(match into_future(a()) {
+                                    mut __awaitee =>
+                                        loop {
+                                            match unsafe {
+                                                    poll(new_unchecked(&mut __awaitee),
+                                                        get_context(_task_context))
+                                                } {
+                                                Ready {  0: result } => break result,
+                                                Pending {} => { }
+                                            }
+                                            _task_context = (yield ());
+                                        },
+                                }) {
+                            Break {  0: residual } => return from_residual(residual),
+                            Continue {  0: val } => val,
+                        };
+                    let y =
+                        match into_future(|mut _task_context: ResumeTy| { 2 }) {
+                            mut __awaitee =>
+                                loop {
+                                    match unsafe {
+                                            poll(new_unchecked(&mut __awaitee),
+                                                get_context(_task_context))
+                                        } {
+                                        Ready {  0: result } => break result,
+                                        Pending {} => { }
+                                    }
+                                    _task_context = (yield ());
+                                },
+                        };
+                    Some(x + y)
+                };
+            _t
+        }
+    }

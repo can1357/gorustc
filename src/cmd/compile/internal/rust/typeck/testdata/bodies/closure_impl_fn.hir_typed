@@ -1,0 +1,28 @@
+// ---- end of prelude ----
+// Closures passed to `impl Fn` arguments and called directly.
+fn apply<impl Fn(i32) -> i32>(f: impl Fn(i32) -> i32, x: i32) -> i32 where
+    impl Fn(i32) -> i32: Fn(i32) ->
+    i32 ({ ((f as impl Fn(i32) -> i32)((x as i32)) as i32) } as i32)
+
+fn apply_mut<F>(mut f: F) where F: FnMut(u8) ->
+    () ({ ((f as F)((1 as u8)) as ()); ((f as F)((2 as u8)) as ()); } as ())
+
+fn closures()
+    ->
+        i32 ({
+    let k = (10 as i32);
+    let r =
+        ((apply as
+                fn({closure@t.rs:2548:19: 2548:22}, i32) -> i32 {apply::<{closure@t.rs:2548:19: 2548:22}>})((|v|
+                ((v as i32) + (k as i32) as i32) as
+                {closure@t.rs:2548:19: 2548:22}), (5 as i32)) as i32);
+    let mut total = (0u8 as u8);
+    ((apply_mut as
+            fn({closure@t.rs:2550:15: 2550:18}) {apply_mut::<{closure@t.rs:2550:15: 2550:18}>})((|b|
+            ((total as u8) += (b as u8) as ()) as
+            {closure@t.rs:2550:15: 2550:18})) as ());
+    let add =
+        (|a: i32, b: i32| ((a as i32) + (b as i32) as i32) as
+            {closure@t.rs:2551:15: 2551:31});
+    ((add as {closure@t.rs:2551:15: 2551:31})((r as i32), (1 as i32)) as i32)
+} as i32)

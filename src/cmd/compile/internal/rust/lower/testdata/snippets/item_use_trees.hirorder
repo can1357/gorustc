@@ -1,0 +1,18 @@
+	
+::m	
+::m::h	Block Expr
+::m::n	
+::m::n::S	Ctor
+::m::n::f	Block Expr
+::m::n::g	Block Expr
+::std	
+::x	Block Expr Expr PathSegment Stmt Expr Expr PathSegment Stmt Expr Expr PathSegment Stmt Expr Expr PathSegment Stmt Expr
+::{use#0}	PathSegment PathSegment PathSegment
+::{use#1}	PathSegment PathSegment PathSegment
+::{use#2}	PathSegment PathSegment PathSegment
+::{use#3}	PathSegment PathSegment
+::{use#4}	PathSegment UseTree PathSegment UseTree PathSegment UseTree PathSegment UseTree PathSegment
+::{use#5}	PathSegment PathSegment PathSegment
+::{use#6}	PathSegment PathSegment PathSegment PathSegment
+::{use#7}	PathSegment PathSegment UseTree PathSegment UseTree PathSegment UseTree PathSegment
+::{use#8}	PathSegment PathSegment PathSegment

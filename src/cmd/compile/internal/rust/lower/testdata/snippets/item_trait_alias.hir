@@ -1,0 +1,6 @@
+#![attr = Feature([trait_alias#0])]
+extern crate std;
+#[attr = PreludeImport]
+use std::prelude::rust_2024::*;
+trait Num = Copy + Clone + Default;
+trait Fns<T> = Fn(T) -> T where T: Copy;

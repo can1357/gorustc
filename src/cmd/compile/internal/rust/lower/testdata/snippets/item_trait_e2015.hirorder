@@ -1,0 +1,6 @@
+	
+::E	
+::E::f	Ty PathSegment Ty PathSegment
+::E::g	PathSegment Ty Ty Ty PathSegment Ty
+::std	
+::{use#0}	PathSegment PathSegment PathSegment PathSegment

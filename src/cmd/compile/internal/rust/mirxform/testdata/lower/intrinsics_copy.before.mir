@@ -1,0 +1,28 @@
+// MIR for `copy` before LowerIntrinsics
+
+fn copy(_1: *const u64, _2: *mut u64, _3: usize) -> () {
+    debug src => _1;
+    debug dst => _2;
+    debug n => _3;
+    let mut _0: ();
+    let mut _4: *const u64;
+    let mut _5: *mut u64;
+    let mut _6: usize;
+
+    bb0: {
+        StorageLive(_4);
+        _4 = copy _1;
+        StorageLive(_5);
+        _5 = copy _2;
+        StorageLive(_6);
+        _6 = copy _3;
+        _0 = std::intrinsics::copy_nonoverlapping::<u64>(move _4, move _5, move _6) -> [return: bb1, unwind unreachable];
+    }
+
+    bb1: {
+        StorageDead(_6);
+        StorageDead(_5);
+        StorageDead(_4);
+        return;
+    }
+}

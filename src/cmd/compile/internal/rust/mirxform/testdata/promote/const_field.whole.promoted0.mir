@@ -1,0 +1,12 @@
+// MIR for `whole::promoted[0]` before ImpossibleClauses
+
+const whole::promoted[0]: &P = {
+    let mut _0: &P;
+    let mut _1: P;
+
+    bb0: {
+        _1 = const C;
+        _0 = &_1;
+        return;
+    }
+}

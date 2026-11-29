@@ -71,7 +71,10 @@ func fuseBranchRedirect(f *Func) bool {
 				// This branch is impossible,so redirect p directly to another branch.
 				out := 1 ^ j
 				child := parent.Succs[out].b
-				if child == b {
+				if child == b || reachesThroughEmptyIfs(child, b) {
+					// Redirecting around a cycle of empty If blocks
+					// would never terminate: the next round would
+					// redirect p from child back towards b.
 					continue
 				}
 				b.removePred(k)
@@ -109,4 +112,42 @@ func fuseBranchRedirect(f *Func) bool {
 	ft.restore()
 	ft.cleanup(f)
 	return changed
+}
+
+// isEmptyIf reports whether b is an If block containing nothing but its
+// control value, the kind of block fuseBranchRedirect redirects through.
+func isEmptyIf(b *Block) bool {
+	if b.Kind != BlockIf {
+		return false
+	}
+	c := b.Controls[0]
+	return c.Block != b && len(b.Values) == 0 || c.Block == b && len(b.Values) == 1 && c.Uses == 1
+}
+
+// reachesThroughEmptyIfs reports whether target is reachable from start
+// along successor edges through empty If blocks (see isEmptyIf).
+func reachesThroughEmptyIfs(start, target *Block) bool {
+	if !isEmptyIf(start) {
+		return false
+	}
+	f := start.Func
+	seen := f.newSparseSet(f.NumBlocks())
+	defer f.retSparseSet(seen)
+	stack := []*Block{start}
+	seen.add(start.ID)
+	for len(stack) > 0 {
+		b := stack[len(stack)-1]
+		stack = stack[:len(stack)-1]
+		for _, e := range b.Succs {
+			c := e.b
+			if c == target {
+				return true
+			}
+			if !seen.contains(c.ID) && isEmptyIf(c) {
+				seen.add(c.ID)
+				stack = append(stack, c)
+			}
+		}
+	}
+	return false
 }
